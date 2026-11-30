@@ -1,0 +1,51 @@
+# Plano do workshop (ARKH-6)
+
+Este plano é mantido pela `wksp-lider`. Ele registra as decisões do solicitante, as etapas, os responsáveis e a contagem de devoluções por item.
+
+## Decisões do solicitante
+
+- Repositório público `arkhibr/workshop-solucao-tecnica-arquitetura`, ramo `wksp/ARKH-6`, PR em rascunho. Site público no GitHub Pages.
+- Stack: MkDocs Material, pt-BR, tema verde.
+- Dois encontros remotos de 120 minutos (quarta e sexta), para cerca de 20 analistas de TI. Objetivo: o participante representa uma solução em C4.
+- Encontro 1: agenda definida pelo solicitante (110 minutos) mais 10 minutos de folga, em linha própria do roteiro.
+- Encontro 2: fora desta rodada. Fica como sessão `completa = false`, com página de visão geral. Os mecanismos técnicos e a prática serão propostos pela squad e aprovados pelo solicitante numa etapa seguinte.
+- Anonimização: o nome da empresa do solicitante não aparece em nenhum material publicado. A "solução atual" é um caso fictício. Os anexos da issue são insumo e não entram no repositório.
+- Requisitos: FURPS+ para classificar requisitos e atributos de qualidade do QAW com cenários (estímulo, resposta, medida).
+- Ferramenta: draw.io (app.diagrams.net, no navegador). Só modelagem, sem código. O G6 valida os diagramas `.drawio`, sem Docker.
+
+## Agenda do Encontro 1 (120 minutos)
+
+| Bloco | Tempo |
+|---|---|
+| Abertura e expectativas | 10 min |
+| Espaço do problema e espaço da solução | 15 min |
+| Representação das soluções atuais; C4 nível 1 | 15 min |
+| Exemplo Reclame Aqui | 20 min |
+| Exemplo de uma solução atual (caso fictício) | 20 min |
+| Organização de requisitos: FURPS+ e atributos de qualidade do QAW | 30 min |
+| Folga | 10 min |
+
+## Etapas
+
+| Etapa | Papel | Arquivos | Situação |
+|---|---|---|---|
+| F0 | wksp-lider | perguntas, stack e plano na issue | concluída |
+| F1 | wksp-tecnico | estrutura, `mkdocs.yml` (exceto `nav`), `requirements.txt`, `README.md`, `[portoes]`, `scripts/`, `tests/`, `.github/workflows/` | concluída (PR #1) |
+| F2 | wksp-pedagogo ‖ wksp-curador | `planejamento/plano-pedagogico.md`, `docs/sessao-01-*/exercicios.md` ‖ `docs/referencia/bibliografia.md` | em andamento |
+| F3 | wksp-organizador | `docs/index.md`, `docs/sessao-*/index.md`, `nav`, `[workshop]` e `[[sessoes]]` | pendente |
+| F4 | wksp-conteudista ‖ wksp-tecnico | teoria, exemplo arquitetural, estudo de caso, síntese ‖ oficina draw.io, diagramas e imagens | pendente |
+| F5 | wksp-executor | `planejamento/relatorio-execucao.md` | pendente |
+| F6 | wksp-curador | `planejamento/parecer-curadoria.md`, G4, G5, G7 | pendente |
+| F7 | revisão humana | revisão do PR, ajustes pela líder, merge | pendente |
+
+## Pendências antes do merge
+
+- Habilitar o GitHub Pages (Source = GitHub Actions) e criar a variável `PAGES_HABILITADO = true`, conforme o `README.md`.
+
+## Devoluções
+
+Limite de 3 devoluções por item. Na terceira devolução sem solução, a issue vai para `blocked` e o caso sobe ao solicitante.
+
+| Item | Arquivo | Dono | Origem | Devoluções | Situação |
+|---|---|---|---|---|---|
+| (nenhuma até agora) | | | | 0 | |
