@@ -20,10 +20,10 @@ paginas:
   sha256: 1f64c20aea44f624ad93638f1d60d92bb6f26fc8a12f2b0afdb2a256e45f5ab9
   curadoria: pendente
 - caminho: docs/referencia/bibliografia.md
-  autor: wksp-tecnico
+  autor: wksp-curador
   humanizer: ok
   tom: ok
-  sha256: e65a5bd855124f2a0272d3bb384a009586c55c14871f7745f1a6f95dfc12c738
+  sha256: 8c59b54fa23a649a6d301fff579450d8bd62abfa15e2283676e642064d0adc01
   curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/exercicios.md
   autor: wksp-pedagogo
