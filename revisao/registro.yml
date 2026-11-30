@@ -2,22 +2,22 @@
 # Atualize com scripts/registrar_revisao.py; não edite o hash à mão.
 paginas:
 - caminho: docs/index.md
-  autor: wksp-tecnico
+  autor: wksp-organizador
   humanizer: ok
   tom: ok
-  sha256: f6881c2b6e0f901d55b9b6a02990185f0dfeb98ec3c148702c2c5cb3f0ac5cfd
+  sha256: df4212d0519c38a46128dbbdf22ca1e4ace80f7b6ff8f10c04f78b3153947eea
   curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/index.md
-  autor: wksp-tecnico
+  autor: wksp-organizador
   humanizer: ok
   tom: ok
-  sha256: 7fd4be4efad84888c33f3b56a5d1c4f2ae4f81e707aecd4f315ecf9ccb65b510
+  sha256: 3d8d06b1a053e2c6bc4f264604504a76a016ac681bbd8b79ec8a7d8285605e61
   curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/index.md
-  autor: wksp-tecnico
+  autor: wksp-organizador
   humanizer: ok
   tom: ok
-  sha256: 1f64c20aea44f624ad93638f1d60d92bb6f26fc8a12f2b0afdb2a256e45f5ab9
+  sha256: 8dd99f750660f7432a178c1a7e54112a1b1bc3b48ea292a6d19223dd04c4346b
   curadoria: pendente
 - caminho: docs/referencia/bibliografia.md
   autor: wksp-curador

@@ -1,24 +1,26 @@
 # Parâmetros do workshop, lidos pelos portões (scripts/ e tests/).
 # [workshop] e [[sessoes]] são do organizador; [portoes] é do técnico.
-# Valores de [workshop] e [[sessoes]] montados na F1 a partir do plano da issue;
-# o organizador os ajusta na F3.
+# A S1 está completa (F3). A S2 fica como visão geral até o solicitante
+# aprovar a proposta de roteiro.
 
 [workshop]
 titulo = "Solução técnica e arquitetura: representação de soluções com o modelo C4"
 idioma = "pt-BR"
-caso_aplicado = "Reclame Aqui (exemplo) e solução fictícia (estudo de caso)"
+caso_aplicado = "Jornada de uma reclamação no Reclame Aqui (exemplo arquitetural) e solução fictícia (estudo de caso)"
 
 [[sessoes]]
 slug = "sessao-01-c4-e-requisitos"
 titulo = "Espaço da solução, modelo C4 de contexto e requisitos FURPS+"
 duracao_min = 120
-completa = false
+horario = "quarta-feira"
+completa = true
 imagens = []
 
 [[sessoes]]
 slug = "sessao-02-c4-conteineres-e-componentes"
 titulo = "Modelos C4 de contêineres e componentes e mecanismos técnicos"
 duracao_min = 120
+horario = "sexta-feira"
 completa = false
 imagens = []
 

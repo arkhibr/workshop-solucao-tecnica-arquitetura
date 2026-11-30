@@ -1,14 +1,58 @@
 # Workshop: Solução técnica e arquitetura com o modelo C4
 
-Workshop em dois encontros remotos para analistas de TI que precisam representar uma solução de software de forma que outras equipes entendam o que ela faz, com quem conversa e quais requisitos de qualidade precisa cumprir. A modelagem usa o modelo C4 no draw.io, direto no navegador.
+Este workshop prepara analistas de TI para descrever uma solução de software de modo que outra equipe, um arquiteto ou um gestor entenda o que ela faz, com quem conversa e que qualidades precisa garantir. A representação usa o modelo C4 no draw.io, e os requisitos de qualidade são escritos como cenários verificáveis, organizados com FURPS+ e com o *Quality Attribute Workshop* (QAW).
 
-**Público:** analistas de TI, cerca de 20 participantes.
+**Público:** cerca de 20 analistas de TI, entre analistas de sistemas, analistas de negócio e desenvolvedores que mantêm ou evoluem soluções em produção.
 
-**Formato:** dois encontros remotos de 120 minutos.
+**Formato:** dois encontros remotos de 120 minutos, numa quarta-feira e na sexta-feira da mesma semana, por videoconferência, com a modelagem feita no draw.io direto no navegador, sem código e sem instalação.
+
+## Agenda
+
+| Encontro | Dia | Duração | Tema |
+|---|---|---|---|
+| 1 | Quarta-feira | 120 min | Espaço do problema e espaço da solução, diagrama de contexto do C4 e requisitos com FURPS+ e QAW |
+| 2 | Sexta-feira | 120 min | Diagramas de contêineres e de componentes do C4 e mecanismos técnicos de arquitetura |
 
 ## Sessões
 
-| Sessão | Tema |
-|---|---|
-| [S1](sessao-01-c4-e-requisitos/index.md) | Espaço da solução, modelo C4 de contexto e requisitos FURPS+ |
-| [S2](sessao-02-c4-conteineres-e-componentes/index.md) | Modelos C4 de contêineres e componentes e mecanismos técnicos |
+| Sessão | Tema | Situação |
+|---|---|---|
+| [S1](sessao-01-c4-e-requisitos/index.md) | Espaço da solução, modelo C4 de contexto e requisitos FURPS+ | Roteiro completo |
+| [S2](sessao-02-c4-conteineres-e-componentes/index.md) | Modelos C4 de contêineres e componentes e mecanismos técnicos | Visão geral; roteiro em aprovação |
+
+## Pré-requisitos
+
+Você deve chegar sabendo:
+
+- descrever um processo de negócio da sua área e os sistemas que o apoiam;
+- ler um diagrama de caixas e setas, como um fluxograma ou um diagrama de integração;
+- explicar o que é uma integração entre sistemas, seja chamada de API, troca de arquivo ou mensagem.
+
+Não é preciso conhecer o modelo C4, FURPS+, o QAW nem o draw.io: a abertura do primeiro encontro traz uma enquete rápida sobre esses quatro temas, e quem conduz ajusta a profundidade dos exemplos ao resultado.
+
+## Preparação do participante
+
+Antes do encontro 1:
+
+1. Teste o acesso ao draw.io em <https://app.diagrams.net> no navegador que você vai usar na aula e crie um diagrama em branco.
+2. Escolha onde salvar os arquivos: Google Drive, OneDrive ou o próprio computador.
+3. Confira câmera, microfone e compartilhamento de tela na plataforma de videoconferência. Na prática em duplas, uma pessoa compartilha a tela com o draw.io.
+4. Pense numa solução do seu trabalho que você conhece bem. Ela será o tema do exercício 11, feito entre os dois encontros.
+
+Entre os encontros 1 e 2, faça o [exercício 11 da S1](sessao-01-c4-e-requisitos/exercicios.md#11-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho). O diagrama de contexto e os cenários de qualidade produzidos nele são o ponto de partida do encontro 2.
+
+## Critérios de sucesso
+
+Ao final dos dois encontros, cada participante tem:
+
+- o diagrama de contexto (C4 nível 1) de uma solução do próprio trabalho, em `.drawio` e exportado em PNG ou SVG;
+- pelo menos três cenários de qualidade no formato do QAW, com medida da resposta e prioridade atribuída;
+- os diagramas de contêineres e de componentes da mesma solução, depois de aprovada a proposta do encontro 2.
+
+## Fora de escopo
+
+- Implementação, código e configuração de infraestrutura.
+- O nível 4 do C4 (código) e notações como UML e ArchiMate.
+- Ferramentas de modelagem além do draw.io.
+- Avaliação formal ou nota: os exercícios servem para o próprio participante conferir o resultado.
+- Publicação dos diagramas de sistemas reais dos participantes.
