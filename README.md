@@ -1,0 +1,79 @@
+# Workshop: Solução técnica e arquitetura com o modelo C4
+
+Material do workshop para analistas de TI sobre representação de soluções com o modelo C4, organização de requisitos com FURPS+ e cenários de atributos de qualidade. São dois encontros remotos de 120 minutos, com modelagem no draw.io (<https://app.diagrams.net>), sem código. O site é publicado com MkDocs Material em pt-BR em <https://arkhibr.github.io/workshop-solucao-tecnica-arquitetura/> depois que o GitHub Pages for habilitado (veja [Publicação](#publicacao)).
+
+## Estrutura
+
+| Caminho | Conteúdo |
+|---|---|
+| `workshop.toml` | Parâmetros lidos pelos portões: sessões, duração, imagens declaradas, diagramas e anonimização |
+| `docs/` | Páginas do site |
+| `docs/assets/images/` | Imagens do site, incluindo a exportação de cada diagrama |
+| `exemplos/` | Diagramas `.drawio` usados nos exemplos e na oficina (portão G6) |
+| `planejamento/` | Plano do workshop, plano pedagógico, relatório de execução e parecer de curadoria (fora do site) |
+| `revisao/registro.yml` | Evidência de humanizer, tom e curadoria por página (G7) |
+| `scripts/` e `tests/` | Portões de qualidade |
+| `.github/workflows/` | `validar.yml` (pull request e disparo manual) e `publicar-site.yml` (push na `main`) |
+
+### Insumos e anonimização
+
+O material usa casos públicos ou fictícios. Documentos e imagens recebidos do solicitante servem só de insumo e **não são versionados**: o `.gitignore` bloqueia a pasta `insumos/` e arquivos do Office e PDF, e um teste do G1 reprova se algum for adicionado. O nome da organização real também não pode aparecer no repositório; ele está em `workshop.toml` apenas como hash, e `python scripts/verificar_anonimizacao.py` confere textos, nomes de arquivo e o conteúdo dos diagramas.
+
+## Ambiente local
+
+Requer Python 3.11 ou mais recente.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+mkdocs serve                       # http://127.0.0.1:8000
+```
+
+## Portões de qualidade
+
+Rode G1, G2, G3 e G6 antes de cada push. G4, G5 e G7 bloqueiam nas etapas finais.
+
+| Portão | Comando | O que confere |
+|---|---|---|
+| G1 | `python -m unittest discover -s tests` | Estrutura, `nav` × disco, roteiro × duração do `workshop.toml`, tema verde, pt-BR, workflows, anonimização e insumos fora do repositório |
+| G2 | `python scripts/validate_content.py --all` | Links locais, âncoras, seis níveis de Bloom, gabaritos, rubrica com pesos que somam 100% em cada exercício de Aplicar, imagens declaradas, abas Windows, transições e marcadores proibidos |
+| G3 | `mkdocs build --strict` | Build do site sem avisos |
+| G4 | `python scripts/revisar_tom.py` | Relatório de tom em pt-BR; na curadoria, `--estrito` reprova qualquer ocorrência |
+| G5 | `python scripts/verificar_links.py` | Todo link externo de `docs/` responde 2xx ou 3xx, com novas tentativas |
+| G6 | `python scripts/validar_diagramas.py` | Cada `.drawio` de `exemplos/` é XML válido do draw.io, com páginas nomeadas e desenhadas, e tem a imagem exportada em `docs/assets/images/` |
+| G7 | `python -m unittest tests.registro_revisao` | Toda página do `nav` registrada em `revisao/registro.yml` com o SHA-256 revisado |
+
+A anonimização roda dentro do G1 e também sozinha: `python scripts/verificar_anonimizacao.py`.
+
+### G6: diagramas e imagens exportadas
+
+O workshop não tem código nem Docker. Cada diagrama fica em `exemplos/<caso>/<nome>.drawio` e a imagem exportada vai para `docs/assets/images/`:
+
+- arquivo com uma página: `docs/assets/images/<nome>.svg` (ou `.png`);
+- arquivo com várias páginas: uma imagem por página, `docs/assets/images/<nome>-<página>.svg`, em que `<página>` é o nome da página em minúsculas, sem acento e com hífens (a página "Contêineres" de `c4.drawio` vira `c4-conteineres.svg`).
+
+Para exportar no draw.io: *Arquivo* → *Exportar como* → *SVG* (ou *PNG*), uma página por vez. O portão aceita o arquivo `.drawio` gravado em XML puro ou no formato compactado padrão do draw.io. Ele confere estrutura e presença da exportação; a fidelidade do desenho é conferida pelo executor e pelo curador.
+
+### Registro de revisão (G7)
+
+Depois de revisar uma página (humanizer e `revisar_tom.py`), registre-a:
+
+```bash
+python scripts/registrar_revisao.py docs/<caminho>.md --autor <agente>
+```
+
+O registro grava o SHA-256 do arquivo. Se a página mudar depois, o G7 reprova até ela ser revisada e registrada de novo.
+
+<a id="publicacao"></a>
+
+## Publicação
+
+O workflow `publicar-site.yml` roda a cada push na `main`: executa os portões e constrói o site. Ele só publica no GitHub Pages quando a variável de repositório `PAGES_HABILITADO` vale `true`. Sem ela, o workflow termina verde com um aviso e não publica nada, de modo que o merge não depende do Pages. Os workflows usam GitHub Actions.
+
+Para publicar o site:
+
+1. **Habilitar o Pages:** *Settings* → *Pages* → em *Build and deployment*, *Source* = **GitHub Actions**.
+2. **Ligar a publicação no workflow:** *Settings* → *Secrets and variables* → *Actions* → aba *Variables* → *New repository variable*, com nome `PAGES_HABILITADO` e valor `true`.
+3. **Publicar:** *Actions* → *Publicar site no GitHub Pages* → *Run workflow* na `main` (ou faça um push na `main`).
+4. **Conferir:** ao fim do job `deploy`, o endereço aparece no resumo da execução e em *Settings* → *Pages*.
