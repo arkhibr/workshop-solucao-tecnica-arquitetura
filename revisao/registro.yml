@@ -1,0 +1,27 @@
+# Evidência de humanizer, tom e curadoria por página (portão G7).
+# Atualize com scripts/registrar_revisao.py; não edite o hash à mão.
+paginas:
+- caminho: docs/index.md
+  autor: wksp-tecnico
+  humanizer: ok
+  tom: ok
+  sha256: f6881c2b6e0f901d55b9b6a02990185f0dfeb98ec3c148702c2c5cb3f0ac5cfd
+  curadoria: pendente
+- caminho: docs/sessao-01-c4-e-requisitos/index.md
+  autor: wksp-tecnico
+  humanizer: ok
+  tom: ok
+  sha256: 7fd4be4efad84888c33f3b56a5d1c4f2ae4f81e707aecd4f315ecf9ccb65b510
+  curadoria: pendente
+- caminho: docs/sessao-02-c4-conteineres-e-componentes/index.md
+  autor: wksp-tecnico
+  humanizer: ok
+  tom: ok
+  sha256: 1f64c20aea44f624ad93638f1d60d92bb6f26fc8a12f2b0afdb2a256e45f5ab9
+  curadoria: pendente
+- caminho: docs/referencia/bibliografia.md
+  autor: wksp-tecnico
+  humanizer: ok
+  tom: ok
+  sha256: e65a5bd855124f2a0272d3bb384a009586c55c14871f7745f1a6f95dfc12c738
+  curadoria: pendente

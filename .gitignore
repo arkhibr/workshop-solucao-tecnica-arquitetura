@@ -1,0 +1,20 @@
+.venv/
+site/
+__pycache__/
+*.pyc
+.DS_Store
+CLAUDE.md
+node_modules/
+bin/
+obj/
+dist/
+.env
+.env.*
+# Insumos do solicitante (documento de arquitetura e imagens de referência)
+# não são versionados no repositório público.
+insumos/
+*.docx
+*.doc
+*.pptx
+*.xlsx
+*.pdf

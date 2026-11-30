@@ -1,0 +1,52 @@
+site_name: Solução técnica e arquitetura com o modelo C4
+site_description: Workshop de representação de soluções com o modelo C4, requisitos FURPS+ e atributos de qualidade
+site_url: https://arkhibr.github.io/workshop-solucao-tecnica-arquitetura/
+repo_url: https://github.com/arkhibr/workshop-solucao-tecnica-arquitetura
+use_directory_urls: true
+
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    scheme: default
+    primary: green
+    accent: green
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.tabs.link
+    - search.suggest
+
+markdown_extensions:
+  - toc:
+      permalink: true
+  - tables
+  - footnotes
+  - attr_list
+  - md_in_html
+  - admonition
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+# A chave nav é do organizador (wksp-organizador). Esqueleto montado na F1.
+nav:
+  - Início: index.md
+  - S1 — C4 e requisitos:
+      - Visão geral: sessao-01-c4-e-requisitos/index.md
+  - S2 — Contêineres e componentes:
+      - Visão geral: sessao-02-c4-conteineres-e-componentes/index.md
+  - Referência:
+      - Bibliografia: referencia/bibliografia.md

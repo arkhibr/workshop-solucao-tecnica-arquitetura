@@ -1,0 +1,45 @@
+# Parâmetros do workshop, lidos pelos portões (scripts/ e tests/).
+# [workshop] e [[sessoes]] são do organizador; [portoes] é do técnico.
+# Valores de [workshop] e [[sessoes]] montados na F1 a partir do plano da issue;
+# o organizador os ajusta na F3.
+
+[workshop]
+titulo = "Solução técnica e arquitetura: representação de soluções com o modelo C4"
+idioma = "pt-BR"
+caso_aplicado = "Reclame Aqui (exemplo) e solução fictícia (estudo de caso)"
+
+[[sessoes]]
+slug = "sessao-01-c4-e-requisitos"
+titulo = "Espaço da solução, modelo C4 de contexto e requisitos FURPS+"
+duracao_min = 120
+completa = false
+imagens = []
+
+[[sessoes]]
+slug = "sessao-02-c4-conteineres-e-componentes"
+titulo = "Modelos C4 de contêineres e componentes e mecanismos técnicos"
+duracao_min = 120
+completa = false
+imagens = []
+
+[portoes]
+# G5: novas tentativas por link externo antes de reprovar.
+links_externos_tentativas = 3
+# Só com justificativa no parecer do curador.
+links_ignorados = []
+
+# G6: o workshop é só de modelagem, sem código e sem Docker. Cada .drawio de
+# `pasta` precisa ser XML válido do draw.io, com páginas nomeadas e desenhadas,
+# e ter a imagem exportada em `imagens_exportadas` (scripts/validar_diagramas.py).
+[portoes.diagramas]
+pasta = "exemplos"
+imagens_exportadas = "docs/assets/images"
+formatos_exportados = ["svg", "png"]
+
+# Anonimização pedida pelo solicitante: o nome da organização real não aparece
+# no repositório público. O termo fica só como hash; para incluir outro, use
+#   python scripts/verificar_anonimizacao.py --hash "termo"
+[portoes.anonimizacao]
+termos_vetados = [
+  { tamanho = 5, sha256 = "0e1e45a8dad875884fd2605c4efdce7a929df4a6bf610637c4c2b55002ff0e8b" },
+]
