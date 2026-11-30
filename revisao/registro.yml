@@ -25,3 +25,9 @@ paginas:
   tom: ok
   sha256: e65a5bd855124f2a0272d3bb384a009586c55c14871f7745f1a6f95dfc12c738
   curadoria: pendente
+- caminho: docs/sessao-01-c4-e-requisitos/exercicios.md
+  autor: wksp-pedagogo
+  humanizer: ok
+  tom: ok
+  sha256: 37a3aaec3003e4a5b0c87a7b57335f798d410a154e0d040e777d838329bcf75d
+  curadoria: pendente
