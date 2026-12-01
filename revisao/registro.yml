@@ -65,7 +65,7 @@ paginas:
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: 85415793c1fd8525883ab499477ab38cb590b3d1277e49cf3d19bca3e620f0cb
+  sha256: 2b0fb830557a2d0081a2cd8d0f9fb53f35916be4a3f80dfe0370bd54439ec0b3
   curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/sintese-e-referencias.md
   autor: wksp-conteudista

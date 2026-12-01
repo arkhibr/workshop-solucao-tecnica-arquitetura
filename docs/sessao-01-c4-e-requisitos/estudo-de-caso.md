@@ -39,7 +39,9 @@ Com a lista e a fronteira decididas, o desenho segue a ordem da página sobre o 
 | Segurado | Aplicativo da seguradora | pede a vistoria do veículo pelo |
 | Aplicativo da seguradora | Sistema de Agendamento de Vistorias | envia os pedidos de vistoria para |
 | Atendente da central | Sistema de Agendamento de Vistorias | registra os pedidos recebidos por telefone em |
-| Sistema de Agendamento de Vistorias | Sistema de Apólices | consulta a apólice em |
+| Sistema de Agendamento de Vistorias | Sistema de Apólices | consulta a apólice e envia o resultado aprovado para |
+
+O rótulo da relação com o Sistema de Apólices já inclui o envio do resultado aprovado, descrito mais adiante no caso, porque o diagrama de contexto usa uma única seta para cada par de sistemas e o rótulo dela resume tudo o que trafega nessa direção.
 
 ## Decisões que o restante do caso exige
 
