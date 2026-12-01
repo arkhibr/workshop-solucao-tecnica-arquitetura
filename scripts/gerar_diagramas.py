@@ -67,7 +67,8 @@ ESTILO = {
         "strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;"
     ),
 }
-LARGURA_ROTULO = 27  # caracteres por linha no rótulo das setas
+LARGURA_ROTULO = 27
+LARGURA_MINIMA_PASSO = 900  # px; evita que um passo com uma só caixa fique gigante  # caracteres por linha no rótulo das setas
 
 
 @dataclass
@@ -301,8 +302,19 @@ def seta_svg(svg: ET.Element, a: tuple[float, float], b: tuple[float, float], ro
 
 
 def gerar_svg(d: Diagrama) -> str:
-    svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", width=str(d.largura), height=str(d.altura),
-                     viewBox=f"0 0 {d.largura} {d.altura}", role="img")
+    x0, y0, largura, altura = 0, 0, d.largura, d.altura
+    if d.novos is not None:
+        # Passo de construção gradual: a imagem recorta só a área dos elementos
+        # já presentes, para o desenho ocupar a largura da página.
+        x0 = min(e.x for e in d.elementos) - 60
+        y0 = min(e.y for e in d.elementos) - 100
+        largura = max(e.x + e.w for e in d.elementos) + 60 - x0
+        altura = max(e.y + e.h for e in d.elementos) + 50 - y0
+        if largura < LARGURA_MINIMA_PASSO:
+            x0 -= (LARGURA_MINIMA_PASSO - largura) / 2
+            largura = LARGURA_MINIMA_PASSO
+    svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", width=f"{largura:.0f}", height=f"{altura:.0f}",
+                     viewBox=f"{x0:.0f} {y0:.0f} {largura:.0f} {altura:.0f}", role="img")
     ET.SubElement(svg, "title").text = f"{d.titulo}. {d.subtitulo}"
     defs = ET.SubElement(svg, "defs")
     marcador = ET.SubElement(defs, "marker", id="seta", viewBox="0 0 10 10", refX="10", refY="5",
@@ -310,7 +322,8 @@ def gerar_svg(d: Diagrama) -> str:
     ET.SubElement(marcador, "path", d="M 0 0 L 10 5 L 0 10 z", fill="#828282")
     ET.SubElement(svg, "rect", width="100%", height="100%", fill="#ffffff")
 
-    texto_svg(svg, 40, 44, [(d.titulo, 20, True), (d.subtitulo, 13, False)], "#222222", ancora="start")
+    ET.SubElement(svg, "rect", x=f"{x0:.0f}", y=f"{y0:.0f}", width=f"{largura:.0f}", height=f"{altura:.0f}", fill="#ffffff")
+    texto_svg(svg, x0 + 40, y0 + 44, [(d.titulo, 20, True), (d.subtitulo, 13, False)], "#222222", ancora="start")
 
     por_id = {e.id: e for e in d.elementos}
     esmaecido = ET.SubElement(svg, "g", opacity="0.35")
@@ -331,11 +344,12 @@ def gerar_svg(d: Diagrama) -> str:
     for nota in d.notas:
         forma_svg(svg, nota, nota.nome, nota.descricao.split("<br>"), None, 12)
 
-    texto_svg(svg, 40, d.legenda_y - 12, [("Legenda", 13, True)], "#222222", ancora="start")
-    for e in legenda(d):
-        forma_svg(svg, e, e.nome, e.descricao, None, 12)
-    seta_svg(svg, (590, d.legenda_y + 55), (700, d.legenda_y + 55), "")
-    texto_svg(svg, 645, d.legenda_y + 80, [("verbo + o que", 10, False), ("é feito ou trafega", 10, False)], "#404040")
+    if d.novos is None:
+        texto_svg(svg, 40, d.legenda_y - 12, [("Legenda", 13, True)], "#222222", ancora="start")
+        for e in legenda(d):
+            forma_svg(svg, e, e.nome, e.descricao, None, 12)
+        seta_svg(svg, (590, d.legenda_y + 55), (700, d.legenda_y + 55), "")
+        texto_svg(svg, 645, d.legenda_y + 80, [("verbo + o que", 10, False), ("é feito ou trafega", 10, False)], "#404040")
 
     ET.indent(svg, space="  ")
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(svg, encoding="unicode") + "\n"
