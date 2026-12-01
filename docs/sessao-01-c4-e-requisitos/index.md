@@ -17,7 +17,6 @@ Ao final desta sessão, o participante deve ser capaz de:
 5. **Escrever** cenários de atributos de qualidade com as seis partes do QAW: fonte do estímulo, estímulo, artefato, ambiente, resposta e medida da resposta.
 6. **Analisar** um diagrama de contexto para encontrar elementos fora do nível, relacionamentos sem rótulo e fronteiras mal traçadas.
 7. **Avaliar** se um cenário de qualidade pode ser verificado, a partir da medida da resposta.
-8. **Criar** o diagrama C4 nível 1 de uma solução do próprio trabalho, acompanhado de pelo menos três cenários de qualidade priorizados.
 
 ![Cinco etapas da sessão em sequência: espaço do problema, diagrama de contexto C4, FURPS+, cenários do QAW e exercício 3, com um cenário para cada categoria do FURPS+, cada etapa com o produto que gera.](../assets/images/s1-percurso-sessao.svg)
 

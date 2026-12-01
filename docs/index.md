@@ -46,7 +46,7 @@ Ao final dos dois encontros, cada participante tem:
 
 - um diagrama de contexto (C4 nível 1) em `.drawio`, exportado em PNG ou SVG, feito no exercício 1 ou no exercício 2;
 - um cenário de qualidade no formato do QAW para cada categoria do FURPS+, com medida da resposta;
-- os diagramas de contêineres e de componentes da mesma solução, depois de aprovada a proposta do encontro 2.
+- os diagramas de contexto, de contêineres e de componentes de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que os justifique, depois de aprovada a proposta do encontro 2.
 
 ## Fora de escopo
 
