@@ -54,6 +54,6 @@ Limite de 3 devoluções por item. Na terceira devolução sem solução, a issu
 | F5-O2 rótulo da relação com a apólice | `estudo-de-caso.md` | wksp-conteudista | executor (F5) | 1 | resolvido (`066e65e`) |
 | F5-O4 imagens não declaradas | `workshop.toml` (`[[sessoes]]`) | wksp-organizador | executor (F5) | 1 | resolvido (`be53d82`) |
 | F5-O3 nomes das abas da oficina | `oficina-de-ferramentas.md` | wksp-curador (decisão em F6) | executor (F5) | 0 | decidido em F6: abas mantidas |
-| F6-D1 origem do "+" do FURPS+ atribuída a Eeles | `requisitos-furps.md` | wksp-conteudista | curador (F6) | 1 | devolvido |
-| F6-D2 escalabilidade "costuma aparecer em P" | `requisitos-furps.md` ‖ `exercicios.md` | wksp-conteudista ‖ wksp-pedagogo | curador (F6) | 1 | devolvido |
-| F6-D3 passo incompleto para ativar as formas C4 | `oficina-de-ferramentas.md` | wksp-tecnico | curador (F6) | 1 | devolvido |
+| F6-D1 origem do "+" do FURPS+ atribuída a Eeles | `requisitos-furps.md` | wksp-conteudista | curador (F6) | 1 | resolvido (`dba510e`) |
+| F6-D2 escalabilidade "costuma aparecer em P" | `requisitos-furps.md` ‖ `exercicios.md` | wksp-conteudista ‖ wksp-pedagogo | curador (F6) | 1 | resolvido (`dba510e`, `15f8b2e`) |
+| F6-D3 passo incompleto para ativar as formas C4 | `oficina-de-ferramentas.md` | wksp-tecnico | curador (F6) | 1 | resolvido (`694ed13`) |
