@@ -72,7 +72,8 @@ class PublicarSiteTest(unittest.TestCase):
         """O workflow consulta a API do Pages; sem o Pages ligado, constrói e termina verde sem publicar."""
         self.assertNotIn("enablement: true", self.texto)
         self.assertNotIn("vars.", self.texto, "a publicação não depende de variável de repositório")
-        self.assertIn('gh api "repos/${{ github.repository }}/pages"', self.texto)
+        self.assertIn('gh api "repos/${{ github.repository }}/pages" --jq .build_type', self.texto)
+        self.assertIn('if [ "$origem" = "workflow" ]', self.texto, "origem legada (ramo) não publica por Actions")
         self.assertIn("pages: ${{ steps.pages.outputs.habilitado }}", self.texto)
         condicao = "if: steps.pages.outputs.habilitado == 'true'"
         for passo in ("actions/configure-pages", "actions/upload-pages-artifact"):

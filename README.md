@@ -78,7 +78,7 @@ O registro grava o SHA-256 do arquivo. Se a página mudar depois, o G7 reprova a
 
 ## Publicação
 
-O workflow `publicar-site.yml` roda a cada push na `main`: executa os portões e constrói o site. Antes de publicar, o próprio workflow consulta a API do Pages (`gh api repos/<repo>/pages`, com o token da execução) e só publica se o Pages estiver ligado com Source = GitHub Actions. Com o Pages desligado, o workflow termina verde com um aviso e não publica nada, de modo que o merge não depende do Pages. Até 1º/12/2026 essa condição era a variável de repositório `PAGES_HABILITADO`; ela saiu porque o token dos agentes não pode criar variáveis, e a consulta ao Pages dispensa o passo manual. Os workflows usam GitHub Actions.
+O workflow `publicar-site.yml` roda a cada push na `main`: executa os portões e constrói o site. Antes de publicar, o próprio workflow consulta a API do Pages (`gh api repos/<repo>/pages`, com o token da execução) e só publica se o Pages estiver ligado com Source = GitHub Actions (`build_type: workflow`). Com a origem *Deploy from a branch* (`legacy`), o Pages mostra o README do ramo, e não o site do MkDocs. Com o Pages desligado, o workflow termina verde com um aviso e não publica nada, de modo que o merge não depende do Pages. Até 1º/12/2026 essa condição era a variável de repositório `PAGES_HABILITADO`; ela saiu porque o token dos agentes não pode criar variáveis, e a consulta ao Pages dispensa o passo manual. Os workflows usam GitHub Actions.
 
 ### Revisão pelo navegador antes do merge
 
