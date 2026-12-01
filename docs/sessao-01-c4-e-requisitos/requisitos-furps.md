@@ -6,6 +6,8 @@ O diagrama de contexto mostra com quem o sistema conversa, mas não diz que qual
 
 Robert Grady propôs o FURPS na Hewlett-Packard como um modelo para classificar requisitos e atributos de qualidade de software, já com o "+", que reúne restrições que limitam a solução sem serem qualidades do sistema em si ([Grady, 1992](../referencia/bibliografia.md#grady-1992-furps)). Peter Eeles aplica o FURPS+ de Grady a requisitos de arquitetura e descreve as categorias do "+" como as que em geral representam restrições ([Eeles, 2005](../referencia/bibliografia.md#eeles-2005-furps-plus)).
 
+![O FURPS+ separa a funcionalidade, os atributos de qualidade U, R, P e S e as restrições do sinal de mais, com um exemplo do Sistema de Agendamento de Vistorias em cada categoria.](../assets/images/s1-furps-categorias.svg)
+
 | Letra | Categoria | O que cobre | Exemplo no Sistema de Agendamento de Vistorias |
 |---|---|---|---|
 | F | Funcionalidade (*functionality*) | O que o sistema faz, incluindo segurança e controle de acesso | Só o gestor de operações cancela uma vistoria confirmada |

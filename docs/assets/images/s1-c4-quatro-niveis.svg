@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
+  <title id="title">Quatro níveis de zoom do modelo C4</title>
+  <desc id="desc">Quatro cartões lado a lado mostram o mesmo sistema cada vez mais de perto. No nível 1, o sistema é uma caixa com pessoas e sistemas externos ao redor. No nível 2, a caixa se abre em aplicação web, API e banco de dados. No nível 3, a API se abre em componentes. No nível 4, um componente aparece como classes. Na base, o nível 1 é marcado como sessão 1, os níveis 2 e 3 como sessão 2 e o nível 4 como gerado por ferramenta.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="500" fill="#FFFFFF"/>
+  <rect x="30" y="24" width="230" height="380" rx="16" class="bound" style="fill:#E8F5E9;stroke:#2E7D32;stroke-dasharray:none"/>
+  <text x="48" y="56" class="t">1 · Contexto</text>
+  <text x="48" y="80" class="d">quem usa e com quem</text>
+  <text x="48" y="100" class="d">o sistema conversa</text>
+  <line x1="260" y1="250" x2="298" y2="250" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="280" y="236" class="lk" text-anchor="middle">zoom</text>
+  <rect x="300" y="24" width="230" height="380" rx="16" class="bound"/>
+  <text x="318" y="56" class="t">2 · Contêineres</text>
+  <text x="318" y="80" class="d">aplicações e bancos</text>
+  <text x="318" y="100" class="d">que formam o sistema</text>
+  <line x1="530" y1="250" x2="568" y2="250" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="550" y="236" class="lk" text-anchor="middle">zoom</text>
+  <rect x="570" y="24" width="230" height="380" rx="16" class="bound"/>
+  <text x="588" y="56" class="t">3 · Componentes</text>
+  <text x="588" y="80" class="d">como um contêiner</text>
+  <text x="588" y="100" class="d">se divide por dentro</text>
+  <line x1="800" y1="250" x2="838" y2="250" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="820" y="236" class="lk" text-anchor="middle">zoom</text>
+  <rect x="840" y="24" width="230" height="380" rx="16" class="bound"/>
+  <text x="858" y="56" class="t">4 · Código</text>
+  <text x="858" y="80" class="d">classes e tabelas</text>
+  <text x="858" y="100" class="d">de um componente</text>
+  <circle cx="145" cy="138" r="12" fill="#083F75"/>
+  <rect x="115" y="148" width="60" height="30" rx="14" fill="#083F75"/>
+  <line x1="145" y1="180" x2="145" y2="214" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="75" y="218" width="140" height="64" rx="12" fill="#1061B0"/>
+  <text x="145.0" y="256.0" class="w" text-anchor="middle">Sistema</text>
+  <line x1="145" y1="284" x2="90" y2="326" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="145" y1="284" x2="200" y2="326" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="45" y="330" width="90" height="46" rx="12" fill="#8C8496"/>
+  <text x="90.0" y="359.0" class="w" text-anchor="middle">Externo</text>
+  <rect x="155" y="330" width="90" height="46" rx="12" fill="#8C8496"/>
+  <text x="200.0" y="359.0" class="w" text-anchor="middle">Externo</text>
+  <rect x="315" y="120" width="200" height="262" rx="12" fill="none" stroke="#1061B0" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="330" y="142" class="lk">Sistema</text>
+  <rect x="340" y="156" width="150" height="52" rx="12" fill="#1061B0"/>
+  <text x="415.0" y="188.0" class="w" text-anchor="middle">Aplicação web</text>
+  <line x1="415" y1="210" x2="415" y2="236" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="340" y="240" width="150" height="52" rx="12" fill="#1061B0"/>
+  <text x="415.0" y="272.0" class="w" text-anchor="middle">API</text>
+  <line x1="415" y1="294" x2="415" y2="314" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M355.0 328 V364 A60.0 10 0 0 0 475.0 364 V328" fill="#1061B0"/>
+  <ellipse cx="415" cy="328" rx="60.0" ry="10" fill="#1061B0" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="415" y="356.0" class="wd" text-anchor="middle">Banco</text>
+  <rect x="585" y="120" width="200" height="262" rx="12" fill="none" stroke="#1061B0" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="600" y="142" class="lk">API</text>
+  <rect x="610" y="158" width="150" height="54" rx="10" fill="#5A9BD8"/>
+  <text x="685" y="191" class="w" text-anchor="middle">Pedidos</text>
+  <rect x="610" y="230" width="150" height="54" rx="10" fill="#5A9BD8"/>
+  <text x="685" y="263" class="w" text-anchor="middle">Agenda</text>
+  <rect x="610" y="302" width="150" height="54" rx="10" fill="#5A9BD8"/>
+  <text x="685" y="335" class="w" text-anchor="middle">Apólices</text>
+  <rect x="880" y="132" width="150" height="104" rx="4" class="card"/>
+  <line x1="880" y1="164" x2="1030" y2="164" stroke="#16243A" stroke-width="2"/>
+  <text x="955" y="154" class="lk" text-anchor="middle">Pedido</text>
+  <text x="896" y="188" class="d">+ id</text>
+  <text x="896" y="208" class="d">+ prazo</text>
+  <rect x="880" y="260" width="150" height="104" rx="4" class="card"/>
+  <line x1="880" y1="292" x2="1030" y2="292" stroke="#16243A" stroke-width="2"/>
+  <text x="955" y="282" class="lk" text-anchor="middle">Vistoria</text>
+  <text x="896" y="316" class="d">+ data</text>
+  <text x="896" y="336" class="d">+ resultado</text>
+  <line x1="955" y1="236" x2="955" y2="260" stroke="#16243A" stroke-width="2"/>
+  <rect x="30" y="424" width="230" height="52" rx="26" fill="#2E7D32"/>
+  <text x="145" y="456" class="w" text-anchor="middle">Sessão 1</text>
+  <rect x="300" y="424" width="500" height="52" rx="26" fill="#1061B0"/>
+  <text x="550" y="456" class="w" text-anchor="middle">Sessão 2</text>
+  <rect x="840" y="424" width="230" height="52" rx="26" class="pill"/>
+  <text x="955" y="456" class="lk" text-anchor="middle">gerado por ferramenta</text>
+</svg>

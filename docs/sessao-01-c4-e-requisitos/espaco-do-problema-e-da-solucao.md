@@ -10,6 +10,8 @@ O espaço da solução reúne as escolhas sobre a máquina que vai atuar nesse m
 
 A distinção importa na prática porque uma frase do espaço da solução escrita cedo demais fecha alternativas. Se a demanda já chega dizendo "criar uma fila entre o portal e o CRM", a discussão passa a ser sobre a fila, e ninguém pergunta se o atraso vem da integração ou de uma etapa manual que a fila não resolve.
 
+![O espaço do problema reúne quem sofre, a consequência e a medida, enquanto o espaço da solução reúne funcionalidade, integração e tecnologia, com o diagrama de contexto na fronteira entre os dois.](../assets/images/s1-espaco-problema-solucao.svg)
+
 | Frase da demanda | Espaço | Sinal que denuncia o espaço |
 |---|---|---|
 | "O gestor não sabe em que etapa os pedidos ficam parados." | Problema | Descreve uma falta de informação de uma pessoa |

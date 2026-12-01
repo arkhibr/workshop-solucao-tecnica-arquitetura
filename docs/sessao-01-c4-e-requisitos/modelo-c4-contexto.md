@@ -6,6 +6,8 @@ Muitas soluções em produção são documentadas com caixas e setas desenhadas 
 
 Simon Brown criou o C4 para que equipes desenhem arquitetura com o mesmo vocabulário e com quatro níveis de zoom, como num mapa que se aproxima de uma região ([Brown, 2018](../referencia/bibliografia.md#brown-2018-infoq)). A tabela resume a pergunta que cada nível responde e o público que costuma lê-lo, do diagrama mais amplo ao mais detalhado.
 
+![Os quatro níveis do C4 como aproximações do mesmo sistema: contexto na sessão 1, contêineres e componentes na sessão 2 e código gerado por ferramenta.](../assets/images/s1-c4-quatro-niveis.svg)
+
 | Nível | Diagrama | Pergunta que responde | Público principal |
 |---|---|---|---|
 | 1 | Contexto do sistema | Quem usa o sistema e com quais outros sistemas ele se comunica? | Todos, inclusive pessoas de negócio |
@@ -23,6 +25,8 @@ O diagrama de contexto admite poucos tipos de elemento, e essa restrição é o 
 - **Sistema em escopo:** uma única caixa para o sistema que a sua equipe constrói ou mantém, com nome e uma frase que diz o que ele faz.
 - **Sistema externo:** outro sistema de software com o qual o sistema em escopo troca informação, mantido por outra equipe ou por outra organização. Ele aparece com estilo diferente, em geral cinza.
 - **Relacionamento:** uma seta com direção e um rótulo com verbo que diz o que é feito ou o que trafega, como "consulta a apólice em" ou "envia a confirmação por".
+
+![Diagrama de contexto genérico com pessoa, sistema em escopo, dois sistemas externos e setas rotuladas, ao lado da lista do que fica fora do nível 1.](../assets/images/s1-c4-elementos-nivel-1.svg)
 
 O banco de dados, a API, a fila e o portal web do próprio sistema ficam fora do nível 1, porque são partes da caixa do sistema em escopo e aparecem como contêineres no nível 2. Esse é o erro mais frequente de quem conhece a solução por dentro, e os exercícios [6](exercicios.md#6-isso-cabe-no-diagrama-de-contexto) e [9](exercicios.md#9-o-que-esta-errado-neste-diagrama-de-contexto) tratam dele.
 

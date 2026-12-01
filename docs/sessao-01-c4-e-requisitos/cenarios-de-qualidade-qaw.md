@@ -21,6 +21,8 @@ Nesta sessão você pratica as etapas 5 e 8, escrevendo cenários e detalhando c
 
 Bass, Clements e Kazman descrevem o cenário de atributo de qualidade em seis partes, e esse é o formato usado nos exercícios ([Bass, Clements e Kazman, 2021](../referencia/bibliografia.md#bass-2021-saip)):
 
+![As seis partes de um cenário de tolerância a falhas da integração com o portal Reclame Aqui, da fonte do estímulo à medida da resposta, com o ambiente como condição do artefato.](../assets/images/s1-cenario-qaw-seis-partes.svg)
+
 | Parte | Pergunta que responde |
 |---|---|
 | Fonte do estímulo | Quem ou o que provoca o evento? Uma pessoa, outro sistema, um ataque, uma falha de infraestrutura |

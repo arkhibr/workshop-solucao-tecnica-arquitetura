@@ -18,6 +18,13 @@ imagens = [
   "reclame-aqui-contexto.svg",
   "agendamento-vistorias-contexto.svg",
   "modelo-c4-nivel-1.svg",
+  "s1-percurso-sessao.svg",
+  "s1-espaco-problema-solucao.svg",
+  "s1-c4-quatro-niveis.svg",
+  "s1-c4-elementos-nivel-1.svg",
+  "s1-furps-categorias.svg",
+  "s1-cenario-qaw-seis-partes.svg",
+  "s1-ex9-diagrama-com-problemas.svg",
 ]
 
 [[sessoes]]

@@ -19,6 +19,8 @@ Ao final desta sessão, o participante deve ser capaz de:
 7. **Avaliar** se um cenário de qualidade pode ser verificado, a partir da medida da resposta.
 8. **Criar** o diagrama C4 nível 1 de uma solução do próprio trabalho, acompanhado de pelo menos três cenários de qualidade priorizados.
 
+![Cinco etapas da sessão em sequência: espaço do problema, diagrama de contexto C4, FURPS+, cenários do QAW e exercício 11, cada uma com o produto que gera.](../assets/images/s1-percurso-sessao.svg)
+
 ## Roteiro da sessão (2h, quarta-feira)
 
 | # | Página | Bloco | Tempo | Resultado esperado |

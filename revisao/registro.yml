@@ -11,8 +11,8 @@ paginas:
   autor: wksp-organizador
   humanizer: ok
   tom: ok
-  sha256: f49aedc1d41224616f3988a49adb1e96bdd21888c6369db61d47e065abdc26a1
-  curadoria: ok
+  sha256: 1ac1199751ed4e91e4b5d09021e3b542c4ff6631617beb2f69080b6592f46482
+  curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/index.md
   autor: wksp-organizador
   humanizer: ok
@@ -29,32 +29,32 @@ paginas:
   autor: wksp-pedagogo
   humanizer: ok
   tom: ok
-  sha256: 5d0f0e028e4be1616d51262e2aaabc8059663567db0aa9cd6083345de02ea9a7
-  curadoria: ok
+  sha256: 61e047cdb731fc109abe108700de04a8b6dd3345af73ef06a1a2b53d12eb4a52
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: 0b50a8026973831af1ca4c1d64758a0c7d9b8e2129d8a990be36b01d5e24b04b
-  curadoria: ok
+  sha256: c442e1bb0060e42bd99ac2be6eb50826f9cd7e4b135dcc80965991e797ffbc9b
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/modelo-c4-contexto.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: 2b1da918afb1b85ae10808112a0efac31c9293b123c6553835697a18e306ec40
-  curadoria: ok
+  sha256: 6edcf05477cb79ee95756611bb3eb4c811d803c4419b3774c2512059f4113c99
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/requisitos-furps.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: 65e5f11bbd70d08c960ba4f5a8460db0541c5b5b03cd5989c893f913c09e8498
-  curadoria: ok
+  sha256: aa74903648aefa912d8c9d9511563ea584cfe5db3b769e39a5b433f7eee4e9a1
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: 37bed2770c628c3f9b23d4e97d92238be7404742c69efec0888ffc35262d005e
-  curadoria: ok
+  sha256: 4134a476ec719e93b2afe092d9dc492cb67b5ea071ae4d53a29e0eef98684b17
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/exemplo-arquitetural.md
   autor: wksp-conteudista
   humanizer: ok
