@@ -125,13 +125,13 @@ paginas:
   autor: wksp-tecnico
   humanizer: ok
   tom: ok
-  sha256: fe9311b065c51de3b88ecd7cd1d26744fac9418b956928bd54968bef5699c838
+  sha256: c373e76436b74f27dcd1cf9c952de25f8b1b922e1f7b55374ea8f1ae1f02ff90
   curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md
   autor: wksp-tecnico
   humanizer: ok
   tom: ok
-  sha256: 36ed9d71dce7a071c062a8968de1e5657229dd31d350f9e0ea93164d52c1db44
+  sha256: 1d8fe6de377e3f08d145e23a1a9fe061373c5b62ac2168e346fbbe3afa0638db
   curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md
   autor: wksp-tecnico

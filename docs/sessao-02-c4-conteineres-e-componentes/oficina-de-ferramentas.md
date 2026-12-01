@@ -16,7 +16,7 @@ Arquivos usados na oficina:
 | `exemplos/modelo-c4-nivel-2.drawio` | O mesmo arquivo no repositório do workshop |
 | O `.drawio` do exercício 2 da sessão 1 | Diagrama de contexto do mesmo sistema, para conferir as pessoas e os sistemas externos |
 
-Tempo estimado: o tempo do bloco da prática 1 no roteiro, nos três experimentos abaixo. Quem terminar antes compara o resultado com a resposta do exercício 1.
+Tempo estimado: o bloco da prática 1 no roteiro comporta a entrega mínima descrita no experimento B e o experimento C; o diagrama completo leva mais do que o bloco e é terminado depois da aula. Quem terminar antes compara o resultado com a resposta do exercício 1.
 
 **Decisão em foco:** o que vira contêiner. Uma caixa de contêiner é uma aplicação que roda por conta própria ou um lugar que guarda dados, como explica a página de contêiner do [modelo C4](../referencia/bibliografia.md#brown-c4-model). A Loja On-line, a API e o Worker rodam cada um no seu processo; o Banco de Propostas e a Fila de Pendências guardam dados e usam a forma de cilindro; e pessoas e sistemas de outras equipes ou empresas, como o Inventário de Rede e o Birô de Crédito, ficam fora da fronteira tracejada.
 
@@ -80,7 +80,7 @@ Atalhos usados neste experimento:
 
 ### Entrega mínima no tempo da aula
 
-O tempo do bloco cobre os três experimentos para quem já usou o modelo da sessão 1, e a dupla que se demorar na tabela pode precisar de mais. Nos minutos finais do bloco, pare de desenhar onde estiver e confira se o diagrama já tem a entrega mínima, que são o título, a fronteira com o nome do sistema e a API de Contratação ligada ao Banco de Propostas e à Fila de Pendências, com as duas setas rotuladas e a tecnologia de cada uma. Com isso pronto, passe direto ao experimento C e salve e exporte o que a dupla tiver.
+O bloco comporta a entrega mínima, e o diagrama completo, com as dez setas da tabela, fica para depois da aula. Nos minutos finais do bloco, pare de desenhar onde estiver e confira se o diagrama já tem a entrega mínima, que são o título, a fronteira com o nome do sistema e a API de Contratação ligada ao Banco de Propostas e à Fila de Pendências, com as duas setas rotuladas e a tecnologia de cada uma. Com isso pronto, passe direto ao experimento C e salve e exporte o que a dupla tiver.
 
 As aplicações, o worker e os sistemas externos que faltarem ficam para depois da aula, no mesmo arquivo `contratacao-conteineres.drawio`. Termine o exercício 1 antes do exercício 4, que pede o diagrama de contêineres de uma solução do seu trabalho com as mesmas regras.
 

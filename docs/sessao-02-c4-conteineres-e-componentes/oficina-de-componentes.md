@@ -16,7 +16,7 @@ Arquivos usados na oficina:
 | `exemplos/modelo-c4-nivel-3.drawio` | O mesmo arquivo no repositório do workshop |
 | `contratacao-conteineres.drawio` | O diagrama de contêineres que a dupla desenhou na prática 1 |
 
-Tempo estimado: o tempo do bloco da prática 2 no roteiro, nos três experimentos abaixo. Quem terminar antes compara o resultado com a resposta do exercício 2.
+Tempo estimado: o bloco da prática 2 no roteiro comporta a entrega mínima descrita no experimento B e o experimento C; os outros dois fluxos levam mais do que o bloco e são terminados depois da aula. Quem terminar antes compara o resultado com a resposta do exercício 2.
 
 **Decisão em foco:** o que fica dentro do contêiner. Um componente é um agrupamento de código que roda no mesmo processo do contêiner, como define a página de componente do [modelo C4](../referencia/bibliografia.md#brown-c4-model). O Motor de Preços é código da API e entra como componente; o Worker de Integrações roda em processo próprio, já é um contêiner no diagrama da prática 1 e, como nenhum componente da API o chama, fica fora deste diagrama.
 
@@ -79,7 +79,7 @@ Atalhos usados neste experimento:
 
 ### Entrega mínima no tempo da aula
 
-O tempo do bloco cobre os três fluxos para quem fez a classificação antes de desenhar, e a dupla que começou direto pelo desenho pode precisar de mais. Nos minutos finais do bloco, pare onde estiver e confira se o diagrama já tem a entrega mínima, que é o primeiro fluxo completo, do contêiner que chama até o banco, com a fronteira da API e os rótulos das setas. Com isso pronto, passe ao experimento C e salve e exporte o que a dupla tiver.
+O bloco comporta a entrega mínima, e os outros dois fluxos ficam para depois da aula. Nos minutos finais do bloco, pare onde estiver e confira se o diagrama já tem a entrega mínima, que é o primeiro fluxo completo, do contêiner que chama até o banco, com a fronteira da API e os rótulos das setas. Com isso pronto, passe ao experimento C e salve e exporte o que a dupla tiver.
 
 Os outros dois fluxos ficam para depois da aula, no mesmo arquivo `contratacao-componentes.drawio`. Termine o exercício 2 antes de desenhar os componentes do contêiner principal da sua solução no exercício 4.
 
