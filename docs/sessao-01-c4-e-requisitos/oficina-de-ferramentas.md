@@ -77,6 +77,12 @@ Atalhos usados neste experimento:
 
 **Saída esperada:** quatro pessoas, uma caixa azul, quatro caixas cinza e uma seta rotulada para cada interação descrita no caso. Se a dupla desenhou o portal do vistoriador ou o painel do gestor como caixas separadas, volte à decisão em foco: os dois fazem parte do sistema em escopo e ficam dentro da caixa azul.
 
+### Entrega mínima no tempo da aula
+
+Quem usa o draw.io pela primeira vez costuma precisar de mais do que os 12 minutos do bloco. Quando faltarem 3 minutos, pare de desenhar onde estiver e confira se o diagrama já tem a entrega mínima, que são o título, a caixa azul do sistema e as quatro pessoas, cada uma com a seta rotulada para o sistema. Com isso pronto, passe direto ao experimento C e salve e exporte o que a dupla tiver, para não perder o trabalho ao sair da sala.
+
+Os sistemas externos e as setas que faltarem ficam para depois da aula, no mesmo arquivo `agendamento-vistorias-contexto.drawio`. Termine o exercício 7 antes de começar o [exercício 11](exercicios.md#11-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho), porque os dois usam o mesmo modelo e as mesmas regras de conferência, e os dois precisam estar prontos antes da sessão 2.
+
 !!! tip "Aplique agora"
     Cubra a legenda e peça à outra pessoa da dupla que explique o diagrama só pelo desenho. Toda seta que gerar uma pergunta precisa de um rótulo mais completo.
 
