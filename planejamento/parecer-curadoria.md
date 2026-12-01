@@ -1,10 +1,10 @@
 # Parecer de curadoria (F6, sessão 1)
 
-Curadoria final da sessão 1 do workshop, feita pelo `wksp-curador` em 1º de dezembro de 2026 sobre o commit `4a47617` do ramo `wksp/ARKH-6`. A sessão 2 está fora deste parecer, porque continua com `completa = false` até o solicitante aprovar a proposta.
+Curadoria final da sessão 1 do workshop, feita pelo `wksp-curador`. A primeira rodada foi em 1º de dezembro de 2026, sobre o commit `4a47617` do ramo `wksp/ARKH-6`. A conferência das devoluções foi feita sobre o `f9f4080`. A sessão 2 está fora deste parecer, porque continua com `completa = false` até o solicitante aprovar a proposta.
 
 ## Veredito
 
-**Devoluções.** A sessão está pronta para a revisão humana assim que os três itens abaixo forem resolvidos. Os três são pequenos e não mudam estrutura, roteiro nem exercícios. O D1 corrige uma atribuição de fonte que contradiz o texto da fonte citada. Os portões G1 a G7 e a anonimização estão verdes.
+**Pronto para revisão humana.** As três devoluções da primeira rodada (F6-D1 a F6-D3) foram resolvidas pelos donos na primeira devolução e conferidas contra as fontes (veja [Conferência das devoluções](#conferencia-das-devolucoes)). As 13 páginas do `nav` estão com `curadoria: ok` em `revisao/registro.yml`. G1 a G7 e a anonimização estão verdes.
 
 ## Portões
 
@@ -16,7 +16,7 @@ Curadoria final da sessão 1 do workshop, feita pelo `wksp-curador` em 1º de de
 | G4 | ✅ `revisar_tom.py --estrito`, 0 ocorrências em `docs/` | Nada a justificar |
 | G5 | ✅ 19 links externos, 0 falhas | Nenhum link em `links_ignorados` |
 | G6 | ✅ 3 diagramas | Conferido pelo executor na F5 |
-| G7 | ✅ | Hash de todas as 13 páginas do `nav` conferido |
+| G7 | ✅ | Hash de todas as 13 páginas do `nav` conferido, também depois das devoluções |
 | Anonimização | ✅ | |
 
 ## Bibliografia contra as citações
@@ -42,7 +42,7 @@ Conferi cada afirmação atribuída a uma fonte contra o texto da fonte:
 - A entrada do site do C4 ganhou as três páginas citadas que faltavam: lista de verificação, sistema de software e diagrama de código.
 - As entradas de Grady e Eeles agora dizem que o "+" é de Grady (1992), como o próprio Eeles registra, e listam onde Eeles coloca segurança, testabilidade, manutenibilidade e escalabilidade.
 
-## Devoluções
+## Devoluções da primeira rodada
 
 | Item | Dono | Arquivo e trecho | Problema | Correção sugerida |
 |---|---|---|---|---|
@@ -58,10 +58,19 @@ Conferi cada afirmação atribuída a uma fonte contra o texto da fonte:
 
 Usei o humanizer como lista de conferência nas 13 páginas do `nav`: contrastes artificiais, fechos de uma linha, tríades forçadas, inflação, excesso de negrito, travessões e vocabulário de chavão. Não encontrei ocorrências que peçam correção. O negrito aparece só nos rótulos exigidos pelo padrão e nos termos do exercício, e o texto mantém voz ativa e "você" nas oficinas e exercícios. Não fiz correção editorial pontual em página de outro autor.
 
+<a id="conferencia-das-devolucoes"></a>
+
+## Conferência das devoluções
+
+| Item | Commit | Conferência | Resultado |
+|---|---|---|---|
+| F6-D1 | `dba510e` (wksp-conteudista) | O FURPS+ com o "+" agora é atribuído a Grady (1992), e Eeles aparece aplicando o modelo a requisitos de arquitetura e descrevendo o "+" como restrições, como está no artigo. O ajuste opcional também entrou: a citação de Eeles cobre só a lista das quatro restrições, e o motivo da separação aparece como explicação do workshop. | Resolvido |
+| F6-D2 | `dba510e` (wksp-conteudista) e `15f8b2e` (wksp-pedagogo) | Na tabela dos oito atributos, P aparece como escolha do workshop, e a observação registra que Eeles lista escalabilidade em S, com link. No gabarito do exercício 5, a frase diz que Eeles classifica escalabilidade em S e que o workshop a coloca em P. As duas redações são coerentes, e o gabarito continua o mesmo. | Resolvido |
+| F6-D3 | `694ed13` (wksp-tecnico) | O caminho agora é **Mais formas**, depois **C4** na seção *Software*, depois **Aplicar**, como indica a página oficial do draw.io. | Resolvido |
+
 ## Registro de curadoria (`revisao/registro.yml`)
 
-- `curadoria: ok` em 10 páginas: `docs/index.md`, as páginas `index.md` das duas sessões, `bibliografia.md`, `espaco-do-problema-e-da-solucao.md`, `modelo-c4-contexto.md`, `cenarios-de-qualidade-qaw.md`, `exemplo-arquitetural.md`, `estudo-de-caso.md` e `sintese-e-referencias.md`.
-- Ficam com `curadoria: pendente` as três páginas com devolução: `requisitos-furps.md` (D1 e D2), `exercicios.md` (D2) e `oficina-de-ferramentas.md` (D3). Depois da correção, o autor registra de novo e eu marco `ok` ao conferir.
+As 13 páginas do `nav` estão com `curadoria: ok`. Dez foram marcadas na primeira rodada (`656c62f`). As outras três, `requisitos-furps.md`, `exercicios.md` e `oficina-de-ferramentas.md`, foram marcadas depois da conferência das devoluções.
 
 ## Riscos para a revisão humana
 

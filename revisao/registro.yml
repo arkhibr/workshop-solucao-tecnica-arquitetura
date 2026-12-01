@@ -30,7 +30,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 5d0f0e028e4be1616d51262e2aaabc8059663567db0aa9cd6083345de02ea9a7
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md
   autor: wksp-conteudista
   humanizer: ok
@@ -48,7 +48,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 65e5f11bbd70d08c960ba4f5a8460db0541c5b5b03cd5989c893f913c09e8498
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md
   autor: wksp-conteudista
   humanizer: ok
@@ -78,4 +78,4 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 4c5e8f1d1a0546680942976869f0b8dc5e03e96afd12c34bf3d9639397fb74ac
-  curadoria: pendente
+  curadoria: ok
