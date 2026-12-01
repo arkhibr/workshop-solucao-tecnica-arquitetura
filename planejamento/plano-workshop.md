@@ -35,7 +35,7 @@ Este plano é mantido pela `wksp-lider`. Ele registra as decisões do solicitant
 | F3 | wksp-organizador | `docs/index.md`, `docs/sessao-*/index.md`, `nav`, `[workshop]` e `[[sessoes]]` | concluída (`7850e9b`) |
 | F4 | wksp-conteudista ‖ wksp-tecnico | teoria, exemplo arquitetural, estudo de caso, síntese ‖ oficina draw.io, diagramas e imagens | concluída (`1e55424`, `daaed16`) |
 | F5 | wksp-executor | `planejamento/relatorio-execucao.md` | concluída (`dcbef0c`), com devoluções |
-| F6 | wksp-curador | `planejamento/parecer-curadoria.md`, G4, G5, G7 | em andamento |
+| F6 | wksp-curador | `planejamento/parecer-curadoria.md`, G4, G5, G7 | parecer `656c62f`, com devoluções |
 | F7 | revisão humana | revisão do PR, ajustes pela líder, merge | pendente |
 
 ## Pendências antes do merge
@@ -53,4 +53,7 @@ Limite de 3 devoluções por item. Na terceira devolução sem solução, a issu
 | F5-R2 ritmo do bloco FURPS+ | `docs/sessao-01-*/index.md` | wksp-organizador | executor (F5) | 1 | resolvido (`be53d82`) |
 | F5-O2 rótulo da relação com a apólice | `estudo-de-caso.md` | wksp-conteudista | executor (F5) | 1 | resolvido (`066e65e`) |
 | F5-O4 imagens não declaradas | `workshop.toml` (`[[sessoes]]`) | wksp-organizador | executor (F5) | 1 | resolvido (`be53d82`) |
-| F5-O3 nomes das abas da oficina | `oficina-de-ferramentas.md` | wksp-curador (decisão em F6) | executor (F5) | 0 | para a F6 |
+| F5-O3 nomes das abas da oficina | `oficina-de-ferramentas.md` | wksp-curador (decisão em F6) | executor (F5) | 0 | decidido em F6: abas mantidas |
+| F6-D1 origem do "+" do FURPS+ atribuída a Eeles | `requisitos-furps.md` | wksp-conteudista | curador (F6) | 1 | devolvido |
+| F6-D2 escalabilidade "costuma aparecer em P" | `requisitos-furps.md` ‖ `exercicios.md` | wksp-conteudista ‖ wksp-pedagogo | curador (F6) | 1 | devolvido |
+| F6-D3 passo incompleto para ativar as formas C4 | `oficina-de-ferramentas.md` | wksp-tecnico | curador (F6) | 1 | devolvido |
