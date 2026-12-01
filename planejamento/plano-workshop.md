@@ -33,8 +33,8 @@ Este plano é mantido pela `wksp-lider`. Ele registra as decisões do solicitant
 | F1 | wksp-tecnico | estrutura, `mkdocs.yml` (exceto `nav`), `requirements.txt`, `README.md`, `[portoes]`, `scripts/`, `tests/`, `.github/workflows/` | concluída (PR #1) |
 | F2 | wksp-pedagogo ‖ wksp-curador | `planejamento/plano-pedagogico.md`, `docs/sessao-01-*/exercicios.md` ‖ `docs/referencia/bibliografia.md` | concluída (`0f0ff7b`, `751fb9b`) |
 | F3 | wksp-organizador | `docs/index.md`, `docs/sessao-*/index.md`, `nav`, `[workshop]` e `[[sessoes]]` | concluída (`7850e9b`) |
-| F4 | wksp-conteudista ‖ wksp-tecnico | teoria, exemplo arquitetural, estudo de caso, síntese ‖ oficina draw.io, diagramas e imagens | em andamento |
-| F5 | wksp-executor | `planejamento/relatorio-execucao.md` | pendente |
+| F4 | wksp-conteudista ‖ wksp-tecnico | teoria, exemplo arquitetural, estudo de caso, síntese ‖ oficina draw.io, diagramas e imagens | concluída (`1e55424`, `daaed16`) |
+| F5 | wksp-executor | `planejamento/relatorio-execucao.md` | em andamento |
 | F6 | wksp-curador | `planejamento/parecer-curadoria.md`, G4, G5, G7 | pendente |
 | F7 | revisão humana | revisão do PR, ajustes pela líder, merge | pendente |
 
