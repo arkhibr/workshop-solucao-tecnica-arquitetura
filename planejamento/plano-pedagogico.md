@@ -87,16 +87,69 @@ Sem nota: as enquetes mostram ao facilitador o que precisa ser retomado no bloco
 - **Seis cenários num bloco curto.** No tempo do bloco do exercício 3, cada cenário tem pouco mais de 3 minutos. Se a dupla não terminar, entrega em aula os pedidos A a D e completa E e F antes da sessão 2.
 - **Pedido "+" pouco familiar.** O pedido E é uma restrição de interface, e o grupo tende a não ver nele um requisito de qualidade. A resposta explica que o cenário confere se a restrição é respeitada.
 
-## Sessão 2: C4 de contêineres e componentes e mecanismos técnicos (proposta preliminar)
+## Sessão 2: C4 de contêineres e componentes e mecanismos técnicos
 
-A sessão 2 ainda depende da aprovação do solicitante, por isso os objetivos abaixo são uma proposta inicial que pode mudar, e a sessão segue com `completa = false` em `workshop.toml` até a aprovação.
+A sessão 2 abre a caixa do sistema que a sessão 1 deixou fechada. Ela usa o capítulo sobre o diagrama de componentes do livro do autor do C4 como referência do nível 3; o texto e as figuras do capítulo não são copiados, e a fonte entra na bibliografia pelo curador. O caso continua o Sistema de Contratação de Banda Larga da Operadora Horizonte, do exercício 2 da sessão 1, e os seis cenários de qualidade do exercício 3 da sessão 1 viram a pauta dos mecanismos técnicos.
+
+### Objetivos de aprendizagem
 
 Ao final desta sessão, o participante deve ser capaz de:
 
 1. **Explicar** a diferença entre contêiner e componente no modelo C4 e o público de cada diagrama.
-2. **Aplicar** a notação do C4 níveis 2 e 3 no draw.io, partindo do diagrama de contexto do exercício 1 ou do exercício 2 da sessão 1.
-3. **Relacionar** cada cenário de qualidade do exercício 3 da sessão 1 a um mecanismo técnico de arquitetura (integração por API ou mensageria, persistência, autenticação e autorização, cache, observabilidade, tratamento de falhas).
-4. **Avaliar** duas alternativas de decomposição em contêineres contra os cenários de qualidade priorizados.
-5. **Criar** os diagramas de contexto, de contêineres e de componentes de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que os justifique.
+2. **Aplicar** a notação do C4 nível 2 no draw.io, partindo do diagrama de contexto do exercício 1 ou do exercício 2 da sessão 1.
+3. **Analisar** a descrição de um contêiner para separar os componentes dele, os outros contêineres do sistema e os sistemas externos.
+4. **Relacionar** cada cenário de qualidade do exercício 3 da sessão 1 a um mecanismo técnico de arquitetura e ao contêiner ou componente onde ele aparece.
+5. **Criar** os diagramas de contexto, de contêineres e de componentes de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que compare duas alternativas.
 
-Os exercícios da sessão 2 serão escritos depois da aprovação desta proposta.
+A proposta preliminar trazia um objetivo próprio para avaliar alternativas de decomposição. Ele passou a fazer parte do objetivo 5, porque a decisão arquitetural do exercício 4 pede duas alternativas e a justificativa da escolhida.
+
+### Sequência dos blocos
+
+A sessão tem seis blocos iguais, três de teoria e três de prática, alternados. Cada prática resolve o exercício do mesmo número, com o modelo `.drawio` da oficina correspondente.
+
+| # | Bloco | Tempo | Tema | Objetivos | Produto |
+|---|---|---|---|---|---|
+| 1 | Teoria 1 | 20 min | Diagrama de contêineres: o que é contêiner (aplicação ou armazenamento de dados que roda ou guarda dados por conta própria), tecnologia em cada caixa, protocolo nas setas e fronteira do sistema | 1, 2 | Leitura guiada do diagrama de contêineres do exemplo arquitetural, montado em passos |
+| 2 | Prática 1 | 20 min | Do contexto aos contêineres | 2 | Exercício 1 em duplas: contêineres do Sistema de Contratação |
+| 3 | Teoria 2 | 20 min | Diagrama de componentes: um diagrama por contêiner, nome, tecnologia e responsabilidade de cada componente, fronteira do contêiner, setas sem tecnologia dentro do mesmo processo, quando vale e quando não vale desenhar o nível 3, e montagem em passos, um fluxo de cada vez | 1, 3 | Leitura guiada do diagrama de componentes do estudo de caso, montado por fluxo |
+| 4 | Prática 2 | 20 min | O que fica dentro do contêiner | 3 | Exercício 2 em duplas: componentes da API de Contratação |
+| 5 | Teoria 3 | 20 min | Mecanismos técnicos de arquitetura e onde cada um aparece nos níveis 2 e 3 | 4 | Tabela de mecanismos e um cenário da sessão 1 resolvido em conjunto |
+| 6 | Prática 3 | 20 min | Dos cenários aos mecanismos | 4 | Exercício 3 em duplas e combinação do exercício 4 |
+| | **Total** | **120 min** | | | |
+
+O exercício 4 fica para depois da aula e fecha o workshop: cada participante aplica os três níveis e os mecanismos a uma solução do próprio trabalho. A sessão não tem folga. Se um bloco de prática atrasar, a dupla segue a entrega mínima da oficina e completa o exercício depois da aula.
+
+### Mecanismos técnicos propostos
+
+O solicitante deixou a escolha dos mecanismos para a squad, e esta proposta, que cobre os seis cenários da sessão 1, fica sujeita à aprovação dele.
+
+| Mecanismo | O que resolve | Onde aparece no C4 | Cenário da sessão 1 |
+|---|---|---|---|
+| Integração síncrona por API | Consulta que precisa de resposta na hora | Seta com protocolo no nível 2; adaptador no nível 3 | E |
+| Integração assíncrona por fila de mensagens | Trabalho que pode esperar ou depende de sistema instável | Fila e consumidor como contêineres no nível 2 | B |
+| Tratamento de falhas (tempo limite, repetição, disjuntor) | Dependência externa lenta ou fora do ar | Descrição do contêiner ou do adaptador | B, E |
+| Isolamento de integrações (porta e adaptador) | Troca de fornecedor sem mexer no resto | Componente adaptador no nível 3 | D |
+| Persistência própria | Dados que o sistema possui | Banco como contêiner no nível 2; repositório no nível 3 | (todos) |
+| Autenticação e autorização | Acesso por perfil e registro de tentativas | Provedor de identidade como sistema externo; componente de segurança no nível 3 | C |
+| Escala horizontal e cache | Picos de carga | Descrição do contêiner (instâncias) e componente que lê do cache | A |
+| Observabilidade (registros, métricas e correlação) | Localizar uma proposta ou uma falha entre contêineres | Descrição dos contêineres; sistema de monitoração como externo, quando existir | B, C |
+| Validação imediata na interface | Erro de cadastro descoberto tarde | Descrição do contêiner de interface | F |
+
+O cenário F, de usabilidade, depende mais do desenho da tela do que da arquitetura. Ele fica na lista para mostrar que nem todo cenário gera caixa nova no diagrama.
+
+### Exercícios em degraus
+
+| Degrau | Exercício | Parte de | Chega a |
+|---|---|---|---|
+| Primeiro contato | 1. Contêineres do Sistema de Contratação | Diagrama de contexto do exercício 2 da sessão 1 | Elementos e setas já classificados; a dupla só desenha |
+| Fronteira | 2. Componentes da API de Contratação | Contêiner do exercício 1 | Texto corrido com componentes, outros contêineres, sistemas externos e elementos que não entram no diagrama |
+| Requisitos de qualidade | 3. Mecanismos para os seis cenários | Cenários do exercício 3 da sessão 1 | Um mecanismo por cenário e o lugar dele nos diagramas dos exercícios 1 e 2 |
+| Sistema do participante | 4. Uma solução do seu trabalho nos três níveis | Todo o percurso dos dois encontros | Problema, três diagramas, três cenários com mecanismo e uma decisão arquitetural |
+
+### Riscos pedagógicos
+
+- **Contêiner confundido com contêiner Docker.** O grupo tende a ler "contêiner" como unidade de implantação. A teoria 1 define o termo do C4 antes do primeiro desenho.
+- **Componente confundido com classe ou com contêiner.** No exercício 2, o Motor de Preços e o Worker de Integrações foram colocados para provocar essa decisão.
+- **Diagrama de componentes poluído.** O capítulo de referência recomenda poucos componentes por diagrama e montagem por fluxo. O exercício 2 tem oito componentes, no limite do legível.
+- **Exercício 4 grande.** Ele reúne os dois encontros e fica para depois da aula. O facilitador combina na prática 3 qual solução cada participante vai usar.
+- **Material do participante exposto.** Os diagramas do exercício 4 não são publicados, e a orientação de trocar nomes internos por nomes genéricos se repete na página.

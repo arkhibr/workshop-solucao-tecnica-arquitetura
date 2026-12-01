@@ -79,3 +79,9 @@ paginas:
   tom: ok
   sha256: b6f92c712856bffb0b47977137530943c0d506e39227277f614e3ab396fb7863
   curadoria: ok
+- caminho: docs/sessao-02-c4-conteineres-e-componentes/exercicios.md
+  autor: wksp-pedagogo
+  humanizer: ok
+  tom: ok
+  sha256: 8cb699a4be388e28f5923e5dc11343a2e3441450bdc8fed5173100e21d266fbd
+  curadoria: pendente
