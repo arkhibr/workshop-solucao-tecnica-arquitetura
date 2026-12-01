@@ -1,0 +1,448 @@
+#!/usr/bin/env python3
+"""Gera os diagramas C4 nível 1 do workshop: o `.drawio` editável e o SVG exportado.
+
+Cada diagrama é descrito uma única vez, como dados (elementos, posições e
+relacionamentos), e o script grava:
+
+- `exemplos/<nome>.drawio`: o arquivo que se abre em https://app.diagrams.net;
+- `docs/assets/diagramas/<nome>.drawio`: cópia idêntica, publicada no site para
+  o participante baixar na oficina;
+- `docs/assets/images/<nome>.svg`: a imagem usada nas páginas.
+
+O runtime dos agentes não tem o draw.io instalado, então o SVG é desenhado por
+este script a partir dos mesmos dados do `.drawio`, com as mesmas cores,
+posições e rótulos. Quem editar um diagrama no draw.io deve exportar o SVG de
+novo pelo próprio draw.io (Arquivo > Exportar como > SVG) e atualizar a cópia
+de download; o G6 confere a presença da imagem e a igualdade das cópias.
+
+    python scripts/gerar_diagramas.py            # grava os três diagramas
+    python scripts/gerar_diagramas.py --verificar  # só confere se os arquivos estão atualizados
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+import textwrap
+from dataclasses import dataclass, field
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+EXEMPLOS = ROOT / "exemplos"
+DOWNLOAD = ROOT / "docs" / "assets" / "diagramas"
+IMAGENS = ROOT / "docs" / "assets" / "images"
+
+FONTE = "Helvetica, Arial, sans-serif"
+# Cores da biblioteca C4 do draw.io.
+COR = {
+    "pessoa": ("#083F75", "#06315C"),
+    "sistema": ("#1061B0", "#0D5091"),
+    "externo": ("#8C8496", "#736782"),
+    "nota": ("#F5F5F5", "#BDBDBD"),
+}
+ROTULO_TIPO = {"pessoa": "[Pessoa]", "sistema": "[Sistema de software]", "externo": "[Sistema externo]"}
+ESTILO = {
+    "pessoa": (
+        "html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;"
+        "fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;"
+        "points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];"
+        "resizable=0;"
+    ),
+    "sistema": (
+        "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;"
+        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;fontSize=11;"
+    ),
+    "externo": (
+        "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;"
+        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;fontSize=11;"
+    ),
+    "nota": (
+        "rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BDBDBD;fontColor=#333333;"
+        "align=left;verticalAlign=top;spacing=10;fontSize=11;"
+    ),
+    "texto": "text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;",
+    "relacao": (
+        "endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;"
+        "strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;"
+    ),
+}
+LARGURA_ROTULO = 27  # caracteres por linha no rótulo das setas
+
+
+@dataclass
+class Elemento:
+    id: str
+    tipo: str  # pessoa, sistema, externo, nota
+    nome: str
+    descricao: str
+    x: int
+    y: int
+    w: int = 0
+    h: int = 0
+
+    def __post_init__(self):
+        if not self.w:
+            self.w, self.h = (200, 180) if self.tipo == "pessoa" else (240, 120)
+
+    @property
+    def centro(self) -> tuple[float, float]:
+        return self.x + self.w / 2, self.y + self.h / 2
+
+
+@dataclass
+class Relacao:
+    origem: str
+    destino: str
+    rotulo: str
+
+
+@dataclass
+class Diagrama:
+    nome: str
+    pagina: str
+    titulo: str
+    subtitulo: str
+    largura: int
+    altura: int
+    elementos: list[Elemento]
+    relacoes: list[Relacao]
+    legenda_y: int
+    notas: list[Elemento] = field(default_factory=list)
+
+
+def linhas(texto: str, largura: int) -> list[str]:
+    return textwrap.wrap(texto, largura) or [""]
+
+
+# ---------------------------------------------------------------- draw.io
+
+
+def valor_html(e: Elemento) -> str:
+    if e.tipo == "nota":
+        return f"<b>{e.nome}</b><br>{e.descricao}"
+    tamanho = 16 if e.tipo == "sistema" else 14
+    return (
+        f'<font style="font-size: {tamanho}px"><b>{e.nome}</b></font>'
+        f"<div>{ROTULO_TIPO[e.tipo]}</div><br><div>{e.descricao}</div>"
+    )
+
+
+def celula(raiz: ET.Element, id_: str, valor: str, estilo: str, geo: tuple[int, int, int, int], **extra) -> None:
+    c = ET.SubElement(raiz, "mxCell", id=id_, value=valor, style=estilo, parent="1", **extra)
+    x, y, w, h = geo
+    ET.SubElement(c, "mxGeometry", x=str(x), y=str(y), width=str(w), height=str(h), **{"as": "geometry"})
+
+
+def legenda(d: Diagrama) -> list[Elemento]:
+    y = d.legenda_y
+    return [
+        Elemento("leg-pessoa", "pessoa", "Pessoa", "Quem usa o sistema", 40, y, 120, 110),
+        Elemento("leg-sistema", "sistema", "Sistema em escopo", "A solução descrita", 190, y + 20, 170, 80),
+        Elemento("leg-externo", "externo", "Sistema externo", "Mantido por outra equipe ou empresa", 390, y + 20, 170, 80),
+    ]
+
+
+def gerar_drawio(d: Diagrama) -> str:
+    mxfile = ET.Element("mxfile", host="app.diagrams.net", agent="scripts/gerar_diagramas.py", version="24.7.17")
+    diagram = ET.SubElement(mxfile, "diagram", id=d.nome, name=d.pagina)
+    modelo = ET.SubElement(
+        diagram, "mxGraphModel", dx="1000", dy="800", grid="1", gridSize="10", guides="1", tooltips="1",
+        connect="1", arrows="1", fold="1", page="1", pageScale="1", pageWidth=str(d.largura),
+        pageHeight=str(d.altura), math="0", shadow="0",
+    )
+    raiz = ET.SubElement(modelo, "root")
+    ET.SubElement(raiz, "mxCell", id="0")
+    ET.SubElement(raiz, "mxCell", id="1", parent="0")
+
+    celula(
+        raiz, "titulo",
+        f'<font style="font-size: 20px"><b>{d.titulo}</b></font><br><font style="font-size: 13px">{d.subtitulo}</font>',
+        ESTILO["texto"], (40, 20, d.largura - 80, 60), vertex="1",
+    )
+    for e in d.elementos + d.notas:
+        celula(raiz, e.id, valor_html(e), ESTILO[e.tipo], (e.x, e.y, e.w, e.h), vertex="1")
+    for i, r in enumerate(d.relacoes, start=1):
+        c = ET.SubElement(
+            raiz, "mxCell", id=f"rel-{i}", value="<br>".join(linhas(r.rotulo, LARGURA_ROTULO)),
+            style=ESTILO["relacao"], parent="1", source=r.origem, target=r.destino, edge="1",
+        )
+        ET.SubElement(c, "mxGeometry", relative="1", **{"as": "geometry"})
+
+    celula(raiz, "leg-titulo", "<b>Legenda</b>", ESTILO["texto"], (40, d.legenda_y - 30, 200, 24), vertex="1")
+    for e in legenda(d):
+        estilo = ESTILO[e.tipo].replace("resizable=0;", "")
+        valor = f"<b>{e.nome}</b><br>{e.descricao}"
+        celula(raiz, e.id, valor, estilo, (e.x, e.y, e.w, e.h), vertex="1")
+    celula(raiz, "leg-seta-a", "", "text;html=1;", (590, d.legenda_y + 55, 1, 1), vertex="1")
+    celula(raiz, "leg-seta-b", "", "text;html=1;", (700, d.legenda_y + 55, 1, 1), vertex="1")
+    seta = ET.SubElement(
+        raiz, "mxCell", id="leg-relacao", value="verbo + o que<br>é feito ou trafega", style=ESTILO["relacao"],
+        parent="1", source="leg-seta-a", target="leg-seta-b", edge="1",
+    )
+    ET.SubElement(seta, "mxGeometry", relative="1", **{"as": "geometry"})
+
+    ET.indent(mxfile, space="  ")
+    return ET.tostring(mxfile, encoding="unicode") + "\n"
+
+
+# ---------------------------------------------------------------- SVG
+
+
+def caixa_util(e: Elemento) -> tuple[float, float, float, float]:
+    """Retângulo onde as setas encostam: na pessoa, o corpo, sem o espaço ao lado da cabeça."""
+    if e.tipo != "pessoa":
+        return e.x, e.y, e.w, e.h
+    corpo_y = e.y + min(e.w, e.h) * 0.2 * 1.6
+    return e.x, corpo_y, e.w, e.y + e.h - corpo_y
+
+
+def ancora(e: Elemento) -> tuple[float, float]:
+    x, y, w, h = caixa_util(e)
+    return x + w / 2, y + h / 2
+
+
+def recorte(e: Elemento, para: tuple[float, float]) -> tuple[float, float]:
+    """Ponto em que a reta do centro de `e` até `para` cruza a borda de `e`."""
+    _, _, w, h = caixa_util(e)
+    cx, cy = ancora(e)
+    dx, dy = para[0] - cx, para[1] - cy
+    if dx == 0 and dy == 0:
+        return cx, cy
+    escalas = []
+    if dx:
+        escalas.append((w / 2) / abs(dx))
+    if dy:
+        escalas.append((h / 2) / abs(dy))
+    t = min(escalas)
+    return cx + dx * t, cy + dy * t
+
+
+def texto_svg(svg: ET.Element, x: float, y: float, linhas_: list[tuple[str, int, bool]], cor: str, ancora="middle") -> None:
+    """Escreve linhas (texto, tamanho, negrito) a partir de y, centradas em x."""
+    t = ET.SubElement(svg, "text", x=f"{x:.1f}", y=f"{y:.1f}", fill=cor, **{"font-family": FONTE, "text-anchor": ancora})
+    primeira = True
+    for conteudo, tamanho, negrito in linhas_:
+        attrs = {"x": f"{x:.1f}", "font-size": str(tamanho)}
+        if not primeira:
+            attrs["dy"] = f"{tamanho * 1.3:.1f}"
+        if negrito:
+            attrs["font-weight"] = "bold"
+        ET.SubElement(t, "tspan", **attrs).text = conteudo or " "
+        primeira = False
+
+
+def altura_linhas(linhas_: list[tuple[str, int, bool]]) -> float:
+    return sum(t * 1.3 for _, t, _ in linhas_[1:])
+
+
+def forma_svg(svg: ET.Element, e: Elemento, nome: str, descricao: str, tipo_rotulo: str | None, tamanho_nome: int) -> None:
+    fundo, borda = COR[e.tipo]
+    cor_texto = "#333333" if e.tipo == "nota" else "#ffffff"
+    if e.tipo == "pessoa":
+        cabeca = min(e.w, e.h) * 0.2
+        corpo_y = e.y + cabeca * 1.6
+        ET.SubElement(svg, "rect", x=str(e.x), y=f"{corpo_y:.1f}", width=str(e.w), height=f"{e.y + e.h - corpo_y:.1f}",
+                      rx="24", fill=fundo, stroke=borda)
+        ET.SubElement(svg, "circle", cx=f"{e.x + e.w / 2:.1f}", cy=f"{e.y + cabeca:.1f}", r=f"{cabeca:.1f}",
+                      fill=fundo, stroke=borda)
+        area_y, area_h = corpo_y + cabeca * 0.4, e.y + e.h - corpo_y - cabeca * 0.4
+    else:
+        ET.SubElement(svg, "rect", x=str(e.x), y=str(e.y), width=str(e.w), height=str(e.h),
+                      rx="0" if e.tipo == "nota" else "12", fill=fundo, stroke=borda)
+        area_y, area_h = e.y, e.h
+
+    if e.tipo == "nota":
+        conteudo = [(nome, 12, True)] + [(l, 11, False) for par in descricao for l in linhas(par, int(e.w / 6.2))]
+        texto_svg(svg, e.x + 12, e.y + 22, conteudo, cor_texto, ancora="start")
+        return
+    largura = max(10, int(e.w / (tamanho_nome * 0.5)))
+    conteudo = [(l, tamanho_nome, True) for l in linhas(nome, largura)]
+    if tipo_rotulo:
+        conteudo.append((tipo_rotulo, 11, False))
+    conteudo += [(l, 11, False) for l in linhas(descricao, int(e.w / 6.2))]
+    inicio = area_y + area_h / 2 - altura_linhas(conteudo) / 2 + tamanho_nome * 0.35
+    texto_svg(svg, e.x + e.w / 2, inicio, conteudo, cor_texto)
+
+
+def seta_svg(svg: ET.Element, a: tuple[float, float], b: tuple[float, float], rotulo: str) -> None:
+    ET.SubElement(svg, "line", x1=f"{a[0]:.1f}", y1=f"{a[1]:.1f}", x2=f"{b[0]:.1f}", y2=f"{b[1]:.1f}",
+                  stroke="#828282", **{"stroke-width": "1.2", "marker-end": "url(#seta)"})
+    if not rotulo:
+        return
+    partes = linhas(rotulo, LARGURA_ROTULO)
+    mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+    largura = max(len(p) for p in partes) * 5.6 + 10
+    altura = len(partes) * 13 + 6
+    ET.SubElement(svg, "rect", x=f"{mx - largura / 2:.1f}", y=f"{my - altura / 2:.1f}", width=f"{largura:.1f}",
+                  height=f"{altura:.1f}", fill="#ffffff")
+    texto_svg(svg, mx, my - altura / 2 + 13, [(p, 10, False) for p in partes], "#404040")
+
+
+def gerar_svg(d: Diagrama) -> str:
+    svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", width=str(d.largura), height=str(d.altura),
+                     viewBox=f"0 0 {d.largura} {d.altura}", role="img")
+    ET.SubElement(svg, "title").text = f"{d.titulo}. {d.subtitulo}"
+    defs = ET.SubElement(svg, "defs")
+    marcador = ET.SubElement(defs, "marker", id="seta", viewBox="0 0 10 10", refX="10", refY="5",
+                             markerWidth="9", markerHeight="9", orient="auto-start-reverse")
+    ET.SubElement(marcador, "path", d="M 0 0 L 10 5 L 0 10 z", fill="#828282")
+    ET.SubElement(svg, "rect", width="100%", height="100%", fill="#ffffff")
+
+    texto_svg(svg, 40, 44, [(d.titulo, 20, True), (d.subtitulo, 13, False)], "#222222", ancora="start")
+
+    por_id = {e.id: e for e in d.elementos}
+    for r in d.relacoes:
+        origem, destino = por_id[r.origem], por_id[r.destino]
+        seta_svg(svg, recorte(origem, ancora(destino)), recorte(destino, ancora(origem)), r.rotulo)
+    for e in d.elementos:
+        forma_svg(svg, e, e.nome, e.descricao, ROTULO_TIPO[e.tipo], 16 if e.tipo == "sistema" else 14)
+    for nota in d.notas:
+        forma_svg(svg, nota, nota.nome, nota.descricao.split("<br>"), None, 12)
+
+    texto_svg(svg, 40, d.legenda_y - 12, [("Legenda", 13, True)], "#222222", ancora="start")
+    for e in legenda(d):
+        forma_svg(svg, e, e.nome, e.descricao, None, 12)
+    seta_svg(svg, (590, d.legenda_y + 55), (700, d.legenda_y + 55), "")
+    texto_svg(svg, 645, d.legenda_y + 80, [("verbo + o que", 10, False), ("é feito ou trafega", 10, False)], "#404040")
+
+    ET.indent(svg, space="  ")
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(svg, encoding="unicode") + "\n"
+
+
+# ---------------------------------------------------------------- diagramas
+
+
+def agendamento() -> Diagrama:
+    E = Elemento
+    return Diagrama(
+        nome="agendamento-vistorias-contexto",
+        pagina="Contexto",
+        titulo="Sistema de Agendamento de Vistorias: diagrama de contexto (C4 nível 1)",
+        subtitulo="Seguradora Aurora, caso fictício do workshop",
+        largura=1400, altura=1080,
+        elementos=[
+            E("segurado", "pessoa", "Segurado", "Cliente com seguro de automóvel que precisa vistoriar o veículo.", 40, 400),
+            E("atendente", "pessoa", "Atendente", "Atende o segurado na central telefônica.", 720, 110),
+            E("gestor", "pessoa", "Gestor de operações", "Acompanha o cumprimento do prazo de 48 horas.", 1060, 110),
+            E("vistoriador", "pessoa", "Vistoriador", "Prestador externo credenciado que faz a vistoria.", 1160, 400),
+            E("sistema", "sistema", "Sistema de Agendamento de Vistorias",
+              "Recebe os pedidos, escolhe o vistoriador e acompanha cada vistoria até o resultado.", 640, 420, 260, 130),
+            E("app", "externo", "Aplicativo da seguradora", "Aplicativo do segurado, mantido por outra equipe.", 330, 150),
+            E("sms", "externo", "Provedor de SMS", "Provedor de mensagens contratado.", 330, 740),
+            E("apolices", "externo", "Sistema de Apólices", "Sistema legado de outra equipe, com as apólices de automóvel.", 650, 740),
+            E("identidade", "externo", "Provedor de identidade", "Provedor de identidade corporativo.", 1060, 740),
+        ],
+        relacoes=[
+            Relacao("segurado", "app", "Pede a vistoria do veículo pelo"),
+            Relacao("app", "sistema", "Envia os pedidos de vistoria para"),
+            Relacao("atendente", "sistema", "Registra os pedidos recebidos por telefone em"),
+            Relacao("gestor", "sistema", "Acompanha os prazos das vistorias em"),
+            Relacao("vistoriador", "sistema", "Recebe as ordens e registra o resultado com fotos em"),
+            Relacao("sistema", "apolices", "Consulta a apólice e envia o resultado aprovado para"),
+            Relacao("sistema", "sms", "Envia a confirmação do agendamento por"),
+            Relacao("sms", "segurado", "Entrega o SMS de confirmação para"),
+            Relacao("sistema", "identidade", "Autentica atendentes, vistoriadores e gestores com"),
+        ],
+        legenda_y=940,
+    )
+
+
+def reclame_aqui() -> Diagrama:
+    E = Elemento
+    return Diagrama(
+        nome="reclame-aqui-contexto",
+        pagina="Contexto",
+        titulo="Sistema de Coordenação de Reclamações: diagrama de contexto (C4 nível 1)",
+        subtitulo="Jornada de uma reclamação recebida pelo Reclame Aqui, numa empresa fictícia",
+        largura=1500, altura=1060,
+        elementos=[
+            E("consumidor", "pessoa", "Consumidor", "Cliente que registra uma reclamação pública contra a empresa.", 40, 360),
+            E("analista", "pessoa", "Analista de atendimento", "Trata as reclamações e responde ao consumidor.", 870, 100),
+            E("gestor", "pessoa", "Gestor de atendimento", "Acompanha os prazos de resposta e a reputação da empresa.", 1240, 100),
+            E("sistema", "sistema", "Sistema de Coordenação de Reclamações",
+              "Distribui as reclamações, controla os prazos e reúne as respostas da empresa.", 840, 385, 260, 130),
+            E("portal", "externo", "Reclame Aqui",
+              "Plataforma pública de reclamações de consumidores, com área de atendimento para empresas.", 420, 390),
+            E("crm", "externo", "CRM", "Cadastro de clientes e histórico de atendimento.", 850, 730),
+            E("tratativa", "externo", "Sistemas de tratativa",
+              "Sistemas que corrigem a causa da reclamação, como cobrança e serviço técnico.", 1220, 730),
+        ],
+        relacoes=[
+            Relacao("consumidor", "portal", "Publica a reclamação e avalia a resposta no"),
+            Relacao("sistema", "portal", "Busca reclamações e réplicas e publica as respostas no"),
+            Relacao("analista", "sistema", "Analisa as reclamações e redige as respostas em"),
+            Relacao("gestor", "sistema", "Acompanha prazos e reputação em"),
+            Relacao("sistema", "crm", "Consulta o cliente e registra o caso no"),
+            Relacao("sistema", "tratativa", "Abre e acompanha as correções nos"),
+        ],
+        legenda_y=920,
+    )
+
+
+def modelo_nivel_1() -> Diagrama:
+    E = Elemento
+    regras = (
+        "1. Uma única caixa azul para o sistema em escopo. Portal, painel, banco e fila ficam dentro dela."
+        "<br>2. Toda pessoa e todo sistema externo citado no caso aparece no diagrama."
+        "<br>3. Toda seta tem direção e um rótulo com verbo: o que é feito ou o que trafega."
+        "<br>4. Sistemas externos ficam em cinza, com quem os mantém na descrição."
+        "<br>5. O diagrama tem título com o nome do sistema e o nível, e uma legenda."
+    )
+    return Diagrama(
+        nome="modelo-c4-nivel-1",
+        pagina="Modelo",
+        titulo="[Nome do sistema]: diagrama de contexto (C4 nível 1)",
+        subtitulo="[Organização ou caso] — duplique as formas abaixo (Ctrl+D ou Cmd+D) e troque os textos entre colchetes",
+        largura=1320, altura=760,
+        elementos=[
+            E("pessoa", "pessoa", "[Nome da pessoa]", "[Papel dela em uma frase]", 60, 140),
+            E("sistema", "sistema", "[Nome do sistema]", "[O que ele faz, em uma frase]", 500, 195, 260, 130),
+            E("externo", "externo", "[Nome do sistema externo]", "[Quem mantém e para que serve]", 1000, 200),
+        ],
+        relacoes=[
+            Relacao("pessoa", "sistema", "[Verbo + o que é feito] em"),
+            Relacao("sistema", "externo", "[Verbo + o que trafega] para"),
+        ],
+        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 60, 430, 1180, 120)],
+        legenda_y=620,
+    )
+
+
+DIAGRAMAS = (modelo_nivel_1, reclame_aqui, agendamento)
+
+
+def arquivos(d: Diagrama) -> dict[Path, str]:
+    drawio = gerar_drawio(d)
+    return {
+        EXEMPLOS / f"{d.nome}.drawio": drawio,
+        DOWNLOAD / f"{d.nome}.drawio": drawio,
+        IMAGENS / f"{d.nome}.svg": gerar_svg(d),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Gera os diagramas C4 (.drawio e SVG) do workshop.")
+    parser.add_argument("--verificar", action="store_true", help="só confere se os arquivos gravados estão atualizados")
+    args = parser.parse_args()
+
+    desatualizados = []
+    for fabrica in DIAGRAMAS:
+        for caminho, conteudo in arquivos(fabrica()).items():
+            atual = caminho.read_text(encoding="utf-8") if caminho.is_file() else None
+            if atual == conteudo:
+                continue
+            if args.verificar:
+                desatualizados.append(caminho.relative_to(ROOT).as_posix())
+                continue
+            caminho.parent.mkdir(parents=True, exist_ok=True)
+            caminho.write_text(conteudo, encoding="utf-8")
+            print(f"gravado: {caminho.relative_to(ROOT).as_posix()}")
+    if desatualizados:
+        print("Arquivos diferentes do gerador:", *desatualizados, sep="\n- ", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

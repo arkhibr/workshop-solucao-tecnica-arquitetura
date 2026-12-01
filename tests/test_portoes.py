@@ -163,6 +163,34 @@ class DiagramasTest(unittest.TestCase):
         self.imagem("c4-conteineres.svg")
         self.assertEqual([], self.erros(arquivo))
 
+    def test_copia_para_download_ausente_ou_diferente_e_reprovada(self):
+        downloads = self.parametros.pasta.parent / "downloads"
+        downloads.mkdir()
+        parametros = g6.Parametros(self.parametros.pasta, self.parametros.imagens, ("svg",), downloads)
+        self.imagem("contexto.svg")
+        arquivo = self.diagrama(mxfile(("Contexto", MODELO)))
+        self.assertTrue(any("cópia para download ausente" in e for e in g6.validar_arquivo(arquivo, parametros)))
+        (downloads / "contexto.drawio").write_text("<mxfile/>", encoding="utf-8")
+        self.assertTrue(any("diferente" in e for e in g6.validar_arquivo(arquivo, parametros)))
+        (downloads / "contexto.drawio").write_bytes(arquivo.read_bytes())
+        self.assertEqual([], g6.validar_arquivo(arquivo, parametros))
+
+    def test_copia_para_download_sem_original_e_reprovada(self):
+        downloads = self.parametros.pasta.parent / "downloads"
+        downloads.mkdir()
+        (downloads / "sobrou.drawio").write_text("<mxfile/>", encoding="utf-8")
+        parametros = g6.Parametros(self.parametros.pasta, self.parametros.imagens, ("svg",), downloads)
+        self.assertTrue(any("sobrou.drawio" in e for e in g6.copias_orfas([], parametros)))
+
+    def test_g6_declara_a_pasta_das_copias_para_download(self):
+        self.assertEqual(ROOT / "docs" / "assets" / "diagramas", g6.carregar_parametros().downloads)
+
+    def test_diagramas_gerados_estao_atualizados(self):
+        resultado = subprocess.run(
+            [sys.executable, "scripts/gerar_diagramas.py", "--verificar"], cwd=ROOT, capture_output=True, text=True
+        )
+        self.assertEqual(0, resultado.returncode, resultado.stderr)
+
     def test_diagramas_do_repositorio_passam(self):
         resultado = subprocess.run(
             [sys.executable, "scripts/validar_diagramas.py"], cwd=ROOT, capture_output=True, text=True
@@ -231,6 +259,25 @@ class TomTest(unittest.TestCase):
                 cwd=ROOT, capture_output=True, text=True,
             )
         self.assertEqual(1, resultado.returncode, resultado.stdout)
+
+    def rodar_estrito(self, texto):
+        with tempfile.TemporaryDirectory(dir=ROOT) as pasta:
+            pagina = Path(pasta) / "pagina.md"
+            pagina.write_text(texto, encoding="utf-8")
+            relativo = pagina.relative_to(ROOT).as_posix()
+            return subprocess.run(
+                [sys.executable, "scripts/revisar_tom.py", "--caminho", relativo, "--estrito"],
+                cwd=ROOT, capture_output=True, text=True,
+            )
+
+    def test_titulo_obrigatorio_do_padrao_nao_conta_como_titulo_oracao(self):
+        resultado = self.rodar_estrito("# Título\n\n## Como conduzir\n\n- Abra a sessão com a enquete de 4 perguntas.\n")
+        self.assertEqual(0, resultado.returncode, resultado.stdout)
+
+    def test_outro_titulo_oracao_continua_reprovado(self):
+        resultado = self.rodar_estrito("# Título\n\n## Como desenhar o contexto\n\n- Use as 4 formas do modelo C4.\n")
+        self.assertEqual(1, resultado.returncode, resultado.stdout)
+        self.assertIn("TITULO-ORACAO", resultado.stdout)
 
 
 if __name__ == "__main__":

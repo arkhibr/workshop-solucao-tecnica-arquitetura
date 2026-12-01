@@ -13,6 +13,9 @@ cada arquivo, o portão confere:
    `workshop.toml` e é um PNG ou SVG válido. Com uma página, o nome é
    `<arquivo>.png` ou `<arquivo>.svg`; com várias, `<arquivo>-<página>.png|svg`,
    em que `<página>` é o nome da página em minúsculas, sem acento, com hífens.
+5. Se `workshop.toml` declara `copias_para_download`, o site publica uma cópia
+   idêntica de cada `.drawio` nessa pasta (é o arquivo que o participante baixa
+   na oficina), e não há cópia sem o original em `exemplos/`.
 
 Uso:
 
@@ -44,6 +47,7 @@ class Parametros:
     pasta: Path
     imagens: Path
     formatos: tuple[str, ...]
+    downloads: Path | None = None
 
 
 def carregar_parametros(caminho: Path = CONFIG_PATH) -> Parametros:
@@ -54,6 +58,7 @@ def carregar_parametros(caminho: Path = CONFIG_PATH) -> Parametros:
         pasta=ROOT / diagramas.get("pasta", "exemplos"),
         imagens=ROOT / diagramas.get("imagens_exportadas", "docs/assets/images"),
         formatos=tuple(diagramas.get("formatos_exportados", ("svg", "png"))),
+        downloads=ROOT / diagramas["copias_para_download"] if diagramas.get("copias_para_download") else None,
     )
 
 
@@ -141,7 +146,28 @@ def validar_arquivo(arquivo: Path, parametros: Parametros) -> list[str]:
         for imagem in presentes:
             if not imagem_valida(imagem):
                 erros.append(f"{imagem.relative_to(ROOT).as_posix()}: imagem exportada inválida")
+    if parametros.downloads is not None:
+        copia = parametros.downloads / arquivo.name
+        if not copia.is_file():
+            erros.append(f"{relativo}: cópia para download ausente ({rel(copia)})")
+        elif copia.read_bytes() != arquivo.read_bytes():
+            erros.append(f"{rel(copia)}: cópia para download diferente de {relativo}")
     return erros
+
+
+def rel(caminho: Path) -> str:
+    return caminho.relative_to(ROOT).as_posix() if caminho.is_relative_to(ROOT) else str(caminho)
+
+
+def copias_orfas(arquivos: list[Path], parametros: Parametros) -> list[str]:
+    if parametros.downloads is None or not parametros.downloads.is_dir():
+        return []
+    nomes = {a.name for a in arquivos}
+    return [
+        f"{rel(c)}: cópia para download sem o original em {rel(parametros.pasta)}"
+        for c in sorted(parametros.downloads.glob("*.drawio"))
+        if c.name not in nomes
+    ]
 
 
 def main() -> int:
@@ -161,6 +187,8 @@ def main() -> int:
             erros.append(f"{arquivo}: arquivo inexistente")
             continue
         erros.extend(validar_arquivo(arquivo, parametros))
+    if not args.caminho:
+        erros.extend(copias_orfas(arquivos, parametros))
 
     print(f"Diagramas verificados: {len(arquivos)}")
     if erros:

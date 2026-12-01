@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="760" viewBox="0 0 1320 760" role="img">
+  <title>[Nome do sistema]: diagrama de contexto (C4 nível 1). [Organização ou caso] — duplique as formas abaixo (Ctrl+D ou Cmd+D) e troque os textos entre colchetes</title>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <text x="40.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="20" font-weight="bold">[Nome do sistema]: diagrama de contexto (C4 nível 1)</tspan>
+    <tspan x="40.0" font-size="13" dy="16.9">[Organização ou caso] — duplique as formas abaixo (Ctrl+D ou Cmd+D) e troque os textos entre colchetes</tspan>
+  </text>
+  <line x1="260.0" y1="259.1" x2="500.0" y2="259.7" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+  <rect x="302.2" y="249.9" width="155.6" height="19.0" fill="#ffffff" />
+  <text x="380.0" y="262.9" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="380.0" font-size="10">[Verbo + o que é feito] em</tspan>
+  </text>
+  <line x1="760.0" y1="260.0" x2="1000.0" y2="260.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+  <rect x="810.6" y="244.0" width="138.8" height="32.0" fill="#ffffff" />
+  <text x="880.0" y="257.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="880.0" font-size="10">[Verbo + o que trafega]</tspan>
+    <tspan x="880.0" font-size="10" dy="13.0">para</tspan>
+  </text>
+  <rect x="60" y="197.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+  <circle cx="160.0" cy="176.0" r="36.0" fill="#083F75" stroke="#06315C" />
+  <text x="160.0" y="256.6" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="160.0" font-size="14" font-weight="bold">[Nome da pessoa]</tspan>
+    <tspan x="160.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+    <tspan x="160.0" font-size="11" dy="14.3">[Papel dela em uma frase]</tspan>
+  </text>
+  <rect x="500" y="195" width="260" height="130" rx="12" fill="#1061B0" stroke="#0D5091" />
+  <text x="630.0" y="251.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="630.0" font-size="16" font-weight="bold">[Nome do sistema]</tspan>
+    <tspan x="630.0" font-size="11" dy="14.3">[Sistema de software]</tspan>
+    <tspan x="630.0" font-size="11" dy="14.3">[O que ele faz, em uma frase]</tspan>
+  </text>
+  <rect x="1000" y="200" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+  <text x="1120.0" y="250.6" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="1120.0" font-size="14" font-weight="bold">[Nome do sistema externo]</tspan>
+    <tspan x="1120.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+    <tspan x="1120.0" font-size="11" dy="14.3">[Quem mantém e para que serve]</tspan>
+  </text>
+  <rect x="60" y="430" width="1180" height="120" rx="0" fill="#F5F5F5" stroke="#BDBDBD" />
+  <text x="72.0" y="452.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="72.0" font-size="12" font-weight="bold">Antes de entregar, confira:</tspan>
+    <tspan x="72.0" font-size="11" dy="14.3">1. Uma única caixa azul para o sistema em escopo. Portal, painel, banco e fila ficam dentro dela.</tspan>
+    <tspan x="72.0" font-size="11" dy="14.3">2. Toda pessoa e todo sistema externo citado no caso aparece no diagrama.</tspan>
+    <tspan x="72.0" font-size="11" dy="14.3">3. Toda seta tem direção e um rótulo com verbo: o que é feito ou o que trafega.</tspan>
+    <tspan x="72.0" font-size="11" dy="14.3">4. Sistemas externos ficam em cinza, com quem os mantém na descrição.</tspan>
+    <tspan x="72.0" font-size="11" dy="14.3">5. O diagrama tem título com o nome do sistema e o nível, e uma legenda.</tspan>
+  </text>
+  <text x="40.0" y="608.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="13" font-weight="bold">Legenda</tspan>
+  </text>
+  <rect x="40" y="655.2" width="120" height="74.8" rx="24" fill="#083F75" stroke="#06315C" />
+  <circle cx="100.0" cy="642.0" r="22.0" fill="#083F75" stroke="#06315C" />
+  <text x="100.0" y="694.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="100.0" font-size="12" font-weight="bold">Pessoa</tspan>
+    <tspan x="100.0" font-size="11" dy="14.3">Quem usa o sistema</tspan>
+  </text>
+  <rect x="190" y="640" width="170" height="80" rx="12" fill="#1061B0" stroke="#0D5091" />
+  <text x="275.0" y="677.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="275.0" font-size="12" font-weight="bold">Sistema em escopo</tspan>
+    <tspan x="275.0" font-size="11" dy="14.3">A solução descrita</tspan>
+  </text>
+  <rect x="390" y="640" width="170" height="80" rx="12" fill="#8C8496" stroke="#736782" />
+  <text x="475.0" y="669.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="475.0" font-size="12" font-weight="bold">Sistema externo</tspan>
+    <tspan x="475.0" font-size="11" dy="14.3">Mantido por outra equipe ou</tspan>
+    <tspan x="475.0" font-size="11" dy="14.3">empresa</tspan>
+  </text>
+  <line x1="590.0" y1="675.0" x2="700.0" y2="675.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+  <text x="645.0" y="700.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="645.0" font-size="10">verbo + o que</tspan>
+    <tspan x="645.0" font-size="10" dy="13.0">é feito ou trafega</tspan>
+  </text>
+</svg>

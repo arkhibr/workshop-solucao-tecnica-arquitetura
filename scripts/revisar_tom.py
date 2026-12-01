@@ -77,12 +77,16 @@ def paragrafos(texto: str) -> list[str]:
 
 def frases(par: str) -> list[str]:
     return [f.strip() for f in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ú\"“])", par) if f.strip()]
+# Títulos que o padrão do workshop exige com este texto exato (index.md da
+# sessão). Não são escolha do autor e por isso não contam como título-oração.
+TITULOS_DO_PADRAO = frozenset({"## Como conduzir"})
+
 
 def analisar(caminho: Path) -> list[tuple[str, str, str]]:
     texto = caminho.read_text(encoding="utf-8")
     achados = []
     for linha in texto.splitlines():
-        if TITULO_ORACAO.match(linha):
+        if TITULO_ORACAO.match(linha) and linha.strip() not in TITULOS_DO_PADRAO:
             achados.append(("TITULO-ORACAO", linha.strip(), ""))
     corpo = prosa(texto)
     baixo = corpo.lower()

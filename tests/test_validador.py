@@ -211,6 +211,15 @@ class MultiplataformaTest(unittest.TestCase):
 
         self.assertEqual([], errors)
 
+    def test_aba_windows_que_cita_o_linux_fecha_o_par(self):
+        texto = '=== "macOS"\n\n    Cmd+S\n\n=== "Windows e Linux"\n\n    Ctrl+S\n'
+        self.assertEqual([], self.validar(texto + "\n" + texto))
+
+    def test_aba_macos_sem_par_continua_reprovada(self):
+        errors = self.validar('=== "Windows e Linux"\n\n    Ctrl+S\n\n=== "macOS"\n\n    Cmd+S\n')
+
+        self.assertTrue(any("'macOS' sem a aba Windows" in erro for erro in errors), errors)
+
     def test_marcador_de_aba_dentro_de_prosa_nao_conta(self):
         errors = self.validar('O agente escreve `tipo === "Atacado"` sem saber a convenção.\n')
 

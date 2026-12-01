@@ -37,6 +37,8 @@ links_ignorados = []
 pasta = "exemplos"
 imagens_exportadas = "docs/assets/images"
 formatos_exportados = ["svg", "png"]
+# Cópia idêntica de cada .drawio, publicada no site para download na oficina.
+copias_para_download = "docs/assets/diagramas"
 
 # Anonimização pedida pelo solicitante: o nome da organização real não aparece
 # no repositório público. O termo fica só como hash; para incluir outro, use

@@ -364,9 +364,15 @@ def validate_rubrica(path: Path, level: str, nome: str, corpo: str, errors: list
 
 
 def validate_multiplatform(path: Path, text: str, errors: list[str]) -> None:
-    """Todo grupo de abas que abre com macOS/Linux precisa da aba de Windows."""
+    """Todo grupo de abas que abre com macOS/Linux precisa da aba de Windows.
+
+    A própria aba de Windows pode citar o Linux ("Windows e Linux"), quando os
+    atalhos das duas plataformas são iguais e só o macOS difere.
+    """
     labels = TAB_RE.findall(text)
     for index, label in enumerate(labels):
+        if label.startswith("Windows"):
+            continue
         if "macOS" not in label and "Linux" not in label:
             continue
         seguinte = labels[index + 1] if index + 1 < len(labels) else ""

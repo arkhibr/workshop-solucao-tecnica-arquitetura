@@ -48,12 +48,21 @@ A anonimização roda dentro do G1 e também sozinha: `python scripts/verificar_
 
 ### G6: diagramas e imagens exportadas
 
-O workshop não tem código nem Docker. Cada diagrama fica em `exemplos/<caso>/<nome>.drawio` e a imagem exportada vai para `docs/assets/images/`:
+O workshop não tem código nem Docker. Cada diagrama fica em `exemplos/<nome>.drawio`, com duas companhias:
 
-- arquivo com uma página: `docs/assets/images/<nome>.svg` (ou `.png`);
-- arquivo com várias páginas: uma imagem por página, `docs/assets/images/<nome>-<página>.svg`, em que `<página>` é o nome da página em minúsculas, sem acento e com hífens (a página "Contêineres" de `c4.drawio` vira `c4-conteineres.svg`).
+- a imagem exportada em `docs/assets/images/`: `<nome>.svg` (ou `.png`) quando o arquivo tem uma página; com várias páginas, uma imagem por página, `<nome>-<página>.svg`, em que `<página>` é o nome da página em minúsculas, sem acento e com hífens (a página "Contêineres" de `c4.drawio` vira `c4-conteineres.svg`);
+- uma cópia idêntica em `docs/assets/diagramas/`, que o site publica para o participante baixar na oficina.
 
-Para exportar no draw.io: *Arquivo* → *Exportar como* → *SVG* (ou *PNG*), uma página por vez. O portão aceita o arquivo `.drawio` gravado em XML puro ou no formato compactado padrão do draw.io. Ele confere estrutura e presença da exportação; a fidelidade do desenho é conferida pelo executor e pelo curador.
+O G6 confere a estrutura do `.drawio` (XML puro ou compactado), a presença e a validade da imagem e a igualdade da cópia de download. A fidelidade do desenho é conferida pelo executor e pelo curador.
+
+Os três diagramas da sessão 1 (`modelo-c4-nivel-1`, `reclame-aqui-contexto` e `agendamento-vistorias-contexto`) são descritos em `scripts/gerar_diagramas.py`, que grava o `.drawio`, a cópia de download e o SVG a partir dos mesmos dados:
+
+```bash
+python scripts/gerar_diagramas.py              # grava os arquivos
+python scripts/gerar_diagramas.py --verificar  # G1: confere se estão atualizados
+```
+
+Para mudar um desses diagramas, altere o script e rode de novo. Se preferir editar no draw.io, exporte o SVG pelo próprio draw.io (*Arquivo* → *Exportar como* → *SVG*), copie o `.drawio` para `docs/assets/diagramas/` e retire o diagrama de `DIAGRAMAS` no script, para o `--verificar` não reprovar a edição manual.
 
 ### Registro de revisão (G7)
 
