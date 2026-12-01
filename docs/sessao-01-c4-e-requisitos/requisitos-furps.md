@@ -4,7 +4,7 @@ O diagrama de contexto mostra com quem o sistema conversa, mas não diz que qual
 
 ## As categorias do FURPS e o "+"
 
-Robert Grady propôs o FURPS na Hewlett-Packard como um modelo para classificar requisitos e atributos de qualidade de software ([Grady, 1992](../referencia/bibliografia.md#grady-1992-furps)). Peter Eeles retomou o modelo para requisitos de arquitetura e acrescentou o "+", que reúne restrições que limitam a solução sem serem qualidades do sistema em si ([Eeles, 2005](../referencia/bibliografia.md#eeles-2005-furps-plus)).
+Robert Grady propôs o FURPS na Hewlett-Packard como um modelo para classificar requisitos e atributos de qualidade de software, já com o "+", que reúne restrições que limitam a solução sem serem qualidades do sistema em si ([Grady, 1992](../referencia/bibliografia.md#grady-1992-furps)). Peter Eeles aplica o FURPS+ de Grady a requisitos de arquitetura e descreve as categorias do "+" como as que em geral representam restrições ([Eeles, 2005](../referencia/bibliografia.md#eeles-2005-furps-plus)).
 
 | Letra | Categoria | O que cobre | Exemplo no Sistema de Agendamento de Vistorias |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Robert Grady propôs o FURPS na Hewlett-Packard como um modelo para classificar 
 | S | Suportabilidade (*supportability*) | Manutenibilidade, testabilidade, adaptabilidade, configurabilidade | As regras de escolha do vistoriador são testadas sem o Sistema de Apólices no ar |
 | + | Restrições | Restrições de projeto, de implementação, de interface e físicas | A integração usa o serviço que o Sistema de Apólices já oferece |
 
-A primeira letra cobre os requisitos funcionais, e as letras U, R, P e S cobrem os atributos de qualidade, que em muitas equipes recebem o nome de requisitos não funcionais. O "+" separa as restrições, porque uma restrição não se negocia com o mesmo critério de um atributo de qualidade: ela vem de uma decisão já tomada, de um contrato ou de um sistema existente ([Eeles, 2005](../referencia/bibliografia.md#eeles-2005-furps-plus)).
+A primeira letra cobre os requisitos funcionais, e as letras U, R, P e S cobrem os atributos de qualidade, que em muitas equipes recebem o nome de requisitos não funcionais. O "+" separa as restrições de projeto, de implementação, de interface e físicas ([Eeles, 2005](../referencia/bibliografia.md#eeles-2005-furps-plus)). Neste workshop, essa separação ajuda porque uma restrição não se negocia com o mesmo critério de um atributo de qualidade: ela vem de uma decisão anterior, de um contrato ou de um sistema existente.
 
 !!! question "Antes de continuar"
     A frase "o sistema deve usar o banco de dados corporativo" é um requisito de desempenho, de suportabilidade ou uma restrição? Decida antes de seguir. Ela limita a solução por uma decisão já tomada, por isso entra no "+", como restrição de projeto.
@@ -30,7 +30,7 @@ A agenda desta sessão traz oito atributos de qualidade. Alguns deles têm categ
 | Usabilidade | U | Inclui o tempo para aprender a usar e a taxa de erros de quem opera o sistema |
 | Performance (desempenho) | P | Tempo de resposta e vazão, sempre com a carga em que foram medidos |
 | Segurança | F | Eeles trata a segurança dentro de funcionalidade; a ISO/IEC 25010 trata como característica própria |
-| Escalabilidade | P | Entra como capacidade: quanto o sistema atende quando o volume cresce |
+| Escalabilidade | P | Escolha deste workshop, que trata escalabilidade como capacidade: quanto o sistema atende quando o volume cresce. Eeles lista escalabilidade em S, suportabilidade ([Eeles, 2005](../referencia/bibliografia.md#eeles-2005-furps-plus)) |
 | Tolerância a falhas | R | Na ISO/IEC 25010 é uma subcaracterística da confiabilidade |
 | Manutenibilidade | S | Esforço para alterar o sistema sem efeito em outras partes |
 | Testabilidade | S | Na ISO/IEC 25010 é uma subcaracterística da manutenibilidade |

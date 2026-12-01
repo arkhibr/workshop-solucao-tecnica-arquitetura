@@ -47,7 +47,7 @@ paginas:
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: bf515cae72e6125e4d066fb3f11e47c3dd81ac6515d95978ffc3e80c8b3d0877
+  sha256: 65e5f11bbd70d08c960ba4f5a8460db0541c5b5b03cd5989c893f913c09e8498
   curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md
   autor: wksp-conteudista
