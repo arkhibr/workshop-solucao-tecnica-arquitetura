@@ -53,7 +53,7 @@ paginas:
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: 2febd2a39a472972a77fd7a27a3c3ad11a143cc99961aeb27b12624257c4b087
+  sha256: e9082c7936f93707903b8d0c097f7e959ec18849e6b1cedfb0f08abead4367d0
   curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/exemplo-arquitetural.md
   autor: wksp-conteudista
