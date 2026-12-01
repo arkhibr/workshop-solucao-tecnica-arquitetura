@@ -8,6 +8,7 @@ import re
 import unittest
 
 from scripts.validate_content import (
+    CONFIG,
     DOCS,
     DURACAO,
     SEM_TRANSICAO,
@@ -93,9 +94,17 @@ class OrganizacaoTematicaTest(unittest.TestCase):
                 self.assertEqual(sorted(no_disco), sorted(paginas_do_roteiro(slug)))
 
     def test_roteiro_tem_linha_de_intervalo(self):
+        """Exceção só por decisão registrada em [portoes] sessoes_sem_intervalo."""
+        sem_intervalo = set(CONFIG.get("portoes", {}).get("sessoes_sem_intervalo", ()))
         for slug in COMPLETAS:
+            if slug in sem_intervalo:
+                continue
             with self.subTest(slug=slug):
                 self.assertIn("Intervalo", tabela_do_roteiro(slug))
+
+    def test_excecao_de_intervalo_so_vale_para_sessao_declarada(self):
+        sem_intervalo = set(CONFIG.get("portoes", {}).get("sessoes_sem_intervalo", ()))
+        self.assertLessEqual(sem_intervalo, set(SESSOES), "slug inexistente em sessoes_sem_intervalo")
 
     def test_roteiro_soma_a_duracao_declarada(self):
         """As linhas somam a duração de workshop.toml, e o total em negrito confere."""

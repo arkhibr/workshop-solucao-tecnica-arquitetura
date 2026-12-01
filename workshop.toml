@@ -52,6 +52,9 @@ imagens = []
 links_externos_tentativas = 3
 # Só com justificativa no parecer do curador.
 links_ignorados = []
+# Sessões cujo roteiro não tem linha de intervalo. A S1 ficou sem intervalo e
+# sem folga por decisão do solicitante na revisão humana (F7, 01/12/2026).
+sessoes_sem_intervalo = ["sessao-01-c4-e-requisitos"]
 
 # G6: o workshop é só de modelagem, sem código e sem Docker. Cada .drawio de
 # `pasta` precisa ser XML válido do draw.io, com páginas nomeadas e desenhadas,
