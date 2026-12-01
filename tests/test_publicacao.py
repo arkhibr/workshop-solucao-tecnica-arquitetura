@@ -38,6 +38,11 @@ class PublicarSiteTest(unittest.TestCase):
         self.assertIn("branches:\n      - main", self.texto)
         self.assertIn("workflow_dispatch:", self.texto)
 
+    def test_ramo_de_revisao_publica_no_push_sem_tirar_a_main(self):
+        gatilho = self.texto.split("\non:", 1)[1].split("\npermissions:", 1)[0]
+        self.assertIn("      - main\n", gatilho)
+        self.assertRegex(gatilho, r"(?m)^      - wksp/ARKH-\d+$")
+
     def test_permissoes_minimas_e_concorrencia_por_grupo(self):
         for trecho in ("contents: read", "pages: write", "id-token: write", "group: pages", "cancel-in-progress: true"):
             with self.subTest(trecho=trecho):

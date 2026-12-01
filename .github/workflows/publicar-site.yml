@@ -4,10 +4,16 @@ name: Publicar site no GitHub Pages
 # acontece depois que o solicitante habilitar o Pages e criar a variável de
 # repositório PAGES_HABILITADO = true (passo a passo no README). Até lá, o
 # workflow termina verde sem publicar, e nada fica bloqueado.
+#
+# Revisão antes do merge: o push no ramo wksp/ARKH-6 também publica, para o
+# solicitante revisar o site pelo navegador. O disparo manual só funciona
+# depois que este arquivo existir na main. Depois do merge, o ramo é apagado
+# e a linha dele pode sair.
 on:
   push:
     branches:
       - main
+      - wksp/ARKH-6
   workflow_dispatch:
 
 permissions:

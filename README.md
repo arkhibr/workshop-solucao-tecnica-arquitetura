@@ -80,6 +80,17 @@ O registro grava o SHA-256 do arquivo. Se a página mudar depois, o G7 reprova a
 
 O workflow `publicar-site.yml` roda a cada push na `main`: executa os portões e constrói o site. Ele só publica no GitHub Pages quando a variável de repositório `PAGES_HABILITADO` vale `true`. Sem ela, o workflow termina verde com um aviso e não publica nada, de modo que o merge não depende do Pages. Os workflows usam GitHub Actions.
 
+### Revisão pelo navegador antes do merge
+
+Enquanto o PR está aberto, `publicar-site.yml` também roda a cada push no ramo `wksp/ARKH-6`, com os mesmos portões antes do build, e publica o site do ramo no mesmo endereço do Pages. Para publicar de novo depois de um ajuste, basta enviar o commit ao ramo (`git push origin wksp/ARKH-6`) ou executar de novo a última execução:
+
+```bash
+gh run list --repo arkhibr/workshop-solucao-tecnica-arquitetura --workflow publicar-site.yml --branch wksp/ARKH-6 --limit 1
+gh run rerun <id> --repo arkhibr/workshop-solucao-tecnica-arquitetura
+```
+
+Para o ramo poder publicar, o ambiente `github-pages` precisa aceitar o ramo: *Settings* → *Environments* → `github-pages` → *Deployment branches and tags* → *Add deployment branch or tag rule* → `wksp/ARKH-6`. Depois do merge, a `main` volta a ser a única origem do site.
+
 Para publicar o site:
 
 1. **Habilitar o Pages:** *Settings* → *Pages* → em *Build and deployment*, *Source* = **GitHub Actions**.
