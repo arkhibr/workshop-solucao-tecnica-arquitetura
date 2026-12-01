@@ -110,6 +110,6 @@ O exercício 7 pede o arquivo editável e uma imagem PNG.
 !!! question "Antes de continuar"
     Que elemento do diagrama da sua dupla mais mudou depois de ler a lista "Antes de entregar, confira:"? Guarde a resposta para a discussão do exercício 7 com a turma.
 
-Depois da aula, use o mesmo modelo no [exercício 11](exercicios.md#11-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho), com uma solução do seu trabalho. A biblioteca completa de formas C4 do draw.io fica em **Mais formas > C4**, como mostra a página [C4 models and diagrams](../referencia/bibliografia.md#drawio-c4).
+Depois da aula, use o mesmo modelo no [exercício 11](exercicios.md#11-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho), com uma solução do seu trabalho. Para usar a biblioteca completa de formas C4 do draw.io, clique em **Mais formas** no pé do painel de formas, marque **C4** na seção *Software* e clique em **Aplicar**. A biblioteca passa a aparecer no painel da esquerda, como mostra a página [C4 models and diagrams](../referencia/bibliografia.md#drawio-c4).
 
 **Próxima página:** [Requisitos com FURPS+](requisitos-furps.md)
