@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="740" viewBox="0 0 1180 740" role="img">
   <title>Sistema de Coordenação de Reclamações: diagrama de contexto (C4 nível 1). Versão reduzida do exercício 1</title>
+  <desc>Diagrama de contexto do modelo C4 (nível 1). Pessoas: Consumidor (Cliente da operadora que reclama no portal); Analista de atendimento (Trata os casos e redige as respostas). Sistema em escopo: Sistema de Coordenação de Reclamações (Recebe as reclamações, distribui os casos e publica as respostas). Sistemas externos: Portal Reclame Aqui (Portal público de reclamações. Outra empresa); CRM (Cadastro de clientes. Outra equipe). Relações: Consumidor publica a reclamação em Portal Reclame Aqui; Portal Reclame Aqui envia as reclamações para Sistema de Coordenação de Reclamações; Sistema de Coordenação de Reclamações publica as respostas em Portal Reclame Aqui; Analista de atendimento trata os casos em Sistema de Coordenação de Reclamações; Sistema de Coordenação de Reclamações consulta o cliente em CRM. Legenda: pessoa em azul-escuro, sistema em escopo em azul, sistema externo em cinza; cada seta leva um verbo e o que é feito ou trafega.</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />

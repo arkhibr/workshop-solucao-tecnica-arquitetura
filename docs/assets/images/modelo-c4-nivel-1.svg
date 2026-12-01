@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1320" height="760" viewBox="0 0 1320 760" role="img">
   <title>[Nome do sistema]: diagrama de contexto (C4 nível 1). [Organização ou caso] — duplique as formas abaixo (Ctrl+D ou Cmd+D) e troque os textos entre colchetes</title>
+  <desc>Diagrama de contexto do modelo C4 (nível 1). Pessoas: [Nome da pessoa] ([Papel dela em uma frase]). Sistema em escopo: [Nome do sistema] ([O que ele faz, em uma frase]). Sistemas externos: [Nome do sistema externo] ([Quem mantém e para que serve]). Relações: [Nome da pessoa] [Verbo + o que é feito] em [Nome do sistema]; [Nome do sistema] [Verbo + o que trafega] para [Nome do sistema externo]. Antes de entregar, confira:: 1. Uma única caixa azul para o sistema em escopo. Portal, painel, banco e fila ficam dentro dela; 2. Toda pessoa e todo sistema externo citado no caso aparece no diagrama; 3. Toda seta tem direção e um rótulo com verbo: o que é feito ou o que trafega; 4. Sistemas externos ficam em cinza, com quem os mantém na descrição; 5. O diagrama tem título com o nome do sistema e o nível, e uma legenda. Legenda: pessoa em azul-escuro, sistema em escopo em azul, sistema externo em cinza; cada seta leva um verbo e o que é feito ou trafega.</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />

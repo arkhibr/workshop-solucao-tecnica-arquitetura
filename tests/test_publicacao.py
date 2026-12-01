@@ -177,6 +177,18 @@ class ConfiguracaoDoSiteTest(unittest.TestCase):
         self.assertRegex(tema, r"(?m)^\s+primary: green\s*$")
         self.assertRegex(tema, r"(?m)^\s+accent: green\s*$")
 
+    def test_menu_com_as_cinco_opcoes_de_navegacao(self):
+        tema = self.texto.split("\ntheme:", 1)[1].split("\nmarkdown_extensions:", 1)[0]
+        for opcao in (
+            "navigation.tabs",
+            "navigation.sections",
+            "navigation.indexes",
+            "navigation.top",
+            "navigation.footer",
+        ):
+            with self.subTest(opcao=opcao):
+                self.assertRegex(tema, rf"(?m)^\s+- {re.escape(opcao)}\s*$")
+
     def test_extensoes_usadas_pelo_material_estao_habilitadas(self):
         for extensao in ("attr_list", "md_in_html", "admonition", "pymdownx.details", "pymdownx.tabbed"):
             with self.subTest(extensao=extensao):

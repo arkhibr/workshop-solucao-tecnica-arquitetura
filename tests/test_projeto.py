@@ -94,6 +94,21 @@ class EstruturaTest(unittest.TestCase):
             with self.subTest(imagem=imagem.name):
                 self.assertIn(imagem.name, markdown)
 
+    def test_todo_svg_tem_titulo_e_descricao(self):
+        """Acessibilidade: <title> e <desc> não vazios, filhos diretos da raiz <svg>."""
+        from xml.etree import ElementTree
+
+        ns = "{http://www.w3.org/2000/svg}"
+        for imagem in sorted(IMAGES.glob("*.svg")):
+            with self.subTest(imagem=imagem.name):
+                raiz = ElementTree.parse(imagem).getroot()
+                for tag in ("title", "desc"):
+                    filho = raiz.find(f"{ns}{tag}")
+                    if filho is None:
+                        filho = raiz.find(tag)
+                    self.assertIsNotNone(filho, f"<{tag}> ausente")
+                    self.assertTrue((filho.text or "").strip(), f"<{tag}> vazio")
+
     def test_sessao_incompleta_tem_apenas_o_indice(self):
         for slug, (_, completa, _) in SESSOES.items():
             if completa:

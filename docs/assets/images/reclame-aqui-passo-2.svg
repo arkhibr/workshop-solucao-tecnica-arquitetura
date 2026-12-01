@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="565" viewBox="690 0 900 565" role="img">
   <title>Passo 2 de 5: quem usa o sistema. Sistema de Coordenação de Reclamações, construção gradual do diagrama de contexto</title>
+  <desc>Diagrama de contexto do modelo C4 (nível 1). Entram neste passo, em cor plena: Analista de atendimento, Gestor do canal. Aparecem esmaecidos, porque vieram de passos anteriores: Sistema de Coordenação de Reclamações. Pessoas: Analista de atendimento (Analista da operadora dedicado ao canal, que trata cada caso e redige a resposta pública); Gestor do canal (Acompanha prazos, volume de casos e avaliações recebidas). Sistema em escopo: Sistema de Coordenação de Reclamações (Recebe as reclamações publicadas, distribui os casos, controla prazos e publica as respostas). Relações: Analista de atendimento trata os casos e redige as respostas em Sistema de Coordenação de Reclamações; Gestor do canal acompanha prazos e avaliações em Sistema de Coordenação de Reclamações.</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />

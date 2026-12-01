@@ -301,6 +301,43 @@ def seta_svg(svg: ET.Element, a: tuple[float, float], b: tuple[float, float], ro
     texto_svg(svg, mx, my - altura / 2 + 13, [(p, 10, False) for p in partes], "#404040")
 
 
+def _sem_ponto(texto: str) -> str:
+    return texto.strip().rstrip(".")
+
+
+def descricao_svg(d: Diagrama) -> str:
+    """Texto do <desc>: a figura inteira em palavras, para leitor de tela e busca."""
+    por_id = {e.id: e for e in d.elementos}
+    grupos = (
+        ("Pessoas", "pessoa"),
+        ("Sistema em escopo", "sistema"),
+        ("Sistemas externos", "externo"),
+    )
+    partes = ["Diagrama de contexto do modelo C4 (nível 1)."]
+    if d.novos is not None:
+        novos = [e.nome for e in d.elementos if e.id in d.novos]
+        antigos = [e.nome for e in d.elementos if e.id not in d.novos]
+        partes.append(f"Entram neste passo, em cor plena: {', '.join(novos)}.")
+        if antigos:
+            partes.append(f"Aparecem esmaecidos, porque vieram de passos anteriores: {', '.join(antigos)}.")
+    for rotulo, tipo in grupos:
+        itens = [f"{e.nome} ({_sem_ponto(e.descricao)})" for e in d.elementos if e.tipo == tipo]
+        if itens:
+            partes.append(f"{rotulo}: {'; '.join(itens)}.")
+    if d.relacoes:
+        setas = [f"{por_id[r.origem].nome} {r.rotulo} {por_id[r.destino].nome}" for r in d.relacoes]
+        partes.append(f"Relações: {'; '.join(setas)}.")
+    for nota in d.notas:
+        itens = [_sem_ponto(i) for i in nota.descricao.split("<br>")]
+        partes.append(f"{_sem_ponto(nota.nome)}: {'; '.join(itens)}.")
+    if d.novos is None:
+        partes.append(
+            "Legenda: pessoa em azul-escuro, sistema em escopo em azul, sistema externo em cinza; "
+            "cada seta leva um verbo e o que é feito ou trafega."
+        )
+    return " ".join(partes)
+
+
 def gerar_svg(d: Diagrama) -> str:
     x0, y0, largura, altura = 0, 0, d.largura, d.altura
     if d.novos is not None:
@@ -316,6 +353,7 @@ def gerar_svg(d: Diagrama) -> str:
     svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", width=f"{largura:.0f}", height=f"{altura:.0f}",
                      viewBox=f"{x0:.0f} {y0:.0f} {largura:.0f} {altura:.0f}", role="img")
     ET.SubElement(svg, "title").text = f"{d.titulo}. {d.subtitulo}"
+    ET.SubElement(svg, "desc").text = descricao_svg(d)
     defs = ET.SubElement(svg, "defs")
     marcador = ET.SubElement(defs, "marker", id="seta", viewBox="0 0 10 10", refX="10", refY="5",
                              markerWidth="9", markerHeight="9", orient="auto-start-reverse")

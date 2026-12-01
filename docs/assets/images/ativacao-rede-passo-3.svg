@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="60 0 1000 620" role="img">
   <title>Passo 3 de 6: quem usa o sistema. Sistema de Ativação de Rede, construção gradual do diagrama de contexto</title>
+  <desc>Diagrama de contexto do modelo C4 (nível 1). Entram neste passo, em cor plena: Analista do NOC, Gestor de ativação. Aparecem esmaecidos, porque vieram de passos anteriores: Sistema de Ativação de Rede, Gestão de Pedidos. Pessoas: Analista do NOC (Trata as ativações que falharam na rede); Gestor de ativação (Acompanha o prazo de ativação de cada pedido). Sistema em escopo: Sistema de Ativação de Rede (Recebe os pedidos vendidos, configura a rede e libera o serviço do cliente). Sistemas externos: Gestão de Pedidos (Registra os pedidos vendidos. Mantido por outra equipe). Relações: Gestão de Pedidos envia os pedidos vendidos para Sistema de Ativação de Rede; Sistema de Ativação de Rede devolve a situação da ativação para Gestão de Pedidos; Analista do NOC trata as ativações com falha em Sistema de Ativação de Rede; Gestor de ativação acompanha os prazos em Sistema de Ativação de Rede.</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
