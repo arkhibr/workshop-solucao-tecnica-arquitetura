@@ -1,8 +1,60 @@
-# Parecer de curadoria (F6, sessão 1)
+# Parecer de curadoria
 
-Curadoria final da sessão 1 do workshop, feita pelo `wksp-curador`. A primeira rodada foi em 1º de dezembro de 2026, sobre o commit `4a47617` do ramo `wksp/ARKH-6`. A conferência das devoluções foi feita sobre o `f9f4080`. A revisão das alterações do solicitante foi feita sobre o `f56e5aa`, a revisão geral de links (F7-A4), sobre o `f438409`, e a varredura de informação frágil, sobre o `bc640a4`. A sessão 2 está fora deste parecer, porque continua com `completa = false` até o solicitante aprovar a proposta.
+Curadoria do workshop, feita pelo `wksp-curador`. A primeira parte trata da sessão 2 (estágio 12, ARKH-24), conferida sobre o commit `0fc1c6a` do ramo `wksp/ARKH-6`. A partir de "Veredito da sessão 1" ficam os registros da sessão 1, na ordem em que foram feitos.
 
-## Veredito
+## Sessão 2 (estágio 12)
+
+**Veredito: pronto para revisão humana.** As 11 páginas da S2 e a página inicial foram conferidas. As citações batem com a bibliografia e com as fontes, nenhum trecho do capítulo anexado foi copiado, não há link quebrado nem informação frágil, e as 23 páginas do `nav` estão com `curadoria: ok`.
+
+### Portões e site publicado
+
+| Verificação | Resultado |
+|---|---|
+| G1 | ✅ 125 testes |
+| G2 | ✅ 21 páginas, 44 imagens, 7 exercícios |
+| G3 | ✅ sem avisos |
+| G4 | ✅ `revisar_tom.py --estrito`, 0 ocorrências |
+| G5 | ✅ 40 links externos, 0 falhas |
+| G6 | ✅ |
+| G7 | ✅ 23 páginas com hash conferido |
+| Anonimização | ✅ |
+| Links internos e âncoras no build local | ✅ 23 páginas, 1825 links, 0 erros |
+| Site publicado (`0fc1c6a`, `Publicar site` com `success`, `build_type: workflow`, `mkdocs-material-9.7.6`) | ✅ 23 páginas, 1796 links e âncoras, 0 erros |
+| Âncoras dos exercícios da S2 citadas em outras páginas | ✅ exercícios 1 (4 links), 2 (4), 3 (5) e 4 (4), todas existentes |
+
+### Citações
+
+- As páginas da S2 citam 18 das 23 fontes. Juntando as duas sessões, toda fonte da bibliografia é citada por pelo menos uma página, e toda citação aponta para uma entrada que existe.
+- O campo "Páginas que citam" e a coluna do índice passaram a ser gerados a partir das citações reais e dos nomes do `nav`, para as duas sessões. A S2 deixou de aparecer como "em produção". Brown (2018) é citado só na S1, e a indicação de S2 saiu dessa entrada.
+- **Afirmações atribuídas ao livro *The C4 Model* (Brown, 2026), conferidas contra o capítulo 5 anexado:**
+  - o diagrama é apresentado por intenção, escopo, conteúdo, utilidade e público;
+  - a tecnologia do componente é o *framework* ou a biblioteca;
+  - os componentes refletem o estilo do código, seja em camadas, seja porta e adaptador;
+  - o nível 3 é opcional, não serve para armazenamentos de dados nem para aplicações muito simples, e vale para aplicações maiores;
+  - o exemplo do livro monta o diagrama de componentes fluxo a fluxo.
+
+  O livro diz "Generally not" na pergunta sobre recomendação, mas também que recomenda o diagrama "to most engineering teams as an optional level of detail". A frase do workshop, "não o recomenda para toda equipe", fica entre as duas e foi aceita. Para o capítulo 4 (contêineres), conferi só a estrutura, pelo sumário publicado pela editora.
+- **Cópia do PDF:** comparei todas as páginas e todos os SVGs de `docs/` com o texto do capítulo, por sequências de 6 palavras, e não houve coincidência. Os casos da S2 (Reclame Aqui, ativação de rede e contratação de banda larga) são do workshop, e o exemplo do livro não foi reproduzido. O PDF foi baixado numa pasta fora do repositório só para a conferência e apagado em seguida.
+- As demais afirmações também conferem com as fontes citadas:
+  - a definição de contêiner e de componente e o diagrama de implantação fora do escopo (c4model.com);
+  - a definição de tática (Bass, Clements e Kazman);
+  - os estados do disjuntor (Fowler, 2014);
+  - a integração síncrona e a assíncrona (Hohpe e Woolf);
+  - o padrão porta e adaptador (Cockburn).
+
+### Informação frágil
+
+A varredura cobriu as 11 páginas da S2, `docs/index.md` e os SVGs da S2. Fora da coluna Tempo e da linha de soma do roteiro, só apareceram medidas dos cenários ("até 2 minutos", "600 reclamações em uma hora", "até 30 min depois do fim da janela", "20 mil contratações por hora"), que são dados do exercício. As oficinas falam em "o bloco" e em "os minutos finais do bloco", sem número.
+
+### Oficinas depois da R1 (`0fc1c6a`)
+
+`oficina-de-ferramentas.md` e `oficina-de-componentes.md` agora dizem que o bloco comporta a entrega mínima e o experimento C, e que o restante fica para depois da aula. A redação bate com a estimativa do executor e com "Como conduzir". As duas foram conferidas por último, depois do commit do técnico.
+
+### Revisão editorial
+
+Usei o humanizer como lista de conferência no texto da S2, procurando travessões no corpo do texto, contrastes artificiais, inflação e vocabulário de chavão. Não encontrei ocorrências e não fiz correção pontual.
+
+## Veredito da sessão 1
 
 **Pronto para revisão humana.** A varredura final pela regra de informação frágil (revisão 4 da skill) não encontrou dia, data, horário nem total da agenda no texto publicado, e os minutos aparecem só na coluna Tempo do roteiro (veja [Varredura de informação frágil](#informacao-fragil)). As 4 páginas que voltaram a pendente foram conferidas, e as 13 páginas do `nav` estão com `curadoria: ok`. G1 a G7, a anonimização e os links do site publicado estão verdes. As seções que vêm depois da varredura registram as rodadas anteriores, e os números de exercício, tempos e casos citados nelas se referem a versões anteriores do material.
 

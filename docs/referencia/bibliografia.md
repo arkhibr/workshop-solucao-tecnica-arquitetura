@@ -1,34 +1,34 @@
 # Bibliografia
 
-Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor, título, ano, o link que a confirma e as páginas que a citam. As páginas das sessões remetem à âncora da entrada, e uma fonte só entra no material depois de constar aqui. A preferência é por fonte primária: documentação oficial, especificação técnica, relatório técnico e livro ou artigo original. Os links foram conferidos em 1º de dezembro de 2026, na curadoria final da sessão 1, depois das alterações do solicitante e na ampliação para a sessão 2. As fontes dos mecanismos técnicos da S2 cobrem a proposta preliminar do plano pedagógico e podem mudar quando o plano da S2 for fechado.
+Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor, título, ano, o link que a confirma e as páginas que a citam. As páginas das sessões remetem à âncora da entrada, e uma fonte só entra no material depois de constar aqui. A preferência é por fonte primária: documentação oficial, especificação técnica, relatório técnico e livro ou artigo original. Os links foram conferidos em 1º de dezembro de 2026, na curadoria final de cada sessão. As fontes dos mecanismos técnicos da S2 cobrem a lista aprovada pelo solicitante no plano pedagógico.
 
 ## Índice Alfabético
 
 | Fonte | Tema | Páginas que citam |
 |---|---|---|
 | [Barbacci et al. (2003), *Quality Attribute Workshops (QAWs)*](#barbacci-2003-qaw) | QAW | S1: [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Cenários de qualidade (QAW)](../sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
-| [Bass, Clements e Kazman (2021), *Software Architecture in Practice*](#bass-2021-saip) | Cenários de atributos de qualidade | S1: [Espaço do problema e da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Cenários de qualidade (QAW)](../sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [Brown (2018), *The C4 Model for Software Architecture*](#brown-2018-infoq) | Modelo C4 | S1: [Modelo C4: contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [Brown (2026), *The C4 Model*](#brown-2026-livro-c4) | Modelo C4, níveis 2 e 3 | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [Brown, *The C4 model for visualising software architecture*](#brown-c4-model) | Modelo C4 | S1: [Espaço do problema e da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Modelo C4: contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [Cockburn (2005), *Hexagonal Architecture*](#cockburn-2005-hexagonal) | Isolamento de integrações (porta e adaptador) | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [draw.io, *C4 models and diagrams*](#drawio-c4) | draw.io | S1: [Modelo C4: contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Oficina de ferramentas](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [draw.io, documentação oficial](#drawio-docs) | draw.io | S1: [Oficina de ferramentas](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [Eeles (2005), *Capturing Architectural Requirements*](#eeles-2005-furps-plus) | FURPS+ | S1: [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
-| [Fielding (2000), *Architectural Styles and the Design of Network-based Software Architectures*](#fielding-2000-rest) | Integração por API (REST) | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [Fielding, Nottingham e Reschke (2022), RFC 9111 *HTTP Caching*](#fielding-2022-rfc9111) | Cache | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [Fowler (2002), *Patterns of Enterprise Application Architecture*](#fowler-2002-poeaa) | Persistência e camadas | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [Fowler (2014), *CircuitBreaker*](#fowler-2014-circuit-breaker) | Tratamento de falhas | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
+| [Bass, Clements e Kazman (2021), *Software Architecture in Practice*](#bass-2021-saip) | Cenários de atributos de qualidade | S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Cenários de qualidade (QAW)](../sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [Brown (2018), *The C4 Model for Software Architecture*](#brown-2018-infoq) | Modelo C4 | S1: [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
+| [Brown (2026), *The C4 Model*](#brown-2026-livro-c4) | Modelo C4, níveis 2 e 3 | S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Estudo de caso](../sessao-02-c4-conteineres-e-componentes/estudo-de-caso.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [Brown, *The C4 model for visualising software architecture*](#brown-c4-model) | Modelo C4 | S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Exemplo arquitetural](../sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md), [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [Cockburn (2005), *Hexagonal Architecture*](#cockburn-2005-hexagonal) | Isolamento de integrações (porta e adaptador) | S2: [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Estudo de caso](../sessao-02-c4-conteineres-e-componentes/estudo-de-caso.md), [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [draw.io, *C4 models and diagrams*](#drawio-c4) | draw.io | S1: [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md) |
+| [draw.io, documentação oficial](#drawio-docs) | draw.io | S1: [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Oficina: mecanismos nos diagramas](../sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md) |
+| [Eeles (2005), *Capturing Architectural Requirements*](#eeles-2005-furps-plus) | FURPS+ | S1: [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
+| [Fielding (2000), *Architectural Styles and the Design of Network-based Software Architectures*](#fielding-2000-rest) | Integração por API (REST) | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [Fielding, Nottingham e Reschke (2022), RFC 9111 *HTTP Caching*](#fielding-2022-rfc9111) | Cache | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [Fowler (2002), *Patterns of Enterprise Application Architecture*](#fowler-2002-poeaa) | Persistência e camadas | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [Fowler (2014), *CircuitBreaker*](#fowler-2014-circuit-breaker) | Tratamento de falhas | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
 | [Grady (1992), *Practical Software Metrics*](#grady-1992-furps) | FURPS e FURPS+ | S1: [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
-| [Hardt (2012), RFC 6749 *The OAuth 2.0 Authorization Framework*](#hardt-2012-oauth2) | Autenticação e autorização | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [Hohpe e Woolf (2003), *Enterprise Integration Patterns*](#hohpe-woolf-2003-eip) | Integração por mensageria | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
+| [Hardt (2012), RFC 6749 *The OAuth 2.0 Authorization Framework*](#hardt-2012-oauth2) | Autenticação e autorização | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [Hohpe e Woolf (2003), *Enterprise Integration Patterns*](#hohpe-woolf-2003-eip) | Integração por mensageria | S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Exemplo arquitetural](../sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md), [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
 | [ISO/IEC 25010, modelo de qualidade de produto](#iso-25010) | Atributos de qualidade | S1: [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
-| [Jackson (2001), *Problem Frames*](#jackson-2001-problem-frames) | Espaço do problema e espaço da solução | S1: [Espaço do problema e da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
-| [Microsoft, *Cache-Aside pattern*](#microsoft-cache-aside) | Cache | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [Nygard (2018), *Release It!*, 2ª edição](#nygard-2018-release-it) | Tratamento de falhas | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [OpenAPI Initiative, *OpenAPI Specification*](#openapi-3-2) | Integração por API | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [OpenTelemetry, *Observability primer*](#opentelemetry-observabilidade) | Observabilidade | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
-| [Sakimura et al. (2014), *OpenID Connect Core 1.0*](#sakimura-2014-oidc) | Autenticação e autorização | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
+| [Jackson (2001), *Problem Frames*](#jackson-2001-problem-frames) | Espaço do problema e espaço da solução | S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
+| [Microsoft, *Cache-Aside pattern*](#microsoft-cache-aside) | Cache | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [Nygard (2018), *Release It!*, 2ª edição](#nygard-2018-release-it) | Tratamento de falhas | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [OpenAPI Initiative, *OpenAPI Specification*](#openapi-3-2) | Integração por API | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [OpenTelemetry, *Observability primer*](#opentelemetry-observabilidade) | Observabilidade | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [Sakimura et al. (2014), *OpenID Connect Core 1.0*](#sakimura-2014-oidc) | Autenticação e autorização | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
 
 <a id="barbacci-2003-qaw"></a>
 
@@ -48,7 +48,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** Addison-Wesley (série SEI), 4ª edição, 2021.
 - **Link oficial:** <https://www.sei.cmu.edu/library/software-architecture-in-practice-fourth-edition/>
 - **Uso no workshop:** definição de atributo de qualidade e formato do cenário em seis partes (fonte do estímulo, estímulo, artefato, ambiente, resposta e medida da resposta), além dos capítulos sobre disponibilidade, integrabilidade, modificabilidade, desempenho, segurança, testabilidade e usabilidade. Na S2, as táticas de cada atributo ligam os cenários da S1 aos mecanismos técnicos, como múltiplas cópias de processamento para escala horizontal e as táticas de usabilidade para a validação na interface.
-- **Páginas que citam:** S1: [Espaço do problema e da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Cenários de qualidade (QAW)](../sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Cenários de qualidade (QAW)](../sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="brown-2018-infoq"></a>
 
@@ -58,7 +58,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** artigo na InfoQ, 25 de junho de 2018.
 - **Link oficial:** <https://www.infoq.com/articles/C4-architecture-model/>
 - **Uso no workshop:** apresentação do modelo C4 pelo próprio autor, com a motivação (diagramas de arquitetura ambíguos) e os quatro níveis de zoom: contexto, contêineres, componentes e código.
-- **Páginas que citam:** S1: [Modelo C4: contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S1: [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md).
 
 <a id="brown-2026-livro-c4"></a>
 
@@ -68,7 +68,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** O'Reilly Media, 2026. ISBN 9798341660113. O próprio site do modelo C4 aponta para esta página no item "Book" do menu.
 - **Link oficial:** <https://www.oreilly.com/library/view/the-c4-model/9798341660113/> (página da editora)
 - **Uso no workshop:** livro do criador do modelo. Os capítulos 4 (diagrama de contêineres) e 5 (diagrama de componentes) tratam de intenção, escopo, conteúdo, motivação e público de cada diagrama. O capítulo 5 é o insumo do solicitante para a S2. O material do workshop cita o livro e descreve as ideias com texto próprio, sem reproduzir trechos nem figuras.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Estudo de caso](../sessao-02-c4-conteineres-e-componentes/estudo-de-caso.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="brown-c4-model"></a>
 
@@ -91,7 +91,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
     - Diagrama dinâmico: <https://c4model.com/diagrams/dynamic>
     - Diagrama de implantação: <https://c4model.com/diagrams/deployment>
 - **Uso no workshop:** referência normativa para os elementos, o escopo de cada nível e as regras de notação (título, legenda, rótulo nas relações) que os diagramas do workshop seguem. Na S2, as páginas de contêiner e componente definem o que entra nos níveis 2 e 3, e as de diagrama dinâmico e de implantação servem de apoio para mostrar o fluxo de um cenário e a infraestrutura.
-- **Páginas que citam:** S1: [Espaço do problema e da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Modelo C4: contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Exemplo arquitetural](../sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md), [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="cockburn-2005-hexagonal"></a>
 
@@ -101,7 +101,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** artigo original no site do autor, 2005.
 - **Link oficial:** <https://alistair.cockburn.us/hexagonal-architecture/>
 - **Uso no workshop:** padrão porta e adaptador (*ports and adapters*), em que a aplicação fala com o mundo externo por portas e cada tecnologia ou fornecedor fica num adaptador. Sustenta o mecanismo de isolamento de integrações e o componente adaptador do nível 3.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Estudo de caso](../sessao-02-c4-conteineres-e-componentes/estudo-de-caso.md), [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="drawio-c4"></a>
 
@@ -111,7 +111,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** documentação oficial do draw.io, consultada em 30 de novembro de 2026.
 - **Link oficial:** <https://www.drawio.com/docs/diagram-types/c4-modelling/>
 - **Uso no workshop:** biblioteca de formas C4 do draw.io e passo a passo para montar diagramas de contexto, contêineres e componentes.
-- **Páginas que citam:** S1: [Modelo C4: contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Oficina de ferramentas](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S1: [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md).
 
 <a id="drawio-docs"></a>
 
@@ -124,7 +124,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
     - Aplicação no navegador, sem instalação: <https://app.diagrams.net/>
     - Versão para computador (Windows, macOS e Linux): <https://github.com/jgraph/drawio-desktop/releases>
 - **Uso no workshop:** uso da ferramenta (criar, salvar e exportar diagramas em SVG ou PNG) e opções de instalação para os participantes.
-- **Páginas que citam:** S1: [Oficina de ferramentas](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S1: [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Oficina: mecanismos nos diagramas](../sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md).
 
 <a id="eeles-2005-furps-plus"></a>
 
@@ -134,7 +134,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** artigo no IBM developerWorks (Rational), 2005. O endereço original foi desativado pela IBM; o link aponta para a cópia preservada no Internet Archive.
 - **Link:** <https://web.archive.org/web/20071013125253/http://www.ibm.com:80/developerworks/rational/library/4706.html>
 - **Uso no workshop:** aplicação do FURPS+ a requisitos de arquitetura. Eeles credita o acrônimo completo, com o "+", a Grady (1992) e descreve cada categoria: funcionalidade (onde lista segurança), usabilidade, confiabilidade, desempenho, suportabilidade (onde lista testabilidade, manutenibilidade e escalabilidade) e o "+" para restrições de projeto, de implementação, de interface e físicas.
-- **Páginas que citam:** S1: [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md).
+- **Páginas que citam:** S1: [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md).
 
 <a id="fielding-2000-rest"></a>
 
@@ -145,7 +145,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Link oficial:** <https://ics.uci.edu/~fielding/pubs/dissertation/top.htm>
 - **Capítulo citado:** capítulo 5, o estilo arquitetural REST: <https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm>
 - **Uso no workshop:** definição original do estilo REST e das suas restrições (cliente-servidor, sem estado, cache, interface uniforme, sistema em camadas), como base do mecanismo de integração por API.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="fielding-2022-rfc9111"></a>
 
@@ -155,7 +155,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** RFC 9111, Internet Engineering Task Force (IETF), junho de 2022. Padrão da internet (STD 98).
 - **Link oficial:** <https://www.rfc-editor.org/rfc/rfc9111>
 - **Uso no workshop:** especificação do cache em HTTP: quando uma resposta pode ser guardada, por quanto tempo vale e como é revalidada. Serve de base para o mecanismo de cache entre contêineres.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="fowler-2002-poeaa"></a>
 
@@ -165,7 +165,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** Addison-Wesley, 2002.
 - **Link oficial:** <https://martinfowler.com/books/eaa.html> (página do autor, com o catálogo dos padrões)
 - **Uso no workshop:** padrões de camadas e de persistência, como *Repository* e *Data Mapper*, para discutir como um componente de acesso a dados separa a lógica do contêiner do banco de dados.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="fowler-2014-circuit-breaker"></a>
 
@@ -175,7 +175,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** artigo no site do autor, 6 de março de 2014.
 - **Link oficial:** <https://martinfowler.com/bliki/CircuitBreaker.html>
 - **Uso no workshop:** descrição curta do disjuntor (*circuit breaker*), com os estados fechado, aberto e meio aberto, como complemento a Nygard (2018) no mecanismo de tratamento de falhas.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="grady-1992-furps"></a>
 
@@ -195,7 +195,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** RFC 6749, Internet Engineering Task Force (IETF), outubro de 2012.
 - **Link oficial:** <https://www.rfc-editor.org/rfc/rfc6749>
 - **Uso no workshop:** especificação do OAuth 2.0, com os papéis de cliente, servidor de autorização e servidor de recursos, como base do mecanismo de autorização entre contêineres e sistemas externos.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="hohpe-woolf-2003-eip"></a>
 
@@ -206,7 +206,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Link oficial:** <https://www.enterpriseintegrationpatterns.com/> (site dos autores, com o catálogo dos padrões)
 - **Página citada:** introdução aos padrões de mensageria: <https://www.enterpriseintegrationpatterns.com/patterns/messaging/>
 - **Uso no workshop:** vocabulário de integração por mensagens (canal, mensagem, fila ponto a ponto, publicação e assinatura) para comparar mensageria com chamada síncrona por API.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Exemplo arquitetural](../sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md), [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="iso-25010"></a>
 
@@ -226,7 +226,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** Addison-Wesley, 2001. ISBN 978-0-201-59627-4.
 - **Link oficial:** <https://www.informit.com/store/problem-frames-analysing-and-structuring-software-development-9780201596274> (página da editora)
 - **Uso no workshop:** base para separar o problema, que está no mundo e é descrito pelos requisitos, da máquina que o resolve, descrita pela especificação. Essa distinção sustenta o bloco sobre espaço do problema e espaço da solução.
-- **Páginas que citam:** S1: [Espaço do problema e da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md).
+- **Páginas que citam:** S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md).
 
 <a id="microsoft-cache-aside"></a>
 
@@ -236,7 +236,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** catálogo de padrões de nuvem da documentação oficial da Microsoft, consultado em 1º de dezembro de 2026.
 - **Link oficial:** <https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside>
 - **Uso no workshop:** descrição do padrão *cache-aside*, em que a aplicação consulta o cache primeiro e carrega o dado da fonte quando ele falta, com os cuidados de validade e consistência. O padrão vale para qualquer plataforma. O workshop não depende da Azure.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="nygard-2018-release-it"></a>
 
@@ -246,7 +246,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** Pragmatic Bookshelf, 2ª edição, 2018.
 - **Link oficial:** <https://pragprog.com/titles/mnee2/release-it-second-edition/> (página da editora)
 - **Uso no workshop:** padrões de estabilidade, como *timeout*, disjuntor (*circuit breaker*), anteparas (*bulkheads*) e degradação controlada, para o mecanismo de tratamento de falhas ligado aos cenários de confiabilidade da S1.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="openapi-3-2"></a>
 
@@ -256,7 +256,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** especificação técnica, versão 3.2.1, de 10 de setembro de 2026. O link aponta para a versão mais recente.
 - **Link oficial:** <https://spec.openapis.org/oas/latest.html>
 - **Uso no workshop:** formato padrão para descrever uma API HTTP (operações, parâmetros, respostas e segurança), como forma de registrar o contrato da relação entre dois contêineres.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="opentelemetry-observabilidade"></a>
 
@@ -266,7 +266,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** documentação oficial do projeto, consultada em 1º de dezembro de 2026.
 - **Link oficial:** <https://opentelemetry.io/docs/concepts/observability-primer/>
 - **Uso no workshop:** conceitos de observabilidade e os três sinais de telemetria (rastros, métricas e registros), como base do mecanismo de observabilidade e da medida de resposta dos cenários de qualidade.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
 <a id="sakimura-2014-oidc"></a>
 
@@ -276,4 +276,4 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** especificação final da OpenID Foundation, 2014, com a errata 2 incorporada.
 - **Link oficial:** <https://openid.net/specs/openid-connect-core-1_0.html>
 - **Uso no workshop:** camada de identidade sobre o OAuth 2.0, com o *ID Token*, para separar autenticação (quem é o usuário) de autorização (o que ele pode fazer) no mecanismo de autenticação e autorização.
-- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+- **Páginas que citam:** S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
