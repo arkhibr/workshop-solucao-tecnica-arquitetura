@@ -1,122 +1,135 @@
-# Relatório de execução (F5)
+# Relatório de execução
 
-Execução da sessão 1 como participante, feita por `wksp-executor` em 2026-12-01 sobre o commit `e4e40e3` do ramo `wksp/ARKH-6`. A sessão 2 está como visão geral e não foi executada.
+Este relatório registra a execução da sessão 1 como participante, feita por `wksp-executor`. A versão vigente é a reexecução da F7, sobre o commit `f438409` do ramo `wksp/ARKH-6`, depois dos ajustes de tempo e de exercícios pedidos pelo solicitante. A primeira execução (F5, commit `e4e40e3`) está resumida no fim, com a situação de cada item. A sessão 2 continua como visão geral e não foi executada.
 
-**Veredito:** aprovado com 1 falha leve e 4 riscos ou observações. A falha é de rubrica e não impede a aula.
+**Veredito da reexecução:** aprovado. Não há falhas. Ficam 2 riscos de ritmo, já previstos no material, e 2 observações.
 
 ## Ambiente
 
-- Linux, Python 3.11.2, venv novo com `pip install -r requirements.txt` (mkdocs-material 9.7.6), seguindo o `README.md`.
-- Os pré-requisitos publicados em `docs/index.md` pedem só navegador e draw.io no navegador. Não há código, Docker nem instalação local para o participante.
-- Não há navegador nem draw.io neste runtime. As partes que dependem deles estão na seção [O que não pôde ser reproduzido](#o-que-nao-pode-ser-reproduzido).
+- Linux, Python 3.11.2, venv com `pip install -r requirements.txt` (mkdocs-material 9.7.6), seguindo o `README.md`.
+- Os pré-requisitos de `docs/index.md` pedem só navegador e draw.io no navegador, sem código nem instalação.
+- O runtime não tem navegador nem draw.io. O que depende deles está em [O que não pôde ser reproduzido](#o-que-nao-pode-ser-reproduzido).
 
 ## Portões
 
 | Portão | Comando | Local | CI | Evidência |
 |---|---|---|---|---|
-| G1 | `python -m unittest discover -s tests` | ok | ok | 111 testes, OK |
+| G1 | `python -m unittest discover -s tests` | ok | ok | 113 testes, OK |
 | Anonimização | `python scripts/verificar_anonimizacao.py` | ok | ok | 1 termo vetado conferido |
-| G2 | `python scripts/validate_content.py --all` | ok | ok | 11 páginas, 3 imagens, 6 níveis, sem erros |
-| G3 | `mkdocs build --strict` | ok | ok | build sem avisos; `site/assets/diagramas/` publica os 3 `.drawio` e o link da oficina resolve |
+| G2 | `python scripts/validate_content.py --all` | ok | ok | 11 páginas, 22 imagens, 3 exercícios, sem erros |
+| G3 | `mkdocs build --strict` | ok | ok | build sem avisos |
 | G4 | `python scripts/revisar_tom.py --estrito` | ok | ok (`--resumo`) | 0 ocorrências |
-| G5 | `python scripts/verificar_links.py` | ok | ok | 16 links externos, 0 falhas |
-| G6 | `python scripts/validar_diagramas.py` | ok | ok | 3 diagramas verificados |
-| G7 | `python -m unittest tests.registro_revisao` | ok | ok | 1 teste, OK |
+| G5 | `python scripts/verificar_links.py` | ok | ok | 19 links externos, 0 falhas |
+| G6 | `python scripts/validar_diagramas.py` | ok | ok | 5 diagramas verificados |
+| G7 | `python -m unittest tests.registro_revisao` | ok | ok | OK |
 | Diagramas atualizados | `python scripts/gerar_diagramas.py --verificar` | ok | (dentro do G1) | sem diferença entre script, `.drawio`, cópia e SVG |
 
-**CI:** `validar.yml` disparado por `workflow_dispatch` no ramo `wksp/ARKH-6`, execução [46548478624](https://github.com/arkhibr/workshop-solucao-tecnica-arquitetura/actions/runs/46548478624), conclusão `success` nos dois jobs ("Portões G1 a G5 e G7" e "G6 — diagramas draw.io e imagens exportadas"). Essa validação confere a estrutura dos arquivos e o build do site, mas não reproduz o passo a passo do participante no draw.io.
+**CI:** disparei o `validar.yml` por `workflow_dispatch` no ramo `wksp/ARKH-6`. A execução [46699896277](https://github.com/arkhibr/workshop-solucao-tecnica-arquitetura/actions/runs/46699896277), no `f438409`, terminou com `success` nos dois jobs. No mesmo commit também passaram o `validar.yml` do *pull request* e o `Publicar site no GitHub Pages`. A CI confere a estrutura dos arquivos e o build. O passo a passo do participante no draw.io ela não reproduz.
 
-## Coerência entre cada `.drawio` e o SVG publicado
+## Roteiro: 111 min, linha a linha com a tabela do solicitante
 
-Comparei os arquivos com um script próprio, sem usar `scripts/gerar_diagramas.py`. Ele lê o XML do `.drawio` e o SVG e confere: o texto de cada vértice no SVG, cada aresta (origem, destino e rótulo) contra uma linha do SVG com ponta de seta que sai da forma de origem e chega à de destino, linhas do SVG sem aresta no `.drawio`, textos do SVG sem origem no `.drawio`, posição, tamanho e cor de cada forma, e linhas que atravessam formas ou rótulos sobrepostos.
+Comparei `docs/sessao-01-c4-e-requisitos/index.md` com a tabela do comentário do solicitante sobre a temporização.
 
-| Diagrama | Formas | Relações | Rótulos | Geometria e cor | Cópia em `docs/assets/diagramas/` | Resultado |
-|---|---|---|---|---|---|---|
-| `modelo-c4-nivel-1` | 11 vértices, todos no SVG | 2 + 1 da legenda, todas no SVG | iguais | 7 formas iguais | idêntica (`cmp`) | ok |
-| `reclame-aqui-contexto` | 15 vértices, todos no SVG | 8 + 1 da legenda, todas no SVG | iguais | 11 formas iguais | idêntica | ok |
-| `agendamento-vistorias-contexto` | 16 vértices, todos no SVG | 9 + 1 da legenda, todas no SVG | iguais | 12 formas iguais | idêntica | ok |
-
-Nenhuma linha do SVG ficou sem aresta correspondente e nenhum texto do SVG ficou sem origem no `.drawio`. Não há rótulos sobrepostos nem setas atravessando caixas.
-
-Conferência com o texto das páginas:
-
-- `reclame-aqui-contexto`: as 8 pessoas e sistemas e as 8 relações de `exemplo-arquitetural.md` batem com o diagrama, com descrição e rótulo idênticos. O consumidor não tem seta para o sistema em escopo, e as duas setas entre o portal e o sistema têm pontos de saída e entrada distintos no `.drawio` (`exitY=0.3` e `0.7`), como no SVG.
-- `agendamento-vistorias-contexto`: 4 pessoas, 4 sistemas externos, título e legenda, como pede a rubrica do exercício 7. Três das quatro relações da tabela do passo 3 de `estudo-de-caso.md` são idênticas. A quarta diverge no rótulo (veja O2).
-- `modelo-c4-nivel-1`: o título `[Nome do sistema]: diagrama de contexto (C4 nível 1)`, as duas setas com rótulo entre colchetes, a caixa "Antes de entregar, confira:" e a legenda estão no arquivo, como descreve a saída esperada do Experimento A.
-
-Os `.drawio` usam a forma `mxgraph.c4.person2` da biblioteca C4 do draw.io e arestas com `source` e `target`, então o draw.io traça as setas entre as formas ao abrir o arquivo. As arestas sem ponto de saída fixo são retas entre as bordas, que é o mesmo traçado do SVG. A posição exata dos rótulos dentro do draw.io só se confirma abrindo o arquivo.
-
-## Oficina e blocos da sessão
-
-| # | Bloco | Tempo | Resultado | Observação |
+| # | Bloco | Tempo do solicitante | Tempo no roteiro | Texto do resultado esperado |
 |---|---|---|---|---|
-| 1 | Abertura | 10 min | ok | Depende da dinâmica remota (enquete, chat); não reproduzido |
-| 2 | Espaço do problema e da solução | 15 min | ok | Li a página e resolvi o exercício 4 pelo roteiro de três passos; bate com o gabarito |
-| 3 | Modelo C4: contexto | 15 min | ok | Exercícios 1 e 6 resolvidos só com a página; batem com os gabaritos |
-| 4 | Exemplo arquitetural | 20 min | ok | Tabelas e figura coerentes; o "Aplique agora" leva ao exercício 9 e encontrei os problemas pedidos |
-| 5 | Estudo de caso | 8 min | ok | Passos 1 a 3 reproduzidos sobre o trecho do caso; ver O2 |
-| 6 | Oficina draw.io | 12 min | ok no conteúdo, não reproduzida no app | Ver R1 e a seção seguinte |
-| 7 | FURPS+ | 6 min | ok | Exercícios 2 e 5 resolvidos; as categorias batem com a tabela dos oito atributos. Ver R2 |
-| 8 | QAW | 6 min | ok | Exercício 3 resolvido; bate com o gabarito |
-| 9 e 10 | Exercício 8 | 12 + 6 min | ok com falha F1 | Três cenários escritos abaixo |
-| 11 | Folga e síntese | 10 min | ok | Checklist e autoavaliação coerentes com a sessão |
+| 1 | Abertura e expectativas | 5 min | 5 min | igual |
+| 2 | Espaço do problema e espaço da solução | 10 min | 10 min | igual |
+| 3 | Modelo C4: diagrama de contexto | 15 min | 15 min | igual |
+| 4 | Exemplo Reclame Aqui | 15 min | 15 min | igual |
+| 5 | Estudo de caso | 10 min | 10 min | igual |
+| 6 | Oficina draw.io | 20 min | 20 min | igual |
+| 7 | Requisitos com FURPS+ | 10 min | 10 min | adaptado (O1) |
+| 8 | Cenários do QAW | 6 min | 6 min | igual |
+| 9 | Exercícios | 20 min | 20 min | "os quatro cenários" passou a "um para cada categoria do FURPS+", como pede o exercício 3 novo |
+| 10 e 11 | Discussão e folga | removidas | removidas | ok |
 
-Soma do roteiro: 120 min, igual a `duracao_min` em `workshop.toml`. A divisão segue a ementa: 10 + 15 + 15 + 20 + 20 (8 + 12) + 30 (6 + 6 + 12 + 6) + 10 de folga.
-
-Oficina (`oficina-de-ferramentas.md`), conferida passo a passo sem o app:
-
-- Experimento A: o link `../assets/diagramas/modelo-c4-nivel-1.drawio` existe no site construído e o arquivo é um `.drawio` válido. Os atalhos citados (`Ctrl/Cmd+O`, `Ctrl/Cmd+Shift+H`) são os da documentação do draw.io. A saída esperada descreve o que o arquivo contém.
-- Experimento B: os passos levam ao diagrama esperado (4 pessoas, 1 caixa azul, 4 caixas cinza). Fiz a lista de elementos e relações como participante e ela coincide com o diagrama completo do estudo de caso.
-- Experimento C: nomes de arquivo coerentes com o exercício 7.
+- A soma é 5 + 10 + 15 + 15 + 10 + 20 + 10 + 6 + 20 = **111 min**. Ela é igual à linha de total do roteiro, ao título "1h51" e a `duracao_min = 111` em `workshop.toml`.
+- A síntese ficou numa linha sem número, marcada "Depois da aula" e "fora da soma".
+- O G1 aceita o roteiro sem linha de intervalo, pela exceção declarada em `[portoes]`.
 
 ## Exercícios resolvidos como participante
 
-| Exercício | Nível | Resultado |
+| Exercício | Dados na página | Resultado |
 |---|---|---|
-| 1. Os níveis do C4 | Recordar | Resposta igual ao gabarito |
-| 2. As letras do FURPS+ | Recordar | Igual ao gabarito |
-| 3. As partes de um cenário | Recordar | Igual ao gabarito |
-| 4. Problema ou solução | Compreender | 6 de 6 iguais ao gabarito |
-| 5. Classificação em FURPS+ | Compreender | 6 de 6 iguais ao gabarito |
-| 6. Cabe no diagrama de contexto? | Compreender | 6 de 6 iguais ao gabarito |
-| 7. Contexto das vistorias | Aplicar | Lista de elementos e relações atende aos cinco critérios da rubrica e bate com o diagrama completo. O desenho no draw.io não foi feito |
-| 8. Cenários das vistorias | Aplicar | Três cenários escritos (abaixo); a rubrica tem um critério que a entrega não mostra (F1) |
-| 9. O que está errado | Analisar | Encontrei: API de Casos e Banco PostgreSQL fora do nível; "Cliente usa" (cliente não usa o sistema direto); analista ligado à API e não ao sistema; duas setas sem rótulo; falta título e legenda. A página do exemplo dá base para todos |
-| 10. Qual cenário pode ser verificado | Avaliar | B e D verificáveis, A e C não; reescrita de A e C possível com as condições do caso |
-| 11. Solução do seu trabalho | Criar | Enunciado claro e executável; não aplicável sem uma solução real |
+| 1. Contexto da jornada de uma reclamação | 2 tabelas: 5 elementos já classificados e 5 setas já rotuladas | Resolvido só com as tabelas. A resposta (`reclamacoes-exercicio-1.svg`) tem os mesmos 5 elementos e as mesmas 5 setas, com rótulos idênticos aos da tabela |
+| 2. Contexto da contratação de banda larga | Texto corrido e tabela de condições de operação | Resolvido: 3 pessoas (cliente, vendedor, analista de backoffice), 7 sistemas externos (Inventário, Despacho, CRM, Gestão de Pedidos, birô, gateway, assinatura) e, dentro da caixa, a loja on-line, as telas, o motor de preços e o banco de propostas. Coincide com o diagrama e com a tabela de decisões da resposta |
+| 3. Requisitos de qualidade no formato do QAW | 6 pedidos (A a F) e a tabela de condições do exercício 2 | Seis cenários, um por categoria. A resposta está em `??? success` e é coerente: A→P, B→R, C→F, D→S, E→+, F→U. Cada medida tem número e unidade, e os ambientes usam as condições do caso (Black Friday com 20 mil/h, birô instável no pico, dados pessoais) |
 
-Cenários do exercício 8, como participante:
+Conferências da página `exercicios.md`:
 
-| Atributo | Fonte | Estímulo | Artefato | Ambiente | Resposta | Medida |
-|---|---|---|---|---|---|---|
-| Desempenho (P) | Segurados e atendentes | Pedidos de vistoria | Sistema de Agendamento | Pico de segunda de manhã, 3 mil pedidos/h | Registra o pedido e confirma o recebimento | 95% em até 3 s |
-| Tolerância a falhas (R) | Sistema de Apólices | Fica indisponível | Integração com Apólices | Janela de domingo, 0h às 6h | Aceita o pedido, marca a consulta como pendente e consulta quando o sistema volta | Nenhum pedido perdido; 100% consultados em até 30 min após as 6h |
-| Segurança (F) | Usuário sem perfil de gestor | Tenta ver as fotos de uma vistoria de outro segurado | Portal e painel | Operação normal | Nega o acesso e registra a tentativa | 100% das tentativas negadas e registradas em até 1 min |
+- tem só três exercícios e nenhuma referência ao antigo exercício 4;
+- nenhuma página do site cita exercício acima do 3;
+- toda âncora `exercicios.md#N-...` citada em outras páginas aponta para 1, 2 ou 3, e o G2 conferiu essas âncoras;
+- não há `<details>` cru nem rubrica.
 
-## Falhas
+Os dados de cada pedido do exercício 3 estão no texto e na tabela do exercício 2. O participante lê esse texto no bloco 2, quando marca as frases técnicas dele, antes de fazer o exercício 3.
 
-### F1. Critério da rubrica do exercício 8 sem evidência na entrega
+## Oficina: cabe nos 20 min
 
-- **Arquivo e trecho:** `docs/sessao-01-c4-e-requisitos/exercicios.md`, exercício 8, linha "Atributos diferentes | 10% | ... e cada um está na categoria correta do FURPS+".
-- **Passo:** resolver o exercício 8 e conferir pela rubrica.
-- **O que acontece:** a tabela pedida tem as colunas Atributo, Fonte do estímulo, Estímulo, Artefato, Ambiente, Resposta e Medida da resposta. Não há onde o participante indique a categoria do FURPS+, então quem confere não tem como avaliar esse critério. Eu acrescentei a letra entre parênteses na coluna Atributo por conta própria.
-- **Sugestão:** acrescentar a coluna "Categoria FURPS+" à tabela ou tirar a segunda parte do critério.
-- **Dono:** `wksp-pedagogo`.
+O exercício 1 ficou com 5 elementos e 5 setas, e o modelo `.drawio` já traz uma pessoa, a caixa azul, uma caixa cinza e duas setas. Estimei o tempo pelas ações de uma dupla:
+
+| Ação | Estimativa |
+|---|---|
+| Entrar na sala e compartilhar a tela | 1 a 2 min |
+| Experimento A: baixar e abrir o modelo | 1 a 2 min |
+| Título e caixa do sistema | 1 min |
+| Duplicar e editar 1 pessoa e 1 sistema externo a mais | 1 a 2 min |
+| 5 setas rotuladas (2 já existem no modelo) | 3 a 4 min |
+| Apagar as sobras e ler "Antes de entregar, confira:" | 1 a 2 min |
+| Experimento C: salvar e exportar o PNG | 1 a 2 min |
+| "Aplique agora" | 1 a 2 min |
+| **Total** | **10 a 17 min** |
+
+Cabe nos 20 min, com folga para quem usa o draw.io pela primeira vez. Para quem não terminar, a oficina tem agora a seção "Entrega mínima no tempo da aula", e o "Como conduzir" manda avisar as salas faltando 3 min. Isso resolve o risco R1 da F5. Os nomes de arquivo (`reclamacoes-contexto.drawio` e `.png`) são os mesmos nos experimentos e na entrega mínima. A saída esperada do experimento B (2 pessoas, 1 caixa azul, 2 cinza e 5 setas) bate com a tabela do exercício.
+
+## Coerência entre cada `.drawio` e o SVG publicado
+
+Usei o mesmo script de comparação da F5, que não depende de `scripts/gerar_diagramas.py`. Ele confere o texto de cada forma, cada relação (origem, destino, rótulo e ponta de seta), linhas e textos sem origem, e posição, tamanho e cor de cada forma.
+
+| Diagrama | Relações (com a da legenda) | Divergências de texto e relação | Divergências de geometria e cor | Cópia em `docs/assets/diagramas/` |
+|---|---|---|---|---|
+| `ativacao-rede-contexto` | 11 | 0 | 0 | idêntica |
+| `contratacao-banda-larga-contexto` | 11 | 0 | 0 | idêntica |
+| `modelo-c4-nivel-1` | 3 | 0 | 0 | idêntica |
+| `reclamacoes-exercicio-1` | 6 | 0 | 0 | idêntica |
+| `reclame-aqui-contexto` | 9 | 0 | 0 | idêntica |
 
 ## Riscos e observações (não bloqueiam)
 
-- **R1. Tempo da oficina (bloco 6, 12 min).** Arquivos: `docs/sessao-01-c4-e-requisitos/index.md` (linha 6 do roteiro) e `oficina-de-ferramentas.md`. O exercício 7 pede 9 formas com descrição, 9 setas rotuladas, título, salvar e exportar, em dupla, com compartilhamento de tela e entrada nas salas. Pela contagem de ações, alguém que já usa o draw.io leva perto de 12 min; quem nunca usou (o `docs/index.md` diz que não é pré-requisito) deve passar disso. A folga de 10 min cobre parte do atraso, mas a oficina não diz o que a dupla faz se não terminar (por exemplo, exportar o que tiver e completar depois da aula). Donos: `wksp-organizador` (roteiro) e `wksp-tecnico` (oficina).
-- **R2. Bloco 7, FURPS+ em 6 min.** Arquivo: `docs/sessao-01-c4-e-requisitos/index.md`, linha 7 do roteiro. Apresentar as seis categorias, a tabela dos oito atributos da ementa e duas enquetes (exercícios 2 e 5, 6 + 6 itens) em 6 minutos é apertado. A soma de 30 min da ementa está respeitada; o risco é só de ritmo. Dono: `wksp-organizador`.
-- **O2. Rótulo da relação com o Sistema de Apólices.** `estudo-de-caso.md`, tabela do passo 3: "consulta a apólice em". O diagrama completo (`exemplos/agendamento-vistorias-contexto.drawio` e o SVG) usa "consulta a apólice e envia o resultado aprovado para", porque junta a consulta e o envio do resultado. A diferença se explica pelo trecho parcial do caso, mas quem compara as duas coisas pode estranhar. Basta uma frase no estudo de caso ou alinhar o rótulo. Donos: `wksp-conteudista` ou `wksp-tecnico`.
-- **O3. Abas da oficina fora do texto do padrão.** `oficina-de-ferramentas.md` usa `=== "macOS"` e `=== "Windows e Linux"`, e o padrão descreve `"macOS / Linux"` e `"Windows"`. A escolha está correta para atalhos do draw.io e o G2 foi ajustado com teste. Registro para a curadoria decidir. Dono: `wksp-tecnico`.
-- **O4. Imagens da S1 não declaradas.** `workshop.toml`, `[[sessoes]]` da S1, `imagens = []`. O G2 já confere as três imagens referenciadas nas páginas, mas declará-las faz o portão cobrar a presença delas mesmo se a referência sumir. Dono: `wksp-organizador`.
+- **R3. Seis cenários em 20 min (bloco 9).** Dá pouco mais de 3 min por cenário. O risco já está previsto: o `plano-pedagogico.md` manda entregar A a D em aula e completar E e F depois, o "Como conduzir" diz que a dupla completa os cenários depois da aula, e o bloco 8 começa o primeiro cenário em conjunto. Não pede mudança.
+- **R4. Exercício 3 apoiado no caso do exercício 2.** O exercício 2 é feito depois da aula, mas os dados do exercício 3 vêm do texto dele. O bloco 2 já faz a turma ler esse texto, então o risco é baixo. Dono, se quiser reforçar: `wksp-organizador`, que pode lembrar no bloco 8 de abrir o texto do exercício 2.
+- **O1. Texto do bloco 7 diferente da tabela do solicitante.**
+  - Arquivo: `docs/sessao-01-c4-e-requisitos/index.md`, linha 7 do roteiro.
+  - O solicitante escreveu "letras dos pedidos do exercício 3 como enquete". O roteiro diz "enquete rápida sobre a categoria de cada atributo".
+  - A adaptação faz sentido, porque no exercício 3 novo a categoria é a resposta que a dupla precisa dar. Mesmo assim, o texto difere da tabela, e o solicitante deve confirmar.
+  - Dono: `wksp-organizador`.
+- **O2. Agenda com 120 min e sessão com 111.**
+  - Arquivo: `docs/index.md`, linhas 7 e 13.
+  - O "Formato" e a agenda dizem 120 min para o encontro 1. A S1 declara 111.
+  - A líder registrou isso como decisão padrão: o encontro continua marcado para 2h, com 9 min sem bloco. Fica para o solicitante confirmar.
+  - Dono: `wksp-organizador`.
+- **O3. "Entrega mínima" ambígua.**
+  - Arquivo: `oficina-de-ferramentas.md`, seção "Entrega mínima no tempo da aula".
+  - O texto diz "o portal Reclame Aqui com as duas setas da reclamação", mas o portal tem três setas no exercício: consumidor → portal, portal → sistema e sistema → portal. Quem conduz pode precisar dizer quais são as duas.
+  - Dono: `wksp-tecnico`.
 
 <a id="o-que-nao-pode-ser-reproduzido"></a>
 
 ## O que não pôde ser reproduzido
 
-- **Abertura dos `.drawio` em app.diagrams.net:** o runtime não tem navegador nem draw.io. A coerência entre `.drawio` e SVG foi conferida pelo XML (seção acima). Falta confirmar no app a posição dos rótulos, o traçado automático das setas e a janela de exportação PNG com "Incluir uma cópia do meu diagrama".
-- **Renderização visual dos SVGs no navegador:** os SVGs são XML válido e o site os publica, mas não foram vistos renderizados.
-- **Dinâmica remota:** videoconferência, enquetes, chat e compartilhamento de tela.
-- **Salas em duplas:** a divisão em salas simultâneas, a visita de quem conduz e o tempo real de uma dupla no exercício 7.
-- **Exercício 11:** depende de uma solução real do participante.
+- **Abertura dos `.drawio` em app.diagrams.net:** sem navegador nem draw.io no runtime. A coerência foi conferida pelo XML. Falta confirmar no app a posição dos rótulos, o traçado das setas e a exportação PNG.
+- **Renderização dos SVGs no navegador:** os SVGs são XML válido e o site os publica, mas não os vi renderizados. O símbolo "✕" de `s1-c4-elementos-nivel-1.svg`, que a líder citou, continua sem conferência visual.
+- **Tempo real da oficina e do exercício 3:** as estimativas vêm da contagem de ações. Não cronometrei uma dupla.
+- **Dinâmica remota:** videoconferência, enquetes, chat e salas em duplas.
+- **Links no site publicado:** essa conferência é do curador, na F7-A4.
+
+## Histórico: primeira execução (F5, `e4e40e3`)
+
+| Item da F5 | Situação no `f438409` |
+|---|---|
+| F1. Rubrica do exercício 8 sem coluna FURPS+ | Superado. Os exercícios não têm mais rubrica, e o exercício 3 tem a coluna FURPS+ |
+| R1. Oficina em 12 min, sem plano para quem não termina | Resolvido. A oficina tem 20 min, entrega mínima e aviso faltando 3 min |
+| R2. FURPS+ em 6 min | Resolvido. O bloco tem 10 min |
+| O2. Rótulo divergente no estudo de caso das vistorias | Superado. O estudo de caso agora é a ativação de rede |
+| O3. Abas "macOS" e "Windows e Linux" | Resolvido. A skill passou a aceitar o par |
+| O4. Imagens da S1 não declaradas | Resolvido. `imagens` da S1 lista as figuras |
