@@ -200,6 +200,15 @@ class ConfiguracaoDoSiteTest(unittest.TestCase):
     def test_o_site_declara_endereco_de_publicacao(self):
         self.assertIn("site_url: https://arkhibr.github.io/workshop-solucao-tecnica-arquitetura/", self.texto)
 
+    def test_zoom_das_imagens_pelo_glightbox(self):
+        """Clique numa imagem abre ampliada (pedido do solicitante); a busca continua ativa."""
+        plugins = self.texto.split("\nplugins:", 1)[1].split("\n\n", 1)[0]
+        self.assertRegex(plugins, r"(?m)^  - search\s*$")
+        self.assertRegex(plugins, r"(?m)^  - glightbox:?\s*$")
+        self.assertRegex(plugins, r"(?m)^      zoomable: true\s*$")
+        requisitos = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+        self.assertRegex(requisitos, r"(?m)^mkdocs-glightbox==\d+\.\d+\.\d+$")
+
     def test_mkdocs_material_esta_fixado(self):
         requisitos = (ROOT / "requirements.txt").read_text(encoding="utf-8")
         self.assertRegex(requisitos, r"(?m)^mkdocs-material==\d+\.\d+\.\d+$")
