@@ -41,6 +41,16 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
 
+# Plugins (técnico). A busca é declarada porque a lista substitui o padrão do
+# MkDocs. O glightbox abre qualquer imagem ampliada ao clicar; clique ou Esc fecha.
+plugins:
+  - search
+  - glightbox:
+      effect: zoom
+      zoomable: true
+      draggable: true
+      auto_caption: false
+
 # A chave nav é do organizador (wksp-organizador). A ordem de cada sessão segue o roteiro.
 nav:
   - Início: index.md
