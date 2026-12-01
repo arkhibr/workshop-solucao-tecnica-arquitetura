@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1250" viewBox="-20 0 1920 1250" role="img">
+  <title>Passo 5 de 5: sistemas de outras empresas. Sistema de Coordenação de Reclamações, construção gradual do diagrama de contêineres</title>
+  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Coordenação de Reclamações [Sistema de software], envolve os elementos de dentro. Entram neste passo, em cor plena: Plataforma de mensagens. Aparecem esmaecidos, porque vieram de passos anteriores: Sistema de Coordenação de Reclamações, Analista de atendimento, Gestor do canal, Aplicação de Atendimento, API de Casos, Banco de Casos, Integrador do Portal, Fila de Respostas, Portal Reclame Aqui, CRM, Sistemas de tratativa. Pessoas: Analista de atendimento (Analista da operadora dedicado ao canal, que trata cada caso e redige a resposta pública); Gestor do canal (Acompanha prazos, volume de casos e avaliações recebidas). Contêineres: Aplicação de Atendimento, Aplicação de página única no navegador (Tela do analista para tratar os casos e painel do gestor para acompanhar prazos); API de Casos, Java e Spring Boot (Registra os casos, distribui entre os analistas, controla prazos e integra com CRM, tratativa e mensagens); Integrador do Portal, Java e Spring Boot, processo agendado (Busca as reclamações e réplicas novas no portal e publica as respostas aprovadas). Bancos e filas: Banco de Casos, PostgreSQL (Guarda casos, prazos, histórico e respostas); Fila de Respostas, RabbitMQ (Guarda as respostas aprovadas até o Integrador do Portal publicá-las). Sistemas externos: Portal Reclame Aqui (Portal público onde consumidores publicam reclamações e empresas respondem); CRM (Cadastro de clientes e protocolos de atendimento da operadora, mantido por outra equipe); Sistemas de tratativa (Sistemas das áreas que resolvem o caso, como cobrança e instalação); Plataforma de mensagens (Serviço contratado para contatar o consumidor por aplicativo de mensagens). Relações: Analista de atendimento trata os casos e redige as respostas em Aplicação de Atendimento (HTTPS); Gestor do canal acompanha prazos e avaliações em Aplicação de Atendimento (HTTPS); Aplicação de Atendimento lê e atualiza os casos por API de Casos (JSON/HTTPS); API de Casos lê e grava casos, prazos e respostas em Banco de Casos (SQL); API de Casos publica as respostas aprovadas em Fila de Respostas (AMQP); Integrador do Portal consome as respostas a publicar de Fila de Respostas (AMQP); Integrador do Portal registra as reclamações e réplicas novas por API de Casos (JSON/HTTPS); Integrador do Portal busca as reclamações novas e publica as respostas em Portal Reclame Aqui (JSON/HTTPS); API de Casos consulta o cliente e registra o protocolo em CRM (JSON/HTTPS); API de Casos consulta a situação e abre a tratativa em Sistemas de tratativa (JSON/HTTPS); API de Casos envia contato ao consumidor por Plataforma de mensagens (JSON/HTTPS).</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="-20" y="0" width="1920" height="1250" fill="#ffffff" />
+  <text x="20.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="20.0" font-size="20" font-weight="bold">Passo 5 de 5: sistemas de outras empresas</tspan>
+    <tspan x="20.0" font-size="13" dy="16.9">Sistema de Coordenação de Reclamações, construção gradual do diagrama de contêineres</tspan>
+  </text>
+  <g opacity="0.35">
+    <rect x="330" y="330" width="1180" height="690" rx="10" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="8 4" />
+    <text x="344.0" y="994.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="344.0" font-size="14" font-weight="bold">Sistema de Coordenação de Reclamações</tspan>
+      <tspan x="344.0" font-size="11" dy="14.3">[Sistema de software]</tspan>
+    </text>
+  </g>
+  <g />
+  <g opacity="0.35">
+    <line x1="584.1" y1="280.0" x2="672.5" y2="380.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="550.5" y="307.5" width="155.6" height="45.0" fill="#ffffff" />
+    <text x="628.3" y="320.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="628.3" font-size="10">trata os casos e redige as</tspan>
+      <tspan x="628.3" font-size="10" dy="13.0">respostas em</tspan>
+      <tspan x="628.3" font-size="10" dy="13.0">[HTTPS]</tspan>
+    </text>
+    <line x1="875.9" y1="280.0" x2="787.5" y2="380.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="776.3" y="307.5" width="110.8" height="45.0" fill="#ffffff" />
+    <text x="831.7" y="320.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="831.7" font-size="10">acompanha prazos e</tspan>
+      <tspan x="831.7" font-size="10" dy="13.0">avaliações em</tspan>
+      <tspan x="831.7" font-size="10" dy="13.0">[HTTPS]</tspan>
+    </text>
+    <line x1="730.0" y1="510.0" x2="730.0" y2="600.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="652.2" y="539.0" width="155.6" height="32.0" fill="#ffffff" />
+    <text x="730.0" y="552.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="730.0" font-size="10">lê e atualiza os casos por</tspan>
+      <tspan x="730.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="730.0" y1="730.0" x2="730.0" y2="840.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="652.2" y="762.5" width="155.6" height="45.0" fill="#ffffff" />
+    <text x="730.0" y="775.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="730.0" font-size="10">lê e grava casos, prazos e</tspan>
+      <tspan x="730.0" font-size="10" dy="13.0">respostas em</tspan>
+      <tspan x="730.0" font-size="10" dy="13.0">[SQL]</tspan>
+    </text>
+    <line x1="860.0" y1="665.0" x2="1080.0" y2="665.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="909.0" y="642.5" width="122.0" height="45.0" fill="#ffffff" />
+    <text x="970.0" y="655.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="10">publica as respostas</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">aprovadas em</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">[AMQP]</tspan>
+    </text>
+    <line x1="1210.0" y1="510.0" x2="1210.0" y2="600.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="1143.4" y="532.5" width="133.2" height="45.0" fill="#ffffff" />
+    <text x="1210.0" y="545.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1210.0" font-size="10">consome as respostas a</tspan>
+      <tspan x="1210.0" font-size="10" dy="13.0">publicar de</tspan>
+      <tspan x="1210.0" font-size="10" dy="13.0">[AMQP]</tspan>
+    </text>
+    <line x1="1080.0" y1="504.6" x2="860.0" y2="605.4" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="895.0" y="532.5" width="150.0" height="45.0" fill="#ffffff" />
+    <text x="970.0" y="545.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="10">registra as reclamações e</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">réplicas novas por</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="1340.0" y1="445.0" x2="1600.0" y2="445.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="1392.2" y="422.5" width="155.6" height="45.0" fill="#ffffff" />
+    <text x="1470.0" y="435.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1470.0" font-size="10">busca as reclamações novas</tspan>
+      <tspan x="1470.0" font-size="10" dy="13.0">e publica as respostas em</tspan>
+      <tspan x="1470.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="600.0" y1="665.0" x2="280.0" y2="665.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="370.6" y="642.5" width="138.8" height="45.0" fill="#ffffff" />
+    <text x="440.0" y="655.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="440.0" font-size="10">consulta o cliente e</tspan>
+      <tspan x="440.0" font-size="10" dy="13.0">registra o protocolo em</tspan>
+      <tspan x="440.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="600.0" y1="719.7" x2="280.0" y2="854.5" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="362.2" y="764.6" width="155.6" height="45.0" fill="#ffffff" />
+    <text x="440.0" y="777.6" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="440.0" font-size="10">consulta a situação e abre</tspan>
+      <tspan x="440.0" font-size="10" dy="13.0">a tratativa em</tspan>
+      <tspan x="440.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <rect x="430" y="157.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+    <circle cx="530.0" cy="136.0" r="36.0" fill="#083F75" stroke="#06315C" />
+    <text x="530.0" y="202.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="530.0" font-size="14" font-weight="bold">Analista de atendimento</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">Analista da operadora dedicado</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">ao canal, que trata cada caso e</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">redige a resposta pública.</tspan>
+    </text>
+    <rect x="830" y="157.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+    <circle cx="930.0" cy="136.0" r="36.0" fill="#083F75" stroke="#06315C" />
+    <text x="930.0" y="209.5" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="930.0" font-size="14" font-weight="bold">Gestor do canal</tspan>
+      <tspan x="930.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+      <tspan x="930.0" font-size="11" dy="14.3">Acompanha prazos, volume de</tspan>
+      <tspan x="930.0" font-size="11" dy="14.3">casos e avaliações recebidas.</tspan>
+    </text>
+    <rect x="600" y="380" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="730.0" y="421.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="730.0" font-size="14" font-weight="bold">Aplicação de Atendimento</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">[Contêiner: Aplicação de página única no</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">navegador]</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">Tela do analista para tratar os casos e</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">painel do gestor para acompanhar prazos.</tspan>
+    </text>
+    <rect x="600" y="600" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="730.0" y="641.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="730.0" font-size="14" font-weight="bold">API de Casos</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">[Contêiner: Java e Spring Boot]</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">Registra os casos, distribui entre os</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">analistas, controla prazos e integra com</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">CRM, tratativa e mensagens.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 600 852 L 600 958 A 130.0 12 0 0 0 860 958 L 860 852 A 130.0 12 0 0 0 600 852 Z" />
+    <ellipse cx="730.0" cy="852" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="730.0" y="900.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="730.0" font-size="14" font-weight="bold">Banco de Casos</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">[Contêiner: PostgreSQL]</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">Guarda casos, prazos, histórico e</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">respostas.</tspan>
+    </text>
+    <rect x="1080" y="380" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="1210.0" y="421.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1210.0" font-size="14" font-weight="bold">Integrador do Portal</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">[Contêiner: Java e Spring Boot, processo</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">agendado]</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">Busca as reclamações e réplicas novas no</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">portal e publica as respostas aprovadas.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 1080 612 L 1080 718 A 130.0 12 0 0 0 1340 718 L 1340 612 A 130.0 12 0 0 0 1080 612 Z" />
+    <ellipse cx="1210.0" cy="612" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="1210.0" y="660.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1210.0" font-size="14" font-weight="bold">Fila de Respostas</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">[Contêiner: RabbitMQ]</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">Guarda as respostas aprovadas até o</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">Integrador do Portal publicá-las.</tspan>
+    </text>
+    <rect x="1600" y="385" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="1720.0" y="421.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1720.0" font-size="14" font-weight="bold">Portal Reclame Aqui</tspan>
+      <tspan x="1720.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="1720.0" font-size="11" dy="14.3">Portal público onde consumidores</tspan>
+      <tspan x="1720.0" font-size="11" dy="14.3">publicam reclamações e empresas</tspan>
+      <tspan x="1720.0" font-size="11" dy="14.3">respondem.</tspan>
+    </text>
+    <rect x="40" y="605" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="160.0" y="641.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="160.0" font-size="14" font-weight="bold">CRM</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">Cadastro de clientes e protocolos de</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">atendimento da operadora, mantido por</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">outra equipe.</tspan>
+    </text>
+    <rect x="40" y="845" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="160.0" y="888.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="160.0" font-size="14" font-weight="bold">Sistemas de tratativa</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">Sistemas das áreas que resolvem o</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">caso, como cobrança e instalação.</tspan>
+    </text>
+  </g>
+  <g>
+    <line x1="794.3" y1="730.0" x2="1140.6" y2="1080.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="886.9" y="882.5" width="161.2" height="45.0" fill="#ffffff" />
+    <text x="967.5" y="895.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="967.5" font-size="10">envia contato ao consumidor</tspan>
+      <tspan x="967.5" font-size="10" dy="13.0">por</tspan>
+      <tspan x="967.5" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <rect x="1080" y="1080" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="1200.0" y="1116.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1200.0" font-size="14" font-weight="bold">Plataforma de mensagens</tspan>
+      <tspan x="1200.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="1200.0" font-size="11" dy="14.3">Serviço contratado para contatar o</tspan>
+      <tspan x="1200.0" font-size="11" dy="14.3">consumidor por aplicativo de</tspan>
+      <tspan x="1200.0" font-size="11" dy="14.3">mensagens.</tspan>
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+  <title id="title">Categorias do FURPS+</title>
+  <desc id="desc">Três faixas separam os requisitos. A primeira traz F, funcionalidade. A segunda traz os atributos de qualidade U, R, P e S, com um exemplo do Sistema de Ativação de Rede em cada. A terceira traz o sinal de mais, com as restrições de projeto, implementação, interface e físicas.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="520" fill="#FFFFFF"/>
+  <rect x="30" y="24" width="250" height="472" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">FUNCIONAL</text>
+  <text x="52" y="76" class="sub">o que o sistema faz</text>
+  <rect x="56" y="96" width="198" height="120" rx="12" fill="#1061B0"/>
+  <text x="155" y="136" class="big" text-anchor="middle">F</text>
+  <text x="155" y="168" class="w" text-anchor="middle">Funcionalidade</text>
+  <text x="155" y="192" class="wd" text-anchor="middle">inclui segurança</text>
+  <text x="56" y="240" class="lk">Exemplo</text>
+  <text x="56" y="260" class="lk"></text>
+  <text x="56" y="264" class="d">só o gestor cancela</text>
+  <text x="56" y="284" class="d">uma ativação</text>
+  <text x="56" y="304" class="d">em andamento</text>
+  <rect x="300" y="24" width="520" height="472" rx="16" class="bound"/>
+  <text x="322" y="54" class="zone">ATRIBUTOS DE QUALIDADE</text>
+  <text x="322" y="76" class="sub">quanto e em que condição</text>
+  <rect x="326" y="96" width="226" height="176" rx="12" class="card"/>
+  <rect x="326" y="96" width="226" height="56" rx="12" fill="#2E7D32"/>
+  <rect x="326" y="136" width="226" height="16" fill="#2E7D32"/>
+  <text x="348" y="134" class="big">U</text>
+  <text x="388" y="130" class="w">Usabilidade</text>
+  <text x="348" y="190" class="d">analista novo do NOC</text>
+  <text x="348" y="210" class="d">trata falha após 1 h</text>
+  <rect x="572" y="96" width="226" height="176" rx="12" class="card"/>
+  <rect x="572" y="96" width="226" height="56" rx="12" fill="#2E7D32"/>
+  <rect x="572" y="136" width="226" height="16" fill="#2E7D32"/>
+  <text x="594" y="134" class="big">R</text>
+  <text x="634" y="130" class="w">Confiabilidade</text>
+  <text x="594" y="190" class="d">configuração que falhou</text>
+  <text x="594" y="210" class="d">volta em até 10 min</text>
+  <rect x="326" y="292" width="226" height="176" rx="12" class="card"/>
+  <rect x="326" y="292" width="226" height="56" rx="12" fill="#2E7D32"/>
+  <rect x="326" y="332" width="226" height="16" fill="#2E7D32"/>
+  <text x="348" y="330" class="big">P</text>
+  <text x="388" y="326" class="w">Desempenho</text>
+  <text x="348" y="386" class="d">8 mil ativações por dia,</text>
+  <text x="348" y="406" class="d">cada uma em até 4 h</text>
+  <rect x="572" y="292" width="226" height="176" rx="12" class="card"/>
+  <rect x="572" y="292" width="226" height="56" rx="12" fill="#2E7D32"/>
+  <rect x="572" y="332" width="226" height="16" fill="#2E7D32"/>
+  <text x="594" y="330" class="big">S</text>
+  <text x="634" y="326" class="w">Suportabilidade</text>
+  <text x="594" y="386" class="d">reserva testada sem</text>
+  <text x="594" y="406" class="d">o Inventário no ar</text>
+  <rect x="840" y="24" width="230" height="472" rx="16" class="bound"/>
+  <text x="862" y="54" class="zone">RESTRIÇÕES</text>
+  <text x="862" y="76" class="sub">decisões já tomadas</text>
+  <rect x="866" y="96" width="178" height="120" rx="12" fill="#8C8496"/>
+  <text x="955" y="136" class="big" text-anchor="middle">+</text>
+  <text x="955" y="168" class="wd" text-anchor="middle">não se negociam</text>
+  <text x="955" y="192" class="wd" text-anchor="middle">como qualidade</text>
+  <text x="866" y="244" class="lk">• de projeto</text>
+  <text x="866" y="272" class="lk">• de implementação</text>
+  <text x="866" y="300" class="lk">• de interface</text>
+  <text x="866" y="328" class="lk">• físicas</text>
+  <text x="866" y="372" class="d">usa a interface que</text>
+  <text x="866" y="392" class="d">o fornecedor da Gerência</text>
+  <text x="866" y="412" class="d">de Rede já oferece</text>
+</svg>

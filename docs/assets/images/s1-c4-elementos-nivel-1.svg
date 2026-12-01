@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
+  <title id="title">Os quatro elementos do diagrama de contexto</title>
+  <desc id="desc">Um diagrama de contexto genérico mostra uma pessoa que registra pedidos no sistema em escopo, que consulta dados num sistema externo de outra equipe e envia avisos por um sistema externo de outra empresa. Selos numerados apontam a pessoa, o sistema em escopo, o sistema externo e o relacionamento rotulado. À direita, um quadro lista o que fica fora do nível 1: banco de dados, API, fila e portal web do próprio sistema.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="600" fill="#FFFFFF"/>
+  <rect x="30" y="24" width="690" height="552" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">DIAGRAMA DE CONTEXTO</text>
+  <text x="52" y="76" class="sub">título, legenda e quatro tipos de elemento</text>
+  <circle cx="250" cy="110" r="20" fill="#083F75"/>
+  <rect x="150.0" y="126" width="200" height="70" rx="22" fill="#083F75"/>
+  <text x="250.0" y="156" class="w" text-anchor="middle">Atendente</text>
+  <text x="250.0" y="176" class="ws" text-anchor="middle">[Pessoa]</text>
+  <circle cx="140" cy="112" r="14" fill="#2E7D32"/>
+  <text x="140" y="117" class="n" text-anchor="middle">1</text>
+  <line x1="250" y1="198" x2="250" y2="286" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="238" y="236" class="lk" text-anchor="end">registra</text>
+  <text x="238" y="254" class="lk" text-anchor="end">pedidos em</text>
+  <circle cx="274" cy="242" r="14" fill="#2E7D32"/>
+  <text x="274" y="247" class="n" text-anchor="middle">4</text>
+  <rect x="140" y="290" width="220" height="96" rx="12" fill="#1061B0"/>
+  <text x="250.0" y="320" class="w" text-anchor="middle">Sistema em escopo</text>
+  <text x="250.0" y="340" class="ws" text-anchor="middle">[Sistema de software]</text>
+  <text x="250.0" y="364" class="wd" text-anchor="middle">uma única caixa</text>
+  <circle cx="140" cy="290" r="14" fill="#2E7D32"/>
+  <text x="140" y="295" class="n" text-anchor="middle">2</text>
+  <line x1="360" y1="320" x2="480" y2="200" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="404" y="226" class="lk" text-anchor="end">consulta</text>
+  <text x="404" y="244" class="lk" text-anchor="end">dados em</text>
+  <line x1="360" y1="360" x2="480" y2="460" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="432" y="392" class="lk">envia</text>
+  <text x="432" y="410" class="lk">avisos por</text>
+  <rect x="484" y="150" width="210" height="96" rx="12" fill="#8C8496"/>
+  <text x="589.0" y="180" class="w" text-anchor="middle">Sistema externo</text>
+  <text x="589.0" y="200" class="ws" text-anchor="middle">[Sistema de software]</text>
+  <text x="589.0" y="224" class="wd" text-anchor="middle">outra equipe</text>
+  <circle cx="694" cy="150" r="14" fill="#2E7D32"/>
+  <text x="694" y="155" class="n" text-anchor="middle">3</text>
+  <rect x="484" y="420" width="210" height="96" rx="12" fill="#8C8496"/>
+  <text x="589.0" y="450" class="w" text-anchor="middle">Sistema externo</text>
+  <text x="589.0" y="470" class="ws" text-anchor="middle">[Sistema de software]</text>
+  <text x="589.0" y="494" class="wd" text-anchor="middle">outra empresa</text>
+  <text x="60" y="470" class="lk">Legenda</text>
+  <rect x="60" y="484" width="22" height="18" rx="4" fill="#083F75"/>
+  <text x="92" y="498" class="d">pessoa</text>
+  <rect x="60" y="512" width="22" height="18" rx="4" fill="#1061B0"/>
+  <text x="92" y="526" class="d">sistema em escopo</text>
+  <rect x="60" y="540" width="22" height="18" rx="4" fill="#8C8496"/>
+  <text x="92" y="554" class="d">sistema externo</text>
+  <rect x="750" y="24" width="320" height="340" rx="16" class="bound"/>
+  <text x="772" y="54" class="zone">FORA DO NÍVEL 1</text>
+  <text x="772" y="76" class="sub">partes de dentro da caixa</text>
+  <rect x="776" y="84" width="268" height="42" rx="8" class="pill"/>
+  <text x="800" y="111" class="lk">Banco de dados</text>
+  <text x="1024" y="111" class="x" text-anchor="middle">✕</text>
+  <rect x="776" y="140" width="268" height="42" rx="8" class="pill"/>
+  <text x="800" y="167" class="lk">API</text>
+  <text x="1024" y="167" class="x" text-anchor="middle">✕</text>
+  <rect x="776" y="196" width="268" height="42" rx="8" class="pill"/>
+  <text x="800" y="223" class="lk">Fila de mensagens</text>
+  <text x="1024" y="223" class="x" text-anchor="middle">✕</text>
+  <rect x="776" y="252" width="268" height="42" rx="8" class="pill"/>
+  <text x="800" y="279" class="lk">Portal web do sistema</text>
+  <text x="1024" y="279" class="x" text-anchor="middle">✕</text>
+  <text x="776" y="340" class="d">aparecem no nível 2, sessão 2</text>
+  <rect x="750" y="384" width="320" height="150" rx="16" class="bound"/>
+  <text x="772" y="414" class="zone">CADA SETA TEM</text>
+  <text x="776" y="440" class="lk">• uma única direção</text>
+  <text x="776" y="470" class="lk">• um verbo no rótulo</text>
+  <text x="776" y="500" class="lk">• o que é feito ou trafega</text>
+</svg>

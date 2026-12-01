@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="520 285 900 280" role="img">
+  <title>Passo 1 de 5: o sistema em escopo. Sistema de Coordenação de Reclamações, construção gradual do diagrama de contexto</title>
+  <desc>Diagrama de contexto do modelo C4 (nível 1). Entram neste passo, em cor plena: Sistema de Coordenação de Reclamações. Sistema em escopo: Sistema de Coordenação de Reclamações (Recebe as reclamações publicadas, distribui os casos, controla prazos e publica as respostas).</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="520" y="285" width="900" height="280" fill="#ffffff" />
+  <text x="560.0" y="329.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="560.0" font-size="20" font-weight="bold">Passo 1 de 5: o sistema em escopo</tspan>
+    <tspan x="560.0" font-size="13" dy="16.9">Sistema de Coordenação de Reclamações, construção gradual do diagrama de contexto</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="840" y="385" width="260" height="130" rx="12" fill="#1061B0" stroke="#0D5091" />
+    <text x="970.0" y="416.6" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="16" font-weight="bold">Sistema de Coordenação de</tspan>
+      <tspan x="970.0" font-size="16" dy="20.8" font-weight="bold">Reclamações</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">[Sistema de software]</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">Recebe as reclamações publicadas,</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">distribui os casos, controla prazos e</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">publica as respostas.</tspan>
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" role="img" aria-labelledby="title desc">
+  <title id="title">Do diagrama de contexto ao diagrama de contêineres</title>
+  <desc id="desc">Duas zonas lado a lado. À esquerda, o nível 1: uma pessoa acima da caixa azul do sistema em escopo, com um sistema de outra equipe e um de outra empresa em cinza. Uma seta de zoom leva à direita, ao nível 2: a mesma pessoa e os mesmos dois sistemas externos, e no lugar da caixa uma fronteira tracejada com o nome do sistema e, dentro dela, a aplicação web, a API, o banco de dados e a fila. As setas que chegavam à caixa passam a chegar ao contêiner que faz a chamada.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="540" fill="#FFFFFF"/>
+  <rect x="30" y="24" width="400" height="490" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">NÍVEL 1 · CONTEXTO</text>
+  <text x="52" y="76" class="sub">o sistema é uma caixa só</text>
+  <circle cx="230" cy="106" r="14" fill="#083F75"/>
+  <rect x="170" y="116" width="120" height="40" rx="18" fill="#083F75"/>
+  <text x="230" y="142" class="wd" text-anchor="middle">Pessoa</text>
+  <line x1="230" y1="158" x2="230" y2="200" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="110" y="204" width="240" height="90" rx="12" fill="#1061B0"/>
+  <text x="230.0" y="234" class="w" text-anchor="middle">Sistema em escopo</text>
+  <text x="230.0" y="258" class="wd" text-anchor="middle">uma única caixa</text>
+  <line x1="190" y1="296" x2="140" y2="380" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="270" y1="296" x2="320" y2="380" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="60" y="384" width="160" height="70" rx="12" fill="#8C8496"/>
+  <text x="140.0" y="425.0" class="w" text-anchor="middle">Outra equipe</text>
+  <rect x="240" y="384" width="160" height="70" rx="12" fill="#8C8496"/>
+  <text x="320.0" y="425.0" class="w" text-anchor="middle">Outra empresa</text>
+  <line x1="436" y1="270" x2="494" y2="270" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="465" y="256" class="lk" text-anchor="middle">zoom</text>
+  <rect x="500" y="24" width="570" height="490" rx="16" class="bound"/>
+  <text x="522" y="54" class="zone">NÍVEL 2 · CONTÊINERES</text>
+  <text x="522" y="76" class="sub">a caixa se abre em aplicações e dados</text>
+  <circle cx="650" cy="106" r="14" fill="#083F75"/>
+  <rect x="590" y="116" width="120" height="40" rx="18" fill="#083F75"/>
+  <text x="650" y="142" class="wd" text-anchor="middle">Pessoa</text>
+  <rect x="530" y="172" width="400" height="220" rx="12" fill="none" stroke="#1061B0" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="916" y="194" class="lk" text-anchor="end">Sistema em escopo</text>
+  <line x1="650" y1="158" x2="650" y2="196" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="570" y="200" width="160" height="54" rx="12" fill="#23A2D9"/>
+  <text x="650.0" y="233.0" class="w" text-anchor="middle">Aplicação web</text>
+  <line x1="650" y1="256" x2="650" y2="282" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="570" y="286" width="160" height="54" rx="12" fill="#23A2D9"/>
+  <text x="650.0" y="319.0" class="w" text-anchor="middle">API</text>
+  <line x1="732" y1="313" x2="776" y2="313" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M785.0 296 V338 A60.0 10 0 0 0 905.0 338 V296" fill="#23A2D9"/>
+  <ellipse cx="845" cy="296" rx="60.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="845" y="327.0" class="wd" text-anchor="middle">Banco</text>
+  <line x1="732" y1="228" x2="776" y2="228" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M785.0 214 V252 A60.0 10 0 0 0 905.0 252 V214" fill="#23A2D9"/>
+  <ellipse cx="845" cy="214" rx="60.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="845" y="243.0" class="wd" text-anchor="middle">Fila</text>
+  <line x1="712" y1="342" x2="632" y2="404" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="726" y1="342" x2="860" y2="404" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="540" y="408" width="160" height="70" rx="12" fill="#8C8496"/>
+  <text x="620.0" y="449.0" class="w" text-anchor="middle">Outra equipe</text>
+  <rect x="800" y="408" width="160" height="70" rx="12" fill="#8C8496"/>
+  <text x="880.0" y="449.0" class="w" text-anchor="middle">Outra empresa</text>
+</svg>

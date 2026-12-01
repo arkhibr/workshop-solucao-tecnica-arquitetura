@@ -1,0 +1,97 @@
+<mxfile host="app.diagrams.net" agent="scripts/gerar_diagramas.py" version="24.7.17">
+  <diagram id="contratacao-banda-larga-contexto" name="Contexto">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1120" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titulo" value="&lt;font style=&quot;font-size: 20px&quot;&gt;&lt;b&gt;Sistema de Contratação de Banda Larga: diagrama de contexto (C4 nível 1)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px&quot;&gt;Operadora Horizonte, exercício 2 do workshop&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="1640" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cliente" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;Cliente&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Pessoa]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Contrata a banda larga pela loja on-line.&lt;/div&gt;" style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=0;" parent="1" vertex="1">
+          <mxGeometry x="300" y="90" width="200" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="vendedor" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;Vendedor da loja&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Pessoa]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Registra a contratação de quem vai à loja física.&lt;/div&gt;" style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=0;" parent="1" vertex="1">
+          <mxGeometry x="760" y="90" width="200" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="backoffice" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;Analista de backoffice&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Pessoa]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Revisa as propostas que o crédito não aprovou sozinho.&lt;/div&gt;" style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=0;" parent="1" vertex="1">
+          <mxGeometry x="1220" y="90" width="200" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="sistema" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Sistema de Contratação de Banda Larga&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Sistema de software]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Consulta cobertura e crédito, formaliza o contrato e gera o pedido.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="700" y="440" width="320" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="inventario" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;Inventário de Rede&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Sistema externo]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Informa se há cobertura e porta livre no endereço. Outra equipe.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="120" y="445" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="crm" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;CRM&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Sistema externo]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Cadastro de clientes da operadora. Outra equipe.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1360" y="445" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="credito" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;Birô de crédito&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Sistema externo]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Empresa contratada que devolve a pontuação de crédito.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="40" y="820" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pagamentos" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;Gateway de pagamentos&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Sistema externo]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Empresa contratada que valida o cartão.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="370" y="820" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="assinatura" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;Assinatura eletrônica&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Sistema externo]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Empresa contratada que colhe a assinatura do contrato.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="700" y="820" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="despacho" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;Despacho de Campo&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Sistema externo]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Oferece os horários de instalação. Outra equipe.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1030" y="820" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pedidos" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;Gestão de Pedidos&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Sistema externo]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Recebe o pedido vendido para ativação. Outra equipe.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1360" y="820" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-1" value="contrata a banda larga em" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="cliente" target="sistema" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-2" value="registra as contratações da&lt;br&gt;loja em" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="vendedor" target="sistema" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-3" value="aprova ou recusa as&lt;br&gt;propostas pendentes em" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="backoffice" target="sistema" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-4" value="consulta a cobertura do&lt;br&gt;endereço em" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="sistema" target="inventario" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-5" value="cadastra o cliente em" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="sistema" target="crm" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-6" value="consulta a pontuação de&lt;br&gt;crédito em" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="sistema" target="credito" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-7" value="valida o cartão do cliente&lt;br&gt;em" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="sistema" target="pagamentos" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-8" value="envia o contrato para&lt;br&gt;assinatura em" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="sistema" target="assinatura" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-9" value="reserva o horário de&lt;br&gt;instalação em" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="sistema" target="despacho" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-10" value="envia o pedido vendido para" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="sistema" target="pedidos" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-titulo" value="&lt;b&gt;Legenda&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="40" y="950" width="200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-pessoa" value="&lt;b&gt;Pessoa&lt;/b&gt;&lt;br&gt;Quem usa o sistema" style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];" parent="1" vertex="1">
+          <mxGeometry x="40" y="980" width="120" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-sistema" value="&lt;b&gt;Sistema em escopo&lt;/b&gt;&lt;br&gt;A solução descrita" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="190" y="1000" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-externo" value="&lt;b&gt;Sistema externo&lt;/b&gt;&lt;br&gt;Mantido por outra equipe ou empresa" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="390" y="1000" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-seta-a" value="" style="text;html=1;" parent="1" vertex="1">
+          <mxGeometry x="590" y="1035" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-seta-b" value="" style="text;html=1;" parent="1" vertex="1">
+          <mxGeometry x="700" y="1035" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-relacao" value="verbo + o que&lt;br&gt;é feito ou trafega" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="leg-seta-a" target="leg-seta-b" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="900" viewBox="-20 0 1560 900" role="img">
+  <title>Passo 5 de 5: contato direto com o consumidor. Sistema de Coordenação de Reclamações, construção gradual do diagrama de contexto</title>
+  <desc>Diagrama de contexto do modelo C4 (nível 1). Entram neste passo, em cor plena: Plataforma de mensagens. Aparecem esmaecidos, porque vieram de passos anteriores: Consumidor, Analista de atendimento, Gestor do canal, Sistema de Coordenação de Reclamações, Portal Reclame Aqui, CRM, Sistemas de tratativa. Pessoas: Consumidor (Cliente da operadora que publica a reclamação no portal, replica a resposta e avalia o atendimento); Analista de atendimento (Analista da operadora dedicado ao canal, que trata cada caso e redige a resposta pública); Gestor do canal (Acompanha prazos, volume de casos e avaliações recebidas). Sistema em escopo: Sistema de Coordenação de Reclamações (Recebe as reclamações publicadas, distribui os casos, controla prazos e publica as respostas). Sistemas externos: Portal Reclame Aqui (Portal público onde consumidores publicam reclamações e empresas respondem); CRM (Cadastro de clientes e protocolos de atendimento da operadora, mantido por outra equipe); Sistemas de tratativa (Sistemas das áreas que resolvem o caso, como cobrança e instalação); Plataforma de mensagens (Serviço contratado para contatar o consumidor por aplicativo de mensagens). Relações: Consumidor publica a reclamação, replica e avalia o atendimento em Portal Reclame Aqui; Portal Reclame Aqui envia as reclamações publicadas e as réplicas para Sistema de Coordenação de Reclamações; Sistema de Coordenação de Reclamações publica as respostas da empresa em Portal Reclame Aqui; Analista de atendimento trata os casos e redige as respostas em Sistema de Coordenação de Reclamações; Gestor do canal acompanha prazos e avaliações em Sistema de Coordenação de Reclamações; Sistema de Coordenação de Reclamações consulta o cliente e registra o protocolo em CRM; Sistema de Coordenação de Reclamações consulta a situação do caso e abre a tratativa em Sistemas de tratativa; Sistema de Coordenação de Reclamações envia contato ao consumidor por Plataforma de mensagens.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="-20" y="0" width="1560" height="900" fill="#ffffff" />
+  <text x="20.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="20.0" font-size="20" font-weight="bold">Passo 5 de 5: contato direto com o consumidor</tspan>
+    <tspan x="20.0" font-size="13" dy="16.9">Sistema de Coordenação de Reclamações, construção gradual do diagrama de contexto</tspan>
+  </text>
+  <g opacity="0.35">
+    <line x1="240.0" y1="471.6" x2="420.0" y2="458.6" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="266.2" y="442.6" width="127.6" height="45.0" fill="#ffffff" />
+    <text x="330.0" y="455.6" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="330.0" font-size="10">publica a reclamação,</tspan>
+      <tspan x="330.0" font-size="10" dy="13.0">replica e avalia o</tspan>
+      <tspan x="330.0" font-size="10" dy="13.0">atendimento em</tspan>
+    </text>
+    <line x1="660.0" y1="426.0" x2="840.0" y2="424.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="677.8" y="402.5" width="144.4" height="45.0" fill="#ffffff" />
+    <text x="750.0" y="415.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="750.0" font-size="10">envia as reclamações</tspan>
+      <tspan x="750.0" font-size="10" dy="13.0">publicadas e as réplicas</tspan>
+      <tspan x="750.0" font-size="10" dy="13.0">para</tspan>
+    </text>
+    <line x1="840.0" y1="476.0" x2="660.0" y2="474.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="680.6" y="459.0" width="138.8" height="32.0" fill="#ffffff" />
+    <text x="750.0" y="472.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="750.0" font-size="10">publica as respostas da</tspan>
+      <tspan x="750.0" font-size="10" dy="13.0">empresa em</tspan>
+    </text>
+    <line x1="970.0" y1="280.0" x2="970.0" y2="385.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="892.2" y="316.5" width="155.6" height="32.0" fill="#ffffff" />
+    <text x="970.0" y="329.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="10">trata os casos e redige as</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">respostas em</tspan>
+    </text>
+    <line x1="1242.1" y1="280.0" x2="1074.0" y2="385.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="1102.6" y="316.5" width="110.8" height="32.0" fill="#ffffff" />
+    <text x="1158.0" y="329.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1158.0" font-size="10">acompanha prazos e</tspan>
+      <tspan x="1158.0" font-size="10" dy="13.0">avaliações em</tspan>
+    </text>
+    <line x1="914.6" y1="515.0" x2="731.2" y2="730.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="753.5" y="606.5" width="138.8" height="32.0" fill="#ffffff" />
+    <text x="822.9" y="619.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="822.9" font-size="10">consulta o cliente e</tspan>
+      <tspan x="822.9" font-size="10" dy="13.0">registra o protocolo em</tspan>
+    </text>
+    <line x1="979.6" y1="515.0" x2="1011.2" y2="730.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="914.8" y="606.5" width="161.2" height="32.0" fill="#ffffff" />
+    <text x="995.4" y="619.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="995.4" font-size="10">consulta a situação do caso</tspan>
+      <tspan x="995.4" font-size="10" dy="13.0">e abre a tratativa em</tspan>
+    </text>
+    <rect x="40" y="417.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+    <circle cx="140.0" cy="396.0" r="36.0" fill="#083F75" stroke="#06315C" />
+    <text x="140.0" y="455.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="140.0" font-size="14" font-weight="bold">Consumidor</tspan>
+      <tspan x="140.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+      <tspan x="140.0" font-size="11" dy="14.3">Cliente da operadora que publica</tspan>
+      <tspan x="140.0" font-size="11" dy="14.3">a reclamação no portal, replica</tspan>
+      <tspan x="140.0" font-size="11" dy="14.3">a resposta e avalia o</tspan>
+      <tspan x="140.0" font-size="11" dy="14.3">atendimento.</tspan>
+    </text>
+    <rect x="870" y="157.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+    <circle cx="970.0" cy="136.0" r="36.0" fill="#083F75" stroke="#06315C" />
+    <text x="970.0" y="202.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="14" font-weight="bold">Analista de atendimento</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">Analista da operadora dedicado</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">ao canal, que trata cada caso e</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">redige a resposta pública.</tspan>
+    </text>
+    <rect x="1240" y="157.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+    <circle cx="1340.0" cy="136.0" r="36.0" fill="#083F75" stroke="#06315C" />
+    <text x="1340.0" y="209.5" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1340.0" font-size="14" font-weight="bold">Gestor do canal</tspan>
+      <tspan x="1340.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+      <tspan x="1340.0" font-size="11" dy="14.3">Acompanha prazos, volume de</tspan>
+      <tspan x="1340.0" font-size="11" dy="14.3">casos e avaliações recebidas.</tspan>
+    </text>
+    <rect x="840" y="385" width="260" height="130" rx="12" fill="#1061B0" stroke="#0D5091" />
+    <text x="970.0" y="416.6" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="16" font-weight="bold">Sistema de Coordenação de</tspan>
+      <tspan x="970.0" font-size="16" dy="20.8" font-weight="bold">Reclamações</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">[Sistema de software]</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">Recebe as reclamações publicadas,</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">distribui os casos, controla prazos e</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">publica as respostas.</tspan>
+    </text>
+    <rect x="420" y="390" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="540.0" y="426.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="540.0" font-size="14" font-weight="bold">Portal Reclame Aqui</tspan>
+      <tspan x="540.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="540.0" font-size="11" dy="14.3">Portal público onde consumidores</tspan>
+      <tspan x="540.0" font-size="11" dy="14.3">publicam reclamações e empresas</tspan>
+      <tspan x="540.0" font-size="11" dy="14.3">respondem.</tspan>
+    </text>
+    <rect x="560" y="730" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="680.0" y="766.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="680.0" font-size="14" font-weight="bold">CRM</tspan>
+      <tspan x="680.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="680.0" font-size="11" dy="14.3">Cadastro de clientes e protocolos de</tspan>
+      <tspan x="680.0" font-size="11" dy="14.3">atendimento da operadora, mantido por</tspan>
+      <tspan x="680.0" font-size="11" dy="14.3">outra equipe.</tspan>
+    </text>
+    <rect x="900" y="730" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="1020.0" y="773.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1020.0" font-size="14" font-weight="bold">Sistemas de tratativa</tspan>
+      <tspan x="1020.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="1020.0" font-size="11" dy="14.3">Sistemas das áreas que resolvem o</tspan>
+      <tspan x="1020.0" font-size="11" dy="14.3">caso, como cobrança e instalação.</tspan>
+    </text>
+  </g>
+  <g>
+    <line x1="1044.6" y1="515.0" x2="1291.2" y2="730.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="1087.3" y="606.5" width="161.2" height="32.0" fill="#ffffff" />
+    <text x="1167.9" y="619.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1167.9" font-size="10">envia contato ao consumidor</tspan>
+      <tspan x="1167.9" font-size="10" dy="13.0">por</tspan>
+    </text>
+    <rect x="1240" y="730" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="1360.0" y="766.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1360.0" font-size="14" font-weight="bold">Plataforma de mensagens</tspan>
+      <tspan x="1360.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="1360.0" font-size="11" dy="14.3">Serviço contratado para contatar o</tspan>
+      <tspan x="1360.0" font-size="11" dy="14.3">consumidor por aplicativo de</tspan>
+      <tspan x="1360.0" font-size="11" dy="14.3">mensagens.</tspan>
+    </text>
+  </g>
+</svg>

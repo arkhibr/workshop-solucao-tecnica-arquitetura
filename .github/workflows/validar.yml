@@ -1,0 +1,69 @@
+name: Validar workshop
+
+# G1 a G7 sem publicar. O workshop é só de modelagem: o G6 valida os diagramas
+# draw.io de exemplos/ e as imagens exportadas, sem Docker, a cada pull request.
+# Disparo manual:
+#   gh workflow run validar.yml --repo arkhibr/workshop-solucao-tecnica-arquitetura --ref wksp/ARKH-6
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portoes:
+    name: Portões G1 a G5 e G7
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter o conteúdo do repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar as dependências
+        run: pip install -r requirements.txt
+
+      - name: G1 — testes de estrutura e padrão
+        run: python -m unittest discover -s tests -v
+
+      - name: Anonimização (nenhum termo vetado no repositório)
+        run: python scripts/verificar_anonimizacao.py
+
+      - name: G2 — validação do conteúdo
+        run: python scripts/validate_content.py --all
+
+      - name: G3 — build estrito do site
+        run: mkdocs build --strict
+
+      - name: G4 — relatório de tom (bloqueia só na etapa do curador, com --estrito)
+        run: python scripts/revisar_tom.py --resumo
+
+      - name: G5 — links externos
+        run: python scripts/verificar_links.py
+
+      - name: G7 — registro de revisão
+        run: python -m unittest tests.registro_revisao -v
+
+  g6:
+    name: G6 — diagramas draw.io e imagens exportadas
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter o conteúdo do repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validar diagramas e imagens exportadas
+        run: python scripts/validar_diagramas.py

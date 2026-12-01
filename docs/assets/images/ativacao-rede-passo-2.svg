@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="60 340 900 280" role="img">
+  <title>Passo 2 de 6: de onde vem o pedido. Sistema de Ativação de Rede, construção gradual do diagrama de contexto</title>
+  <desc>Diagrama de contexto do modelo C4 (nível 1). Entram neste passo, em cor plena: Gestão de Pedidos. Aparecem esmaecidos, porque vieram de passos anteriores: Sistema de Ativação de Rede. Sistema em escopo: Sistema de Ativação de Rede (Recebe os pedidos vendidos, configura a rede e libera o serviço do cliente). Sistemas externos: Gestão de Pedidos (Registra os pedidos vendidos. Mantido por outra equipe). Relações: Gestão de Pedidos envia os pedidos vendidos para Sistema de Ativação de Rede; Sistema de Ativação de Rede devolve a situação da ativação para Gestão de Pedidos.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="60" y="340" width="900" height="280" fill="#ffffff" />
+  <text x="100.0" y="384.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="100.0" font-size="20" font-weight="bold">Passo 2 de 6: de onde vem o pedido</tspan>
+    <tspan x="100.0" font-size="13" dy="16.9">Sistema de Ativação de Rede, construção gradual do diagrama de contexto</tspan>
+  </text>
+  <g opacity="0.35">
+    <rect x="640" y="440" width="260" height="130" rx="12" fill="#1061B0" stroke="#0D5091" />
+    <text x="770.0" y="489.2" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="770.0" font-size="16" font-weight="bold">Sistema de Ativação de Rede</tspan>
+      <tspan x="770.0" font-size="11" dy="14.3">[Sistema de software]</tspan>
+      <tspan x="770.0" font-size="11" dy="14.3">Recebe os pedidos vendidos, configura a</tspan>
+      <tspan x="770.0" font-size="11" dy="14.3">rede e libera o serviço do cliente.</tspan>
+    </text>
+  </g>
+  <g>
+    <line x1="360.0" y1="481.0" x2="640.0" y2="479.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="425.0" y="464.0" width="150.0" height="32.0" fill="#ffffff" />
+    <text x="500.0" y="477.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="500.0" font-size="10">envia os pedidos vendidos</tspan>
+      <tspan x="500.0" font-size="10" dy="13.0">para</tspan>
+    </text>
+    <line x1="640.0" y1="531.0" x2="360.0" y2="529.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="436.2" y="514.0" width="127.6" height="32.0" fill="#ffffff" />
+    <text x="500.0" y="527.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="500.0" font-size="10">devolve a situação da</tspan>
+      <tspan x="500.0" font-size="10" dy="13.0">ativação para</tspan>
+    </text>
+    <rect x="120" y="445" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="240.0" y="488.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="240.0" font-size="14" font-weight="bold">Gestão de Pedidos</tspan>
+      <tspan x="240.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="240.0" font-size="11" dy="14.3">Registra os pedidos vendidos. Mantido</tspan>
+      <tspan x="240.0" font-size="11" dy="14.3">por outra equipe.</tspan>
+    </text>
+  </g>
+</svg>
