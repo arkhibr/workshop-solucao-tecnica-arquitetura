@@ -114,7 +114,7 @@ Classifique cada requisito do Sistema de Agendamento de Vistorias numa categoria
 5. S, suportabilidade (testabilidade).
 6. "+", restrição de interface: o sistema precisa usar uma integração existente.
 
-Alguns atributos da lista da aula ficam em mais de uma categoria, conforme o autor. Escalabilidade costuma aparecer em P (capacidade) e interoperabilidade aparece como restrição de interface ou como suportabilidade; registre a categoria escolhida e use a mesma em todo o documento.
+Alguns atributos da lista da aula ficam em mais de uma categoria, conforme o autor. Eeles classifica escalabilidade em S, e este workshop a coloca em P, como capacidade. Interoperabilidade aparece como restrição de interface ou como suportabilidade; registre a categoria escolhida e use a mesma em todo o documento.
 
 </details>
 
