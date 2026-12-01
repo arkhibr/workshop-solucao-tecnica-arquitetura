@@ -4,14 +4,14 @@ Este workshop prepara analistas de TI para descrever uma solução de software d
 
 **Público:** cerca de 20 analistas de TI, entre analistas de sistemas, analistas de negócio e desenvolvedores que mantêm ou evoluem soluções em produção.
 
-**Formato:** dois encontros remotos de 120 minutos, numa quarta-feira e na sexta-feira da mesma semana, por videoconferência, com a modelagem feita no draw.io direto no navegador, sem código e sem instalação.
+**Formato:** dois encontros remotos de cerca de duas horas cada, por videoconferência, com a modelagem feita no draw.io direto no navegador, sem código e sem instalação.
 
 ## Agenda
 
-| Encontro | Dia | Duração | Tema |
-|---|---|---|---|
-| 1 | Quarta-feira | 120 min | Espaço do problema e espaço da solução, diagrama de contexto do C4 e requisitos com FURPS+ e QAW |
-| 2 | Sexta-feira | 120 min | Diagramas de contêineres e de componentes do C4 e mecanismos técnicos de arquitetura |
+| Encontro | Tema |
+|---|---|
+| 1 | Espaço do problema e espaço da solução, diagrama de contexto do C4 e requisitos com FURPS+ e QAW |
+| 2 | Diagramas de contêineres e de componentes do C4 e mecanismos técnicos de arquitetura |
 
 ## Sessões
 

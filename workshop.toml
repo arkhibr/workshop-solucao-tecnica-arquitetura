@@ -12,7 +12,6 @@ caso_aplicado = "Jornada de uma reclamação no Reclame Aqui (exemplo arquitetur
 slug = "sessao-01-c4-e-requisitos"
 titulo = "Espaço da solução, modelo C4 de contexto e requisitos FURPS+"
 duracao_min = 111
-horario = "quarta-feira"
 completa = true
 imagens = [
   "reclame-aqui-contexto.svg",
@@ -43,7 +42,6 @@ imagens = [
 slug = "sessao-02-c4-conteineres-e-componentes"
 titulo = "Modelos C4 de contêineres e componentes e mecanismos técnicos"
 duracao_min = 120
-horario = "sexta-feira"
 completa = false
 imagens = []
 

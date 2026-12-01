@@ -20,7 +20,7 @@ Ao final desta sessão, o participante deve ser capaz de:
 
 ![Cinco etapas da sessão em sequência: espaço do problema, diagrama de contexto C4, FURPS+, cenários do QAW e exercício 3, com um cenário para cada categoria do FURPS+, cada etapa com o produto que gera.](../assets/images/s1-percurso-sessao.svg)
 
-## Roteiro da sessão (1h51, quarta-feira)
+## Roteiro da sessão
 
 | # | Página | Bloco | Tempo | Resultado esperado |
 |---|---|---|---|---|
@@ -45,8 +45,8 @@ Depois da aula, fora da soma: termine os cenários do [exercício 3](exercicios.
 - Nas enquetes, comente a resposta logo em seguida. O resultado mostra o que precisa ser retomado no bloco seguinte e não vale nota.
 - Nas salas simultâneas, cada dupla tem uma pessoa no draw.io e outra lendo o enunciado. Visite as salas e não desenhe pelo participante: aponte o elemento fora do nível ou o relacionamento sem rótulo e deixe a dupla corrigir.
 - Quando alguém desenhar banco de dados, fila ou API no diagrama de contexto, pare e pergunte quem é o usuário daquela caixa. Esse é o erro mais comum do grupo e volta na S2, quando a caixa do sistema for aberta.
-- Na oficina, avise as salas quando faltarem 3 minutos para o fim dos 20. Nesse momento, cada dupla para de desenhar onde estiver e segue a [entrega mínima no tempo da aula](oficina-de-ferramentas.md#entrega-minima-no-tempo-da-aula): confere o que a oficina pede como mínimo, passa ao experimento C e salva e exporta o que tiver. O restante do diagrama fica para depois da aula. Não tire minutos do bloco de requisitos para estender a oficina.
-- No bloco de requisitos, os 10 minutos do FURPS+ cobrem a leitura dos oito atributos e a enquete sobre a categoria de cada um. Se a enquete mostrar que a turma já domina as categorias, passe direto aos cenários e dê o tempo ganho ao exercício 3. A dupla que não terminar todos os cenários nos 20 minutos do bloco 9 completa os que faltam depois da aula, antes da S2.
+- Na oficina, avise as salas quando chegar o ponto de corte que a [entrega mínima no tempo da aula](oficina-de-ferramentas.md#entrega-minima-no-tempo-da-aula) indica, nos minutos finais do bloco. Nesse momento, cada dupla para de desenhar onde estiver e segue a entrega mínima: confere o que a oficina pede como mínimo, passa ao experimento C e salva e exporta o que tiver. O restante do diagrama fica para depois da aula. Não tire minutos do bloco de requisitos para estender a oficina.
+- No bloco de requisitos, o tempo do FURPS+ cobre a leitura dos oito atributos e a enquete sobre a categoria de cada um. Se a enquete mostrar que a turma já domina as categorias, passe direto aos cenários e dê o tempo ganho ao exercício 3. A dupla que não terminar todos os cenários no tempo do bloco 9 completa os que faltam depois da aula, antes da S2.
 - Feche o encontro lembrando o que cada participante traz para a S2: os cenários do exercício 3 e o diagrama de contexto do exercício 1 ou do exercício 2.
 - Diagramas de sistemas reais dos participantes não são publicados. Quem quiser mostrar o próprio trabalho na S2 pode trocar os nomes por nomes genéricos.
 

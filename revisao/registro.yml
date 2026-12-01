@@ -5,14 +5,14 @@ paginas:
   autor: wksp-organizador
   humanizer: ok
   tom: ok
-  sha256: e01431b0720c9b65fbb2525dbd7b9f1e0599ec6441a1b6924e0e524337ed0cbb
-  curadoria: ok
+  sha256: bacb8b078b676e7b243a4ebe19dc22cbb404c5a913a03ecc04cbf4c8f8d9bbd9
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/index.md
   autor: wksp-organizador
   humanizer: ok
   tom: ok
-  sha256: e62abe14a2d0c28d01f612318d94b484b6a8f281874064642ce6a8085838ce79
-  curadoria: ok
+  sha256: a791855241939aa4427c8b876529cd84fccb599f33ea716a59dc84f5f55a9749
+  curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/index.md
   autor: wksp-organizador
   humanizer: ok
