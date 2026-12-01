@@ -1,13 +1,12 @@
 # Exercícios da sessão 1
 
-Os quatro exercícios desta página são aplicados e feitos em dupla no draw.io ou numa tabela de cenários. Os exercícios 1 a 3 trazem a resposta num bloco recolhido no fim do enunciado. O exercício 4 é obrigatório antes da sessão 2 de sexta-feira.
+Os três exercícios desta página são aplicados e feitos em dupla, no draw.io ou numa tabela de cenários, e cada um traz a resposta num bloco recolhido no fim do enunciado. O diagrama do exercício 1 ou do 2 e os seis cenários do exercício 3 são o ponto de partida da sessão 2 de sexta-feira.
 
 | Exercício | Produto | Quando |
 |---|---|---|
 | 1 | Diagrama de contexto da jornada de uma reclamação | Na oficina |
-| 2 | Diagrama de contexto da contratação de banda larga | Depois da aula |
-| 3 | Quatro requisitos de qualidade no formato do QAW | Na aula |
-| 4 | Contexto e cenários de uma solução do seu trabalho | Antes da sessão 2 |
+| 2 | Diagrama de contexto da contratação de banda larga | Depois da aula, antes da sessão 2 |
+| 3 | Seis requisitos de qualidade no formato do QAW, um por categoria do FURPS+ | Na aula |
 
 ## Exercícios aplicados
 
@@ -69,7 +68,7 @@ Desenhe no draw.io o diagrama de contexto do sistema descrito abaixo.
 
 ### 3. Requisitos de qualidade no formato do QAW
 
-Os patrocinadores do Sistema de Contratação de Banda Larga do exercício 2 escreveram os quatro pedidos abaixo. Reescreva cada pedido como cenário de qualidade com as seis partes do QAW e indique a categoria do FURPS+.
+Os patrocinadores do Sistema de Contratação de Banda Larga do exercício 2 escreveram os seis pedidos abaixo, um para cada categoria do FURPS+. Reescreva cada pedido como cenário de qualidade com as seis partes do QAW e indique a categoria do FURPS+ de cada um.
 
 | Pedido | Texto do patrocinador |
 |---|---|
@@ -77,6 +76,8 @@ Os patrocinadores do Sistema de Contratação de Banda Larga do exercício 2 esc
 | B | "Se o birô de crédito cair, a venda não pode parar." |
 | C | "Os dados dos clientes precisam estar protegidos." |
 | D | "Deve ser fácil trocar o gateway de pagamentos." |
+| E | "A cobertura tem que sair do Inventário de Rede da engenharia, sem cópia nossa." |
+| F | "Um vendedor novo tem que conseguir vender sozinho no primeiro dia." |
 
 | Pedido | FURPS+ | Fonte | Estímulo | Artefato | Ambiente | Resposta | Medida |
 |---|---|---|---|---|---|---|---|
@@ -84,6 +85,8 @@ Os patrocinadores do Sistema de Contratação de Banda Larga do exercício 2 esc
 | B | | | | | | | |
 | C | | | | | | | |
 | D | | | | | | | |
+| E | | | | | | | |
+| F | | | | | | | |
 
 ??? success "Ver resposta"
     | Pedido | FURPS+ | Fonte | Estímulo | Artefato | Ambiente | Resposta | Medida |
@@ -92,16 +95,7 @@ Os patrocinadores do Sistema de Contratação de Banda Larga do exercício 2 esc
     | B | R | Birô de crédito | Deixa de responder às consultas | Integração com o birô | Dia de pico | Aceita a proposta como pendente e avisa o backoffice | Nenhuma venda perdida e 90% das pendentes decididas em até 2 h |
     | C | F | Usuário interno sem perfil de backoffice | Tenta abrir uma proposta com CPF e cartão | Tela de propostas | Operação normal | Nega o acesso e registra a tentativa | 100% das tentativas negadas e registradas em até 1 min |
     | D | S | Equipe de desenvolvimento | Precisa trocar o gateway de pagamentos | Integração de pagamentos | Novo contrato com outro fornecedor | Troca só a integração de pagamentos | Até 5 dias de um desenvolvedor, sem mudar outras partes |
+    | E | + | Equipe de engenharia | Libera uma porta no Inventário de Rede | Consulta de cobertura | Operação normal | Usa a interface atual do Inventário e não guarda cópia da cobertura | 100% das consultas feitas pela interface do Inventário; porta liberada aparece na consulta seguinte |
+    | F | U | Vendedor recém-contratado | Faz a primeira contratação completa na loja física | Tela do vendedor | Primeiro dia, depois de 30 min de treinamento | Conclui a venda sem pedir ajuda | 90% dos vendedores novos concluem em até 10 min, sem erro de cadastro |
 
-    A segurança fica em F segundo Eeles. Se a equipe preferir a ISO/IEC 25010, que trata segurança como característica própria, a escolha deve ser registrada e mantida em todo o documento.
-
-### 4. Contexto e cenários de qualidade de uma solução do seu trabalho
-
-Escolha uma solução que você conhece e produza o material de entrada da sessão 2.
-
-1. O problema em até cinco linhas, sem tecnologia.
-2. O diagrama de contexto no draw.io, exportado em PNG ou SVG.
-3. Três cenários no formato do exercício 3, em três categorias do FURPS+.
-4. Prioridade para o negócio e dificuldade técnica de cada cenário.
-
-Nomes de sistemas internos podem ser trocados por nomes genéricos como "CRM" na apresentação da sessão 2.
+    A segurança fica em F segundo Eeles. Se a equipe preferir a ISO/IEC 25010, que trata segurança como característica própria, a escolha deve ser registrada e mantida em todo o documento. O pedido E é uma restrição de interface, por isso fica no "+": o cenário confere se a restrição é respeitada, e a medida diz como verificar isso.
