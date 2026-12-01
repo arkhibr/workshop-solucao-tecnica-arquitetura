@@ -69,17 +69,22 @@ class PublicarSiteTest(unittest.TestCase):
         self.assertIn("needs: build", self.texto)
 
     def test_publicacao_so_acontece_com_o_pages_habilitado(self):
-        """Sem o Pages habilitado, o workflow constrói e termina verde sem publicar."""
+        """O workflow consulta a API do Pages; sem o Pages ligado, constrói e termina verde sem publicar."""
         self.assertNotIn("enablement: true", self.texto)
-        condicao = "if: vars.PAGES_HABILITADO == 'true'"
+        self.assertNotIn("vars.", self.texto, "a publicação não depende de variável de repositório")
+        self.assertIn('gh api "repos/${{ github.repository }}/pages"', self.texto)
+        self.assertIn("pages: ${{ steps.pages.outputs.habilitado }}", self.texto)
+        condicao = "if: steps.pages.outputs.habilitado == 'true'"
         for passo in ("actions/configure-pages", "actions/upload-pages-artifact"):
             with self.subTest(passo=passo):
                 antes = self.texto[: self.texto.index(passo)]
                 passo_atual = antes[antes.rindex("- name:") :]
                 self.assertIn(condicao, passo_atual)
         deploy = self.texto.split("\n  deploy:", 1)[1]
-        self.assertIn(condicao, deploy)
+        self.assertIn("if: needs.build.outputs.pages == 'true'", deploy)
 
+    def test_consulta_ao_pages_vem_depois_do_build(self):
+        self.assertLess(self.texto.index("mkdocs build --strict"), self.texto.index("id: pages"))
 
 class ValidarTest(unittest.TestCase):
     def setUp(self):
@@ -153,7 +158,7 @@ class ComandosDocumentadosTest(unittest.TestCase):
             "python -m unittest tests.registro_revisao",
             "python scripts/validar_diagramas.py",
             "python scripts/verificar_anonimizacao.py",
-            "PAGES_HABILITADO",
+            "Source = GitHub Actions",
             "GitHub Actions",
         ):
             with self.subTest(trecho=trecho):

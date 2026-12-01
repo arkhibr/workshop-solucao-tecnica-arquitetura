@@ -1,9 +1,9 @@
 name: Publicar site no GitHub Pages
 
 # Os portões e o build rodam a cada push na main. A publicação no GitHub Pages só
-# acontece depois que o solicitante habilitar o Pages e criar a variável de
-# repositório PAGES_HABILITADO = true (passo a passo no README). Até lá, o
-# workflow termina verde sem publicar, e nada fica bloqueado.
+# acontece quando o Pages está ligado com Source = GitHub Actions: o próprio
+# workflow consulta a API do Pages antes de publicar (passo a passo no README).
+# Até lá, o workflow termina verde sem publicar, e nada fica bloqueado.
 #
 # Revisão antes do merge: o push no ramo wksp/ARKH-6 também publica, para o
 # solicitante revisar o site pelo navegador. O disparo manual só funciona
@@ -28,6 +28,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.pages.outputs.habilitado }}
     steps:
       - name: Obter o conteúdo do repositório
         uses: actions/checkout@v4
@@ -50,23 +52,31 @@ jobs:
       - name: Construir o site
         run: mkdocs build --strict
 
-      - name: Avisar que a publicação está desligada
-        if: vars.PAGES_HABILITADO != 'true'
-        run: echo "::notice::GitHub Pages ainda não habilitado (variável PAGES_HABILITADO). Site construído, mas não publicado."
+      - name: Conferir se o GitHub Pages está ligado
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" --jq .build_type > /dev/null 2>&1; then
+            echo "habilitado=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "habilitado=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages ainda não está ligado (Settings > Pages > Source = GitHub Actions). Site construído, mas não publicado."
+          fi
 
       - name: Configurar o GitHub Pages
-        if: vars.PAGES_HABILITADO == 'true'
+        if: steps.pages.outputs.habilitado == 'true'
         uses: actions/configure-pages@v5
 
       - name: Preparar o site para publicação
-        if: vars.PAGES_HABILITADO == 'true'
+        if: steps.pages.outputs.habilitado == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
     needs: build
-    if: vars.PAGES_HABILITADO == 'true'
+    if: needs.build.outputs.pages == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

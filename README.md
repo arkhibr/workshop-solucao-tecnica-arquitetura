@@ -78,7 +78,7 @@ O registro grava o SHA-256 do arquivo. Se a página mudar depois, o G7 reprova a
 
 ## Publicação
 
-O workflow `publicar-site.yml` roda a cada push na `main`: executa os portões e constrói o site. Ele só publica no GitHub Pages quando a variável de repositório `PAGES_HABILITADO` vale `true`. Sem ela, o workflow termina verde com um aviso e não publica nada, de modo que o merge não depende do Pages. Os workflows usam GitHub Actions.
+O workflow `publicar-site.yml` roda a cada push na `main`: executa os portões e constrói o site. Antes de publicar, o próprio workflow consulta a API do Pages (`gh api repos/<repo>/pages`, com o token da execução) e só publica se o Pages estiver ligado com Source = GitHub Actions. Com o Pages desligado, o workflow termina verde com um aviso e não publica nada, de modo que o merge não depende do Pages. Até 1º/12/2026 essa condição era a variável de repositório `PAGES_HABILITADO`; ela saiu porque o token dos agentes não pode criar variáveis, e a consulta ao Pages dispensa o passo manual. Os workflows usam GitHub Actions.
 
 ### Revisão pelo navegador antes do merge
 
@@ -93,7 +93,6 @@ Para o ramo poder publicar, o ambiente `github-pages` precisa aceitar o ramo: *S
 
 Para publicar o site:
 
-1. **Habilitar o Pages:** *Settings* → *Pages* → em *Build and deployment*, *Source* = **GitHub Actions**.
-2. **Ligar a publicação no workflow:** *Settings* → *Secrets and variables* → *Actions* → aba *Variables* → *New repository variable*, com nome `PAGES_HABILITADO` e valor `true`.
-3. **Publicar:** *Actions* → *Publicar site no GitHub Pages* → *Run workflow* na `main` (ou faça um push na `main`).
-4. **Conferir:** ao fim do job `deploy`, o endereço aparece no resumo da execução e em *Settings* → *Pages*.
+1. **Habilitar o Pages:** *Settings* → *Pages* → em *Build and deployment*, *Source* = **GitHub Actions**. Não é preciso criar variável.
+2. **Publicar:** *Actions* → *Publicar site no GitHub Pages* → *Run workflow* na `main` (ou faça um push na `main`).
+3. **Conferir:** ao fim do job `deploy`, o endereço aparece no resumo da execução e em *Settings* → *Pages*.
