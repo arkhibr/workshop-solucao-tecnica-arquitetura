@@ -121,3 +121,21 @@ paginas:
   tom: ok
   sha256: 65629beaba8ea4c8f3e64ade2fdb0e1f7abe7ca0e6bd163453c0a9b31b4e826c
   curadoria: pendente
+- caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md
+  autor: wksp-tecnico
+  humanizer: ok
+  tom: ok
+  sha256: fe9311b065c51de3b88ecd7cd1d26744fac9418b956928bd54968bef5699c838
+  curadoria: pendente
+- caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md
+  autor: wksp-tecnico
+  humanizer: ok
+  tom: ok
+  sha256: 36ed9d71dce7a071c062a8968de1e5657229dd31d350f9e0ea93164d52c1db44
+  curadoria: pendente
+- caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md
+  autor: wksp-tecnico
+  humanizer: ok
+  tom: ok
+  sha256: 2e74870156cc48bc6f45602cd3f182c31555d11faa07ca2370846c88c7d1207c
+  curadoria: pendente

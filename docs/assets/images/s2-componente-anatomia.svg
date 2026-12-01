@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+  <title id="title">Anatomia de um componente e das setas no nível 3</title>
+  <desc id="desc">Duas zonas. À esquerda, um cartão de componente com três selos: 1 nome, 2 tecnologia entre colchetes e 3 responsabilidade em uma frase, no exemplo Coordenador de Ativação, Spring Bean, que conduz cada ativação pelas etapas. À direita, uma fronteira tracejada de contêiner com dois componentes ligados por uma seta que leva só o verbo, sem tecnologia, porque a chamada é dentro do mesmo processo, e uma seta que cruza a fronteira até um sistema externo com o verbo e o protocolo entre colchetes.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="470" fill="#FFFFFF"/>
+  <rect x="30" y="24" width="470" height="420" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">O COMPONENTE</text>
+  <text x="52" y="76" class="sub">três informações em cada caixa</text>
+  <rect x="80" y="110" width="370" height="190" rx="14" fill="#63BEF2"/>
+  <text x="265" y="160" text-anchor="middle" style="fill:#0B2A44;font:700 18px Arial, sans-serif">Coordenador de Ativação</text>
+  <text x="265" y="196" text-anchor="middle" style="fill:#0B2A44;font:400 14px Arial, sans-serif">[Componente: Spring Bean]</text>
+  <text x="265" y="236" text-anchor="middle" style="fill:#0B2A44;font:400 14px Arial, sans-serif">Conduz cada ativação pelas etapas</text>
+  <text x="265" y="258" text-anchor="middle" style="fill:#0B2A44;font:400 14px Arial, sans-serif">de reserva, visita e configuração</text>
+  <circle cx="56" cy="154" r="14" fill="#16243A"/>
+  <text x="56" y="159" class="n" text-anchor="middle">1</text>
+  <circle cx="56" cy="192" r="14" fill="#16243A"/>
+  <text x="56" y="197" class="n" text-anchor="middle">2</text>
+  <circle cx="56" cy="246" r="14" fill="#16243A"/>
+  <text x="56" y="251" class="n" text-anchor="middle">3</text>
+  <text x="60" y="340" class="lk">1 nome  ·  2 tecnologia entre colchetes</text>
+  <text x="60" y="364" class="lk">3 responsabilidade em uma frase</text>
+  <rect x="530" y="24" width="540" height="420" rx="16" class="bound"/>
+  <text x="552" y="54" class="zone">AS SETAS</text>
+  <text x="552" y="76" class="sub">dentro e fora da fronteira</text>
+  <rect x="560" y="96" width="280" height="320" rx="12" fill="none" stroke="#1061B0" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="574" y="404" class="lk">Contêiner</text>
+  <rect x="600" y="128" width="220" height="58" rx="10" fill="#63BEF2"/>
+  <text x="710.0" y="163.0" text-anchor="middle" style="fill:#0B2A44;font:700 15px Arial, sans-serif">Componente A</text>
+  <line x1="710" y1="188" x2="710" y2="280" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="720" y="222" class="lk">verbo,</text>
+  <text x="720" y="240" class="lk">sem tecnologia</text>
+  <rect x="600" y="284" width="220" height="58" rx="10" fill="#63BEF2"/>
+  <text x="710.0" y="319.0" text-anchor="middle" style="fill:#0B2A44;font:700 15px Arial, sans-serif">Componente B</text>
+  <line x1="822" y1="313" x2="940" y2="313" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="944" y="280" width="112" height="66" rx="12" fill="#8C8496"/>
+  <text x="1000.0" y="319.0" class="w" text-anchor="middle">Externo</text>
+  <text x="892" y="276" class="lk" text-anchor="middle">verbo</text>
+  <text x="892" y="294" class="lk" text-anchor="middle">[JSON/HTTPS]</text>
+</svg>

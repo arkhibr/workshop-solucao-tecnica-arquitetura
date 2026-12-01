@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1940" height="1260" viewBox="0 0 1940 1260" role="img">
+  <title>Sistema de Contratação de Banda Larga: diagrama de contêineres (C4 nível 2). Operadora Horizonte, exercício 1 da sessão 2</title>
+  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Contratação de Banda Larga [Sistema de software], envolve os elementos de dentro. Pessoas: Cliente (Contrata a banda larga pela loja on-line); Vendedor (Registra a contratação de quem vai à loja física). Contêineres: Loja On-line, Aplicação de página única no navegador (Página em que o cliente contrata a banda larga); Portal de Vendas, Aplicação web (Tela em que o vendedor registra a contratação); API de Contratação, Java e Spring Boot (Recebe as propostas, calcula o preço e coordena a venda); Worker de Integrações, Java e Spring Boot (Consulta o birô de crédito fora do fluxo da venda). Bancos e filas: Banco de Propostas, PostgreSQL (Guarda as propostas e a situação de cada uma); Fila de Pendências, RabbitMQ (Guarda os pedidos de análise de crédito). Sistemas externos: Inventário de Rede (Informa se há cobertura e porta livre no endereço. Outra equipe); Birô de Crédito (Empresa contratada que devolve a pontuação de crédito). Relações: Cliente contrata banda larga em Loja On-line (HTTPS); Vendedor contrata em nome do cliente em Portal de Vendas (HTTPS); Loja On-line envia as propostas para API de Contratação (JSON/HTTPS); Portal de Vendas envia as propostas para API de Contratação (JSON/HTTPS); API de Contratação consulta a cobertura em Inventário de Rede (JSON/HTTPS); API de Contratação lê e grava propostas em Banco de Propostas (SQL); API de Contratação publica os pedidos de análise de crédito em Fila de Pendências (AMQP); Worker de Integrações consome os pedidos de análise de crédito de Fila de Pendências (AMQP); Worker de Integrações consulta a pontuação de crédito em Birô de Crédito (JSON/HTTPS); Worker de Integrações atualiza a situação da proposta em Banco de Propostas (SQL). Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro azul-claro, componente em azul mais claro, sistema externo em cinza; cada seta leva um verbo, o que é feito ou trafega e, entre colchetes, a tecnologia.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="0" y="0" width="1940" height="1260" fill="#ffffff" />
+  <text x="40.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="20" font-weight="bold">Sistema de Contratação de Banda Larga: diagrama de contêineres (C4 nível 2)</tspan>
+    <tspan x="40.0" font-size="13" dy="16.9">Operadora Horizonte, exercício 1 da sessão 2</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="330" y="330" width="1260" height="690" rx="10" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="8 4" />
+    <text x="344.0" y="994.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="344.0" font-size="14" font-weight="bold">Sistema de Contratação de Banda Larga</tspan>
+      <tspan x="344.0" font-size="11" dy="14.3">[Sistema de software]</tspan>
+    </text>
+  </g>
+  <g opacity="0.35" />
+  <g>
+    <line x1="530.0" y1="280.0" x2="530.0" y2="380.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="460.6" y="314.0" width="138.8" height="32.0" fill="#ffffff" />
+    <text x="530.0" y="327.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="530.0" font-size="10">contrata banda larga em</tspan>
+      <tspan x="530.0" font-size="10" dy="13.0">[HTTPS]</tspan>
+    </text>
+    <line x1="970.0" y1="280.0" x2="970.0" y2="380.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="889.4" y="307.5" width="161.2" height="45.0" fill="#ffffff" />
+    <text x="970.0" y="320.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="10">contrata em nome do cliente</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">em</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">[HTTPS]</tspan>
+    </text>
+    <line x1="530.0" y1="510.0" x2="530.0" y2="590.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="460.6" y="534.0" width="138.8" height="32.0" fill="#ffffff" />
+    <text x="530.0" y="547.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="530.0" font-size="10">envia as propostas para</tspan>
+      <tspan x="530.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="840.0" y1="507.0" x2="660.0" y2="593.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="680.6" y="534.0" width="138.8" height="32.0" fill="#ffffff" />
+    <text x="750.0" y="547.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="750.0" font-size="10">envia as propostas para</tspan>
+      <tspan x="750.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="400.0" y1="655.0" x2="280.0" y2="655.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="270.6" y="639.0" width="138.8" height="32.0" fill="#ffffff" />
+    <text x="340.0" y="652.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="340.0" font-size="10">consulta a cobertura em</tspan>
+      <tspan x="340.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="660.0" y1="655.0" x2="840.0" y2="655.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="680.6" y="639.0" width="138.8" height="32.0" fill="#ffffff" />
+    <text x="750.0" y="652.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="750.0" font-size="10">lê e grava propostas em</tspan>
+      <tspan x="750.0" font-size="10" dy="13.0">[SQL]</tspan>
+    </text>
+    <line x1="654.3" y1="720.0" x2="845.7" y2="820.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="686.2" y="747.5" width="127.6" height="45.0" fill="#ffffff" />
+    <text x="750.0" y="760.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="750.0" font-size="10">publica os pedidos de</tspan>
+      <tspan x="750.0" font-size="10" dy="13.0">análise de crédito em</tspan>
+      <tspan x="750.0" font-size="10" dy="13.0">[AMQP]</tspan>
+    </text>
+    <line x1="1285.7" y1="720.0" x2="1094.3" y2="820.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="1126.2" y="747.5" width="127.6" height="45.0" fill="#ffffff" />
+    <text x="1190.0" y="760.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1190.0" font-size="10">consome os pedidos de</tspan>
+      <tspan x="1190.0" font-size="10" dy="13.0">análise de crédito de</tspan>
+      <tspan x="1190.0" font-size="10" dy="13.0">[AMQP]</tspan>
+    </text>
+    <line x1="1540.0" y1="655.0" x2="1660.0" y2="655.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="1530.6" y="632.5" width="138.8" height="45.0" fill="#ffffff" />
+    <text x="1600.0" y="645.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1600.0" font-size="10">consulta a pontuação de</tspan>
+      <tspan x="1600.0" font-size="10" dy="13.0">crédito em</tspan>
+      <tspan x="1600.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="1280.0" y1="655.0" x2="1100.0" y2="655.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="1123.4" y="632.5" width="133.2" height="45.0" fill="#ffffff" />
+    <text x="1190.0" y="645.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1190.0" font-size="10">atualiza a situação da</tspan>
+      <tspan x="1190.0" font-size="10" dy="13.0">proposta em</tspan>
+      <tspan x="1190.0" font-size="10" dy="13.0">[SQL]</tspan>
+    </text>
+    <rect x="430" y="157.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+    <circle cx="530.0" cy="136.0" r="36.0" fill="#083F75" stroke="#06315C" />
+    <text x="530.0" y="209.5" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="530.0" font-size="14" font-weight="bold">Cliente</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">Contrata a banda larga pela loja</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">on-line.</tspan>
+    </text>
+    <rect x="870" y="157.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+    <circle cx="970.0" cy="136.0" r="36.0" fill="#083F75" stroke="#06315C" />
+    <text x="970.0" y="209.5" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="14" font-weight="bold">Vendedor</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">Registra a contratação de quem</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">vai à loja física.</tspan>
+    </text>
+    <rect x="400" y="380" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="530.0" y="421.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="530.0" font-size="14" font-weight="bold">Loja On-line</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">[Contêiner: Aplicação de página única no</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">navegador]</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">Página em que o cliente contrata a banda</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">larga.</tspan>
+    </text>
+    <rect x="840" y="380" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="970.0" y="428.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="14" font-weight="bold">Portal de Vendas</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">[Contêiner: Aplicação web]</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">Tela em que o vendedor registra a</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">contratação.</tspan>
+    </text>
+    <rect x="400" y="590" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="530.0" y="638.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="530.0" font-size="14" font-weight="bold">API de Contratação</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">[Contêiner: Java e Spring Boot]</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">Recebe as propostas, calcula o preço e</tspan>
+      <tspan x="530.0" font-size="11" dy="14.3">coordena a venda.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 840 602 L 840 708 A 130.0 12 0 0 0 1100 708 L 1100 602 A 130.0 12 0 0 0 840 602 Z" />
+    <ellipse cx="970.0" cy="602" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="970.0" y="650.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="14" font-weight="bold">Banco de Propostas</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">[Contêiner: PostgreSQL]</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">Guarda as propostas e a situação de cada</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">uma.</tspan>
+    </text>
+    <rect x="1280" y="590" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="1410.0" y="638.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1410.0" font-size="14" font-weight="bold">Worker de Integrações</tspan>
+      <tspan x="1410.0" font-size="11" dy="14.3">[Contêiner: Java e Spring Boot]</tspan>
+      <tspan x="1410.0" font-size="11" dy="14.3">Consulta o birô de crédito fora do fluxo</tspan>
+      <tspan x="1410.0" font-size="11" dy="14.3">da venda.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 840 832 L 840 938 A 130.0 12 0 0 0 1100 938 L 1100 832 A 130.0 12 0 0 0 840 832 Z" />
+    <ellipse cx="970.0" cy="832" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="970.0" y="887.6" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="14" font-weight="bold">Fila de Pendências</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">[Contêiner: RabbitMQ]</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">Guarda os pedidos de análise de crédito.</tspan>
+    </text>
+    <rect x="40" y="595" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="160.0" y="638.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="160.0" font-size="14" font-weight="bold">Inventário de Rede</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">Informa se há cobertura e porta livre</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">no endereço. Outra equipe.</tspan>
+    </text>
+    <rect x="1660" y="595" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="1780.0" y="638.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1780.0" font-size="14" font-weight="bold">Birô de Crédito</tspan>
+      <tspan x="1780.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="1780.0" font-size="11" dy="14.3">Empresa contratada que devolve a</tspan>
+      <tspan x="1780.0" font-size="11" dy="14.3">pontuação de crédito.</tspan>
+    </text>
+  </g>
+  <text x="40.0" y="1098.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="13" font-weight="bold">Legenda</tspan>
+  </text>
+  <rect x="40" y="1145.2" width="120" height="74.8" rx="24" fill="#083F75" stroke="#06315C" />
+  <circle cx="100.0" cy="1132.0" r="22.0" fill="#083F75" stroke="#06315C" />
+  <text x="100.0" y="1184.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="100.0" font-size="12" font-weight="bold">Pessoa</tspan>
+    <tspan x="100.0" font-size="11" dy="14.3">Quem usa o sistema</tspan>
+  </text>
+  <rect x="190" y="1130" width="170" height="80" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+  <text x="275.0" y="1167.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="275.0" font-size="12" font-weight="bold">Contêiner</tspan>
+    <tspan x="275.0" font-size="11" dy="14.3">Aplicação que roda à parte</tspan>
+  </text>
+  <path fill="#23A2D9" stroke="#0E7DAD" d="M 390 1142 L 390 1198 A 85.0 12 0 0 0 560 1198 L 560 1142 A 85.0 12 0 0 0 390 1142 Z" />
+  <ellipse cx="475.0" cy="1142" rx="85.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+  <text x="475.0" y="1179.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="475.0" font-size="12" font-weight="bold">Banco ou fila</tspan>
+    <tspan x="475.0" font-size="11" dy="14.3">Guarda dados ou mensagens</tspan>
+  </text>
+  <rect x="590" y="1130" width="170" height="80" rx="12" fill="#8C8496" stroke="#736782" />
+  <text x="675.0" y="1159.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="675.0" font-size="12" font-weight="bold">Sistema externo</tspan>
+    <tspan x="675.0" font-size="11" dy="14.3">Mantido por outra equipe ou</tspan>
+    <tspan x="675.0" font-size="11" dy="14.3">empresa</tspan>
+  </text>
+  <line x1="790.0" y1="1165.0" x2="900.0" y2="1165.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+  <text x="845.0" y="1190.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="845.0" font-size="10">verbo + o que</tspan>
+    <tspan x="845.0" font-size="10" dy="13.0">é feito ou trafega</tspan>
+    <tspan x="845.0" font-size="10" dy="13.0">[tecnologia]</tspan>
+  </text>
+</svg>

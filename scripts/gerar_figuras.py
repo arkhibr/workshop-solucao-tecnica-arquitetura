@@ -343,4 +343,213 @@ for j, (nome, a, b) in enumerate(steps):
     f.add(f'<line x1="{x + 98}" y1="142" x2="{x + 98}" y2="166" stroke="{ESCURO}" stroke-width="2" stroke-dasharray="4 4"/>')
 f.save("s1-percurso-sessao.svg")
 
+# ===================================================================== sessão 2
+CONTEINER, COMPONENTE = "#23A2D9", "#63BEF2"
+
+
+def comp(f, x, y, w, h, nome, tipo=None):
+    """Componente: azul-claro com texto escuro, para manter o contraste."""
+    f.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{COMPONENTE}"/>')
+    cy = y + h / 2 + (0 if tipo else 6)
+    f.add(f'<text x="{x + w / 2}" y="{cy}" text-anchor="middle" '
+          f'style="fill:#0B2A44;font:700 15px Arial, sans-serif">{escape(nome)}</text>')
+    if tipo:
+        f.add(f'<text x="{x + w / 2}" y="{cy + 20}" text-anchor="middle" '
+              f'style="fill:#0B2A44;font:400 13px Arial, sans-serif">{escape(tipo)}</text>')
+
+
+def fronteira(f, x, y, w, h, nome, cor=ESCOPO, topo=False):
+    f.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="none" stroke="{cor}" '
+          f'stroke-width="2" stroke-dasharray="6 4"/>')
+    if topo:
+        f.text(x + w - 14, y + 22, nome, "lk", "end")
+    else:
+        f.text(x + 14, y + h - 12, nome, "lk")
+
+
+def pessoa_mini(f, cx, y, nome):
+    f.add(f'<circle cx="{cx}" cy="{y + 14}" r="14" fill="{PESSOA}"/>')
+    f.add(f'<rect x="{cx - 60}" y="{y + 24}" width="120" height="40" rx="18" fill="{PESSOA}"/>')
+    f.text(cx, y + 50, nome, "wd", "middle")
+
+
+# 7. Do contexto aos contêineres ------------------------------------------------
+f = Fig(1100, 540, "Do diagrama de contexto ao diagrama de contêineres",
+        "Duas zonas lado a lado. À esquerda, o nível 1: uma pessoa acima da caixa azul do sistema em escopo, "
+        "com um sistema de outra equipe e um de outra empresa em cinza. Uma seta de zoom leva à direita, ao nível 2: "
+        "a mesma pessoa e os mesmos dois sistemas externos, e no lugar da caixa uma fronteira tracejada com o nome do "
+        "sistema e, dentro dela, a aplicação web, a API, o banco de dados e a fila. As setas que chegavam à caixa "
+        "passam a chegar ao contêiner que faz a chamada.")
+f.bound(30, 24, 400, 490, "NÍVEL 1 · CONTEXTO", "o sistema é uma caixa só")
+pessoa_mini(f, 230, 92, "Pessoa")
+f.arrow(230, 158, 230, 200)
+f.solid(110, 204, 240, 90, ESCOPO, "Sistema em escopo", ["uma única caixa"])
+f.arrow(190, 296, 140, 380)
+f.arrow(270, 296, 320, 380)
+f.solid(60, 384, 160, 70, EXTERNO, ["Outra equipe"])
+f.solid(240, 384, 160, 70, EXTERNO, ["Outra empresa"])
+f.arrow(436, 270, 494, 270)
+f.text(465, 256, "zoom", "lk", "middle")
+f.bound(500, 24, 570, 490, "NÍVEL 2 · CONTÊINERES", "a caixa se abre em aplicações e dados")
+pessoa_mini(f, 650, 92, "Pessoa")
+fronteira(f, 530, 172, 400, 220, "Sistema em escopo", topo=True)
+f.arrow(650, 158, 650, 196)
+f.solid(570, 200, 160, 54, CONTEINER, "Aplicação web")
+f.arrow(650, 256, 650, 282)
+f.solid(570, 286, 160, 54, CONTEINER, "API")
+f.arrow(732, 313, 776, 313)
+f.cylinder(845, 286, 120, 62, CONTEINER, "Banco")
+f.arrow(732, 228, 776, 228)
+f.cylinder(845, 204, 120, 58, CONTEINER, "Fila")
+f.arrow(712, 342, 632, 404)
+f.arrow(726, 342, 860, 404)
+f.solid(540, 408, 160, 70, EXTERNO, ["Outra equipe"])
+f.solid(800, 408, 160, 70, EXTERNO, ["Outra empresa"])
+f.save("s2-c4-zoom-contexto-conteineres.svg")
+
+# 8. O que conta como contêiner -------------------------------------------------
+f = Fig(1100, 470, "O que conta como contêiner no C4",
+        "Duas zonas. À esquerda, com barra verde, cinco exemplos que são contêiner: aplicação de página única no "
+        "navegador, API em Java com Spring Boot, processo agendado que lê uma fila, banco de dados PostgreSQL do sistema "
+        "e fila de mensagens usada só pelo sistema. À direita, com barra cinza, três exemplos que ficam em outro "
+        "diagrama: o módulo de cálculo dentro da API vai para o nível 3, o servidor ou cluster vai para o diagrama de "
+        "implantação e o sistema de outra equipe continua como sistema externo.")
+f.bound(30, 24, 560, 420, "É CONTÊINER", "roda ou guarda dados por conta própria")
+sim = [("Aplicação de página única", "roda no navegador do usuário"),
+       ("API em Java e Spring Boot", "processo implantado à parte"),
+       ("Processo agendado", "lê uma fila, sem tela nem API"),
+       ("Banco PostgreSQL do sistema", "guarda os dados do sistema"),
+       ("Fila usada só pelo sistema", "guarda mensagens do sistema")]
+for i, (nome, motivo) in enumerate(sim):
+    f.card(56, 92 + i * 68, 508, 58, nome, [], VERDE)
+    f.text(330, 92 + i * 68 + 34, motivo, "d")
+f.bound(620, 24, 450, 420, "FICA EM OUTRO DIAGRAMA", "não vira caixa de contêiner")
+nao = [("Módulo de cálculo da API", ["é código da API:", "componente no nível 3"]),
+       ("Servidor ou cluster", ["é infraestrutura:", "diagrama de implantação"]),
+       ("Sistema de outra equipe", ["continua fora da fronteira:", "sistema externo"])]
+for i, (nome, motivo) in enumerate(nao):
+    f.card(646, 92 + i * 112, 398, 98, nome, motivo, EXTERNO)
+f.save("s2-conteiner-o-que-conta.svg")
+
+# 9. Do contêiner aos componentes -----------------------------------------------
+f = Fig(1100, 540, "Do diagrama de contêineres ao diagrama de componentes",
+        "Duas zonas lado a lado. À esquerda, o nível 2: a fronteira do sistema com a aplicação web, a API em destaque e "
+        "o banco de dados. Uma seta de zoom leva à direita, ao nível 3: uma fronteira tracejada com o nome da API e, "
+        "dentro dela, três componentes em sequência, controlador, serviço e repositório. Fora da fronteira ficam a "
+        "aplicação web acima, o banco de dados abaixo e um sistema externo à direita, cada um ligado ao componente que "
+        "conversa com ele.")
+f.bound(30, 24, 360, 490, "NÍVEL 2 · CONTÊINERES", "um sistema, vários contêineres")
+fronteira(f, 60, 96, 300, 390, "Sistema em escopo")
+f.solid(130, 120, 160, 56, CONTEINER, "Aplicação web")
+f.arrow(210, 178, 210, 214)
+f.add('<rect x="122" y="212" width="176" height="72" rx="14" fill="none" stroke="#2E7D32" stroke-width="3"/>')
+f.solid(130, 220, 160, 56, CONTEINER, "API")
+f.arrow(210, 278, 210, 318)
+f.cylinder(210, 322, 140, 70, CONTEINER, "Banco")
+f.arrow(396, 250, 454, 250)
+f.text(425, 236, "zoom", "lk", "middle")
+f.bound(460, 24, 610, 490, "NÍVEL 3 · COMPONENTES", "um contêiner por diagrama")
+f.solid(560, 86, 180, 50, CONTEINER, "Aplicação web")
+fronteira(f, 490, 160, 400, 250, "API")
+f.arrow(650, 138, 650, 184)
+comp(f, 560, 188, 180, 52, "Controlador")
+f.arrow(650, 242, 650, 262)
+comp(f, 560, 266, 180, 52, "Serviço")
+f.arrow(650, 320, 650, 340)
+comp(f, 560, 344, 180, 44, "Repositório")
+f.arrow(650, 390, 650, 432)
+f.cylinder(650, 432, 150, 66, CONTEINER, "Banco")
+f.arrow(742, 292, 914, 292)
+f.solid(918, 262, 130, 60, EXTERNO, ["Externo"])
+f.save("s2-c4-zoom-conteiner-componentes.svg")
+
+# 10. Anatomia do componente ----------------------------------------------------
+f = Fig(1100, 470, "Anatomia de um componente e das setas no nível 3",
+        "Duas zonas. À esquerda, um cartão de componente com três selos: 1 nome, 2 tecnologia entre colchetes e "
+        "3 responsabilidade em uma frase, no exemplo Coordenador de Ativação, Spring Bean, que conduz cada ativação "
+        "pelas etapas. À direita, uma fronteira tracejada de contêiner com dois componentes ligados por uma seta que "
+        "leva só o verbo, sem tecnologia, porque a chamada é dentro do mesmo processo, e uma seta que cruza a fronteira "
+        "até um sistema externo com o verbo e o protocolo entre colchetes.")
+f.bound(30, 24, 470, 420, "O COMPONENTE", "três informações em cada caixa")
+f.add(f'<rect x="80" y="110" width="370" height="190" rx="14" fill="{COMPONENTE}"/>')
+for y, txt, peso, tam in ((160, "Coordenador de Ativação", 700, 18), (196, "[Componente: Spring Bean]", 400, 14),
+                          (236, "Conduz cada ativação pelas etapas", 400, 14), (258, "de reserva, visita e configuração", 400, 14)):
+    f.add(f'<text x="265" y="{y}" text-anchor="middle" style="fill:#0B2A44;font:{peso} {tam}px Arial, sans-serif">{escape(txt)}</text>')
+f.badge(56, 154, 1)
+f.badge(56, 192, 2)
+f.badge(56, 246, 3)
+f.lines(60, 340, ["1 nome  ·  2 tecnologia entre colchetes", "3 responsabilidade em uma frase"], "lk", step=24)
+f.bound(530, 24, 540, 420, "AS SETAS", "dentro e fora da fronteira")
+fronteira(f, 560, 96, 280, 320, "Contêiner")
+comp(f, 600, 128, 220, 58, "Componente A")
+f.arrow(710, 188, 710, 280, ["verbo,", "sem tecnologia"], lx=720, ly=222, anchor="start")
+comp(f, 600, 284, 220, 58, "Componente B")
+f.arrow(822, 313, 940, 313)
+f.solid(944, 280, 112, 66, EXTERNO, ["Externo"])
+f.lines(892, 276, ["verbo", "[JSON/HTTPS]"], "lk", "middle", step=18)
+f.save("s2-componente-anatomia.svg")
+
+# 11. Do cenário ao mecanismo ---------------------------------------------------
+f = Fig(1100, 250, "Do cenário de qualidade ao lugar do mecanismo no diagrama",
+        "Quatro cartões numerados da esquerda para a direita, ligados por setas. 1 Cenário: o cenário de qualidade da "
+        "sessão 1, no exemplo a Gerência de Rede fora do ar na janela de manutenção. 2 Tática: a tática do atributo, "
+        "guardar o trabalho e tentar de novo. 3 Mecanismo: a solução técnica escolhida, fila com repetição e disjuntor. "
+        "4 Lugar no diagrama: a fila no nível 2 e o adaptador que lê dela no nível 3.")
+passos = [("Cenário", ["Gerência de Rede fora", "do ar na manutenção"], VERDE),
+          ("Tática", ["guardar o trabalho e", "tentar de novo"], VERDE),
+          ("Mecanismo", ["fila com repetição", "e disjuntor"], ESCOPO),
+          ("Lugar no diagrama", ["fila no nível 2,", "adaptador no nível 3"], ESCURO)]
+for i, (nome, desc, cor) in enumerate(passos):
+    x = 30 + i * 266
+    f.card(x, 40, 236, 130, nome, desc, cor, i + 1)
+    if i < 3:
+        f.arrow(x + 238, 105, x + 262, 105)
+f.text(30, 220, "Cada mecanismo responde a um cenário com medida e aparece num lugar que quem lê o diagrama encontra.", "d")
+f.save("s2-cenario-para-mecanismo.svg")
+
+# 12. Os nove mecanismos no C4 --------------------------------------------------
+f = Fig(1100, 640, "Onde cada mecanismo técnico aparece no diagrama de contêineres",
+        "Diagrama de contêineres genérico com nove selos. Uma pessoa usa a aplicação web, com o selo 9 de validação "
+        "imediata na tela. A aplicação chama a API por uma seta síncrona, selo 1. A API tem o selo 7 de várias "
+        "instâncias e cache e o selo 8 de monitoração, e grava no banco, selo 5 de persistência própria. A API publica "
+        "numa fila consumida por um worker, selo 2. O worker chama um sistema externo por um adaptador com tempo limite, "
+        "repetição e disjuntor, selos 3 e 4. A API confere o acesso num provedor de identidade externo, selo 6. "
+        "Ao lado, a lista numerada dos nove mecanismos.")
+fronteira(f, 160, 120, 520, 470, "Sistema em escopo")
+pessoa_mini(f, 290, 30, "Pessoa")
+f.arrow(290, 96, 290, 146)
+f.solid(200, 150, 180, 60, CONTEINER, "Aplicação web")
+f.badge(380, 150, 9)
+f.arrow(290, 212, 290, 286)
+f.badge(270, 250, 1)
+f.solid(200, 290, 180, 60, CONTEINER, "API")
+f.badge(380, 290, 7)
+f.badge(380, 340, 8)
+f.arrow(290, 352, 290, 420)
+f.cylinder(290, 424, 150, 70, CONTEINER, "Banco")
+f.badge(375, 440, 5)
+f.arrow(382, 320, 470, 320)
+f.cylinder(540, 286, 130, 68, CONTEINER, "Fila")
+f.badge(612, 290, 2)
+f.arrow(540, 356, 540, 412)
+f.solid(460, 416, 160, 60, CONTEINER, "Worker")
+f.arrow(622, 446, 720, 446)
+f.badge(650, 420, 3)
+f.badge(690, 420, 4)
+f.solid(724, 416, 150, 60, EXTERNO, ["Externo"])
+f.arrow(382, 300, 720, 236)
+f.solid(724, 200, 150, 64, EXTERNO, ["Provedor de", "identidade"])
+f.badge(874, 200, 6)
+f.bound(892, 24, 196, 590, "MECANISMOS", None)
+itens = ["integração síncrona", "fila e consumidor", "falhas: tempo limite,", "porta e adaptador",
+         "persistência própria", "identidade e perfil", "instâncias e cache", "observabilidade", "validação na tela"]
+extra = {2: "repetição, disjuntor"}
+for i, nome in enumerate(itens):
+    y = 78 + i * 58
+    f.badge(918, y, i + 1)
+    f.text(938, y + 5, nome, "d")
+    if i in extra:
+        f.text(938, y + 25, extra[i], "d")
+f.save("s2-mecanismos-no-c4.svg")
+
 print("figuras gravadas em", OUT)

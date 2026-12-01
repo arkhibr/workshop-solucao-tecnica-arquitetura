@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+  <title id="title">O que conta como contêiner no C4</title>
+  <desc id="desc">Duas zonas. À esquerda, com barra verde, cinco exemplos que são contêiner: aplicação de página única no navegador, API em Java com Spring Boot, processo agendado que lê uma fila, banco de dados PostgreSQL do sistema e fila de mensagens usada só pelo sistema. À direita, com barra cinza, três exemplos que ficam em outro diagrama: o módulo de cálculo dentro da API vai para o nível 3, o servidor ou cluster vai para o diagrama de implantação e o sistema de outra equipe continua como sistema externo.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="470" fill="#FFFFFF"/>
+  <rect x="30" y="24" width="560" height="420" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">É CONTÊINER</text>
+  <text x="52" y="76" class="sub">roda ou guarda dados por conta própria</text>
+  <rect x="56" y="92" width="508" height="58" rx="12" class="card"/>
+  <rect x="56" y="92" width="10" height="58" rx="4" fill="#2E7D32"/>
+  <text x="82" y="126" class="t">Aplicação de página única</text>
+  <text x="330" y="126" class="d">roda no navegador do usuário</text>
+  <rect x="56" y="160" width="508" height="58" rx="12" class="card"/>
+  <rect x="56" y="160" width="10" height="58" rx="4" fill="#2E7D32"/>
+  <text x="82" y="194" class="t">API em Java e Spring Boot</text>
+  <text x="330" y="194" class="d">processo implantado à parte</text>
+  <rect x="56" y="228" width="508" height="58" rx="12" class="card"/>
+  <rect x="56" y="228" width="10" height="58" rx="4" fill="#2E7D32"/>
+  <text x="82" y="262" class="t">Processo agendado</text>
+  <text x="330" y="262" class="d">lê uma fila, sem tela nem API</text>
+  <rect x="56" y="296" width="508" height="58" rx="12" class="card"/>
+  <rect x="56" y="296" width="10" height="58" rx="4" fill="#2E7D32"/>
+  <text x="82" y="330" class="t">Banco PostgreSQL do sistema</text>
+  <text x="330" y="330" class="d">guarda os dados do sistema</text>
+  <rect x="56" y="364" width="508" height="58" rx="12" class="card"/>
+  <rect x="56" y="364" width="10" height="58" rx="4" fill="#2E7D32"/>
+  <text x="82" y="398" class="t">Fila usada só pelo sistema</text>
+  <text x="330" y="398" class="d">guarda mensagens do sistema</text>
+  <rect x="620" y="24" width="450" height="420" rx="16" class="bound"/>
+  <text x="642" y="54" class="zone">FICA EM OUTRO DIAGRAMA</text>
+  <text x="642" y="76" class="sub">não vira caixa de contêiner</text>
+  <rect x="646" y="92" width="398" height="98" rx="12" class="card"/>
+  <rect x="646" y="92" width="10" height="98" rx="4" fill="#8C8496"/>
+  <text x="672" y="126" class="t">Módulo de cálculo da API</text>
+  <text x="672" y="150" class="d">é código da API:</text>
+  <text x="672" y="170" class="d">componente no nível 3</text>
+  <rect x="646" y="204" width="398" height="98" rx="12" class="card"/>
+  <rect x="646" y="204" width="10" height="98" rx="4" fill="#8C8496"/>
+  <text x="672" y="238" class="t">Servidor ou cluster</text>
+  <text x="672" y="262" class="d">é infraestrutura:</text>
+  <text x="672" y="282" class="d">diagrama de implantação</text>
+  <rect x="646" y="316" width="398" height="98" rx="12" class="card"/>
+  <rect x="646" y="316" width="10" height="98" rx="4" fill="#8C8496"/>
+  <text x="672" y="350" class="t">Sistema de outra equipe</text>
+  <text x="672" y="374" class="d">continua fora da fronteira:</text>
+  <text x="672" y="394" class="d">sistema externo</text>
+</svg>

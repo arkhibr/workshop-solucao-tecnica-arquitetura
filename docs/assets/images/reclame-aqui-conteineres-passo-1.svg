@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="840" viewBox="270 230 1300 840" role="img">
+  <title>Passo 1 de 5: a fronteira e os contêineres. Sistema de Coordenação de Reclamações, construção gradual do diagrama de contêineres</title>
+  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Coordenação de Reclamações [Sistema de software], envolve os elementos de dentro. Entram neste passo, em cor plena: Sistema de Coordenação de Reclamações, Aplicação de Atendimento, API de Casos, Banco de Casos, Integrador do Portal, Fila de Respostas. Contêineres: Aplicação de Atendimento, Aplicação de página única no navegador (Tela do analista para tratar os casos e painel do gestor para acompanhar prazos); API de Casos, Java e Spring Boot (Registra os casos, distribui entre os analistas, controla prazos e integra com CRM, tratativa e mensagens); Integrador do Portal, Java e Spring Boot, processo agendado (Busca as reclamações e réplicas novas no portal e publica as respostas aprovadas). Bancos e filas: Banco de Casos, PostgreSQL (Guarda casos, prazos, histórico e respostas); Fila de Respostas, RabbitMQ (Guarda as respostas aprovadas até o Integrador do Portal publicá-las). Relações: Aplicação de Atendimento lê e atualiza os casos por API de Casos (JSON/HTTPS); API de Casos lê e grava casos, prazos e respostas em Banco de Casos (SQL); API de Casos publica as respostas aprovadas em Fila de Respostas (AMQP); Integrador do Portal consome as respostas a publicar de Fila de Respostas (AMQP); Integrador do Portal registra as reclamações e réplicas novas por API de Casos (JSON/HTTPS).</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="270" y="230" width="1300" height="840" fill="#ffffff" />
+  <text x="310.0" y="274.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="310.0" font-size="20" font-weight="bold">Passo 1 de 5: a fronteira e os contêineres</tspan>
+    <tspan x="310.0" font-size="13" dy="16.9">Sistema de Coordenação de Reclamações, construção gradual do diagrama de contêineres</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="330" y="330" width="1180" height="690" rx="10" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="8 4" />
+    <text x="344.0" y="994.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="344.0" font-size="14" font-weight="bold">Sistema de Coordenação de Reclamações</tspan>
+      <tspan x="344.0" font-size="11" dy="14.3">[Sistema de software]</tspan>
+    </text>
+  </g>
+  <g opacity="0.35" />
+  <g>
+    <line x1="730.0" y1="510.0" x2="730.0" y2="600.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="652.2" y="539.0" width="155.6" height="32.0" fill="#ffffff" />
+    <text x="730.0" y="552.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="730.0" font-size="10">lê e atualiza os casos por</tspan>
+      <tspan x="730.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="730.0" y1="730.0" x2="730.0" y2="840.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="652.2" y="762.5" width="155.6" height="45.0" fill="#ffffff" />
+    <text x="730.0" y="775.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="730.0" font-size="10">lê e grava casos, prazos e</tspan>
+      <tspan x="730.0" font-size="10" dy="13.0">respostas em</tspan>
+      <tspan x="730.0" font-size="10" dy="13.0">[SQL]</tspan>
+    </text>
+    <line x1="860.0" y1="665.0" x2="1080.0" y2="665.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="909.0" y="642.5" width="122.0" height="45.0" fill="#ffffff" />
+    <text x="970.0" y="655.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="10">publica as respostas</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">aprovadas em</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">[AMQP]</tspan>
+    </text>
+    <line x1="1210.0" y1="510.0" x2="1210.0" y2="600.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="1143.4" y="532.5" width="133.2" height="45.0" fill="#ffffff" />
+    <text x="1210.0" y="545.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1210.0" font-size="10">consome as respostas a</tspan>
+      <tspan x="1210.0" font-size="10" dy="13.0">publicar de</tspan>
+      <tspan x="1210.0" font-size="10" dy="13.0">[AMQP]</tspan>
+    </text>
+    <line x1="1080.0" y1="504.6" x2="860.0" y2="605.4" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="895.0" y="532.5" width="150.0" height="45.0" fill="#ffffff" />
+    <text x="970.0" y="545.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="10">registra as reclamações e</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">réplicas novas por</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <rect x="600" y="380" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="730.0" y="421.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="730.0" font-size="14" font-weight="bold">Aplicação de Atendimento</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">[Contêiner: Aplicação de página única no</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">navegador]</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">Tela do analista para tratar os casos e</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">painel do gestor para acompanhar prazos.</tspan>
+    </text>
+    <rect x="600" y="600" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="730.0" y="641.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="730.0" font-size="14" font-weight="bold">API de Casos</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">[Contêiner: Java e Spring Boot]</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">Registra os casos, distribui entre os</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">analistas, controla prazos e integra com</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">CRM, tratativa e mensagens.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 600 852 L 600 958 A 130.0 12 0 0 0 860 958 L 860 852 A 130.0 12 0 0 0 600 852 Z" />
+    <ellipse cx="730.0" cy="852" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="730.0" y="900.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="730.0" font-size="14" font-weight="bold">Banco de Casos</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">[Contêiner: PostgreSQL]</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">Guarda casos, prazos, histórico e</tspan>
+      <tspan x="730.0" font-size="11" dy="14.3">respostas.</tspan>
+    </text>
+    <rect x="1080" y="380" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="1210.0" y="421.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1210.0" font-size="14" font-weight="bold">Integrador do Portal</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">[Contêiner: Java e Spring Boot, processo</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">agendado]</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">Busca as reclamações e réplicas novas no</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">portal e publica as respostas aprovadas.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 1080 612 L 1080 718 A 130.0 12 0 0 0 1340 718 L 1340 612 A 130.0 12 0 0 0 1080 612 Z" />
+    <ellipse cx="1210.0" cy="612" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="1210.0" y="660.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1210.0" font-size="14" font-weight="bold">Fila de Respostas</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">[Contêiner: RabbitMQ]</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">Guarda as respostas aprovadas até o</tspan>
+      <tspan x="1210.0" font-size="11" dy="14.3">Integrador do Portal publicá-las.</tspan>
+    </text>
+  </g>
+</svg>

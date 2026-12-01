@@ -55,11 +55,12 @@ O workshop não tem código nem Docker. Cada diagrama fica em `exemplos/<nome>.d
 
 O G6 confere a estrutura do `.drawio` (XML puro ou compactado), a presença e a validade da imagem e a igualdade da cópia de download. A fidelidade do desenho é conferida pelo executor e pelo curador.
 
-Os três diagramas da sessão 1 (`modelo-c4-nivel-1`, `reclame-aqui-contexto` e `agendamento-vistorias-contexto`) são descritos em `scripts/gerar_diagramas.py`, que grava o `.drawio`, a cópia de download e o SVG a partir dos mesmos dados:
+Os diagramas C4 das duas sessões, nos níveis 1, 2 e 3, e os passos de construção dos exemplos são descritos em `scripts/gerar_diagramas.py`, que grava o `.drawio`, a cópia de download e o SVG a partir dos mesmos dados. Os passos só têm o SVG. As figuras de conceito (`s1-*` e `s2-*`) são descritas em `scripts/gerar_figuras.py`, e o G1 reprova se alguma figura publicada divergir do script:
 
 ```bash
 python scripts/gerar_diagramas.py              # grava os arquivos
 python scripts/gerar_diagramas.py --verificar  # G1: confere se estão atualizados
+cd scripts && python gerar_figuras.py           # grava as figuras de conceito
 ```
 
 Para mudar um desses diagramas, altere o script e rode de novo. Se preferir editar no draw.io, exporte o SVG pelo próprio draw.io (*Arquivo* → *Exportar como* → *SVG*), copie o `.drawio` para `docs/assets/diagramas/` e retire o diagrama de `DIAGRAMAS` no script, para o `--verificar` não reprovar a edição manual.

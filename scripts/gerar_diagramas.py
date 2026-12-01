@@ -40,8 +40,31 @@ COR = {
     "sistema": ("#1061B0", "#0D5091"),
     "externo": ("#8C8496", "#736782"),
     "nota": ("#F5F5F5", "#BDBDBD"),
+    # Níveis 2 e 3: contêiner e banco no azul-claro da biblioteca C4 do draw.io;
+    # componente num azul mais claro, com texto escuro para manter o contraste.
+    "conteiner": ("#23A2D9", "#0E7DAD"),
+    "banco": ("#23A2D9", "#0E7DAD"),
+    "componente": ("#63BEF2", "#2086C9"),
+    "limite": ("none", "#666666"),
 }
+COR_TEXTO = {"nota": "#333333", "componente": "#0B2A44", "limite": "#333333"}
 ROTULO_TIPO = {"pessoa": "[Pessoa]", "sistema": "[Sistema de software]", "externo": "[Sistema externo]"}
+ROTULO_TECNOLOGIA = {"conteiner": "Contêiner", "banco": "Contêiner", "componente": "Componente"}
+TIPOS_NIVEIS_2_3 = frozenset({"conteiner", "banco", "componente", "limite"})
+
+
+def rotulo_tipo(e) -> str:
+    """[Pessoa], [Sistema externo], [Contêiner: Java] ou [Componente: Spring MVC]."""
+    if e.tipo in ROTULO_TECNOLOGIA:
+        return f"[{ROTULO_TECNOLOGIA[e.tipo]}: {e.tecnologia}]" if e.tecnologia else f"[{ROTULO_TECNOLOGIA[e.tipo]}]"
+    if e.tipo == "limite":
+        return f"[Contêiner: {e.tecnologia}]" if e.tecnologia else "[Sistema de software]"
+    return ROTULO_TIPO[e.tipo]
+
+
+def rotulo_relacao(r) -> list[str]:
+    partes = linhas(r.rotulo, LARGURA_ROTULO)
+    return partes + [f"[{r.tecnologia}]"] if r.tecnologia else partes
 ESTILO = {
     "pessoa": (
         "html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;"
@@ -60,6 +83,23 @@ ESTILO = {
     "nota": (
         "rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BDBDBD;fontColor=#333333;"
         "align=left;verticalAlign=top;spacing=10;fontSize=11;"
+    ),
+    "conteiner": (
+        "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#23A2D9;"
+        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;fontSize=11;"
+    ),
+    "banco": (
+        "shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;"
+        "fillColor=#23A2D9;fontSize=11;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;"
+    ),
+    "componente": (
+        "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#63BEF2;"
+        "fontColor=#0B2A44;align=center;arcSize=6;strokeColor=#2086C9;metaEdit=1;fontSize=11;"
+    ),
+    "limite": (
+        "rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;arcSize=4;fillColor=none;"
+        "strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;"
+        "spacingLeft=12;spacingBottom=6;metaEdit=1;connectable=0;"
     ),
     "texto": "text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;",
     "relacao": (
@@ -81,6 +121,7 @@ class Elemento:
     y: int
     w: int = 0
     h: int = 0
+    tecnologia: str = ""  # contêiner, banco, componente e fronteira de contêiner
 
     def __post_init__(self):
         if not self.w:
@@ -100,6 +141,7 @@ class Relacao:
     # forma. Servem para separar duas setas entre o mesmo par de elementos.
     saida: tuple[float, float] | None = None
     entrada: tuple[float, float] | None = None
+    tecnologia: str = ""  # protocolo da seta nos níveis 2 e 3, como "JSON/HTTPS"
 
     def estilo(self) -> str:
         extra = ""
@@ -127,6 +169,7 @@ class Diagrama:
     novos: set[str] | None = None
     # Passos só têm a imagem SVG, sem .drawio nem cópia para download.
     somente_svg: bool = False
+    nivel: int = 1  # nível do C4: 1 contexto, 2 contêineres, 3 componentes
 
 
 def linhas(texto: str, largura: int) -> list[str]:
@@ -139,10 +182,12 @@ def linhas(texto: str, largura: int) -> list[str]:
 def valor_html(e: Elemento) -> str:
     if e.tipo == "nota":
         return f"<b>{e.nome}</b><br>{e.descricao}"
+    if e.tipo == "limite":
+        return f"<b>{e.nome}</b><div>{rotulo_tipo(e)}</div>"
     tamanho = 16 if e.tipo == "sistema" else 14
     return (
         f'<font style="font-size: {tamanho}px"><b>{e.nome}</b></font>'
-        f"<div>{ROTULO_TIPO[e.tipo]}</div><br><div>{e.descricao}</div>"
+        f"<div>{rotulo_tipo(e)}</div><br><div>{e.descricao}</div>"
     )
 
 
@@ -152,13 +197,43 @@ def celula(raiz: ET.Element, id_: str, valor: str, estilo: str, geo: tuple[int, 
     ET.SubElement(c, "mxGeometry", x=str(x), y=str(y), width=str(w), height=str(h), **{"as": "geometry"})
 
 
+def usa_niveis_2_3(d: Diagrama) -> bool:
+    return any(e.tipo in TIPOS_NIVEIS_2_3 for e in d.elementos)
+
+
+LEGENDA_NIVEIS_2_3 = (
+    ("pessoa", "Pessoa", "Quem usa o sistema"),
+    ("conteiner", "Contêiner", "Aplicação que roda à parte"),
+    ("banco", "Banco ou fila", "Guarda dados ou mensagens"),
+    ("componente", "Componente", "Parte de um contêiner"),
+    ("externo", "Sistema externo", "Mantido por outra equipe ou empresa"),
+)
+
+
 def legenda(d: Diagrama) -> list[Elemento]:
     y = d.legenda_y
+    if usa_niveis_2_3(d):
+        presentes = {e.tipo for e in d.elementos}
+        itens, x = [], 40
+        for tipo, nome, desc in LEGENDA_NIVEIS_2_3:
+            if tipo not in presentes:
+                continue
+            w, h, dy = (120, 110, 0) if tipo == "pessoa" else (170, 80, 20)
+            itens.append(Elemento(f"leg-{tipo}", tipo, nome, desc, x, y + dy, w, h))
+            x += w + 30
+        return itens
     return [
         Elemento("leg-pessoa", "pessoa", "Pessoa", "Quem usa o sistema", 40, y, 120, 110),
         Elemento("leg-sistema", "sistema", "Sistema em escopo", "A solução descrita", 190, y + 20, 170, 80),
         Elemento("leg-externo", "externo", "Sistema externo", "Mantido por outra equipe ou empresa", 390, y + 20, 170, 80),
     ]
+
+
+def seta_legenda_x(d: Diagrama) -> int:
+    if not usa_niveis_2_3(d):
+        return 590
+    itens = legenda(d)
+    return max(e.x + e.w for e in itens) + 30
 
 
 def gerar_drawio(d: Diagrama) -> str:
@@ -178,11 +253,12 @@ def gerar_drawio(d: Diagrama) -> str:
         f'<font style="font-size: 20px"><b>{d.titulo}</b></font><br><font style="font-size: 13px">{d.subtitulo}</font>',
         ESTILO["texto"], (40, 20, d.largura - 80, 60), vertex="1",
     )
-    for e in d.elementos + d.notas:
+    ordenados = [e for e in d.elementos if e.tipo == "limite"] + [e for e in d.elementos if e.tipo != "limite"]
+    for e in ordenados + d.notas:
         celula(raiz, e.id, valor_html(e), ESTILO[e.tipo], (e.x, e.y, e.w, e.h), vertex="1")
     for i, r in enumerate(d.relacoes, start=1):
         c = ET.SubElement(
-            raiz, "mxCell", id=f"rel-{i}", value="<br>".join(linhas(r.rotulo, LARGURA_ROTULO)),
+            raiz, "mxCell", id=f"rel-{i}", value="<br>".join(rotulo_relacao(r)),
             style=r.estilo(), parent="1", source=r.origem, target=r.destino, edge="1",
         )
         ET.SubElement(c, "mxGeometry", relative="1", **{"as": "geometry"})
@@ -192,10 +268,13 @@ def gerar_drawio(d: Diagrama) -> str:
         estilo = ESTILO[e.tipo].replace("resizable=0;", "")
         valor = f"<b>{e.nome}</b><br>{e.descricao}"
         celula(raiz, e.id, valor, estilo, (e.x, e.y, e.w, e.h), vertex="1")
-    celula(raiz, "leg-seta-a", "", "text;html=1;", (590, d.legenda_y + 55, 1, 1), vertex="1")
-    celula(raiz, "leg-seta-b", "", "text;html=1;", (700, d.legenda_y + 55, 1, 1), vertex="1")
+    sx = seta_legenda_x(d)
+    celula(raiz, "leg-seta-a", "", "text;html=1;", (sx, d.legenda_y + 55, 1, 1), vertex="1")
+    celula(raiz, "leg-seta-b", "", "text;html=1;", (sx + 110, d.legenda_y + 55, 1, 1), vertex="1")
     seta = ET.SubElement(
-        raiz, "mxCell", id="leg-relacao", value="verbo + o que<br>é feito ou trafega", style=ESTILO["relacao"],
+        raiz, "mxCell", id="leg-relacao",
+        value="verbo + o que<br>é feito ou trafega" + ("<br>[tecnologia]" if usa_niveis_2_3(d) else ""),
+        style=ESTILO["relacao"],
         parent="1", source="leg-seta-a", target="leg-seta-b", edge="1",
     )
     ET.SubElement(seta, "mxGeometry", relative="1", **{"as": "geometry"})
@@ -260,8 +339,23 @@ def altura_linhas(linhas_: list[tuple[str, int, bool]]) -> float:
 
 def forma_svg(svg: ET.Element, e: Elemento, nome: str, descricao: str, tipo_rotulo: str | None, tamanho_nome: int) -> None:
     fundo, borda = COR[e.tipo]
-    cor_texto = "#333333" if e.tipo == "nota" else "#ffffff"
-    if e.tipo == "pessoa":
+    cor_texto = COR_TEXTO.get(e.tipo, "#ffffff")
+    if e.tipo == "limite":
+        ET.SubElement(svg, "rect", x=str(e.x), y=str(e.y), width=str(e.w), height=str(e.h), rx="10",
+                      fill="none", stroke=borda, **{"stroke-width": "1.5", "stroke-dasharray": "8 4"})
+        texto_svg(svg, e.x + 14, e.y + e.h - 26, [(nome, 14, True), (tipo_rotulo or "", 11, False)],
+                  cor_texto, ancora="start")
+        return
+    if e.tipo == "banco":
+        ry = 12
+        ET.SubElement(svg, "path", fill=fundo, stroke=borda, d=(
+            f"M {e.x} {e.y + ry} L {e.x} {e.y + e.h - ry} "
+            f"A {e.w / 2} {ry} 0 0 0 {e.x + e.w} {e.y + e.h - ry} L {e.x + e.w} {e.y + ry} "
+            f"A {e.w / 2} {ry} 0 0 0 {e.x} {e.y + ry} Z"))
+        ET.SubElement(svg, "ellipse", cx=f"{e.x + e.w / 2:.1f}", cy=str(e.y + ry), rx=f"{e.w / 2:.1f}", ry=str(ry),
+                      fill=fundo, stroke="#ffffff", **{"stroke-width": "1.2"})
+        area_y, area_h = e.y + 2 * ry, e.h - 2 * ry
+    elif e.tipo == "pessoa":
         cabeca = min(e.w, e.h) * 0.2
         corpo_y = e.y + cabeca * 1.6
         ET.SubElement(svg, "rect", x=str(e.x), y=f"{corpo_y:.1f}", width=str(e.w), height=f"{e.y + e.h - corpo_y:.1f}",
@@ -281,18 +375,18 @@ def forma_svg(svg: ET.Element, e: Elemento, nome: str, descricao: str, tipo_rotu
     largura = max(10, int(e.w / (tamanho_nome * 0.5)))
     conteudo = [(l, tamanho_nome, True) for l in linhas(nome, largura)]
     if tipo_rotulo:
-        conteudo.append((tipo_rotulo, 11, False))
+        conteudo += [(l, 11, False) for l in linhas(tipo_rotulo, int(e.w / 6.2))]
     conteudo += [(l, 11, False) for l in linhas(descricao, int(e.w / 6.2))]
     inicio = area_y + area_h / 2 - altura_linhas(conteudo) / 2 + tamanho_nome * 0.35
     texto_svg(svg, e.x + e.w / 2, inicio, conteudo, cor_texto)
 
 
-def seta_svg(svg: ET.Element, a: tuple[float, float], b: tuple[float, float], rotulo: str) -> None:
+def seta_svg(svg: ET.Element, a: tuple[float, float], b: tuple[float, float], rotulo, ) -> None:
     ET.SubElement(svg, "line", x1=f"{a[0]:.1f}", y1=f"{a[1]:.1f}", x2=f"{b[0]:.1f}", y2=f"{b[1]:.1f}",
                   stroke="#828282", **{"stroke-width": "1.2", "marker-end": "url(#seta)"})
     if not rotulo:
         return
-    partes = linhas(rotulo, LARGURA_ROTULO)
+    partes = rotulo if isinstance(rotulo, list) else linhas(rotulo, LARGURA_ROTULO)
     mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
     largura = max(len(p) for p in partes) * 5.6 + 10
     altura = len(partes) * 13 + 6
@@ -311,9 +405,16 @@ def descricao_svg(d: Diagrama) -> str:
     grupos = (
         ("Pessoas", "pessoa"),
         ("Sistema em escopo", "sistema"),
+        ("Contêineres", "conteiner"),
+        ("Bancos e filas", "banco"),
+        ("Componentes", "componente"),
         ("Sistemas externos", "externo"),
     )
-    partes = ["Diagrama de contexto do modelo C4 (nível 1)."]
+    nome_nivel = {1: "Diagrama de contexto", 2: "Diagrama de contêineres", 3: "Diagrama de componentes"}[d.nivel]
+    partes = [f"{nome_nivel} do modelo C4 (nível {d.nivel})."]
+    for e in d.elementos:
+        if e.tipo == "limite":
+            partes.append(f"Uma fronteira tracejada, {e.nome} {rotulo_tipo(e)}, envolve os elementos de dentro.")
     if d.novos is not None:
         novos = [e.nome for e in d.elementos if e.id in d.novos]
         antigos = [e.nome for e in d.elementos if e.id not in d.novos]
@@ -321,19 +422,31 @@ def descricao_svg(d: Diagrama) -> str:
         if antigos:
             partes.append(f"Aparecem esmaecidos, porque vieram de passos anteriores: {', '.join(antigos)}.")
     for rotulo, tipo in grupos:
-        itens = [f"{e.nome} ({_sem_ponto(e.descricao)})" for e in d.elementos if e.tipo == tipo]
+        itens = [
+            f"{e.nome}{', ' + e.tecnologia if e.tecnologia else ''} ({_sem_ponto(e.descricao)})"
+            for e in d.elementos if e.tipo == tipo
+        ]
         if itens:
             partes.append(f"{rotulo}: {'; '.join(itens)}.")
     if d.relacoes:
-        setas = [f"{por_id[r.origem].nome} {r.rotulo} {por_id[r.destino].nome}" for r in d.relacoes]
+        setas = [
+            f"{por_id[r.origem].nome} {r.rotulo} {por_id[r.destino].nome}{' (' + r.tecnologia + ')' if r.tecnologia else ''}"
+            for r in d.relacoes
+        ]
         partes.append(f"Relações: {'; '.join(setas)}.")
     for nota in d.notas:
         itens = [_sem_ponto(i) for i in nota.descricao.split("<br>")]
         partes.append(f"{_sem_ponto(nota.nome)}: {'; '.join(itens)}.")
-    if d.novos is None:
+    if d.novos is None and not usa_niveis_2_3(d):
         partes.append(
             "Legenda: pessoa em azul-escuro, sistema em escopo em azul, sistema externo em cinza; "
             "cada seta leva um verbo e o que é feito ou trafega."
+        )
+    elif d.novos is None:
+        partes.append(
+            "Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro azul-claro, "
+            "componente em azul mais claro, sistema externo em cinza; cada seta leva um verbo, o que é feito "
+            "ou trafega e, entre colchetes, a tecnologia."
         )
     return " ".join(partes)
 
@@ -364,6 +477,11 @@ def gerar_svg(d: Diagrama) -> str:
     texto_svg(svg, x0 + 40, y0 + 44, [(d.titulo, 20, True), (d.subtitulo, 13, False)], "#222222", ancora="start")
 
     por_id = {e.id: e for e in d.elementos}
+    niveis_2_3 = usa_niveis_2_3(d)
+    if niveis_2_3:
+        # Fronteiras ficam atrás das setas e das caixas.
+        fundo_esmaecido = ET.SubElement(svg, "g", opacity="0.35")
+        fundo_destaque = ET.SubElement(svg, "g")
     esmaecido = ET.SubElement(svg, "g", opacity="0.35")
     destaque = ET.SubElement(svg, "g")
 
@@ -372,13 +490,21 @@ def gerar_svg(d: Diagrama) -> str:
             return destaque
         return esmaecido
 
+    def camada_fundo(i: str) -> ET.Element:
+        return fundo_destaque if d.novos is None or i in d.novos else fundo_esmaecido
+
+    for e in d.elementos:
+        if e.tipo == "limite":
+            forma_svg(camada_fundo(e.id), e, e.nome, e.descricao, rotulo_tipo(e), 14)
     for r in d.relacoes:
         origem, destino = por_id[r.origem], por_id[r.destino]
         inicio = ponto_fixo(origem, r.saida) if r.saida else recorte(origem, ancora(destino))
         fim = ponto_fixo(destino, r.entrada) if r.entrada else recorte(destino, ancora(origem))
-        seta_svg(camada(r.origem, r.destino), inicio, fim, r.rotulo)
+        seta_svg(camada(r.origem, r.destino), inicio, fim, rotulo_relacao(r) if niveis_2_3 else r.rotulo)
     for e in d.elementos:
-        forma_svg(camada(e.id), e, e.nome, e.descricao, ROTULO_TIPO[e.tipo], 16 if e.tipo == "sistema" else 14)
+        if e.tipo == "limite":
+            continue
+        forma_svg(camada(e.id), e, e.nome, e.descricao, rotulo_tipo(e), 16 if e.tipo == "sistema" else 14)
     for nota in d.notas:
         forma_svg(svg, nota, nota.nome, nota.descricao.split("<br>"), None, 12)
 
@@ -386,8 +512,12 @@ def gerar_svg(d: Diagrama) -> str:
         texto_svg(svg, 40, d.legenda_y - 12, [("Legenda", 13, True)], "#222222", ancora="start")
         for e in legenda(d):
             forma_svg(svg, e, e.nome, e.descricao, None, 12)
-        seta_svg(svg, (590, d.legenda_y + 55), (700, d.legenda_y + 55), "")
-        texto_svg(svg, 645, d.legenda_y + 80, [("verbo + o que", 10, False), ("é feito ou trafega", 10, False)], "#404040")
+        sx = seta_legenda_x(d)
+        seta_svg(svg, (sx, d.legenda_y + 55), (sx + 110, d.legenda_y + 55), "")
+        rotulo_seta = [("verbo + o que", 10, False), ("é feito ou trafega", 10, False)]
+        if niveis_2_3:
+            rotulo_seta.append(("[tecnologia]", 10, False))
+        texto_svg(svg, sx + 55, d.legenda_y + 80, rotulo_seta, "#404040")
 
     ET.indent(svg, space="  ")
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(svg, encoding="unicode") + "\n"
@@ -576,7 +706,8 @@ def passo(fabrica, passos, prefixo: str, n: int) -> Diagrama:
     completo = fabrica()
     visiveis = set().union(*(ids for _, ids in passos[:n]))
     titulo, novos = passos[n - 1]
-    completo.subtitulo = f"{completo.titulo.split(':')[0]}, construção gradual do diagrama de contexto"
+    tipo = {1: "de contexto", 2: "de contêineres", 3: "de componentes"}[completo.nivel]
+    completo.subtitulo = f"{completo.titulo.split(':')[0]}, construção gradual do diagrama {tipo}"
     completo.nome = f"{prefixo}-passo-{n}"
     completo.titulo = f"Passo {n} de {len(passos)}: {titulo.lower()}"
     completo.elementos = [e for e in completo.elementos if e.id in visiveis]
@@ -615,8 +746,403 @@ def modelo_nivel_1() -> Diagrama:
     )
 
 
+# ---------------------------------------------------------------- sessão 2 (níveis 2 e 3)
+
+
+def modelo_nivel_2() -> Diagrama:
+    E = Elemento
+    regras = (
+        "1. Uma fronteira tracejada com o nome do sistema envolve todos os contêineres."
+        "<br>2. Cada contêiner traz nome, tecnologia e uma frase de responsabilidade."
+        "<br>3. Banco de dados e fila usam a forma de cilindro."
+        "<br>4. Toda seta tem direção, verbo e a tecnologia entre colchetes."
+        "<br>5. Pessoas e sistemas externos ficam fora da fronteira; nenhuma pessoa se liga direto a banco ou fila."
+        "<br>6. O diagrama tem título com o nome do sistema e o nível, e uma legenda."
+    )
+    return Diagrama(
+        nome="modelo-c4-nivel-2",
+        pagina="Modelo",
+        titulo="[Nome do sistema]: diagrama de contêineres (C4 nível 2)",
+        subtitulo="[Organização ou caso] — duplique as formas abaixo (Ctrl+D ou Cmd+D) e troque os textos entre colchetes",
+        largura=1640, altura=1100, nivel=2,
+        elementos=[
+            E("fronteira", "limite", "[Nome do sistema]", "", 330, 110, 980, 460),
+            E("pessoa", "pessoa", "[Nome da pessoa]", "[Papel dela em uma frase]", 60, 130),
+            E("app", "conteiner", "[Aplicação]", "[O que ela faz, em uma frase]", 400, 160, 260, 130,
+              tecnologia="[tecnologia]"),
+            E("api", "conteiner", "[API]", "[O que ela faz, em uma frase]", 860, 160, 260, 130,
+              tecnologia="[tecnologia]"),
+            E("banco", "banco", "[Banco ou fila]", "[O que guarda]", 860, 380, 260, 130,
+              tecnologia="[tecnologia]"),
+            E("externo", "externo", "[Nome do sistema externo]", "[Quem mantém e para que serve]", 1380, 165),
+        ],
+        relacoes=[
+            Relacao("pessoa", "app", "[Verbo + o que é feito] em", tecnologia="HTTPS"),
+            Relacao("app", "api", "[Verbo + o que trafega] para", tecnologia="JSON/HTTPS"),
+            Relacao("api", "banco", "[Verbo] em", tecnologia="SQL"),
+            Relacao("api", "externo", "[Verbo + o que trafega] em", tecnologia="JSON/HTTPS"),
+        ],
+        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 60, 640, 1520, 140)],
+        legenda_y=860,
+    )
+
+
+def modelo_nivel_3() -> Diagrama:
+    E = Elemento
+    regras = (
+        "1. Uma fronteira tracejada com o nome do contêiner envolve os componentes dele; um diagrama por contêiner."
+        "<br>2. Cada componente traz nome, tecnologia e uma frase de responsabilidade."
+        "<br>3. Setas entre componentes não levam tecnologia; setas que cruzam a fronteira mantêm a do diagrama de contêineres."
+        "<br>4. Fora da fronteira ficam só os contêineres e os sistemas externos ligados a algum componente."
+        "<br>5. Monte um fluxo de cada vez e pare quando o diagrama deixar de responder a uma pergunta de quem lê."
+        "<br>6. O diagrama tem título com o nome do contêiner e o nível, e uma legenda."
+    )
+    return Diagrama(
+        nome="modelo-c4-nivel-3",
+        pagina="Modelo",
+        titulo="[Nome do contêiner]: diagrama de componentes (C4 nível 3)",
+        subtitulo="[Nome do sistema] — duplique as formas abaixo (Ctrl+D ou Cmd+D) e troque os textos entre colchetes",
+        largura=1640, altura=1320, nivel=3,
+        elementos=[
+            E("fronteira", "limite", "[Nome do contêiner]", "", 300, 300, 960, 440, tecnologia="[tecnologia]"),
+            E("chamador", "conteiner", "[Contêiner que chama]", "[O que ele faz]", 380, 110, 260, 120,
+              tecnologia="[tecnologia]"),
+            E("entrada", "componente", "[Componente de entrada]", "[Recebe as chamadas]", 380, 350, 240, 110,
+              tecnologia="[tecnologia]"),
+            E("servico", "componente", "[Componente de serviço]", "[Coordena o fluxo]", 820, 350, 240, 110,
+              tecnologia="[tecnologia]"),
+            E("adaptador", "componente", "[Adaptador]", "[Chama o sistema externo]", 820, 540, 240, 110,
+              tecnologia="[tecnologia]"),
+            E("banco", "banco", "[Banco ou fila]", "[O que guarda]", 380, 820, 260, 130, tecnologia="[tecnologia]"),
+            E("externo", "externo", "[Nome do sistema externo]", "[Quem mantém e para que serve]", 1360, 535),
+        ],
+        relacoes=[
+            Relacao("chamador", "entrada", "[Verbo + o que trafega] para", tecnologia="JSON/HTTPS"),
+            Relacao("entrada", "servico", "[Verbo] para"),
+            Relacao("servico", "adaptador", "[Verbo] por"),
+            Relacao("servico", "banco", "[Verbo] em", tecnologia="SQL"),
+            Relacao("adaptador", "externo", "[Verbo + o que trafega] em", tecnologia="JSON/HTTPS"),
+        ],
+        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 60, 1010, 1520, 140)],
+        legenda_y=1210,
+    )
+
+
+def contratacao_conteineres() -> Diagrama:
+    """Segue as duas tabelas do exercício 1 de docs/sessao-02-*/exercicios.md."""
+    E = Elemento
+    return Diagrama(
+        nome="contratacao-banda-larga-conteineres",
+        pagina="Contêineres",
+        titulo="Sistema de Contratação de Banda Larga: diagrama de contêineres (C4 nível 2)",
+        subtitulo="Operadora Horizonte, exercício 1 da sessão 2",
+        largura=1940, altura=1260, nivel=2,
+        elementos=[
+            E("fronteira", "limite", "Sistema de Contratação de Banda Larga", "", 330, 330, 1260, 690),
+            E("cliente", "pessoa", "Cliente", "Contrata a banda larga pela loja on-line.", 430, 100),
+            E("vendedor", "pessoa", "Vendedor", "Registra a contratação de quem vai à loja física.", 870, 100),
+            E("loja", "conteiner", "Loja On-line", "Página em que o cliente contrata a banda larga.",
+              400, 380, 260, 130, tecnologia="Aplicação de página única no navegador"),
+            E("portal", "conteiner", "Portal de Vendas", "Tela em que o vendedor registra a contratação.",
+              840, 380, 260, 130, tecnologia="Aplicação web"),
+            E("api", "conteiner", "API de Contratação", "Recebe as propostas, calcula o preço e coordena a venda.",
+              400, 590, 260, 130, tecnologia="Java e Spring Boot"),
+            E("banco", "banco", "Banco de Propostas", "Guarda as propostas e a situação de cada uma.",
+              840, 590, 260, 130, tecnologia="PostgreSQL"),
+            E("worker", "conteiner", "Worker de Integrações", "Consulta o birô de crédito fora do fluxo da venda.",
+              1280, 590, 260, 130, tecnologia="Java e Spring Boot"),
+            E("fila", "banco", "Fila de Pendências", "Guarda os pedidos de análise de crédito.",
+              840, 820, 260, 130, tecnologia="RabbitMQ"),
+            E("inventario", "externo", "Inventário de Rede", "Informa se há cobertura e porta livre no endereço. Outra equipe.",
+              40, 595),
+            E("biro", "externo", "Birô de Crédito", "Empresa contratada que devolve a pontuação de crédito.", 1660, 595),
+        ],
+        relacoes=[
+            Relacao("cliente", "loja", "contrata banda larga em", tecnologia="HTTPS"),
+            Relacao("vendedor", "portal", "contrata em nome do cliente em", tecnologia="HTTPS"),
+            Relacao("loja", "api", "envia as propostas para", tecnologia="JSON/HTTPS"),
+            Relacao("portal", "api", "envia as propostas para", tecnologia="JSON/HTTPS"),
+            Relacao("api", "inventario", "consulta a cobertura em", tecnologia="JSON/HTTPS"),
+            Relacao("api", "banco", "lê e grava propostas em", tecnologia="SQL"),
+            Relacao("api", "fila", "publica os pedidos de análise de crédito em", tecnologia="AMQP"),
+            Relacao("worker", "fila", "consome os pedidos de análise de crédito de", tecnologia="AMQP"),
+            Relacao("worker", "biro", "consulta a pontuação de crédito em", tecnologia="JSON/HTTPS"),
+            Relacao("worker", "banco", "atualiza a situação da proposta em", tecnologia="SQL"),
+        ],
+        legenda_y=1110,
+    )
+
+
+def contratacao_componentes() -> Diagrama:
+    """Segue o texto e a resposta do exercício 2 de docs/sessao-02-*/exercicios.md."""
+    E = Elemento
+    return Diagrama(
+        nome="contratacao-api-componentes",
+        pagina="Componentes",
+        titulo="API de Contratação: diagrama de componentes (C4 nível 3)",
+        subtitulo="Sistema de Contratação de Banda Larga, Operadora Horizonte, exercício 2 da sessão 2",
+        largura=2060, altura=1420, nivel=3,
+        elementos=[
+            E("sistema", "limite", "Sistema de Contratação de Banda Larga", "", 330, 110, 1380, 1100),
+            E("fronteira", "limite", "API de Contratação", "", 380, 330, 1280, 620, tecnologia="Java e Spring Boot"),
+            E("loja", "conteiner", "Loja On-line", "Página em que o cliente contrata a banda larga.",
+              620, 150, 240, 120, tecnologia="Aplicação de página única no navegador"),
+            E("portal", "conteiner", "Portal de Vendas", "Tela em que o vendedor registra a contratação.",
+              1380, 150, 240, 120, tecnologia="Aplicação web"),
+            E("controlador", "componente", "Controlador de Propostas", "Recebe as chamadas da loja e do portal.",
+              980, 380, 240, 110, tecnologia="Spring MVC"),
+            E("seguranca", "componente", "Segurança", "Confere o perfil do usuário.",
+              1380, 380, 240, 110, tecnologia="Spring Security"),
+            E("adapt-inv", "componente", "Adaptador do Inventário", "Chama o Inventário de Rede.",
+              620, 560, 220, 110, tecnologia="Java"),
+            E("servico", "componente", "Serviço de Contratação", "Coordena a venda.",
+              980, 560, 240, 110, tecnologia="Java"),
+            E("motor", "componente", "Motor de Preços", "Calcula o preço do plano. Código da própria equipe.",
+              1380, 560, 240, 110, tecnologia="Java"),
+            E("repositorio", "componente", "Repositório de Propostas", "Lê e grava propostas no banco.",
+              620, 760, 220, 110, tecnologia="Spring Data JPA"),
+            E("publicador", "componente", "Publicador de Pendências", "Publica os pedidos de análise de crédito.",
+              980, 760, 240, 110, tecnologia="Spring AMQP"),
+            E("adapt-pag", "componente", "Adaptador de Pagamentos", "Chama o gateway de pagamentos.",
+              1380, 760, 240, 110, tecnologia="Java"),
+            E("banco", "banco", "Banco de Propostas", "Guarda as propostas e a situação de cada uma.",
+              600, 1010, 260, 120, tecnologia="PostgreSQL"),
+            E("fila", "banco", "Fila de Pendências", "Guarda os pedidos de análise de crédito.",
+              970, 1010, 260, 120, tecnologia="RabbitMQ"),
+            E("inventario", "externo", "Inventário de Rede", "Informa se há cobertura e porta livre no endereço. Outra equipe.",
+              40, 555),
+            E("gateway", "externo", "Gateway de pagamentos", "Empresa contratada que valida o cartão.", 1780, 755),
+        ],
+        relacoes=[
+            Relacao("loja", "controlador", "envia as propostas para", tecnologia="JSON/HTTPS"),
+            Relacao("portal", "controlador", "envia as propostas para", tecnologia="JSON/HTTPS"),
+            Relacao("controlador", "seguranca", "confere o perfil do usuário com"),
+            Relacao("controlador", "servico", "entrega a proposta para"),
+            Relacao("servico", "adapt-inv", "consulta a cobertura por"),
+            Relacao("adapt-inv", "inventario", "consulta a cobertura em", tecnologia="JSON/HTTPS"),
+            Relacao("servico", "motor", "calcula o preço com"),
+            Relacao("servico", "repositorio", "grava a proposta por"),
+            Relacao("repositorio", "banco", "lê e grava propostas em", tecnologia="SQL"),
+            Relacao("servico", "publicador", "publica o pedido de análise por"),
+            Relacao("publicador", "fila", "publica os pedidos de análise de crédito em", tecnologia="AMQP"),
+            Relacao("servico", "adapt-pag", "cobra a taxa de instalação por"),
+            Relacao("adapt-pag", "gateway", "cobra a taxa de instalação em", tecnologia="JSON/HTTPS"),
+        ],
+        legenda_y=1270,
+    )
+
+
+def reclame_aqui_conteineres() -> Diagrama:
+    """Segue as duas tabelas de docs/sessao-02-*/exemplo-arquitetural.md. O consumidor não entra."""
+    E = Elemento
+    return Diagrama(
+        nome="reclame-aqui-conteineres",
+        pagina="Contêineres",
+        titulo="Sistema de Coordenação de Reclamações: diagrama de contêineres (C4 nível 2)",
+        subtitulo="Tratamento de reclamações do Reclame Aqui numa operadora de telecomunicações",
+        largura=1880, altura=1400, nivel=2,
+        elementos=[
+            E("fronteira", "limite", "Sistema de Coordenação de Reclamações", "", 330, 330, 1180, 690),
+            E("analista", "pessoa", "Analista de atendimento",
+              "Analista da operadora dedicado ao canal, que trata cada caso e redige a resposta pública.", 430, 100),
+            E("gestor", "pessoa", "Gestor do canal", "Acompanha prazos, volume de casos e avaliações recebidas.", 830, 100),
+            E("app", "conteiner", "Aplicação de Atendimento",
+              "Tela do analista para tratar os casos e painel do gestor para acompanhar prazos.",
+              600, 380, 260, 130, tecnologia="Aplicação de página única no navegador"),
+            E("api", "conteiner", "API de Casos",
+              "Registra os casos, distribui entre os analistas, controla prazos e integra com CRM, tratativa e mensagens.",
+              600, 600, 260, 130, tecnologia="Java e Spring Boot"),
+            E("banco", "banco", "Banco de Casos", "Guarda casos, prazos, histórico e respostas.",
+              600, 840, 260, 130, tecnologia="PostgreSQL"),
+            E("integrador", "conteiner", "Integrador do Portal",
+              "Busca as reclamações e réplicas novas no portal e publica as respostas aprovadas.",
+              1080, 380, 260, 130, tecnologia="Java e Spring Boot, processo agendado"),
+            E("fila", "banco", "Fila de Respostas", "Guarda as respostas aprovadas até o Integrador do Portal publicá-las.",
+              1080, 600, 260, 130, tecnologia="RabbitMQ"),
+            E("portal", "externo", "Portal Reclame Aqui",
+              "Portal público onde consumidores publicam reclamações e empresas respondem.", 1600, 385),
+            E("crm", "externo", "CRM",
+              "Cadastro de clientes e protocolos de atendimento da operadora, mantido por outra equipe.", 40, 605),
+            E("tratativa", "externo", "Sistemas de tratativa",
+              "Sistemas das áreas que resolvem o caso, como cobrança e instalação.", 40, 845),
+            E("mensagens", "externo", "Plataforma de mensagens",
+              "Serviço contratado para contatar o consumidor por aplicativo de mensagens.", 1080, 1080),
+        ],
+        relacoes=[
+            Relacao("analista", "app", "trata os casos e redige as respostas em", tecnologia="HTTPS"),
+            Relacao("gestor", "app", "acompanha prazos e avaliações em", tecnologia="HTTPS"),
+            Relacao("app", "api", "lê e atualiza os casos por", tecnologia="JSON/HTTPS"),
+            Relacao("api", "banco", "lê e grava casos, prazos e respostas em", tecnologia="SQL"),
+            Relacao("api", "fila", "publica as respostas aprovadas em", tecnologia="AMQP"),
+            Relacao("integrador", "fila", "consome as respostas a publicar de", tecnologia="AMQP"),
+            Relacao("integrador", "api", "registra as reclamações e réplicas novas por", tecnologia="JSON/HTTPS"),
+            Relacao("integrador", "portal", "busca as reclamações novas e publica as respostas em",
+                    tecnologia="JSON/HTTPS"),
+            Relacao("api", "crm", "consulta o cliente e registra o protocolo em", tecnologia="JSON/HTTPS"),
+            Relacao("api", "tratativa", "consulta a situação e abre a tratativa em", tecnologia="JSON/HTTPS"),
+            Relacao("api", "mensagens", "envia contato ao consumidor por", tecnologia="JSON/HTTPS"),
+        ],
+        legenda_y=1250,
+    )
+
+
+PASSOS_RECLAME_AQUI_CONTEINERES = (
+    ("A fronteira e os contêineres", {"fronteira", "app", "api", "banco", "integrador", "fila"}),
+    ("Quem usa o sistema", {"analista", "gestor"}),
+    ("De onde vêm as reclamações", {"portal"}),
+    ("Sistemas internos de outras equipes", {"crm", "tratativa"}),
+    ("Sistemas de outras empresas", {"mensagens"}),
+)
+
+
+def ativacao_conteineres() -> Diagrama:
+    """Segue a tabela de contêineres de docs/sessao-02-*/estudo-de-caso.md e o contexto da S1."""
+    E = Elemento
+    return Diagrama(
+        nome="ativacao-rede-conteineres",
+        pagina="Contêineres",
+        titulo="Sistema de Ativação de Rede: diagrama de contêineres (C4 nível 2)",
+        subtitulo="Operadora Horizonte, ativação de banda larga",
+        largura=1380, altura=1240, nivel=2,
+        elementos=[
+            E("fronteira", "limite", "Sistema de Ativação de Rede", "", 430, 330, 530, 690),
+            E("noc", "pessoa", "Analista do NOC", "Trata as ativações que falharam na rede.", 460, 100),
+            E("gestor", "pessoa", "Gestor de ativação", "Acompanha o prazo de ativação de cada pedido.", 860, 100),
+            E("painel", "conteiner", "Painel de Ativação",
+              "Tela do analista do NOC para tratar falhas e do gestor para acompanhar prazos.",
+              560, 380, 260, 130, tecnologia="Aplicação de página única no navegador"),
+            E("orquestrador", "conteiner", "Orquestrador de Ativação",
+              "Recebe os pedidos, conduz cada ativação pelas etapas e integra com os seis sistemas externos.",
+              560, 600, 260, 130, tecnologia="Java e Spring Boot"),
+            E("banco", "banco", "Banco de Ativações", "Guarda os pedidos, a etapa de cada ativação, os prazos e as falhas.",
+              560, 810, 260, 130, tecnologia="PostgreSQL"),
+            E("pedidos", "externo", "Gestão de Pedidos", "Registra os pedidos vendidos. Mantido por outra equipe.", 40, 605),
+            E("inventario", "externo", "Inventário de Rede",
+              "Cadastro de portas, equipamentos e endereços IP. Outra equipe.", 40, 385),
+            E("faturamento", "externo", "Faturamento", "Gera a conta mensal do cliente. Outra equipe.", 40, 825),
+            E("despacho", "externo", "Despacho de Campo",
+              "Agenda e acompanha as visitas técnicas. Mantido por outra equipe.", 1100, 605),
+            E("gerencia", "externo", "Gerência de Rede",
+              "Configura OLTs e modens. Software do fornecedor dos equipamentos.", 1100, 385),
+            E("autenticacao", "externo", "Autenticação de Assinantes",
+              "Valida o acesso do modem à internet. Outra equipe.", 1100, 825),
+        ],
+        relacoes=[
+            Relacao("noc", "painel", "trata as ativações com falha em", tecnologia="HTTPS"),
+            Relacao("gestor", "painel", "acompanha os prazos em", tecnologia="HTTPS"),
+            Relacao("painel", "orquestrador", "lê as ativações e pede reenvios por", tecnologia="JSON/HTTPS"),
+            Relacao("orquestrador", "banco", "lê e grava em", tecnologia="SQL"),
+            Relacao("pedidos", "orquestrador", "envia os pedidos vendidos para", (1, 0.3), (0, 0.3),
+                    tecnologia="JSON/HTTPS"),
+            Relacao("orquestrador", "pedidos", "devolve a situação da ativação para", (0, 0.7), (1, 0.7),
+                    tecnologia="JSON/HTTPS"),
+            Relacao("orquestrador", "inventario", "reserva a porta da OLT e o endereço IP em", tecnologia="JSON/HTTPS"),
+            Relacao("orquestrador", "faturamento", "informa o serviço ativo para iniciar a cobrança em",
+                    tecnologia="JSON/HTTPS"),
+            Relacao("orquestrador", "despacho", "pede a visita em", (1, 0.3), (0, 0.3), tecnologia="JSON/HTTPS"),
+            Relacao("despacho", "orquestrador", "envia a confirmação da instalação para", (0, 0.7), (1, 0.7),
+                    tecnologia="JSON/HTTPS"),
+            Relacao("orquestrador", "gerencia", "envia a configuração da porta e do modem para",
+                    tecnologia="API do fornecedor"),
+            Relacao("orquestrador", "autenticacao", "cadastra as credenciais em", tecnologia="JSON/HTTPS"),
+        ],
+        legenda_y=1090,
+    )
+
+
+def ativacao_componentes() -> Diagrama:
+    """Segue as tabelas de componentes e de setas de docs/sessao-02-*/estudo-de-caso.md."""
+    E = Elemento
+    C = "componente"
+    return Diagrama(
+        nome="ativacao-rede-componentes",
+        pagina="Componentes",
+        titulo="Orquestrador de Ativação: diagrama de componentes (C4 nível 3)",
+        subtitulo="Sistema de Ativação de Rede, Operadora Horizonte",
+        largura=2140, altura=1480, nivel=3,
+        elementos=[
+            E("sistema", "limite", "Sistema de Ativação de Rede", "", 330, 280, 1760, 760),
+            E("fronteira", "limite", "Orquestrador de Ativação", "", 380, 330, 1300, 660, tecnologia="Java e Spring Boot"),
+            E("receptor", C, "Receptor de Eventos",
+              "Recebe os pedidos vendidos e as confirmações de instalação.", 420, 380, 220, 110, tecnologia="Spring MVC"),
+            E("adapt-despacho", C, "Adaptador do Despacho", "Pede a visita técnica ao Despacho de Campo.",
+              740, 380, 220, 110, tecnologia="Spring Bean"),
+            E("api-painel", C, "API do Painel", "Atende o painel com as ativações, as falhas e os reenvios.",
+              1400, 380, 220, 110, tecnologia="Spring MVC"),
+            E("notificador", C, "Notificador Corporativo",
+              "Informa o Faturamento e devolve a situação à Gestão de Pedidos.", 420, 600, 220, 110,
+              tecnologia="Spring Bean"),
+            E("coordenador", C, "Coordenador de Ativação",
+              "Conduz cada ativação pelas etapas de reserva, visita, configuração e liberação.",
+              900, 600, 240, 110, tecnologia="Spring Bean"),
+            E("repositorio", C, "Repositório de Ativações", "Lê e grava as ativações e o histórico.",
+              1400, 600, 220, 110, tecnologia="Spring Data JPA"),
+            E("adapt-inv", C, "Adaptador do Inventário", "Reserva a porta da OLT e o endereço IP.",
+              560, 840, 220, 110, tecnologia="Spring Bean"),
+            E("adapt-ger", C, "Adaptador da Gerência de Rede", "Envia a configuração da porta e do modem.",
+              910, 840, 220, 110, tecnologia="Spring Bean"),
+            E("adapt-aut", C, "Adaptador de Autenticação", "Cadastra as credenciais do assinante.",
+              1240, 840, 220, 110, tecnologia="Spring Bean"),
+            E("painel", "conteiner", "Painel de Ativação", "Tela do NOC e do gestor de ativação.",
+              1780, 380, 240, 110, tecnologia="Aplicação de página única no navegador"),
+            E("banco", "banco", "Banco de Ativações", "Guarda as ativações, os prazos e as falhas.",
+              1780, 590, 240, 130, tecnologia="PostgreSQL"),
+            E("pedidos", "externo", "Gestão de Pedidos", "Registra os pedidos vendidos. Mantido por outra equipe.", 40, 485),
+            E("faturamento", "externo", "Faturamento", "Gera a conta mensal do cliente. Outra equipe.", 40, 725),
+            E("despacho", "externo", "Despacho de Campo",
+              "Agenda e acompanha as visitas técnicas. Mantido por outra equipe.", 420, 100),
+            E("inventario", "externo", "Inventário de Rede",
+              "Cadastro de portas, equipamentos e endereços IP. Outra equipe.", 550, 1110),
+            E("gerencia", "externo", "Gerência de Rede",
+              "Configura OLTs e modens. Software do fornecedor dos equipamentos.", 900, 1110),
+            E("autenticacao", "externo", "Autenticação de Assinantes",
+              "Valida o acesso do modem à internet. Outra equipe.", 1230, 1110),
+        ],
+        relacoes=[
+            Relacao("pedidos", "receptor", "envia os pedidos vendidos para", tecnologia="JSON/HTTPS"),
+            Relacao("despacho", "receptor", "envia a confirmação da instalação para", tecnologia="JSON/HTTPS"),
+            Relacao("receptor", "coordenador", "entrega pedidos e confirmações para"),
+            Relacao("coordenador", "repositorio", "grava e lê as ativações por"),
+            Relacao("repositorio", "banco", "lê e grava em", tecnologia="SQL"),
+            Relacao("coordenador", "adapt-inv", "pede a reserva de rede ao"),
+            Relacao("adapt-inv", "inventario", "reserva a porta da OLT e o endereço IP em", tecnologia="JSON/HTTPS"),
+            Relacao("coordenador", "adapt-despacho", "pede a visita técnica ao"),
+            Relacao("adapt-despacho", "despacho", "pede a visita em", tecnologia="JSON/HTTPS"),
+            Relacao("coordenador", "adapt-ger", "pede a configuração ao"),
+            Relacao("adapt-ger", "gerencia", "envia a configuração da porta e do modem para",
+                    tecnologia="API do fornecedor"),
+            Relacao("coordenador", "adapt-aut", "pede o cadastro do assinante ao"),
+            Relacao("adapt-aut", "autenticacao", "cadastra as credenciais em", tecnologia="JSON/HTTPS"),
+            Relacao("coordenador", "notificador", "informa o serviço ativo ao"),
+            Relacao("notificador", "faturamento", "informa o serviço ativo para iniciar a cobrança em",
+                    tecnologia="JSON/HTTPS"),
+            Relacao("notificador", "pedidos", "devolve a situação da ativação para", tecnologia="JSON/HTTPS"),
+            Relacao("painel", "api-painel", "lê as ativações e pede reenvios por", tecnologia="JSON/HTTPS"),
+            Relacao("api-painel", "repositorio", "lê as ativações e as falhas por"),
+            Relacao("api-painel", "coordenador", "pede o reenvio de uma etapa ao"),
+        ],
+        legenda_y=1330,
+    )
+
+
+PASSOS_ATIVACAO_COMPONENTES = (
+    ("Pedido recebido e reserva de rede",
+     {"sistema", "fronteira", "receptor", "coordenador", "repositorio", "adapt-inv", "pedidos", "banco", "inventario"}),
+    ("Visita técnica", {"adapt-despacho", "despacho"}),
+    ("Configuração e liberação do serviço",
+     {"adapt-ger", "adapt-aut", "notificador", "gerencia", "autenticacao", "faturamento"}),
+    ("Acompanhamento pelo painel", {"api-painel", "painel"}),
+)
+
+
 DIAGRAMAS = (
     (modelo_nivel_1, reclame_aqui, reclamacoes_exercicio_1, ativacao_rede, contratacao_banda_larga)
+    + (modelo_nivel_2, modelo_nivel_3, contratacao_conteineres, contratacao_componentes)
+    + (reclame_aqui_conteineres, ativacao_conteineres, ativacao_componentes)
+    + tuple((lambda n=n: passo(reclame_aqui_conteineres, PASSOS_RECLAME_AQUI_CONTEINERES, "reclame-aqui-conteineres", n))
+            for n in range(1, len(PASSOS_RECLAME_AQUI_CONTEINERES) + 1))
+    + tuple((lambda n=n: passo(ativacao_componentes, PASSOS_ATIVACAO_COMPONENTES, "ativacao-rede-componentes", n))
+            for n in range(1, len(PASSOS_ATIVACAO_COMPONENTES) + 1))
     + tuple((lambda n=n: passo(reclame_aqui, PASSOS_RECLAME_AQUI, "reclame-aqui", n))
             for n in range(1, len(PASSOS_RECLAME_AQUI) + 1))
     + tuple((lambda n=n: passo(ativacao_rede, PASSOS_ATIVACAO, "ativacao-rede", n))

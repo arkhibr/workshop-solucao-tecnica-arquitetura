@@ -56,8 +56,8 @@ links_ignorados = []
 sessoes_sem_intervalo = ["sessao-01-c4-e-requisitos", "sessao-02-c4-conteineres-e-componentes"]
 # Sessões completas cujas páginas ainda estão sendo escritas: os portões não
 # exigem páginas de papel fixo, roteiro, transição nem página no nav, mas validam tudo o que
-# já existe. A S2 sai da lista quando a última página dela for entregue.
-sessoes_em_producao = ["sessao-02-c4-conteineres-e-componentes"]
+# já existe. A S2 saiu da lista com as oficinas e as figuras (ARKH-22).
+sessoes_em_producao = []
 
 # Forma do roteiro, conferida pelo G1 assim que o roteiro existir. "tipos"
 # conta as linhas cuja coluna Bloco contém a palavra (Teoria, Prática).

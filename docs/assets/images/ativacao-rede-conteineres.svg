@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1240" viewBox="0 0 1380 1240" role="img">
+  <title>Sistema de Ativação de Rede: diagrama de contêineres (C4 nível 2). Operadora Horizonte, ativação de banda larga</title>
+  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Ativação de Rede [Sistema de software], envolve os elementos de dentro. Pessoas: Analista do NOC (Trata as ativações que falharam na rede); Gestor de ativação (Acompanha o prazo de ativação de cada pedido). Contêineres: Painel de Ativação, Aplicação de página única no navegador (Tela do analista do NOC para tratar falhas e do gestor para acompanhar prazos); Orquestrador de Ativação, Java e Spring Boot (Recebe os pedidos, conduz cada ativação pelas etapas e integra com os seis sistemas externos). Bancos e filas: Banco de Ativações, PostgreSQL (Guarda os pedidos, a etapa de cada ativação, os prazos e as falhas). Sistemas externos: Gestão de Pedidos (Registra os pedidos vendidos. Mantido por outra equipe); Inventário de Rede (Cadastro de portas, equipamentos e endereços IP. Outra equipe); Faturamento (Gera a conta mensal do cliente. Outra equipe); Despacho de Campo (Agenda e acompanha as visitas técnicas. Mantido por outra equipe); Gerência de Rede (Configura OLTs e modens. Software do fornecedor dos equipamentos); Autenticação de Assinantes (Valida o acesso do modem à internet. Outra equipe). Relações: Analista do NOC trata as ativações com falha em Painel de Ativação (HTTPS); Gestor de ativação acompanha os prazos em Painel de Ativação (HTTPS); Painel de Ativação lê as ativações e pede reenvios por Orquestrador de Ativação (JSON/HTTPS); Orquestrador de Ativação lê e grava em Banco de Ativações (SQL); Gestão de Pedidos envia os pedidos vendidos para Orquestrador de Ativação (JSON/HTTPS); Orquestrador de Ativação devolve a situação da ativação para Gestão de Pedidos (JSON/HTTPS); Orquestrador de Ativação reserva a porta da OLT e o endereço IP em Inventário de Rede (JSON/HTTPS); Orquestrador de Ativação informa o serviço ativo para iniciar a cobrança em Faturamento (JSON/HTTPS); Orquestrador de Ativação pede a visita em Despacho de Campo (JSON/HTTPS); Despacho de Campo envia a confirmação da instalação para Orquestrador de Ativação (JSON/HTTPS); Orquestrador de Ativação envia a configuração da porta e do modem para Gerência de Rede (API do fornecedor); Orquestrador de Ativação cadastra as credenciais em Autenticação de Assinantes (JSON/HTTPS). Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro azul-claro, componente em azul mais claro, sistema externo em cinza; cada seta leva um verbo, o que é feito ou trafega e, entre colchetes, a tecnologia.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="0" y="0" width="1380" height="1240" fill="#ffffff" />
+  <text x="40.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="20" font-weight="bold">Sistema de Ativação de Rede: diagrama de contêineres (C4 nível 2)</tspan>
+    <tspan x="40.0" font-size="13" dy="16.9">Operadora Horizonte, ativação de banda larga</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="430" y="330" width="530" height="690" rx="10" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="8 4" />
+    <text x="444.0" y="994.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="444.0" font-size="14" font-weight="bold">Sistema de Ativação de Rede</tspan>
+      <tspan x="444.0" font-size="11" dy="14.3">[Sistema de software]</tspan>
+    </text>
+  </g>
+  <g opacity="0.35" />
+  <g>
+    <line x1="595.2" y1="280.0" x2="652.6" y2="380.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="557.3" y="307.5" width="133.2" height="45.0" fill="#ffffff" />
+    <text x="623.9" y="320.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="623.9" font-size="10">trata as ativações com</tspan>
+      <tspan x="623.9" font-size="10" dy="13.0">falha em</tspan>
+      <tspan x="623.9" font-size="10" dy="13.0">[HTTPS]</tspan>
+    </text>
+    <line x1="886.9" y1="280.0" x2="767.6" y2="380.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="760.7" y="314.0" width="133.2" height="32.0" fill="#ffffff" />
+    <text x="827.3" y="327.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="827.3" font-size="10">acompanha os prazos em</tspan>
+      <tspan x="827.3" font-size="10" dy="13.0">[HTTPS]</tspan>
+    </text>
+    <line x1="690.0" y1="510.0" x2="690.0" y2="600.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="623.4" y="532.5" width="133.2" height="45.0" fill="#ffffff" />
+    <text x="690.0" y="545.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="690.0" font-size="10">lê as ativações e pede</tspan>
+      <tspan x="690.0" font-size="10" dy="13.0">reenvios por</tspan>
+      <tspan x="690.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="690.0" y1="730.0" x2="690.0" y2="810.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="648.6" y="754.0" width="82.8" height="32.0" fill="#ffffff" />
+    <text x="690.0" y="767.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="690.0" font-size="10">lê e grava em</tspan>
+      <tspan x="690.0" font-size="10" dy="13.0">[SQL]</tspan>
+    </text>
+    <line x1="280.0" y1="641.0" x2="560.0" y2="639.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="345.0" y="617.5" width="150.0" height="45.0" fill="#ffffff" />
+    <text x="420.0" y="630.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="420.0" font-size="10">envia os pedidos vendidos</tspan>
+      <tspan x="420.0" font-size="10" dy="13.0">para</tspan>
+      <tspan x="420.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="560.0" y1="691.0" x2="280.0" y2="689.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="356.2" y="667.5" width="127.6" height="45.0" fill="#ffffff" />
+    <text x="420.0" y="680.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="420.0" font-size="10">devolve a situação da</tspan>
+      <tspan x="420.0" font-size="10" dy="13.0">ativação para</tspan>
+      <tspan x="420.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="560.0" y1="611.0" x2="280.0" y2="494.8" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="342.2" y="530.4" width="155.6" height="45.0" fill="#ffffff" />
+    <text x="420.0" y="543.4" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="420.0" font-size="10">reserva a porta da OLT e o</tspan>
+      <tspan x="420.0" font-size="10" dy="13.0">endereço IP em</tspan>
+      <tspan x="420.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="560.0" y1="719.0" x2="280.0" y2="835.2" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="342.2" y="754.6" width="155.6" height="45.0" fill="#ffffff" />
+    <text x="420.0" y="767.6" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="420.0" font-size="10">informa o serviço ativo</tspan>
+      <tspan x="420.0" font-size="10" dy="13.0">para iniciar a cobrança em</tspan>
+      <tspan x="420.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="820.0" y1="639.0" x2="1100.0" y2="641.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="910.2" y="624.0" width="99.6" height="32.0" fill="#ffffff" />
+    <text x="960.0" y="637.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="960.0" font-size="10">pede a visita em</tspan>
+      <tspan x="960.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="1100.0" y1="689.0" x2="820.0" y2="691.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="893.4" y="667.5" width="133.2" height="45.0" fill="#ffffff" />
+    <text x="960.0" y="680.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="960.0" font-size="10">envia a confirmação da</tspan>
+      <tspan x="960.0" font-size="10" dy="13.0">instalação para</tspan>
+      <tspan x="960.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <line x1="820.0" y1="611.0" x2="1100.0" y2="494.8" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="890.6" y="530.4" width="138.8" height="45.0" fill="#ffffff" />
+    <text x="960.0" y="543.4" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="960.0" font-size="10">envia a configuração da</tspan>
+      <tspan x="960.0" font-size="10" dy="13.0">porta e do modem para</tspan>
+      <tspan x="960.0" font-size="10" dy="13.0">[API do fornecedor]</tspan>
+    </text>
+    <line x1="820.0" y1="719.0" x2="1100.0" y2="835.2" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="882.2" y="761.1" width="155.6" height="32.0" fill="#ffffff" />
+    <text x="960.0" y="774.1" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="960.0" font-size="10">cadastra as credenciais em</tspan>
+      <tspan x="960.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <rect x="460" y="157.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+    <circle cx="560.0" cy="136.0" r="36.0" fill="#083F75" stroke="#06315C" />
+    <text x="560.0" y="209.5" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="560.0" font-size="14" font-weight="bold">Analista do NOC</tspan>
+      <tspan x="560.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+      <tspan x="560.0" font-size="11" dy="14.3">Trata as ativações que falharam</tspan>
+      <tspan x="560.0" font-size="11" dy="14.3">na rede.</tspan>
+    </text>
+    <rect x="860" y="157.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+    <circle cx="960.0" cy="136.0" r="36.0" fill="#083F75" stroke="#06315C" />
+    <text x="960.0" y="209.5" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="960.0" font-size="14" font-weight="bold">Gestor de ativação</tspan>
+      <tspan x="960.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+      <tspan x="960.0" font-size="11" dy="14.3">Acompanha o prazo de ativação de</tspan>
+      <tspan x="960.0" font-size="11" dy="14.3">cada pedido.</tspan>
+    </text>
+    <rect x="560" y="380" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="690.0" y="414.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="690.0" font-size="14" font-weight="bold">Painel de Ativação</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">[Contêiner: Aplicação de página única no</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">navegador]</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">Tela do analista do NOC para tratar</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">falhas e do gestor para acompanhar</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">prazos.</tspan>
+    </text>
+    <rect x="560" y="600" width="260" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="690.0" y="641.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="690.0" font-size="14" font-weight="bold">Orquestrador de Ativação</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">[Contêiner: Java e Spring Boot]</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">Recebe os pedidos, conduz cada ativação</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">pelas etapas e integra com os seis</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">sistemas externos.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 560 822 L 560 928 A 130.0 12 0 0 0 820 928 L 820 822 A 130.0 12 0 0 0 560 822 Z" />
+    <ellipse cx="690.0" cy="822" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="690.0" y="870.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="690.0" font-size="14" font-weight="bold">Banco de Ativações</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">[Contêiner: PostgreSQL]</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">Guarda os pedidos, a etapa de cada</tspan>
+      <tspan x="690.0" font-size="11" dy="14.3">ativação, os prazos e as falhas.</tspan>
+    </text>
+    <rect x="40" y="605" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="160.0" y="648.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="160.0" font-size="14" font-weight="bold">Gestão de Pedidos</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">Registra os pedidos vendidos. Mantido</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">por outra equipe.</tspan>
+    </text>
+    <rect x="40" y="385" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="160.0" y="428.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="160.0" font-size="14" font-weight="bold">Inventário de Rede</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">Cadastro de portas, equipamentos e</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">endereços IP. Outra equipe.</tspan>
+    </text>
+    <rect x="40" y="825" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="160.0" y="868.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="160.0" font-size="14" font-weight="bold">Faturamento</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">Gera a conta mensal do cliente. Outra</tspan>
+      <tspan x="160.0" font-size="11" dy="14.3">equipe.</tspan>
+    </text>
+    <rect x="1100" y="605" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="1220.0" y="648.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1220.0" font-size="14" font-weight="bold">Despacho de Campo</tspan>
+      <tspan x="1220.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="1220.0" font-size="11" dy="14.3">Agenda e acompanha as visitas</tspan>
+      <tspan x="1220.0" font-size="11" dy="14.3">técnicas. Mantido por outra equipe.</tspan>
+    </text>
+    <rect x="1100" y="385" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="1220.0" y="428.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1220.0" font-size="14" font-weight="bold">Gerência de Rede</tspan>
+      <tspan x="1220.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="1220.0" font-size="11" dy="14.3">Configura OLTs e modens. Software do</tspan>
+      <tspan x="1220.0" font-size="11" dy="14.3">fornecedor dos equipamentos.</tspan>
+    </text>
+    <rect x="1100" y="825" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="1220.0" y="868.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1220.0" font-size="14" font-weight="bold">Autenticação de Assinantes</tspan>
+      <tspan x="1220.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="1220.0" font-size="11" dy="14.3">Valida o acesso do modem à internet.</tspan>
+      <tspan x="1220.0" font-size="11" dy="14.3">Outra equipe.</tspan>
+    </text>
+  </g>
+  <text x="40.0" y="1078.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="13" font-weight="bold">Legenda</tspan>
+  </text>
+  <rect x="40" y="1125.2" width="120" height="74.8" rx="24" fill="#083F75" stroke="#06315C" />
+  <circle cx="100.0" cy="1112.0" r="22.0" fill="#083F75" stroke="#06315C" />
+  <text x="100.0" y="1164.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="100.0" font-size="12" font-weight="bold">Pessoa</tspan>
+    <tspan x="100.0" font-size="11" dy="14.3">Quem usa o sistema</tspan>
+  </text>
+  <rect x="190" y="1110" width="170" height="80" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+  <text x="275.0" y="1147.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="275.0" font-size="12" font-weight="bold">Contêiner</tspan>
+    <tspan x="275.0" font-size="11" dy="14.3">Aplicação que roda à parte</tspan>
+  </text>
+  <path fill="#23A2D9" stroke="#0E7DAD" d="M 390 1122 L 390 1178 A 85.0 12 0 0 0 560 1178 L 560 1122 A 85.0 12 0 0 0 390 1122 Z" />
+  <ellipse cx="475.0" cy="1122" rx="85.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+  <text x="475.0" y="1159.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="475.0" font-size="12" font-weight="bold">Banco ou fila</tspan>
+    <tspan x="475.0" font-size="11" dy="14.3">Guarda dados ou mensagens</tspan>
+  </text>
+  <rect x="590" y="1110" width="170" height="80" rx="12" fill="#8C8496" stroke="#736782" />
+  <text x="675.0" y="1139.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="675.0" font-size="12" font-weight="bold">Sistema externo</tspan>
+    <tspan x="675.0" font-size="11" dy="14.3">Mantido por outra equipe ou</tspan>
+    <tspan x="675.0" font-size="11" dy="14.3">empresa</tspan>
+  </text>
+  <line x1="790.0" y1="1145.0" x2="900.0" y2="1145.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+  <text x="845.0" y="1170.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="845.0" font-size="10">verbo + o que</tspan>
+    <tspan x="845.0" font-size="10" dy="13.0">é feito ou trafega</tspan>
+    <tspan x="845.0" font-size="10" dy="13.0">[tecnologia]</tspan>
+  </text>
+</svg>

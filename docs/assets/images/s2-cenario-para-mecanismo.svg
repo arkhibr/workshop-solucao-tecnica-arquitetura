@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 250" role="img" aria-labelledby="title desc">
+  <title id="title">Do cenário de qualidade ao lugar do mecanismo no diagrama</title>
+  <desc id="desc">Quatro cartões numerados da esquerda para a direita, ligados por setas. 1 Cenário: o cenário de qualidade da sessão 1, no exemplo a Gerência de Rede fora do ar na janela de manutenção. 2 Tática: a tática do atributo, guardar o trabalho e tentar de novo. 3 Mecanismo: a solução técnica escolhida, fila com repetição e disjuntor. 4 Lugar no diagrama: a fila no nível 2 e o adaptador que lê dela no nível 3.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="250" fill="#FFFFFF"/>
+  <rect x="30" y="40" width="236" height="130" rx="12" class="card"/>
+  <rect x="30" y="40" width="10" height="130" rx="4" fill="#2E7D32"/>
+  <circle cx="68" cy="68" r="14" fill="#16243A"/>
+  <text x="68" y="73" class="n" text-anchor="middle">1</text>
+  <text x="90" y="74" class="t">Cenário</text>
+  <text x="56" y="98" class="d">Gerência de Rede fora</text>
+  <text x="56" y="118" class="d">do ar na manutenção</text>
+  <line x1="268" y1="105" x2="292" y2="105" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="296" y="40" width="236" height="130" rx="12" class="card"/>
+  <rect x="296" y="40" width="10" height="130" rx="4" fill="#2E7D32"/>
+  <circle cx="334" cy="68" r="14" fill="#16243A"/>
+  <text x="334" y="73" class="n" text-anchor="middle">2</text>
+  <text x="356" y="74" class="t">Tática</text>
+  <text x="322" y="98" class="d">guardar o trabalho e</text>
+  <text x="322" y="118" class="d">tentar de novo</text>
+  <line x1="534" y1="105" x2="558" y2="105" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="562" y="40" width="236" height="130" rx="12" class="card"/>
+  <rect x="562" y="40" width="10" height="130" rx="4" fill="#1061B0"/>
+  <circle cx="600" cy="68" r="14" fill="#16243A"/>
+  <text x="600" y="73" class="n" text-anchor="middle">3</text>
+  <text x="622" y="74" class="t">Mecanismo</text>
+  <text x="588" y="98" class="d">fila com repetição</text>
+  <text x="588" y="118" class="d">e disjuntor</text>
+  <line x1="800" y1="105" x2="824" y2="105" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="828" y="40" width="236" height="130" rx="12" class="card"/>
+  <rect x="828" y="40" width="10" height="130" rx="4" fill="#16243A"/>
+  <circle cx="866" cy="68" r="14" fill="#16243A"/>
+  <text x="866" y="73" class="n" text-anchor="middle">4</text>
+  <text x="888" y="74" class="t">Lugar no diagrama</text>
+  <text x="854" y="98" class="d">fila no nível 2,</text>
+  <text x="854" y="118" class="d">adaptador no nível 3</text>
+  <text x="30" y="220" class="d">Cada mecanismo responde a um cenário com medida e aparece num lugar que quem lê o diagrama encontra.</text>
+</svg>

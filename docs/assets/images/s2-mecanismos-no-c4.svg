@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" role="img" aria-labelledby="title desc">
+  <title id="title">Onde cada mecanismo técnico aparece no diagrama de contêineres</title>
+  <desc id="desc">Diagrama de contêineres genérico com nove selos. Uma pessoa usa a aplicação web, com o selo 9 de validação imediata na tela. A aplicação chama a API por uma seta síncrona, selo 1. A API tem o selo 7 de várias instâncias e cache e o selo 8 de monitoração, e grava no banco, selo 5 de persistência própria. A API publica numa fila consumida por um worker, selo 2. O worker chama um sistema externo por um adaptador com tempo limite, repetição e disjuntor, selos 3 e 4. A API confere o acesso num provedor de identidade externo, selo 6. Ao lado, a lista numerada dos nove mecanismos.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="640" fill="#FFFFFF"/>
+  <rect x="160" y="120" width="520" height="470" rx="12" fill="none" stroke="#1061B0" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="174" y="578" class="lk">Sistema em escopo</text>
+  <circle cx="290" cy="44" r="14" fill="#083F75"/>
+  <rect x="230" y="54" width="120" height="40" rx="18" fill="#083F75"/>
+  <text x="290" y="80" class="wd" text-anchor="middle">Pessoa</text>
+  <line x1="290" y1="96" x2="290" y2="146" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="200" y="150" width="180" height="60" rx="12" fill="#23A2D9"/>
+  <text x="290.0" y="186.0" class="w" text-anchor="middle">Aplicação web</text>
+  <circle cx="380" cy="150" r="14" fill="#16243A"/>
+  <text x="380" y="155" class="n" text-anchor="middle">9</text>
+  <line x1="290" y1="212" x2="290" y2="286" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <circle cx="270" cy="250" r="14" fill="#16243A"/>
+  <text x="270" y="255" class="n" text-anchor="middle">1</text>
+  <rect x="200" y="290" width="180" height="60" rx="12" fill="#23A2D9"/>
+  <text x="290.0" y="326.0" class="w" text-anchor="middle">API</text>
+  <circle cx="380" cy="290" r="14" fill="#16243A"/>
+  <text x="380" y="295" class="n" text-anchor="middle">7</text>
+  <circle cx="380" cy="340" r="14" fill="#16243A"/>
+  <text x="380" y="345" class="n" text-anchor="middle">8</text>
+  <line x1="290" y1="352" x2="290" y2="420" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M215.0 434 V484 A75.0 10 0 0 0 365.0 484 V434" fill="#23A2D9"/>
+  <ellipse cx="290" cy="434" rx="75.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="290" y="469.0" class="wd" text-anchor="middle">Banco</text>
+  <circle cx="375" cy="440" r="14" fill="#16243A"/>
+  <text x="375" y="445" class="n" text-anchor="middle">5</text>
+  <line x1="382" y1="320" x2="470" y2="320" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M475.0 296 V344 A65.0 10 0 0 0 605.0 344 V296" fill="#23A2D9"/>
+  <ellipse cx="540" cy="296" rx="65.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="540" y="330.0" class="wd" text-anchor="middle">Fila</text>
+  <circle cx="612" cy="290" r="14" fill="#16243A"/>
+  <text x="612" y="295" class="n" text-anchor="middle">2</text>
+  <line x1="540" y1="356" x2="540" y2="412" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="460" y="416" width="160" height="60" rx="12" fill="#23A2D9"/>
+  <text x="540.0" y="452.0" class="w" text-anchor="middle">Worker</text>
+  <line x1="622" y1="446" x2="720" y2="446" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <circle cx="650" cy="420" r="14" fill="#16243A"/>
+  <text x="650" y="425" class="n" text-anchor="middle">3</text>
+  <circle cx="690" cy="420" r="14" fill="#16243A"/>
+  <text x="690" y="425" class="n" text-anchor="middle">4</text>
+  <rect x="724" y="416" width="150" height="60" rx="12" fill="#8C8496"/>
+  <text x="799.0" y="452.0" class="w" text-anchor="middle">Externo</text>
+  <line x1="382" y1="300" x2="720" y2="236" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="724" y="200" width="150" height="64" rx="12" fill="#8C8496"/>
+  <text x="799.0" y="230" class="w" text-anchor="middle">Provedor de</text>
+  <text x="799.0" y="250" class="w" text-anchor="middle">identidade</text>
+  <circle cx="874" cy="200" r="14" fill="#16243A"/>
+  <text x="874" y="205" class="n" text-anchor="middle">6</text>
+  <rect x="892" y="24" width="196" height="590" rx="16" class="bound"/>
+  <text x="914" y="54" class="zone">MECANISMOS</text>
+  <circle cx="918" cy="78" r="14" fill="#16243A"/>
+  <text x="918" y="83" class="n" text-anchor="middle">1</text>
+  <text x="938" y="83" class="d">integração síncrona</text>
+  <circle cx="918" cy="136" r="14" fill="#16243A"/>
+  <text x="918" y="141" class="n" text-anchor="middle">2</text>
+  <text x="938" y="141" class="d">fila e consumidor</text>
+  <circle cx="918" cy="194" r="14" fill="#16243A"/>
+  <text x="918" y="199" class="n" text-anchor="middle">3</text>
+  <text x="938" y="199" class="d">falhas: tempo limite,</text>
+  <text x="938" y="219" class="d">repetição, disjuntor</text>
+  <circle cx="918" cy="252" r="14" fill="#16243A"/>
+  <text x="918" y="257" class="n" text-anchor="middle">4</text>
+  <text x="938" y="257" class="d">porta e adaptador</text>
+  <circle cx="918" cy="310" r="14" fill="#16243A"/>
+  <text x="918" y="315" class="n" text-anchor="middle">5</text>
+  <text x="938" y="315" class="d">persistência própria</text>
+  <circle cx="918" cy="368" r="14" fill="#16243A"/>
+  <text x="918" y="373" class="n" text-anchor="middle">6</text>
+  <text x="938" y="373" class="d">identidade e perfil</text>
+  <circle cx="918" cy="426" r="14" fill="#16243A"/>
+  <text x="918" y="431" class="n" text-anchor="middle">7</text>
+  <text x="938" y="431" class="d">instâncias e cache</text>
+  <circle cx="918" cy="484" r="14" fill="#16243A"/>
+  <text x="918" y="489" class="n" text-anchor="middle">8</text>
+  <text x="938" y="489" class="d">observabilidade</text>
+  <circle cx="918" cy="542" r="14" fill="#16243A"/>
+  <text x="918" y="547" class="n" text-anchor="middle">9</text>
+  <text x="938" y="547" class="d">validação na tela</text>
+</svg>
