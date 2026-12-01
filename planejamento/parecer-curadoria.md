@@ -1,10 +1,33 @@
 # Parecer de curadoria (F6, sessão 1)
 
-Curadoria final da sessão 1 do workshop, feita pelo `wksp-curador`. A primeira rodada foi em 1º de dezembro de 2026, sobre o commit `4a47617` do ramo `wksp/ARKH-6`. A conferência das devoluções foi feita sobre o `f9f4080`. A sessão 2 está fora deste parecer, porque continua com `completa = false` até o solicitante aprovar a proposta.
+Curadoria final da sessão 1 do workshop, feita pelo `wksp-curador`. A primeira rodada foi em 1º de dezembro de 2026, sobre o commit `4a47617` do ramo `wksp/ARKH-6`. A conferência das devoluções foi feita sobre o `f9f4080`. A revisão das alterações do solicitante foi feita sobre o `f56e5aa`. A sessão 2 está fora deste parecer, porque continua com `completa = false` até o solicitante aprovar a proposta.
 
 ## Veredito
 
-**Pronto para revisão humana.** As três devoluções da primeira rodada (F6-D1 a F6-D3) foram resolvidas pelos donos na primeira devolução e conferidas contra as fontes (veja [Conferência das devoluções](#conferencia-das-devolucoes)). As 13 páginas do `nav` estão com `curadoria: ok` em `revisao/registro.yml`. G1 a G7 e a anonimização estão verdes.
+**Pronto para revisão humana.** Depois da revisão do solicitante, as 12 páginas alteradas foram conferidas de novo (veja [Revisão depois das alterações do solicitante](#revisao-apos-solicitante)), e as 13 páginas do `nav` estão com `curadoria: ok` em `revisao/registro.yml`. G1 a G7 e a anonimização estão verdes. As seções seguintes, de "Portões" a "Conferência das devoluções", registram as rodadas anteriores. Os números de exercício e o caso fictício citados nelas se referem à versão anterior do material.
+
+<a id="revisao-apos-solicitante"></a>
+
+## Revisão depois das alterações do solicitante
+
+O solicitante alterou 12 páginas nos commits `2a18f08` a `f56e5aa`. Houve três tipos de mudança: o caso fictício passou a ser o Sistema de Ativação de Rede de uma operadora; os exercícios foram reduzidos a quatro, todos aplicados, com resposta em `??? success`; e entraram figuras SVG nas páginas de conceito, com os diagramas construídos em passos.
+
+**Portões no `f56e5aa`, depois da marcação:** G1 ✅ · G2 ✅ · G3 ✅ sem avisos · G4 ✅ (`--estrito`, 0 ocorrências) · G5 ✅ (19 links, 0 falhas) · G6 ✅ · G7 ✅ · anonimização ✅. Nenhuma página tem marcador proibido.
+
+**Citações:**
+
+- Todas as citações apontam para uma das 10 âncoras da bibliografia, e cada fonte continua citada por pelo menos uma página.
+- As páginas que citam cada fonte são as mesmas da rodada anterior, então a lista "Páginas que citam" da bibliografia não mudou. Só a data de conferência foi atualizada.
+- As afirmações novas atribuídas a fontes conferem:
+  - "segurança em F segundo Eeles", na página do QAW e na resposta do exercício 3;
+  - "escalabilidade em P neste workshop", coerente com a observação sobre Eeles em `requisitos-furps.md`;
+  - fronteira do sistema "pelo que uma equipe possui e implanta", no exemplo arquitetural e no estudo de caso, conforme a página de sistema de software do c4model.com;
+  - rótulo de seta com verbo e objeto, conforme a lista de verificação do c4model.com.
+- Os cenários por atributo e os números dos casos são dados ilustrativos dos sistemas do workshop e não dependem de fonte.
+
+**Revisão editorial:** usei o humanizer como lista de conferência no texto novo, procurando travessões, contrastes artificiais, inflação e vocabulário de chavão. Não encontrei ocorrências e não fiz correção pontual.
+
+**Observação, sem devolução:** o estudo de caso monta o diagrama em seis passos, e a seção 3.1 da skill fala em cinco passos para o diagrama de exemplo. O exemplo arquitetural segue os cinco passos. Como o estudo de caso foi aprovado pelo solicitante, deixo a decisão com a revisão humana.
 
 ## Portões
 

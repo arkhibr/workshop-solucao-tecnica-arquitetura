@@ -1,6 +1,6 @@
 # Bibliografia
 
-Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor, título, ano, o link que a confirma e as páginas que a citam. As páginas das sessões remetem à âncora da entrada, e uma fonte só entra no material depois de constar aqui. A preferência é por fonte primária: documentação oficial, especificação técnica, relatório técnico e livro ou artigo original. Os links foram conferidos em 1º de dezembro de 2026, na curadoria final da sessão 1.
+Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor, título, ano, o link que a confirma e as páginas que a citam. As páginas das sessões remetem à âncora da entrada, e uma fonte só entra no material depois de constar aqui. A preferência é por fonte primária: documentação oficial, especificação técnica, relatório técnico e livro ou artigo original. Os links foram conferidos em 1º de dezembro de 2026, na curadoria final da sessão 1, e de novo depois das alterações do solicitante.
 
 ## Índice Alfabético
 

@@ -6,76 +6,76 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 0ee16dcfbc40a4a8073cb04789f57cbfe0b90d3a9f465ec876ef513f650af81e
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/index.md
   autor: wksp-organizador
   humanizer: ok
   tom: ok
   sha256: ff4ac92a02c561375e9ea08964abcdd8aadcc56218cabc8700d5d83b049a2791
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/index.md
   autor: wksp-organizador
   humanizer: ok
   tom: ok
   sha256: 82ac2a8ae1fc84984a03d3a3adf9f1dcb1d3da3819b08f583a1ebd973c58c34a
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/referencia/bibliografia.md
   autor: wksp-curador
   humanizer: ok
   tom: ok
-  sha256: dc27b295c21dba03d6c2d82b9d0c8f5edf7f6e57aa0164019a52f48ff29799d3
+  sha256: 929cb04b8279a5fdc07f44109f8419909b8243edd47ab30f0ab9fa90333b9984
   curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/exercicios.md
   autor: wksp-pedagogo
   humanizer: ok
   tom: ok
   sha256: ba44c8ca259ae8fd925ae88bf3d935eb3813a5f469963cdf4783844b6a2add2f
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
   sha256: c47008565c4662ee11d071fd14fd9140ec1dbb3087a7f46c8844f4a0c96fe8ef
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/modelo-c4-contexto.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
   sha256: 32565f48ca7942089e116c2d4281ed6df94efb7a173fe3bf9b6092a026cbd733
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/requisitos-furps.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
   sha256: bea904f9114cc3a7c711fd493de7622239c725069ce77dc4312e346c7f27ef45
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
   sha256: e9082c7936f93707903b8d0c097f7e959ec18849e6b1cedfb0f08abead4367d0
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/exemplo-arquitetural.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
   sha256: 58d064a81eda6e370ec67ed9dffc582cf4274737a8498408943d6ef33f5b3fc6
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/estudo-de-caso.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
   sha256: 7976ef443fe2bf0771193bc14f966d898847e03c7eff9298fb78f7258805ffb0
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/sintese-e-referencias.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
   sha256: 163c5c8b070c4eeca280f86bcd1ce229f402eea4eeea57620a970d7bbb789e88
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/oficina-de-ferramentas.md
   autor: wksp-tecnico
   humanizer: ok
   tom: ok
   sha256: 28fcb7f8ccbab26ec4faa79655b7eb82014958da0eedc9e6ad182d1c8ca7158d
-  curadoria: pendente
+  curadoria: ok
