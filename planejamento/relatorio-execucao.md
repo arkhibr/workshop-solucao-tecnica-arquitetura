@@ -1,6 +1,101 @@
 # Relatório de execução
 
-Este relatório registra a execução da sessão 1 como participante, feita por `wksp-executor`. A versão vigente é a reexecução da F7, sobre o commit `f438409` do ramo `wksp/ARKH-6`, depois dos ajustes de tempo e de exercícios pedidos pelo solicitante. A primeira execução (F5, commit `e4e40e3`) está resumida no fim, com a situação de cada item. A sessão 2 continua como visão geral e não foi executada.
+Este relatório registra a execução das duas sessões como participante, feita por `wksp-executor`. A seção **Sessão 2** (estágio 11, ARKH-23) é a execução mais recente e vem primeiro. A seção **Sessão 1** traz a reexecução da F7, sobre o commit `f438409`, e a primeira execução (F5, commit `e4e40e3`) fica resumida no fim, com a situação de cada item.
+
+## Sessão 2 — estágio 11 (ARKH-23)
+
+Execução sobre o commit `4f1f8c5` do ramo `wksp/ARKH-6`, com a S2 fora de produção.
+
+**Veredito:** aprovado. Não encontrei falhas. Ficam 2 riscos de tempo nas oficinas de contêineres e de componentes e 2 observações de texto.
+
+### Ambiente
+
+- Linux, Python 3.11.2, venv com `pip install -r requirements.txt`.
+- Não há navegador nem draw.io no runtime. O que depende deles está em [O que não pôde ser reproduzido (S2)](#o-que-nao-pode-ser-reproduzido-s2).
+
+### Portões
+
+| Portão | Comando | Local | CI | Evidência |
+|---|---|---|---|---|
+| G1 | `python -m unittest discover -s tests` | ok | ok | 125 testes, OK |
+| Anonimização | `python scripts/verificar_anonimizacao.py` | ok | ok | 1 termo vetado conferido |
+| G2 | `python scripts/validate_content.py --all` | ok | ok | 21 páginas, 44 imagens, 7 exercícios, sem erros |
+| G3 | `mkdocs build --strict` | ok | ok | build sem avisos |
+| G4 | `python scripts/revisar_tom.py --estrito` | ok | ok (`--resumo`) | 0 ocorrências |
+| G5 | `python scripts/verificar_links.py` | ok | ok | 40 links externos, 0 falhas |
+| G6 | `python scripts/validar_diagramas.py` | ok | ok | 12 diagramas verificados |
+| G7 | `python -m unittest tests.registro_revisao` | ok | ok | OK |
+
+**CI:** `validar.yml` disparado por `workflow_dispatch` no ramo `wksp/ARKH-6`, execução [46714677743](https://github.com/arkhibr/workshop-solucao-tecnica-arquitetura/actions/runs/46714677743), no `4f1f8c5`, com `success` nos dois jobs. A CI confere estrutura e build. O passo a passo no draw.io ela não reproduz.
+
+### Roteiro
+
+- 6 blocos de 20 min, na ordem T1, P1, T2, P2, T3, P3, com soma 120 min. A soma bate com a linha de total e com `duracao_min = 120` em `workshop.toml`. O G1 confere também os três blocos de teoria e os três de prática.
+- A linha de síntese está em "Depois da aula", fora da soma.
+
+### Oficinas e exercícios
+
+| Item | Dados na página | Resultado |
+|---|---|---|
+| Exercício 1, contêineres | 2 tabelas: 2 pessoas, 2 sistemas externos e 6 contêineres com tecnologia, e 10 setas com verbo e protocolo | Resolvido só com as tabelas. Os 10 elementos e as 10 setas batem com `contratacao-banda-larga-conteineres.drawio`, com rótulo e tecnologia idênticos |
+| Exercício 2, componentes | Texto corrido da API de Contratação | Resolvido: 8 componentes dentro da fronteira, 4 contêineres do mesmo sistema e 2 externos fora da API. Coincide com `contratacao-api-componentes.drawio` e com a resposta |
+| Exercício 3, mecanismos | 6 cenários resumidos e tabela para preencher | Resolvido: A→escala e cache, B→fila e disjuntor, C→autenticação e autorização, D→adaptador, E→integração síncrona, F→validação na tela. Cada um aponta para um elemento que existe nos diagramas |
+| Oficina de contêineres (P1) | Modelo `.drawio`, tabelas do exercício 1, entrega mínima | Conteúdo conferido. Ver R1 |
+| Oficina de componentes (P2) | Modelo `.drawio`, texto do exercício 2, entrega mínima | Conteúdo conferido. Ver R1 |
+| Oficina de mecanismos (P3) | Tabela do exercício 3, diagramas completos das práticas 1 e 2, entrega mínima (A, B e C) | Conteúdo conferido. O tempo cabe no bloco de 20 min na entrega mínima. Ver R2 |
+
+Estimativa de tempo, pela contagem de ações de uma dupla que usa a ferramenta pela primeira vez:
+
+| Oficina | Entrega completa | Entrega mínima | Bloco |
+|---|---|---|---|
+| P1, contêineres | 25 a 30 min | 12 a 15 min | 20 min |
+| P2, componentes | 25 a 30 min | 12 a 15 min | 20 min |
+| P3, mecanismos (com o diagrama de referência) | 18 a 23 min | 12 a 15 min | 20 min |
+
+Não cronometrei uma dupla real.
+
+### Diagramas (7 novos)
+
+Comparei cada `.drawio` com o SVG publicado, com o mesmo script da F5. Ele confere texto, relação (origem, destino, rótulo e tecnologia), geometria e cor.
+
+| Diagrama | Formas | Relações | Divergências | Cópia em `docs/assets/diagramas/` |
+|---|---|---|---|---|
+| `ativacao-rede-conteineres` | 20 | 13 | 0 | idêntica |
+| `ativacao-rede-componentes` | 27 | 20 | 0 | idêntica |
+| `reclame-aqui-conteineres` | 20 | 12 | 0 | idêntica |
+| `contratacao-banda-larga-conteineres` | 19 | 11 | 0 | idêntica |
+| `contratacao-api-componentes` | 24 | 14 | 0 | idêntica |
+| `modelo-c4-nivel-2` | 15 | 5 | 0 | idêntica |
+| `modelo-c4-nivel-3` | 16 | 6 | 0 | idêntica |
+
+Nos cilindros (banco e fila), o script acusava divergência de cor e de geometria. Conferi à mão: o SVG usa `#23A2D9`, a mesma cor do `.drawio` em caixa alta, e a altura e a posição batem. Não é divergência do desenho.
+
+### Coerência entre páginas e figuras
+
+- **Exemplo arquitetural (`reclame-aqui-conteineres`):** as 11 setas da tabela coincidem com os rótulos do diagrama, mais a seta da legenda. Os 5 contêineres, as 2 pessoas e os 4 sistemas externos batem com o texto.
+- **Estudo de caso (`ativacao-rede-componentes`):** as 19 setas da tabela coincidem com o diagrama, mais a seta da legenda. Os 9 componentes, os 3 contêineres e os 6 sistemas externos batem com o texto. A decisão de desenhar o nível 3 só no orquestrador bate com a tabela de contêineres.
+- **Passos:** em ambos os exemplos, todos os elementos de cada passo aparecem no diagrama final. Cada passo tem os elementos anteriores esmaecidos (opacidade 0,35). No exemplo arquitetural, a largura cresce de 1300 a 1920 px; no estudo de caso, todos os passos têm 2170 px, a largura do diagrama completo.
+- **Figuras por conceito:** as três páginas de teoria (contêineres, componentes e mecanismos) têm figuras SVG. Nenhuma usa Mermaid nem `<details>` cru.
+- **Informação frágil:** não há dia da semana, data nem horário no texto publicado. Os minutos aparecem só na coluna Tempo do roteiro, e as medidas que sobram são dados dos cenários e dos casos.
+
+### Riscos e observações (não bloqueiam)
+
+- **R1. Oficinas de contêineres e de componentes sem folga para a entrega completa.** Arquivos: `oficina-de-ferramentas.md` e `oficina-de-componentes.md`, na seção "Ferramenta", onde o texto diz que "o tempo do bloco cobre os três experimentos para quem já usou o modelo". A estimativa dá 25 a 30 min para a entrega completa. A entrega mínima e o aviso faltando 3 min cobrem o bloco, e a página já manda o resto para depois da aula. Sugestão: trocar a frase por "a entrega mínima cabe no bloco". Dono: `wksp-tecnico`.
+- **R2. Oficina de mecanismos no limite.** Arquivo: `oficina-de-mecanismos.md`. Com o diagrama de referência, a entrega completa leva 18 a 23 min. A entrega mínima (A, B e C) cabe. D, E e F ficam para depois, como a página já diz. Sem mudança pedida. Dono: `wksp-tecnico`.
+- **O1. Linha de total em negrito "120 min" na tabela do roteiro.** Arquivo: `docs/sessao-02-c4-conteineres-e-componentes/index.md`, última linha do roteiro. O solicitante pediu que o texto publicado não traga total por extenso, e a linha numérica é a soma que o G1 confere. A líder já decidiu mantê-la. Fica para o solicitante confirmar. Dono: `wksp-organizador`.
+- **O2. Cenário de manutenibilidade da S2.** Arquivo: `estudo-de-caso.md`, seção "Decisões apoiadas pelo diagrama". O texto diz que o plano de 1 Gb muda "as regras do Coordenador de Ativação", e a S1 descreve o artefato desse cenário como "regras de configuração". As duas leituras são possíveis. Não encontrei conflito real. Dono: `wksp-conteudista`, se quiser alinhar as palavras.
+
+<a id="o-que-nao-pode-ser-reproduzido-s2"></a>
+
+### O que não pôde ser reproduzido (S2)
+
+- **Abertura dos `.drawio` no app.diagrams.net:** sem navegador nem draw.io. A coerência foi conferida pelo XML. Falta confirmar o traçado das setas, a posição dos rótulos e a exportação PNG.
+- **Renderização dos SVGs no navegador:** os passos e os diagramas não foram vistos renderizados. A conferência de sobreposição de texto, que o padrão pede, é do técnico. Não a refiz aqui.
+- **Tempo real das oficinas:** as estimativas vêm da contagem de ações, sem cronometrar uma dupla.
+- **Dinâmica remota e salas em duplas.**
+- **Exercício 4:** depende de uma solução real do participante.
+
+## Sessão 1 — reexecução da F7
 
 **Veredito da reexecução:** aprovado. Não há falhas. Ficam 2 riscos de ritmo, já previstos no material, e 2 observações.
 
