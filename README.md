@@ -68,7 +68,7 @@ Para mudar um desses diagramas, altere o script e rode de novo. Se preferir edit
 
 A seção `[portoes]` do `workshop.toml` ajusta os portões a cada sessão:
 
-- `sessoes_em_producao`: sessão já marcada como `completa = true` cujas páginas ainda estão sendo escritas. Enquanto estiver na lista, os portões não exigem as páginas de papel fixo, o roteiro nem a transição, mas validam por inteiro tudo o que já existe (links, exercícios, oficinas, abas, imagens declaradas). A sessão sai da lista quando a última página dela for entregue; aí todas as exigências voltam a valer.
+- `sessoes_em_producao`: sessão já marcada como `completa = true` cujas páginas ainda estão sendo escritas. Enquanto estiver na lista, os portões não exigem as páginas de papel fixo, o roteiro, a transição nem que cada página já esteja no `nav`, mas validam por inteiro tudo o que já existe (links, exercícios, oficinas, abas, imagens declaradas). A sessão sai da lista quando a última página dela for entregue; aí todas as exigências voltam a valer.
 - `sessoes_sem_intervalo`: sessões cujo roteiro não tem linha de intervalo, por decisão do solicitante.
 - `[portoes.roteiros.<slug>]`: forma do roteiro, conferida assim que ele existir: `blocos` (linhas com tempo), `minutos_por_bloco` e `tipos`, que conta as linhas cuja coluna Bloco contém a palavra. A S2 declara 6 blocos de 20 min, 3 com "Teoria" e 3 com "Prática".
 

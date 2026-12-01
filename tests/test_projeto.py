@@ -72,6 +72,8 @@ class EstruturaTest(unittest.TestCase):
 
         for caminho in sorted(DOCS.rglob("*.md")):
             relativo = caminho.relative_to(DOCS).as_posix()
+            if caminho.parent.name in EM_PRODUCAO and relativo not in declaradas:
+                continue  # sessão em produção: entra no nav junto com o roteiro
             with self.subTest(pagina=relativo):
                 self.assertIn(relativo, declaradas)
 

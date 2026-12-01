@@ -478,6 +478,8 @@ def validate_nav(errors: list[str]) -> None:
             continue
         relativa = path.relative_to(DOCS).as_posix()
         if relativa not in declaradas:
+            if path.parent.name in EM_PRODUCAO:
+                continue  # o organizador inclui no nav ao montar o roteiro da sessão
             errors.append(f"docs/{relativa}: página fora do nav do mkdocs.yml")
 
 
