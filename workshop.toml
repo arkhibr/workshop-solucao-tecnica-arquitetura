@@ -6,7 +6,7 @@
 [workshop]
 titulo = "Solução técnica e arquitetura: representação de soluções com o modelo C4"
 idioma = "pt-BR"
-caso_aplicado = "Jornada de uma reclamação no Reclame Aqui (exemplo arquitetural) e ativação de rede numa operadora fictícia (estudo de caso)"
+caso_aplicado = "Jornada de uma reclamação no Reclame Aqui (exemplo arquitetural) e ativação de rede numa operadora de telecomunicações (estudo de caso)"
 
 [[sessoes]]
 slug = "sessao-01-c4-e-requisitos"

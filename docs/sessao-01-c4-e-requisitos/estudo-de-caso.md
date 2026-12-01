@@ -1,6 +1,6 @@
 # Estudo de caso da ativação de rede numa operadora
 
-Este estudo de caso mostra a passagem de uma descrição em texto para o diagrama de contexto do Sistema de Ativação de Rede da Operadora Horizonte, uma operadora de telecomunicações fictícia. A ativação é a etapa que transforma uma venda de banda larga em serviço funcionando na casa do cliente. As duplas repetem o mesmo raciocínio nos exercícios 1 e 2 da página de [exercícios](exercicios.md), com a jornada de uma reclamação e com a contratação de banda larga.
+Este estudo de caso mostra a passagem de uma descrição em texto para o diagrama de contexto do Sistema de Ativação de Rede da Operadora Horizonte, uma operadora de telecomunicações que vende banda larga por fibra. A ativação é a etapa que transforma uma venda de banda larga em serviço funcionando na casa do cliente. As duplas repetem o mesmo raciocínio nos exercícios 1 e 2 da página de [exercícios](exercicios.md), com a jornada de uma reclamação e com a contratação de banda larga.
 
 ## O caso
 

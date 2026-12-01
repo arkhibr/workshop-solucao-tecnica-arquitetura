@@ -1,12 +1,12 @@
 # Exemplo arquitetural: a jornada de uma reclamação
 
-Esta página aplica o diagrama de contexto a uma situação que todos os participantes conhecem como consumidores: uma reclamação publicada no portal Reclame Aqui e tratada pela empresa reclamada. A empresa do exemplo é uma operadora de telecomunicações fictícia, e o desenho parte só do que qualquer visitante observa no portal, sem informação interna de nenhuma organização.
+Esta página aplica o diagrama de contexto ao tratamento de reclamações numa operadora de telecomunicações, a partir das reclamações publicadas pelos clientes no portal Reclame Aqui.
 
 ## A jornada vista de fora
 
 No Reclame Aqui, o consumidor registra a reclamação contra uma empresa, e o texto fica público no portal. A empresa reclamada responde pelo próprio portal, também em público, e o consumidor pode replicar a resposta. Quando considera o caso encerrado, o consumidor avalia o atendimento, e essas avaliações aparecem na página da empresa no portal, onde outros consumidores as consultam antes de comprar.
 
-Na operadora fictícia, a reclamação precisa virar trabalho interno. Um analista de atendimento dedicado ao canal lê a reclamação, localiza o cliente, registra um protocolo no CRM, consulta os sistemas das áreas que vão resolver o caso, como cobrança ou instalação, e responde no portal dentro do prazo que a empresa definiu. Às vezes o analista também contata o consumidor por telefone ou por aplicativo de mensagens antes de publicar a resposta.
+Na operadora, cada reclamação publicada dá origem a um caso interno de atendimento. Um analista de atendimento dedicado ao canal lê a reclamação, localiza o cliente, registra um protocolo no CRM, consulta os sistemas das áreas que vão resolver o caso, como cobrança ou instalação, e responde no portal dentro do prazo que a empresa definiu. Às vezes o analista também contata o consumidor por telefone ou por aplicativo de mensagens antes de publicar a resposta.
 
 A operadora decidiu construir o Sistema de Coordenação de Reclamações para acompanhar essa jornada num lugar só. Ele recebe as reclamações publicadas, distribui os casos entre os analistas, controla o prazo de cada um e publica as respostas no portal.
 

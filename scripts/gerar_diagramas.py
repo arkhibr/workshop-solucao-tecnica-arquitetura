@@ -351,7 +351,7 @@ def ativacao_rede() -> Diagrama:
         nome="ativacao-rede-contexto",
         pagina="Contexto",
         titulo="Sistema de Ativação de Rede: diagrama de contexto (C4 nível 1)",
-        subtitulo="Operadora Horizonte, caso fictício do workshop",
+        subtitulo="Operadora Horizonte, ativação de banda larga",
         largura=1560, altura=1100,
         elementos=[
             E("noc", "pessoa", "Analista do NOC",
@@ -437,7 +437,7 @@ def reclame_aqui() -> Diagrama:
         nome="reclame-aqui-contexto",
         pagina="Contexto",
         titulo="Sistema de Coordenação de Reclamações: diagrama de contexto (C4 nível 1)",
-        subtitulo="Jornada de uma reclamação recebida pelo Reclame Aqui, numa operadora fictícia",
+        subtitulo="Tratamento de reclamações do Reclame Aqui numa operadora de telecomunicações",
         largura=1520, altura=1060,
         elementos=[
             E("consumidor", "pessoa", "Consumidor",

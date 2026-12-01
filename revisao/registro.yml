@@ -59,13 +59,13 @@ paginas:
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: 6128c6ae8ab280532c093697d9b3cea6470d4773f3833d991c7f3308bf56079b
+  sha256: 60cd3c20c8d2b16320b04ad8d859fb88044d0f13d17aa0158d111d0d453232f7
   curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/estudo-de-caso.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: 51488522ee6e9c9e08f8b5216c78a649261fd093d96ef30b9ad1590151298098
+  sha256: 7976ef443fe2bf0771193bc14f966d898847e03c7eff9298fb78f7258805ffb0
   curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/sintese-e-referencias.md
   autor: wksp-conteudista
