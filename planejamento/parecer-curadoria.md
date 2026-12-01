@@ -1,10 +1,38 @@
 # Parecer de curadoria (F6, sessão 1)
 
-Curadoria final da sessão 1 do workshop, feita pelo `wksp-curador`. A primeira rodada foi em 1º de dezembro de 2026, sobre o commit `4a47617` do ramo `wksp/ARKH-6`. A conferência das devoluções foi feita sobre o `f9f4080`. A revisão das alterações do solicitante foi feita sobre o `f56e5aa`. A sessão 2 está fora deste parecer, porque continua com `completa = false` até o solicitante aprovar a proposta.
+Curadoria final da sessão 1 do workshop, feita pelo `wksp-curador`. A primeira rodada foi em 1º de dezembro de 2026, sobre o commit `4a47617` do ramo `wksp/ARKH-6`. A conferência das devoluções foi feita sobre o `f9f4080`. A revisão das alterações do solicitante foi feita sobre o `f56e5aa`, e a revisão geral de links (F7-A4), sobre o `f438409`. A sessão 2 está fora deste parecer, porque continua com `completa = false` até o solicitante aprovar a proposta.
 
 ## Veredito
 
-**Pronto para revisão humana.** Depois da revisão do solicitante, as 12 páginas alteradas foram conferidas de novo (veja [Revisão depois das alterações do solicitante](#revisao-apos-solicitante)), e as 13 páginas do `nav` estão com `curadoria: ok` em `revisao/registro.yml`. G1 a G7 e a anonimização estão verdes. As seções seguintes, de "Portões" a "Conferência das devoluções", registram as rodadas anteriores. Os números de exercício e o caso fictício citados nelas se referem à versão anterior do material.
+**Pronto para revisão humana.** A revisão geral de links pedida pelo solicitante (F7-A4) não encontrou link quebrado nem âncora inexistente no repositório nem no site publicado (veja [Revisão geral de links](#revisao-de-links)). As 10 páginas que voltaram a pendente depois dos ajustes F7-A1 a F7-A3 foram conferidas, e as 13 páginas do `nav` estão com `curadoria: ok`. G1 a G7 e a anonimização estão verdes. As seções que vêm depois de "Revisão geral de links" registram as rodadas anteriores. Os números de exercício, os tempos e os casos citados nelas se referem a versões anteriores do material.
+
+<a id="revisao-de-links"></a>
+
+## Revisão geral de links (F7-A4)
+
+A revisão foi feita sobre o commit `f438409`, que é também o commit publicado.
+
+| Verificação | Como | Resultado |
+|---|---|---|
+| Links locais e âncoras no Markdown | G2 (`validate_content.py --all`) | ✅ 11 páginas, 22 imagens, 3 exercícios, sem erro |
+| Build sem aviso | G3 (`mkdocs build --strict`) | ✅ nenhum aviso de link ou âncora |
+| Links internos e âncoras no HTML construído | Script do curador que percorre `site/` e confere cada `href` e `src` interno contra o arquivo e o `id` de destino | ✅ 13 páginas, 819 links, 0 erros |
+| Âncoras de exercício citadas em outras páginas | Levantamento de todo link `exercicios.md#N-...` | ✅ `#1-...` (7 links), `#2-...` (9), `#3-requisitos-de-qualidade-no-formato-do-qaw` (8), todas existentes; nenhum link para o antigo exercício 4 |
+| Links externos | G5 (`verificar_links.py`) | ✅ 19 links, 0 falhas, nenhum em `links_ignorados` |
+| Site publicado | `build_type` = `workflow`; última execução de `Publicar site` (46651009185, `f438409`) com `success`; meta `generator` = `mkdocs-material-9.7.6`; o mesmo script percorreu https://arkhibr.github.io/workshop-solucao-tecnica-arquitetura/ | ✅ 13 páginas, 832 links e âncoras, 0 erros |
+
+**Endereço antigo:** o endereço do tempo da origem "Deploy from a branch", como `.../docs/sessao-01-c4-e-requisitos/estudo-de-caso.html`, responde 404. A publicação por GitHub Actions usa endereços sem `docs/` e sem `.html` (`.../sessao-01-c4-e-requisitos/estudo-de-caso/`). Nenhuma página do site aponta para o formato antigo, mas um endereço salvo antes da troca de origem não abre mais.
+
+**Correções de link:** nenhuma foi necessária.
+
+## Curadoria das páginas ajustadas em F7-A1 a F7-A3
+
+São 10 páginas: `docs/index.md`, as duas visões gerais de sessão, `exercicios.md`, `espaco-do-problema-e-da-solucao.md`, `modelo-c4-contexto.md`, `requisitos-furps.md`, `cenarios-de-qualidade-qaw.md`, `sintese-e-referencias.md` e `oficina-de-ferramentas.md`.
+
+- As mudanças trocam as referências ao exercício 4, que foi removido, ajustam os tempos do roteiro e ampliam o exercício 3 para seis cenários. Nenhuma citação foi acrescentada ou removida, e as páginas que citam cada fonte continuam as mesmas da bibliografia.
+- O roteiro da S1 soma 111 min (5, 10, 15, 15, 10, 20, 10, 6 e 20), igual a `duracao_min`.
+- No exercício 3, o pedido E ("+") é tratado como restrição de interface, o que confere com a descrição do "+" em Eeles (2005). A observação sobre segurança em F segundo Eeles foi mantida.
+- G4 com `--estrito` deu 0 ocorrências. Usei o humanizer como lista de conferência no texto novo e não fiz correção pontual.
 
 <a id="revisao-apos-solicitante"></a>
 
