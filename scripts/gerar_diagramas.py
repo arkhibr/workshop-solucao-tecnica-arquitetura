@@ -95,6 +95,18 @@ class Relacao:
     origem: str
     destino: str
     rotulo: str
+    # Pontos fixos de saída e de entrada, em fração da largura e da altura da
+    # forma. Servem para separar duas setas entre o mesmo par de elementos.
+    saida: tuple[float, float] | None = None
+    entrada: tuple[float, float] | None = None
+
+    def estilo(self) -> str:
+        extra = ""
+        if self.saida:
+            extra += f"exitX={self.saida[0]};exitY={self.saida[1]};exitDx=0;exitDy=0;"
+        if self.entrada:
+            extra += f"entryX={self.entrada[0]};entryY={self.entrada[1]};entryDx=0;entryDy=0;"
+        return ESTILO["relacao"] + extra
 
 
 @dataclass
@@ -165,7 +177,7 @@ def gerar_drawio(d: Diagrama) -> str:
     for i, r in enumerate(d.relacoes, start=1):
         c = ET.SubElement(
             raiz, "mxCell", id=f"rel-{i}", value="<br>".join(linhas(r.rotulo, LARGURA_ROTULO)),
-            style=ESTILO["relacao"], parent="1", source=r.origem, target=r.destino, edge="1",
+            style=r.estilo(), parent="1", source=r.origem, target=r.destino, edge="1",
         )
         ET.SubElement(c, "mxGeometry", relative="1", **{"as": "geometry"})
 
@@ -216,6 +228,10 @@ def recorte(e: Elemento, para: tuple[float, float]) -> tuple[float, float]:
         escalas.append((h / 2) / abs(dy))
     t = min(escalas)
     return cx + dx * t, cy + dy * t
+
+
+def ponto_fixo(e: Elemento, fracao: tuple[float, float]) -> tuple[float, float]:
+    return e.x + e.w * fracao[0], e.y + e.h * fracao[1]
 
 
 def texto_svg(svg: ET.Element, x: float, y: float, linhas_: list[tuple[str, int, bool]], cor: str, ancora="middle") -> None:
@@ -294,7 +310,9 @@ def gerar_svg(d: Diagrama) -> str:
     por_id = {e.id: e for e in d.elementos}
     for r in d.relacoes:
         origem, destino = por_id[r.origem], por_id[r.destino]
-        seta_svg(svg, recorte(origem, ancora(destino)), recorte(destino, ancora(origem)), r.rotulo)
+        inicio = ponto_fixo(origem, r.saida) if r.saida else recorte(origem, ancora(destino))
+        fim = ponto_fixo(destino, r.entrada) if r.entrada else recorte(destino, ancora(origem))
+        seta_svg(svg, inicio, fim, r.rotulo)
     for e in d.elementos:
         forma_svg(svg, e, e.nome, e.descricao, ROTULO_TIPO[e.tipo], 16 if e.tipo == "sistema" else 14)
     for nota in d.notas:
@@ -323,7 +341,7 @@ def agendamento() -> Diagrama:
         largura=1400, altura=1080,
         elementos=[
             E("segurado", "pessoa", "Segurado", "Cliente com seguro de automóvel que precisa vistoriar o veículo.", 40, 400),
-            E("atendente", "pessoa", "Atendente", "Atende o segurado na central telefônica.", 720, 110),
+            E("atendente", "pessoa", "Atendente da central", "Atende o segurado na central telefônica.", 720, 110),
             E("gestor", "pessoa", "Gestor de operações", "Acompanha o cumprimento do prazo de 48 horas.", 1060, 110),
             E("vistoriador", "pessoa", "Vistoriador", "Prestador externo credenciado que faz a vistoria.", 1160, 400),
             E("sistema", "sistema", "Sistema de Agendamento de Vistorias",
@@ -334,47 +352,56 @@ def agendamento() -> Diagrama:
             E("identidade", "externo", "Provedor de identidade", "Provedor de identidade corporativo.", 1060, 740),
         ],
         relacoes=[
-            Relacao("segurado", "app", "Pede a vistoria do veículo pelo"),
-            Relacao("app", "sistema", "Envia os pedidos de vistoria para"),
-            Relacao("atendente", "sistema", "Registra os pedidos recebidos por telefone em"),
-            Relacao("gestor", "sistema", "Acompanha os prazos das vistorias em"),
-            Relacao("vistoriador", "sistema", "Recebe as ordens e registra o resultado com fotos em"),
-            Relacao("sistema", "apolices", "Consulta a apólice e envia o resultado aprovado para"),
-            Relacao("sistema", "sms", "Envia a confirmação do agendamento por"),
-            Relacao("sms", "segurado", "Entrega o SMS de confirmação para"),
-            Relacao("sistema", "identidade", "Autentica atendentes, vistoriadores e gestores com"),
+            Relacao("segurado", "app", "pede a vistoria do veículo pelo"),
+            Relacao("app", "sistema", "envia os pedidos de vistoria para"),
+            Relacao("atendente", "sistema", "registra os pedidos recebidos por telefone em"),
+            Relacao("gestor", "sistema", "acompanha os prazos das vistorias em"),
+            Relacao("vistoriador", "sistema", "recebe as ordens e registra o resultado com fotos em"),
+            Relacao("sistema", "apolices", "consulta a apólice e envia o resultado aprovado para"),
+            Relacao("sistema", "sms", "envia a confirmação do agendamento por"),
+            Relacao("sms", "segurado", "entrega o SMS de confirmação para"),
+            Relacao("sistema", "identidade", "autentica atendentes, vistoriadores e gestores com"),
         ],
         legenda_y=940,
     )
 
 
 def reclame_aqui() -> Diagrama:
+    """Segue as tabelas de docs/sessao-01-c4-e-requisitos/exemplo-arquitetural.md."""
     E = Elemento
     return Diagrama(
         nome="reclame-aqui-contexto",
         pagina="Contexto",
         titulo="Sistema de Coordenação de Reclamações: diagrama de contexto (C4 nível 1)",
-        subtitulo="Jornada de uma reclamação recebida pelo Reclame Aqui, numa empresa fictícia",
-        largura=1500, altura=1060,
+        subtitulo="Jornada de uma reclamação recebida pelo Reclame Aqui, numa operadora fictícia",
+        largura=1520, altura=1060,
         elementos=[
-            E("consumidor", "pessoa", "Consumidor", "Cliente que registra uma reclamação pública contra a empresa.", 40, 360),
-            E("analista", "pessoa", "Analista de atendimento", "Trata as reclamações e responde ao consumidor.", 870, 100),
-            E("gestor", "pessoa", "Gestor de atendimento", "Acompanha os prazos de resposta e a reputação da empresa.", 1240, 100),
+            E("consumidor", "pessoa", "Consumidor",
+              "Cliente da operadora que publica a reclamação no portal, replica a resposta e avalia o atendimento.", 40, 360),
+            E("analista", "pessoa", "Analista de atendimento",
+              "Analista da operadora dedicado ao canal, que trata cada caso e redige a resposta pública.", 870, 100),
+            E("gestor", "pessoa", "Gestor do canal", "Acompanha prazos, volume de casos e avaliações recebidas.", 1240, 100),
             E("sistema", "sistema", "Sistema de Coordenação de Reclamações",
-              "Distribui as reclamações, controla os prazos e reúne as respostas da empresa.", 840, 385, 260, 130),
-            E("portal", "externo", "Reclame Aqui",
-              "Plataforma pública de reclamações de consumidores, com área de atendimento para empresas.", 420, 390),
-            E("crm", "externo", "CRM", "Cadastro de clientes e histórico de atendimento.", 850, 730),
+              "Recebe as reclamações publicadas, distribui os casos, controla prazos e publica as respostas.",
+              840, 385, 260, 130),
+            E("portal", "externo", "Portal Reclame Aqui",
+              "Portal público onde consumidores publicam reclamações e empresas respondem.", 420, 390),
+            E("crm", "externo", "CRM",
+              "Cadastro de clientes e protocolos de atendimento da operadora, mantido por outra equipe.", 560, 730),
             E("tratativa", "externo", "Sistemas de tratativa",
-              "Sistemas que corrigem a causa da reclamação, como cobrança e serviço técnico.", 1220, 730),
+              "Sistemas das áreas que resolvem o caso, como cobrança e instalação.", 900, 730),
+            E("mensagens", "externo", "Plataforma de mensagens",
+              "Serviço contratado para contatar o consumidor por aplicativo de mensagens.", 1240, 730),
         ],
         relacoes=[
-            Relacao("consumidor", "portal", "Publica a reclamação e avalia a resposta no"),
-            Relacao("sistema", "portal", "Busca reclamações e réplicas e publica as respostas no"),
-            Relacao("analista", "sistema", "Analisa as reclamações e redige as respostas em"),
-            Relacao("gestor", "sistema", "Acompanha prazos e reputação em"),
-            Relacao("sistema", "crm", "Consulta o cliente e registra o caso no"),
-            Relacao("sistema", "tratativa", "Abre e acompanha as correções nos"),
+            Relacao("consumidor", "portal", "publica a reclamação, replica e avalia o atendimento em"),
+            Relacao("portal", "sistema", "envia as reclamações publicadas e as réplicas para", (1, 0.3), (0, 0.3)),
+            Relacao("sistema", "portal", "publica as respostas da empresa em", (0, 0.7), (1, 0.7)),
+            Relacao("analista", "sistema", "trata os casos e redige as respostas em"),
+            Relacao("gestor", "sistema", "acompanha prazos e avaliações em"),
+            Relacao("sistema", "crm", "consulta o cliente e registra o protocolo em"),
+            Relacao("sistema", "tratativa", "consulta a situação do caso e abre a tratativa em"),
+            Relacao("sistema", "mensagens", "envia contato ao consumidor por"),
         ],
         legenda_y=920,
     )

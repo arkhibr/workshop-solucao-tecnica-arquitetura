@@ -72,6 +72,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 26fe336dcc26b3b3252f52b946f9f3b3e46754e49e68ac6cfd0b0ee920ab615d
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/oficina-de-ferramentas.md
   autor: wksp-tecnico
   humanizer: ok
