@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
   <title id="title">Anatomia de um componente e das setas no nível 3</title>
   <desc id="desc">Duas zonas. À esquerda, um cartão de componente com três selos: 1 nome, 2 tecnologia entre colchetes e 3 responsabilidade em uma frase, no exemplo Coordenador de Ativação, Spring Bean, que conduz cada ativação pelas etapas. À direita, uma fronteira tracejada de contêiner com dois componentes ligados por uma seta que leva só o verbo, sem tecnologia, porque a chamada é dentro do mesmo processo, e uma seta que cruza a fronteira até um sistema externo com o verbo e o protocolo entre colchetes.</desc>
   <defs>

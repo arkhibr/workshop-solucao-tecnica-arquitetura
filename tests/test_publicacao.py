@@ -209,6 +209,15 @@ class ConfiguracaoDoSiteTest(unittest.TestCase):
         requisitos = (ROOT / "requirements.txt").read_text(encoding="utf-8")
         self.assertRegex(requisitos, r"(?m)^mkdocs-glightbox==\d+\.\d+\.\d+$")
 
+    def test_figura_ampliada_ocupa_quase_toda_a_tela(self):
+        """O CSS do zoom amplia a imagem até 95% da largura e 90% da altura, mantendo a proporção."""
+        self.assertRegex(self.texto, r"(?m)^extra_css:\n  - assets/stylesheets/zoom\.css\s*$")
+        css = (ROOT / "docs" / "assets" / "stylesheets" / "zoom.css").read_text(encoding="utf-8")
+        regra = css.split(".gslide-image img", 1)[1].split("}", 1)[0]
+        for declaracao in ("width: 95vw", "height: 90vh", "max-width: 95vw", "max-height: 90vh", "object-fit: contain"):
+            with self.subTest(declaracao=declaracao):
+                self.assertIn(declaracao, regra)
+
     def test_mkdocs_material_esta_fixado(self):
         requisitos = (ROOT / "requirements.txt").read_text(encoding="utf-8")
         self.assertRegex(requisitos, r"(?m)^mkdocs-material==\d+\.\d+\.\d+$")

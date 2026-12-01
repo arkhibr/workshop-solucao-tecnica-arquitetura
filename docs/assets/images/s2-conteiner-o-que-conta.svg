@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
   <title id="title">O que conta como contêiner no C4</title>
   <desc id="desc">Duas zonas. À esquerda, com barra verde, cinco exemplos que são contêiner: aplicação de página única no navegador, API em Java com Spring Boot, processo agendado que lê uma fila, banco de dados PostgreSQL do sistema e fila de mensagens usada só pelo sistema. À direita, com barra cinza, três exemplos que ficam em outro diagrama: o módulo de cálculo dentro da API vai para o nível 3, o servidor ou cluster vai para o diagrama de implantação e o sistema de outra equipe continua como sistema externo.</desc>
   <defs>

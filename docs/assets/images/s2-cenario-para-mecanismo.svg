@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 250" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="250" viewBox="0 0 1100 250" role="img" aria-labelledby="title desc">
   <title id="title">Do cenário de qualidade ao lugar do mecanismo no diagrama</title>
   <desc id="desc">Quatro cartões numerados da esquerda para a direita, ligados por setas. 1 Cenário: o cenário de qualidade da sessão 1, no exemplo a Gerência de Rede fora do ar na janela de manutenção. 2 Tática: a tática do atributo, guardar o trabalho e tentar de novo. 3 Mecanismo: a solução técnica escolhida, fila com repetição e disjuntor. 4 Lugar no diagrama: a fila no nível 2 e o adaptador que lê dela no nível 3.</desc>
   <defs>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300" role="img" aria-labelledby="title desc">
   <title id="title">Percurso da sessão 1</title>
   <desc id="desc">Cinco etapas da esquerda para a direita: espaço do problema, diagrama de contexto C4, FURPS+, cenários do QAW e exercício 3. Abaixo de cada etapa aparece o produto dela: parágrafo do problema, diagrama de nível 1, requisitos classificados, cenários com medida e seis cenários QAW, um por categoria do FURPS+, que são a entrada da sessão 2.</desc>
   <defs>

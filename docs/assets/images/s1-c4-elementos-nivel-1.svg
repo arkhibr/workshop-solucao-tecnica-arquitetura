@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
   <title id="title">Os quatro elementos do diagrama de contexto</title>
   <desc id="desc">Um diagrama de contexto genérico mostra uma pessoa que registra pedidos no sistema em escopo, que consulta dados num sistema externo de outra equipe e envia avisos por um sistema externo de outra empresa. Selos numerados apontam a pessoa, o sistema em escopo, o sistema externo e o relacionamento rotulado. À direita, um quadro lista o que fica fora do nível 1: banco de dados, API, fila e portal web do próprio sistema.</desc>
   <defs>

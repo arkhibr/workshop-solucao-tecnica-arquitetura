@@ -1,0 +1,20 @@
+/* Zoom das imagens (mkdocs-glightbox).
+ *
+ * Ampliada, a figura ocupa quase toda a tela: até 95% da largura e 90% da
+ * altura da janela, mantendo a proporção (object-fit: contain). A regra vale
+ * para SVG e PNG e não depende do tamanho declarado no arquivo. O glightbox
+ * escreve width e height "auto" inline na imagem; por isso as duas medidas
+ * levam !important.
+ */
+.glightbox-container .gslide-media.gslide-image {
+  width: 95vw;
+  max-width: 95vw;
+}
+
+.glightbox-container .gslide-image img {
+  width: 95vw !important;
+  height: 90vh !important;
+  max-width: 95vw;
+  max-height: 90vh;
+  object-fit: contain;
+}

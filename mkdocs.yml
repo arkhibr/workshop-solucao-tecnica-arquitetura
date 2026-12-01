@@ -41,6 +41,10 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
 
+# CSS próprio (técnico): tamanho da figura ampliada pelo zoom.
+extra_css:
+  - assets/stylesheets/zoom.css
+
 # Plugins (técnico). A busca é declarada porque a lista substitui o padrão do
 # MkDocs. O glightbox abre qualquer imagem ampliada ao clicar; clique ou Esc fecha.
 plugins:

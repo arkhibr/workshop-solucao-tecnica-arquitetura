@@ -114,7 +114,8 @@ class Fig:
     def save(self, name):
         body = "\n  ".join(self.parts)
         svg = (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" aria-labelledby="title desc">\n'
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}" '
+            f'role="img" aria-labelledby="title desc">\n'
             f'  <title id="title">{escape(self.title)}</title>\n'
             f'  <desc id="desc">{escape(self.desc)}</desc>\n'
             f"  <defs>{STYLE}{DEFS}\n  </defs>\n"

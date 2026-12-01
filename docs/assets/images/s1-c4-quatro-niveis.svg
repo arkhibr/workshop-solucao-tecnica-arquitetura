@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
   <title id="title">Quatro níveis de zoom do modelo C4</title>
   <desc id="desc">Quatro cartões lado a lado mostram o mesmo sistema cada vez mais de perto. No nível 1, o sistema é uma caixa com pessoas e sistemas externos ao redor. No nível 2, a caixa se abre em aplicação web, API e banco de dados. No nível 3, a API se abre em componentes. No nível 4, um componente aparece como classes. Na base, o nível 1 é marcado como sessão 1, os níveis 2 e 3 como sessão 2 e o nível 4 como gerado por ferramenta.</desc>
   <defs>
