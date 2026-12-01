@@ -163,6 +163,41 @@ class DiagramasTest(unittest.TestCase):
         self.imagem("c4-conteineres.svg")
         self.assertEqual([], self.erros(arquivo))
 
+    def niveis(self):
+        return g6.Parametros(
+            self.parametros.pasta, self.parametros.imagens, ("svg",),
+            niveis=(("conteineres", "[Contêiner"), ("componentes", "[Componente")),
+        )
+
+    def test_diagrama_de_conteineres_sem_conteiner_e_reprovado(self):
+        self.imagem("vistorias-conteineres.svg")
+        arquivo = self.diagrama(mxfile(("Contêineres", MODELO)), nome="vistorias-conteineres")
+        erros = g6.validar_arquivo(arquivo, self.niveis())
+        self.assertTrue(any("[Contêiner" in e for e in erros), erros)
+
+    def test_diagrama_de_conteineres_com_conteiner_em_html_e_aceito(self):
+        modelo = MODELO.replace(
+            'value="Sistema"', 'value="&lt;b&gt;API&lt;/b&gt;&lt;div&gt;[Cont&amp;ecirc;iner: Java]&lt;/div&gt;"'
+        )
+        self.imagem("vistorias-conteineres.svg")
+        arquivo = self.diagrama(mxfile(("Contêineres", modelo)), nome="vistorias-conteineres")
+        self.assertEqual([], g6.validar_arquivo(arquivo, self.niveis()))
+
+    def test_diagrama_de_componentes_compactado_e_conferido(self):
+        self.imagem("api-componentes.svg")
+        arquivo = self.diagrama(mxfile(("Componentes", compactar(MODELO))), nome="api-componentes")
+        erros = g6.validar_arquivo(arquivo, self.niveis())
+        self.assertTrue(any("[Componente" in e for e in erros), erros)
+
+    def test_diagrama_de_contexto_nao_exige_nivel(self):
+        self.imagem("contexto.svg")
+        self.assertEqual([], g6.validar_arquivo(self.diagrama(mxfile(("Contexto", MODELO))), self.niveis()))
+
+    def test_g6_declara_os_niveis_de_conteineres_e_componentes(self):
+        self.assertEqual(
+            {"conteineres": "[Contêiner", "componentes": "[Componente"}, dict(g6.carregar_parametros().niveis)
+        )
+
     def test_copia_para_download_ausente_ou_diferente_e_reprovada(self):
         downloads = self.parametros.pasta.parent / "downloads"
         downloads.mkdir()

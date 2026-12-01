@@ -55,6 +55,19 @@ DURACAO: dict[str, int] = {
     sessao["slug"]: int(sessao.get("duracao_min", 120)) for sessao in CONFIG.get("sessoes", ())
 }
 
+PORTOES: dict = CONFIG.get("portoes", {})
+# Sessão completa cujas páginas ainda estão sendo escritas. Enquanto estiver
+# nesta lista, os portões não exigem as páginas de papel fixo, o roteiro nem a
+# transição, mas validam por inteiro tudo o que já existe. Sai da lista quando
+# a última página da sessão for entregue.
+EM_PRODUCAO: frozenset[str] = frozenset(PORTOES.get("sessoes_em_producao", ()))
+
+
+def exige_completude(slug: str) -> bool:
+    """A sessão está completa e pronta: todas as exigências de estrutura valem."""
+    return SESSOES[slug][1] and slug not in EM_PRODUCAO
+
+
 # As seis páginas de papel fixo. Tudo o mais numa sessão é página temática de teoria.
 PAGINAS_FIXAS = (
     "index.md",
@@ -76,8 +89,33 @@ def paginas_fixas(slug: str) -> tuple[str, ...]:
     return PAGINAS_FIXAS
 
 
+# Toda página oficina-*.md é prática guiada (não é teoria) e segue a estrutura
+# da oficina: objetivo Bloom, ferramenta, decisão em foco, experimentos e entrega
+# mínima. Uma sessão pode ter mais de uma oficina, uma por bloco de prática.
+OFICINA_RE = re.compile(r"^oficina-[a-z0-9-]+\.md$")
+OFICINA_EXIGE = (
+    (re.compile(r"(?m)^\*\*Objetivo Bloom:\*\*"), "**Objetivo Bloom:**"),
+    (re.compile(r"(?m)^## Ferramenta\s*$"), "## Ferramenta"),
+    (re.compile(r"(?m)^\*\*Decisão em foco:\*\*"), "**Decisão em foco:**"),
+    (re.compile(r"(?m)^## Experimento [A-Z]\b"), "## Experimento A"),
+    (re.compile(r"(?m)^#{2,3} Entrega mínima"), "seção de entrega mínima"),
+)
+
+
+def eh_oficina(nome: str) -> bool:
+    return bool(OFICINA_RE.match(nome))
+
+
 def nao_tematica(slug: str) -> frozenset[str]:
-    return frozenset(paginas_fixas(slug)) | frozenset(PAGINAS_PRATICA_OPCIONAIS)
+    oficinas = {p.name for p in (DOCS / slug).glob("oficina-*.md") if eh_oficina(p.name)}
+    return frozenset(paginas_fixas(slug)) | frozenset(PAGINAS_PRATICA_OPCIONAIS) | frozenset(oficinas)
+
+
+def validate_oficina(path: Path, text: str, errors: list[str]) -> None:
+    prosa = strip_fences(text)
+    for padrao, rotulo in OFICINA_EXIGE:
+        if not padrao.search(prosa):
+            errors.append(f"{path.relative_to(ROOT)}: oficina sem {rotulo}")
 
 # Páginas que encerram a sessão e por isso não carregam transição de saída.
 SEM_TRANSICAO = frozenset({"exercicios.md", "sintese-e-referencias.md"})
@@ -367,11 +405,12 @@ def validate_session(
         errors.append(f"sessão ausente: docs/{slug}")
         return
 
-    if completa:
+    if exige_completude(slug):
         for page_name in paginas_fixas(slug):
             if not (session_dir / page_name).is_file():
                 errors.append(f"página ausente: docs/{slug}/{page_name}")
 
+    if completa:
         # A quantidade de páginas temáticas não é limitada: cada página cobre uma
         # intenção, e o número delas decorre do assunto, não de uma faixa fixa.
         temas = thematic_pages(session_dir)
@@ -403,11 +442,14 @@ def validate_session(
         validate_references(path, text, errors, counts, image_references)
         validate_multiplatform(path, text, errors)
 
-        if completa and path.name not in SEM_TRANSICAO and not TRANSICAO_RE.search(text):
+        if exige_completude(slug) and path.name not in SEM_TRANSICAO and not TRANSICAO_RE.search(text):
             errors.append(f"{path.relative_to(ROOT)}: página sem a transição '**Próxima página:**'")
 
         if path.name == "exercicios.md" and completa:
             validate_exercises(path, text, errors, counts)
+
+        if eh_oficina(path.name) and completa:
+            validate_oficina(path, text, errors)
 
 
 def validate_shared_pages(

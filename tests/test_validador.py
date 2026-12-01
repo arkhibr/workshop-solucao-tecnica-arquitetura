@@ -15,6 +15,7 @@ from scripts.validate_content import (
     slugify,
     validate_exercises,
     validate_multiplatform,
+    validate_oficina,
     validate_references,
     validate_session,
 )
@@ -205,6 +206,38 @@ class MultiplataformaTest(unittest.TestCase):
         errors = self.validar('O agente escreve `tipo === "Atacado"` sem saber a convenção.\n')
 
         self.assertEqual([], errors)
+
+
+class OficinaTest(unittest.TestCase):
+    COMPLETA = (
+        "# Oficina\n\nIntro.\n\n**Objetivo Bloom:** **Aplicar** algo.\n\n## Ferramenta\n\nDraw.io.\n\n"
+        "**Decisão em foco:** fronteira.\n\n## Experimento A: abrir\n\nPassos.\n\n"
+        "### Entrega mínima no tempo da aula\n\nO mínimo.\n"
+    )
+
+    def validar(self, texto):
+        errors = []
+        validate_oficina(ROOT / "docs" / "oficina-de-conteineres.md", texto, errors)
+        return errors
+
+    def test_oficina_completa_passa(self):
+        self.assertEqual([], self.validar(self.COMPLETA))
+
+    def test_cada_parte_ausente_e_reprovada(self):
+        for parte, rotulo in (
+            ("**Objetivo Bloom:**", "Objetivo Bloom"),
+            ("## Ferramenta", "Ferramenta"),
+            ("**Decisão em foco:**", "Decisão em foco"),
+            ("## Experimento A", "Experimento A"),
+            ("### Entrega mínima", "entrega mínima"),
+        ):
+            with self.subTest(parte=parte):
+                errors = self.validar(self.COMPLETA.replace(parte, "Texto"))
+                self.assertTrue(any(rotulo in e for e in errors), errors)
+
+    def test_toda_oficina_e_pratica_e_nao_teoria(self):
+        self.assertTrue(validador.eh_oficina("oficina-de-componentes.md"))
+        self.assertFalse(validador.eh_oficina("conteineres.md"))
 
 
 class ImagemDeclaradaTest(unittest.TestCase):

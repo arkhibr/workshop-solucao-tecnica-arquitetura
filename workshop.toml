@@ -42,7 +42,7 @@ imagens = [
 slug = "sessao-02-c4-conteineres-e-componentes"
 titulo = "Modelos C4 de contêineres e componentes e mecanismos técnicos"
 duracao_min = 120
-completa = false
+completa = true
 imagens = []
 
 [portoes]
@@ -52,7 +52,19 @@ links_externos_tentativas = 3
 links_ignorados = []
 # Sessões cujo roteiro não tem linha de intervalo. A S1 ficou sem intervalo e
 # sem folga por decisão do solicitante na revisão humana (F7, 01/12/2026).
-sessoes_sem_intervalo = ["sessao-01-c4-e-requisitos"]
+# A S2 tem seis blocos de 20 min sem folga, por decisão do solicitante (S2).
+sessoes_sem_intervalo = ["sessao-01-c4-e-requisitos", "sessao-02-c4-conteineres-e-componentes"]
+# Sessões completas cujas páginas ainda estão sendo escritas: os portões não
+# exigem páginas de papel fixo, roteiro nem transição, mas validam tudo o que
+# já existe. A S2 sai da lista quando a última página dela for entregue.
+sessoes_em_producao = ["sessao-02-c4-conteineres-e-componentes"]
+
+# Forma do roteiro, conferida pelo G1 assim que o roteiro existir. "tipos"
+# conta as linhas cuja coluna Bloco contém a palavra (Teoria, Prática).
+[portoes.roteiros.sessao-02-c4-conteineres-e-componentes]
+blocos = 6
+minutos_por_bloco = 20
+tipos = { "Teoria" = 3, "Prática" = 3 }
 
 # G6: o workshop é só de modelagem, sem código e sem Docker. Cada .drawio de
 # `pasta` precisa ser XML válido do draw.io, com páginas nomeadas e desenhadas,
@@ -63,6 +75,16 @@ imagens_exportadas = "docs/assets/images"
 formatos_exportados = ["svg", "png"]
 # Cópia idêntica de cada .drawio, publicada no site para download na oficina.
 copias_para_download = "docs/assets/diagramas"
+
+# G6: nível C4 pelo nome do arquivo. Um .drawio cujo nome contém o sufixo
+# precisa ter, em cada página, ao menos um elemento com o marcador no texto.
+[[portoes.diagramas.niveis]]
+sufixo = "conteineres"
+marcador = "[Contêiner"
+
+[[portoes.diagramas.niveis]]
+sufixo = "componentes"
+marcador = "[Componente"
 
 # Anonimização pedida pelo solicitante: o nome da organização real não aparece
 # no repositório público. O termo fica só como hash; para incluir outro, use

@@ -64,6 +64,18 @@ python scripts/gerar_diagramas.py --verificar  # G1: confere se estão atualizad
 
 Para mudar um desses diagramas, altere o script e rode de novo. Se preferir editar no draw.io, exporte o SVG pelo próprio draw.io (*Arquivo* → *Exportar como* → *SVG*), copie o `.drawio` para `docs/assets/diagramas/` e retire o diagrama de `DIAGRAMAS` no script, para o `--verificar` não reprovar a edição manual.
 
+### Sessão em produção, forma do roteiro e oficinas
+
+A seção `[portoes]` do `workshop.toml` ajusta os portões a cada sessão:
+
+- `sessoes_em_producao`: sessão já marcada como `completa = true` cujas páginas ainda estão sendo escritas. Enquanto estiver na lista, os portões não exigem as páginas de papel fixo, o roteiro nem a transição, mas validam por inteiro tudo o que já existe (links, exercícios, oficinas, abas, imagens declaradas). A sessão sai da lista quando a última página dela for entregue; aí todas as exigências voltam a valer.
+- `sessoes_sem_intervalo`: sessões cujo roteiro não tem linha de intervalo, por decisão do solicitante.
+- `[portoes.roteiros.<slug>]`: forma do roteiro, conferida assim que ele existir: `blocos` (linhas com tempo), `minutos_por_bloco` e `tipos`, que conta as linhas cuja coluna Bloco contém a palavra. A S2 declara 6 blocos de 20 min, 3 com "Teoria" e 3 com "Prática".
+
+Toda página `oficina-*.md` é prática guiada, e uma sessão pode ter mais de uma. O G2 exige em cada oficina `**Objetivo Bloom:**`, `## Ferramenta`, `**Decisão em foco:**`, ao menos um `## Experimento A` e uma seção de entrega mínima.
+
+No G6, `[[portoes.diagramas.niveis]]` liga o nome do arquivo ao nível C4: um `.drawio` com `conteineres` no nome precisa ter, em cada página, um elemento com `[Contêiner` no texto; com `componentes`, um elemento com `[Componente`.
+
 ### Registro de revisão (G7)
 
 Depois de revisar uma página (humanizer e `revisar_tom.py`), registre-a:

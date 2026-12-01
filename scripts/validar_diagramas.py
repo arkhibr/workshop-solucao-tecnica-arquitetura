@@ -13,7 +13,10 @@ cada arquivo, o portão confere:
    `workshop.toml` e é um PNG ou SVG válido. Com uma página, o nome é
    `<arquivo>.png` ou `<arquivo>.svg`; com várias, `<arquivo>-<página>.png|svg`,
    em que `<página>` é o nome da página em minúsculas, sem acento, com hífens.
-5. Se `workshop.toml` declara `copias_para_download`, o site publica uma cópia
+5. Nível C4 pelo nome (`[[portoes.diagramas.niveis]]`): um arquivo cujo nome
+   contém o sufixo (por exemplo, `conteineres`) precisa ter, em cada página,
+   ao menos um elemento cujo texto traz o marcador (por exemplo, `[Contêiner`).
+6. Se `workshop.toml` declara `copias_para_download`, o site publica uma cópia
    idêntica de cada `.drawio` nessa pasta (é o arquivo que o participante baixa
    na oficina), e não há cópia sem o original em `exemplos/`.
 
@@ -27,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import html
 import re
 import sys
 import tomllib
@@ -48,6 +52,7 @@ class Parametros:
     imagens: Path
     formatos: tuple[str, ...]
     downloads: Path | None = None
+    niveis: tuple[tuple[str, str], ...] = ()
 
 
 def carregar_parametros(caminho: Path = CONFIG_PATH) -> Parametros:
@@ -59,7 +64,13 @@ def carregar_parametros(caminho: Path = CONFIG_PATH) -> Parametros:
         imagens=ROOT / diagramas.get("imagens_exportadas", "docs/assets/images"),
         formatos=tuple(diagramas.get("formatos_exportados", ("svg", "png"))),
         downloads=ROOT / diagramas["copias_para_download"] if diagramas.get("copias_para_download") else None,
+        niveis=tuple((n["sufixo"], n["marcador"]) for n in diagramas.get("niveis", ())),
     )
+
+
+def texto_da_celula(celula: ElementTree.Element) -> str:
+    """Texto visível de uma célula: o valor HTML do draw.io sem tags e sem entidades."""
+    return html.unescape(re.sub(r"<[^>]+>", " ", celula.get("value") or ""))
 
 
 def slug(texto: str) -> str:
@@ -132,9 +143,16 @@ def validar_arquivo(arquivo: Path, parametros: Parametros) -> list[str]:
         return [f"{relativo}: {erro}"]
 
     erros = []
+    exigidos = [(sufixo, marcador) for sufixo, marcador in parametros.niveis if sufixo in arquivo.stem]
     for nome, modelo in lidas:
         if not any(c.get("vertex") == "1" for c in modelo.iter("mxCell")):
             erros.append(f"{relativo}: página '{nome}' sem nenhum elemento desenhado")
+        textos = [texto_da_celula(c) for c in modelo.iter("mxCell") if c.get("vertex") == "1"]
+        for sufixo, marcador in exigidos:
+            if not any(marcador in texto for texto in textos):
+                erros.append(
+                    f"{relativo}: página '{nome}' sem elemento '{marcador}', exigido pelo sufixo '{sufixo}'"
+                )
 
     for base in nomes_esperados(arquivo, [nome for nome, _ in lidas]):
         candidatas = [parametros.imagens / f"{base}.{formato}" for formato in parametros.formatos]

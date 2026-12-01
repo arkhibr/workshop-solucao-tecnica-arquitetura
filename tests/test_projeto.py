@@ -3,7 +3,7 @@
 import re
 import unittest
 
-from scripts.validate_content import CONFIG, DOCS, DURACAO, IMAGES, ROOT, SESSOES
+from scripts.validate_content import CONFIG, DOCS, DURACAO, EM_PRODUCAO, IMAGES, ROOT, SESSOES
 
 ARQUIVOS_OBRIGATORIOS = (
     "README.md",
@@ -121,9 +121,11 @@ class EstruturaTest(unittest.TestCase):
         for slug, (_, completa, _) in SESSOES.items():
             if not completa:
                 continue
+            indice = (DOCS / slug / "index.md").read_text(encoding="utf-8")
+            titulos = TITULO_ROTEIRO_RE.findall(indice)
+            if slug in EM_PRODUCAO and not titulos:
+                continue  # o organizador ainda não escreveu o roteiro desta sessão
             with self.subTest(slug=slug):
-                indice = (DOCS / slug / "index.md").read_text(encoding="utf-8")
-                titulos = TITULO_ROTEIRO_RE.findall(indice)
                 self.assertEqual(1, len(titulos), "a sessão completa precisa de um único título de roteiro")
                 self.assertNotRegex(titulos[0], DIA_DA_SEMANA_RE, "dia da semana no título do roteiro")
                 self.assertEqual("## Roteiro da sessão", titulos[0].rstrip())
