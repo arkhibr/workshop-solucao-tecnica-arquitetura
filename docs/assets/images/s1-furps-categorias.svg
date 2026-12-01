@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
   <title id="title">Categorias do FURPS+</title>
   <desc id="desc">Três faixas separam os requisitos. A primeira traz F, funcionalidade. A segunda traz os atributos de qualidade U, R, P e S, com um exemplo do Sistema de Ativação de Rede em cada. A terceira traz o sinal de mais, com as restrições de projeto, implementação, interface e físicas.</desc>
   <defs>

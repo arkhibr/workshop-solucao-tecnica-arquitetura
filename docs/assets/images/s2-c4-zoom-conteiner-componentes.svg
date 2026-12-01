@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540" role="img" aria-labelledby="title desc">
   <title id="title">Do diagrama de contêineres ao diagrama de componentes</title>
   <desc id="desc">Duas zonas lado a lado. À esquerda, o nível 2: a fronteira do sistema com a aplicação web, a API em destaque e o banco de dados. Uma seta de zoom leva à direita, ao nível 3: uma fronteira tracejada com o nome da API e, dentro dela, três componentes em sequência, controlador, serviço e repositório. Fora da fronteira ficam a aplicação web acima, o banco de dados abaixo e um sistema externo à direita, cada um ligado ao componente que conversa com ele.</desc>
   <defs>

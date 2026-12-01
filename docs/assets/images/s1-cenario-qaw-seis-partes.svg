@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
   <title id="title">As seis partes de um cenário de qualidade</title>
   <desc id="desc">Cinco cartões numerados seguem da esquerda para a direita: fonte do estímulo, estímulo, artefato, resposta e medida da resposta. Uma faixa abaixo do artefato representa o ambiente, a sexta parte. Cada cartão traz o valor do cenário de tolerância a falhas da integração com o portal Reclame Aqui. A medida da resposta está em destaque, porque decide se o cenário pode ser testado.</desc>
   <defs>

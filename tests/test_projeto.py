@@ -108,6 +108,19 @@ class EstruturaTest(unittest.TestCase):
                     self.assertIsNotNone(filho, f"<{tag}> ausente")
                     self.assertTrue((filho.text or "").strip(), f"<{tag}> vazio")
 
+    def test_todo_svg_declara_largura_e_altura_iguais_ao_viewbox(self):
+        """Sem width e height na raiz, o navegador e o zoom abrem o SVG com uns 300 px."""
+        from xml.etree import ElementTree
+
+        for imagem in sorted(IMAGES.glob("*.svg")):
+            with self.subTest(imagem=imagem.name):
+                raiz = ElementTree.parse(imagem).getroot()
+                largura, altura = raiz.get("width"), raiz.get("height")
+                self.assertTrue(largura and altura, "raiz <svg> sem width ou height")
+                caixa = (raiz.get("viewBox") or "").split()
+                if len(caixa) == 4:
+                    self.assertEqual((float(caixa[2]), float(caixa[3])), (float(largura), float(altura)))
+
     def test_sessao_incompleta_tem_apenas_o_indice(self):
         for slug, (_, completa, _) in SESSOES.items():
             if completa:

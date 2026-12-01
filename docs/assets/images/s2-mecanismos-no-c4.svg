@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-labelledby="title desc">
   <title id="title">Onde cada mecanismo técnico aparece no diagrama de contêineres</title>
   <desc id="desc">Diagrama de contêineres genérico com nove selos. Uma pessoa usa a aplicação web, com o selo 9 de validação imediata na tela. A aplicação chama a API por uma seta síncrona, selo 1. A API tem o selo 7 de várias instâncias e cache e o selo 8 de monitoração, e grava no banco, selo 5 de persistência própria. A API publica numa fila consumida por um worker, selo 2. O worker chama um sistema externo por um adaptador com tempo limite, repetição e disjuntor, selos 3 e 4. A API confere o acesso num provedor de identidade externo, selo 6. Ao lado, a lista numerada dos nove mecanismos.</desc>
   <defs>

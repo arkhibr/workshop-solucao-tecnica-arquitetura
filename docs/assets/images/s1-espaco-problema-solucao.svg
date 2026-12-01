@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
   <title id="title">Espaço do problema e espaço da solução</title>
   <desc id="desc">À esquerda, o espaço do problema reúne quem sofre a dificuldade, a consequência e a medida. À direita, o espaço da solução reúne funcionalidade, integração e tecnologia. No centro, o diagrama de contexto do C4 fica na fronteira entre os dois. Na parte inferior, o problema leva ao parágrafo do problema da sessão 1 e a solução leva à lista de decisões da sessão 2.</desc>
   <defs>
