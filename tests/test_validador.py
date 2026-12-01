@@ -149,10 +149,10 @@ class ExerciciosTest(unittest.TestCase):
 
         self.assertTrue(any("<details> cru" in erro for erro in errors), errors)
 
-    def test_exercicio_sem_criterios_e_reprovado(self):
+    def test_exercicio_sem_criterios_e_aceito(self):
         errors, _ = self.validar("### 1. Contexto\n\nenunciado sem critérios\n")
 
-        self.assertTrue(any("requer critérios de avaliação" in erro for erro in errors), errors)
+        self.assertEqual([], errors)
 
     def test_rubrica_sem_coluna_de_peso_e_reprovada(self):
         errors, _ = self.validar(
@@ -169,12 +169,6 @@ class ExerciciosTest(unittest.TestCase):
         )
 
         self.assertTrue(any("somam 90%" in erro for erro in errors), errors)
-
-    def test_cada_exercicio_precisa_da_rubrica(self):
-        errors, _ = self.validar("### 1. Um\n\n" + self.RUBRICA + "\n### 2. Dois\n\nsem critérios\n")
-
-        self.assertEqual(1, sum("critérios de avaliação" in erro for erro in errors), errors)
-        self.assertTrue(any("2." in erro for erro in errors), errors)
 
 
 class MultiplataformaTest(unittest.TestCase):

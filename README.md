@@ -37,7 +37,7 @@ Rode G1, G2, G3 e G6 antes de cada push. G4, G5 e G7 bloqueiam nas etapas finais
 | Portão | Comando | O que confere |
 |---|---|---|
 | G1 | `python -m unittest discover -s tests` | Estrutura, `nav` × disco, roteiro × duração do `workshop.toml`, tema verde, pt-BR, workflows, anonimização e insumos fora do repositório |
-| G2 | `python scripts/validate_content.py --all` | Links locais, âncoras, exercícios aplicados com rubrica de pesos que somam 100%, respostas em bloco recolhível sem `<details>` cru, imagens declaradas, abas Windows, transições e marcadores proibidos |
+| G2 | `python scripts/validate_content.py --all` | Links locais, âncoras, exercícios aplicados e numerados, rubrica opcional com pesos que somam 100%, respostas em bloco recolhível sem `<details>` cru, imagens declaradas, abas Windows, transições e marcadores proibidos |
 | G3 | `mkdocs build --strict` | Build do site sem avisos |
 | G4 | `python scripts/revisar_tom.py` | Relatório de tom em pt-BR; na curadoria, `--estrito` reprova qualquer ocorrência |
 | G5 | `python scripts/verificar_links.py` | Todo link externo de `docs/` responde 2xx ou 3xx, com novas tentativas |

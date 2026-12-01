@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1060" viewBox="0 0 1520 1060" role="img">
+  <title>Passo 2 de 5: quem usa o sistema. Sistema de Coordenação de Reclamações, construção gradual do diagrama de contexto</title>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <text x="40.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="20" font-weight="bold">Passo 2 de 5: quem usa o sistema</tspan>
+    <tspan x="40.0" font-size="13" dy="16.9">Sistema de Coordenação de Reclamações, construção gradual do diagrama de contexto</tspan>
+  </text>
+  <g opacity="0.35">
+    <rect x="840" y="385" width="260" height="130" rx="12" fill="#1061B0" stroke="#0D5091" />
+    <text x="970.0" y="416.6" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="16" font-weight="bold">Sistema de Coordenação de</tspan>
+      <tspan x="970.0" font-size="16" dy="20.8" font-weight="bold">Reclamações</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">[Sistema de software]</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">Recebe as reclamações publicadas,</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">distribui os casos, controla prazos e</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">publica as respostas.</tspan>
+    </text>
+  </g>
+  <g>
+    <line x1="970.0" y1="280.0" x2="970.0" y2="385.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="892.2" y="316.5" width="155.6" height="32.0" fill="#ffffff" />
+    <text x="970.0" y="329.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="10">trata os casos e redige as</tspan>
+      <tspan x="970.0" font-size="10" dy="13.0">respostas em</tspan>
+    </text>
+    <line x1="1242.1" y1="280.0" x2="1074.0" y2="385.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="1102.6" y="316.5" width="110.8" height="32.0" fill="#ffffff" />
+    <text x="1158.0" y="329.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1158.0" font-size="10">acompanha prazos e</tspan>
+      <tspan x="1158.0" font-size="10" dy="13.0">avaliações em</tspan>
+    </text>
+    <rect x="870" y="157.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+    <circle cx="970.0" cy="136.0" r="36.0" fill="#083F75" stroke="#06315C" />
+    <text x="970.0" y="202.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="14" font-weight="bold">Analista de atendimento</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">Analista da operadora dedicado</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">ao canal, que trata cada caso e</tspan>
+      <tspan x="970.0" font-size="11" dy="14.3">redige a resposta pública.</tspan>
+    </text>
+    <rect x="1240" y="157.6" width="200" height="122.4" rx="24" fill="#083F75" stroke="#06315C" />
+    <circle cx="1340.0" cy="136.0" r="36.0" fill="#083F75" stroke="#06315C" />
+    <text x="1340.0" y="209.5" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1340.0" font-size="14" font-weight="bold">Gestor do canal</tspan>
+      <tspan x="1340.0" font-size="11" dy="14.3">[Pessoa]</tspan>
+      <tspan x="1340.0" font-size="11" dy="14.3">Acompanha prazos, volume de</tspan>
+      <tspan x="1340.0" font-size="11" dy="14.3">casos e avaliações recebidas.</tspan>
+    </text>
+  </g>
+  <text x="40.0" y="908.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="13" font-weight="bold">Legenda</tspan>
+  </text>
+  <rect x="40" y="955.2" width="120" height="74.8" rx="24" fill="#083F75" stroke="#06315C" />
+  <circle cx="100.0" cy="942.0" r="22.0" fill="#083F75" stroke="#06315C" />
+  <text x="100.0" y="994.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="100.0" font-size="12" font-weight="bold">Pessoa</tspan>
+    <tspan x="100.0" font-size="11" dy="14.3">Quem usa o sistema</tspan>
+  </text>
+  <rect x="190" y="940" width="170" height="80" rx="12" fill="#1061B0" stroke="#0D5091" />
+  <text x="275.0" y="977.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="275.0" font-size="12" font-weight="bold">Sistema em escopo</tspan>
+    <tspan x="275.0" font-size="11" dy="14.3">A solução descrita</tspan>
+  </text>
+  <rect x="390" y="940" width="170" height="80" rx="12" fill="#8C8496" stroke="#736782" />
+  <text x="475.0" y="969.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="475.0" font-size="12" font-weight="bold">Sistema externo</tspan>
+    <tspan x="475.0" font-size="11" dy="14.3">Mantido por outra equipe ou</tspan>
+    <tspan x="475.0" font-size="11" dy="14.3">empresa</tspan>
+  </text>
+  <line x1="590.0" y1="975.0" x2="700.0" y2="975.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+  <text x="645.0" y="1000.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="645.0" font-size="10">verbo + o que</tspan>
+    <tspan x="645.0" font-size="10" dy="13.0">é feito ou trafega</tspan>
+  </text>
+</svg>

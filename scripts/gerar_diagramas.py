@@ -121,6 +121,11 @@ class Diagrama:
     relacoes: list[Relacao]
     legenda_y: int
     notas: list[Elemento] = field(default_factory=list)
+    # Passo de uma construção gradual: ids dos elementos que entram neste
+    # passo. Os demais aparecem esmaecidos. None desenha tudo normal.
+    novos: set[str] | None = None
+    # Passos só têm a imagem SVG, sem .drawio nem cópia para download.
+    somente_svg: bool = False
 
 
 def linhas(texto: str, largura: int) -> list[str]:
@@ -308,13 +313,21 @@ def gerar_svg(d: Diagrama) -> str:
     texto_svg(svg, 40, 44, [(d.titulo, 20, True), (d.subtitulo, 13, False)], "#222222", ancora="start")
 
     por_id = {e.id: e for e in d.elementos}
+    esmaecido = ET.SubElement(svg, "g", opacity="0.35")
+    destaque = ET.SubElement(svg, "g")
+
+    def camada(*ids: str) -> ET.Element:
+        if d.novos is None or any(i in d.novos for i in ids):
+            return destaque
+        return esmaecido
+
     for r in d.relacoes:
         origem, destino = por_id[r.origem], por_id[r.destino]
         inicio = ponto_fixo(origem, r.saida) if r.saida else recorte(origem, ancora(destino))
         fim = ponto_fixo(destino, r.entrada) if r.entrada else recorte(destino, ancora(origem))
-        seta_svg(svg, inicio, fim, r.rotulo)
+        seta_svg(camada(r.origem, r.destino), inicio, fim, r.rotulo)
     for e in d.elementos:
-        forma_svg(svg, e, e.nome, e.descricao, ROTULO_TIPO[e.tipo], 16 if e.tipo == "sistema" else 14)
+        forma_svg(camada(e.id), e, e.nome, e.descricao, ROTULO_TIPO[e.tipo], 16 if e.tipo == "sistema" else 14)
     for nota in d.notas:
         forma_svg(svg, nota, nota.nome, nota.descricao.split("<br>"), None, 12)
 
@@ -458,6 +471,41 @@ def reclame_aqui() -> Diagrama:
     )
 
 
+# Construção gradual: cada passo acrescenta elementos ao anterior, nas mesmas
+# posições do diagrama completo. Os elementos dos passos anteriores aparecem
+# esmaecidos.
+PASSOS_RECLAME_AQUI = (
+    ("O sistema em escopo", {"sistema"}),
+    ("Quem usa o sistema", {"analista", "gestor"}),
+    ("De onde vêm as reclamações", {"portal", "consumidor"}),
+    ("Sistemas internos de outras equipes", {"crm", "tratativa"}),
+    ("Contato direto com o consumidor", {"mensagens"}),
+)
+
+PASSOS_ATIVACAO = (
+    ("O sistema em escopo", {"sistema"}),
+    ("De onde vem o pedido", {"pedidos"}),
+    ("Quem usa o sistema", {"noc", "gestor"}),
+    ("Recursos de rede", {"inventario", "gerencia", "autenticacao"}),
+    ("Visita técnica", {"despacho", "tecnico"}),
+    ("Início da cobrança", {"faturamento"}),
+)
+
+
+def passo(fabrica, passos, prefixo: str, n: int) -> Diagrama:
+    completo = fabrica()
+    visiveis = set().union(*(ids for _, ids in passos[:n]))
+    titulo, novos = passos[n - 1]
+    completo.subtitulo = f"{completo.titulo.split(':')[0]}, construção gradual do diagrama de contexto"
+    completo.nome = f"{prefixo}-passo-{n}"
+    completo.titulo = f"Passo {n} de {len(passos)}: {titulo.lower()}"
+    completo.elementos = [e for e in completo.elementos if e.id in visiveis]
+    completo.relacoes = [r for r in completo.relacoes if {r.origem, r.destino} <= visiveis]
+    completo.novos = novos
+    completo.somente_svg = True
+    return completo
+
+
 def modelo_nivel_1() -> Diagrama:
     E = Elemento
     regras = (
@@ -487,10 +535,18 @@ def modelo_nivel_1() -> Diagrama:
     )
 
 
-DIAGRAMAS = (modelo_nivel_1, reclame_aqui, ativacao_rede, contratacao_banda_larga)
+DIAGRAMAS = (
+    (modelo_nivel_1, reclame_aqui, ativacao_rede, contratacao_banda_larga)
+    + tuple((lambda n=n: passo(reclame_aqui, PASSOS_RECLAME_AQUI, "reclame-aqui", n))
+            for n in range(1, len(PASSOS_RECLAME_AQUI) + 1))
+    + tuple((lambda n=n: passo(ativacao_rede, PASSOS_ATIVACAO, "ativacao-rede", n))
+            for n in range(1, len(PASSOS_ATIVACAO) + 1))
+)
 
 
 def arquivos(d: Diagrama) -> dict[Path, str]:
+    if d.somente_svg:
+        return {IMAGENS / f"{d.nome}.svg": gerar_svg(d)}
     drawio = gerar_drawio(d)
     return {
         EXEMPLOS / f"{d.nome}.drawio": drawio,

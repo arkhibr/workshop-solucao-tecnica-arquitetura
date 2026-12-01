@@ -15,7 +15,7 @@ Arquivos usados na oficina:
 | [modelo-c4-nivel-1.drawio](../assets/diagramas/modelo-c4-nivel-1.drawio) | Modelo com pessoa, sistema em escopo, sistema externo, relacionamentos, legenda e a lista de conferência |
 | `exemplos/modelo-c4-nivel-1.drawio` | O mesmo arquivo no repositório do workshop |
 
-Tempo estimado: 12 minutos em aula, nos três experimentos abaixo. Quem terminar antes compara o resultado com os critérios de avaliação do exercício 1.
+Tempo estimado: 12 minutos em aula, nos três experimentos abaixo. Quem terminar antes compara o resultado com a resposta do exercício 1.
 
 **Decisão em foco:** onde passa a fronteira do sistema. Tudo o que a equipe do Sistema de Coordenação de Reclamações constrói e mantém, como a fila de casos e o banco de dados, fica dentro de uma única caixa azul. Fica fora, em cinza, o que outra equipe ou outra empresa mantém, como o portal Reclame Aqui e o CRM.
 

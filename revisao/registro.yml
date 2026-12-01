@@ -29,7 +29,7 @@ paginas:
   autor: wksp-pedagogo
   humanizer: ok
   tom: ok
-  sha256: 85347d4ef0bbbb2480dbddc0b60889ab1bcb82b852ef70a25fbd0a341deb1ab6
+  sha256: 745234f81a0073837205fbd5a4a52816d8b971959e55146aa2aab0b52ec99475
   curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md
   autor: wksp-conteudista
@@ -59,13 +59,13 @@ paginas:
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: dc124d828f75e5b140dd7fc6f637da54b3fe3e7607fa3e84f5e8e46128b31b4e
+  sha256: 6128c6ae8ab280532c093697d9b3cea6470d4773f3833d991c7f3308bf56079b
   curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/estudo-de-caso.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: 63bc5085a4896c4cd5b699e36d40a512931b7d7ad3b631a87e6260c82f287ce4
+  sha256: 51488522ee6e9c9e08f8b5216c78a649261fd093d96ef30b9ad1590151298098
   curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/sintese-e-referencias.md
   autor: wksp-conteudista
@@ -77,5 +77,5 @@ paginas:
   autor: wksp-tecnico
   humanizer: ok
   tom: ok
-  sha256: e49da95704bb036eeab7e2f73add5e626aa54876e37c9cd4297605b7227b52d3
+  sha256: c8fffecfa9955df8febfb87b49dd1b5121e1a9469a766e61c9668a27ba645bb1
   curadoria: pendente

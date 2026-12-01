@@ -36,16 +36,6 @@ A Operadora Horizonte vai construir o Sistema de Coordenação de Reclamações 
 | O sistema abre a tratativa nas áreas responsáveis |
 | O sistema contata o consumidor por aplicativo de mensagens |
 
-**Critérios de avaliação**
-
-| Critério | Peso | Evidência |
-|---|---|---|
-| Fronteira | 30% | Fila e banco de dados ficam dentro da caixa do sistema |
-| Tipos | 20% | Três pessoas e quatro sistemas externos em cinza |
-| Setas rotuladas | 30% | Toda seta com direção e verbo |
-| Consumidor | 10% | O consumidor se liga ao portal e não ao sistema |
-| Título e legenda | 10% | Nome do sistema, nível e legenda de cores |
-
 ??? success "Ver resposta"
     ![Diagrama de contexto C4 do Sistema de Coordenação de Reclamações com consumidor, analista e gestor como pessoas e quatro sistemas externos](../assets/images/reclame-aqui-contexto.svg)
 
@@ -68,16 +58,6 @@ Desenhe no draw.io o diagrama de contexto do sistema descrito abaixo.
     | Black Friday | até 20 mil contratações por hora |
     | Birô de crédito | fica instável em dias de pico |
     | Dados do cliente | CPF, endereço e cartão são dados pessoais |
-
-**Critérios de avaliação**
-
-| Critério | Peso | Evidência |
-|---|---|---|
-| Fronteira | 30% | Loja on-line, motor de preços e banco de propostas ficam dentro da caixa |
-| Pessoas | 15% | Cliente, vendedor e analista de backoffice |
-| Sistemas externos | 25% | Os sete sistemas de outras equipes ou empresas, em cinza |
-| Setas rotuladas | 20% | Toda seta com direção e verbo |
-| Título e legenda | 10% | Nome do sistema, nível e legenda de cores |
 
 ??? success "Ver resposta"
     ![Diagrama de contexto C4 do Sistema de Contratação de Banda Larga com cliente, vendedor e analista de backoffice como pessoas e sete sistemas externos](../assets/images/contratacao-banda-larga-contexto.svg)
@@ -110,16 +90,6 @@ Os patrocinadores do Sistema de Contratação de Banda Larga do exercício 2 esc
 | C | | | | | | | |
 | D | | | | | | | |
 
-**Critérios de avaliação**
-
-| Critério | Peso | Evidência |
-|---|---|---|
-| Categoria FURPS+ | 20% | Letra correta para cada pedido |
-| Seis partes | 20% | Todas preenchidas, sem repetição entre colunas |
-| Medida verificável | 35% | Número e unidade em cada medida |
-| Ligação com o caso | 15% | Ambiente ou estímulo usa uma condição de operação do exercício 2 |
-| Resposta observável | 10% | Comportamento, sem tecnologia |
-
 ??? success "Ver resposta"
     | Pedido | FURPS+ | Fonte | Estímulo | Artefato | Ambiente | Resposta | Medida |
     |---|---|---|---|---|---|---|---|
@@ -138,14 +108,5 @@ Escolha uma solução que você conhece e produza o material de entrada da sess�
 2. O diagrama de contexto no draw.io, exportado em PNG ou SVG.
 3. Três cenários no formato do exercício 3, em três categorias do FURPS+.
 4. Prioridade para o negócio e dificuldade técnica de cada cenário.
-
-**Critérios de avaliação**
-
-| Critério | Peso | Evidência |
-|---|---|---|
-| Problema | 15% | Parágrafo sem tecnologia nem funcionalidade |
-| Diagrama de contexto | 35% | Critérios do exercício 2 atendidos |
-| Cenários | 35% | Critérios do exercício 3 atendidos |
-| Priorização | 15% | Prioridade e dificuldade em cada cenário |
 
 Nomes de sistemas internos podem ser trocados por nomes genéricos como "CRM" na apresentação da sessão 2.

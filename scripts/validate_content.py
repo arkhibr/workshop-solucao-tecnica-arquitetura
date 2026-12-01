@@ -85,8 +85,8 @@ def nao_tematica(slug: str) -> frozenset[str]:
 # Páginas que encerram a sessão e por isso não carregam transição de saída.
 SEM_TRANSICAO = frozenset({"exercicios.md", "sintese-e-referencias.md"})
 
-# Todos os exercícios são aplicados: cada um traz "**Critérios de avaliação**"
-# seguido da tabela | Critério | Peso | ... |, com os pesos somando 100%.
+# Todos os exercícios são aplicados e numerados (### N.). Quando um exercício
+# traz "**Critérios de avaliação**", a tabela | Critério | Peso | ... | soma 100%.
 # A resposta, quando existe, usa o bloco recolhível "??? success", porque o
 # Markdown dentro de <details> cru não é interpretado e a tabela sai sem formato.
 ROTULO_RUBRICA_RE = re.compile(r"\*\*Critérios de avaliação\*\*")
@@ -320,7 +320,8 @@ def validate_exercises(path: Path, text: str, errors: list[str], counts: Counts)
     if re.search(r"<details(?:\s|>)", strip_fences(text), re.IGNORECASE):
         errors.append(f"{relativo}: resposta em <details> cru; use o bloco ??? success \"Ver resposta\"")
     for titulo, corpo in blocos:
-        validate_rubrica(path, "Exercício", titulo.strip("# "), corpo, errors)
+        if ROTULO_RUBRICA_RE.search(corpo):
+            validate_rubrica(path, "Exercício", titulo.strip("# "), corpo, errors)
 
 
 def validate_rubrica(path: Path, level: str, nome: str, corpo: str, errors: list[str]) -> None:

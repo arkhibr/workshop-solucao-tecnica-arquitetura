@@ -10,11 +10,45 @@ Na operadora fictícia, a reclamação precisa virar trabalho interno. Um analis
 
 A operadora decidiu construir o Sistema de Coordenação de Reclamações para acompanhar essa jornada num lugar só. Ele recebe as reclamações publicadas, distribui os casos entre os analistas, controla o prazo de cada um e publica as respostas no portal.
 
-## O diagrama de contexto
+## Construção do diagrama em cinco passos
+
+O diagrama de contexto é montado em cinco passos. Em cada figura, os elementos novos aparecem em cor plena e os elementos dos passos anteriores aparecem esmaecidos, nas mesmas posições do diagrama final.
+
+### 1. O sistema em escopo
+
+![Uma única caixa azul com o nome do Sistema de Coordenação de Reclamações e uma frase sobre o que ele faz.](../assets/images/reclame-aqui-passo-1.svg)
+
+O desenho começa pela caixa do sistema que a equipe vai construir, no centro da folha. A fila de casos, o banco de dados e a tela do analista ficam dentro dessa caixa e só aparecem no nível 2, na sessão 2.
+
+### 2. Quem usa o sistema
+
+![O analista de atendimento e o gestor do canal entram acima do sistema, cada um com uma seta rotulada para ele.](../assets/images/reclame-aqui-passo-2.svg)
+
+O analista de atendimento e o gestor do canal usam o sistema diretamente e entram acima da caixa. Cada seta leva um verbo e um objeto, como tratar os casos ou acompanhar os prazos, porque uma seta com o rótulo genérico "usa" obriga o leitor a adivinhar o que a pessoa faz ([Brown, c4model.com](../referencia/bibliografia.md#brown-c4-model)).
+
+### 3. De onde vêm as reclamações
+
+![O portal Reclame Aqui entra em cinza à esquerda do sistema, com duas setas, e o consumidor se liga ao portal.](../assets/images/reclame-aqui-passo-3.svg)
+
+O portal Reclame Aqui pertence a outra empresa e entra como sistema externo, em cinza. Entre o portal e o sistema há duas setas, uma para as reclamações que chegam e outra para as respostas publicadas. O consumidor se liga ao portal e não ao sistema, porque ele nunca usa o sistema da operadora diretamente.
+
+### 4. Sistemas internos de outras equipes
+
+![O CRM e os sistemas de tratativa entram em cinza abaixo do sistema, cada um com uma seta rotulada.](../assets/images/reclame-aqui-passo-4.svg)
+
+O CRM e os sistemas de tratativa pertencem à própria operadora e são mantidos por outras equipes. Pelo critério de fronteira do C4, que delimita o sistema pelo que uma equipe possui e implanta, os dois entram como sistemas externos fora da caixa azul.
+
+### 5. Contato direto com o consumidor
+
+![A plataforma de mensagens entra em cinza abaixo do sistema e completa o diagrama.](../assets/images/reclame-aqui-passo-5.svg)
+
+A plataforma de mensagens é um serviço contratado que o sistema usa para falar com o consumidor antes de publicar a resposta. Com ela o diagrama fica completo, com três pessoas, o sistema em escopo e quatro sistemas externos.
+
+## O diagrama completo
 
 ![Diagrama de contexto C4 do Sistema de Coordenação de Reclamações, com o consumidor, o analista de atendimento, o gestor do canal, o portal Reclame Aqui, o CRM, os sistemas de tratativa e a plataforma de mensagens](../assets/images/reclame-aqui-contexto.svg)
 
-O diagrama tem três pessoas, o sistema em escopo e quatro sistemas externos. As tabelas abaixo trazem o mesmo conteúdo em texto, para quem acompanha a aula com leitor de tela ou quer conferir o desenho elemento por elemento.
+As tabelas abaixo trazem o mesmo conteúdo em texto, para quem acompanha a aula com leitor de tela ou quer conferir o desenho elemento por elemento.
 
 | Elemento | Tipo | Descrição |
 |---|---|---|
@@ -40,15 +74,6 @@ O diagrama tem três pessoas, o sistema em escopo e quatro sistemas externos. As
 
 !!! question "Antes de continuar"
     O consumidor aparece no diagrama, mas não tem seta para o Sistema de Coordenação de Reclamações. Isso está correto? Pense antes de seguir. Está, porque ele nunca usa o sistema da operadora diretamente: o contato passa pelo portal e pela plataforma de mensagens, e o diagrama mostra esse caminho.
-
-## Leitura guiada
-
-Na aula, a leitura segue quatro perguntas, na ordem em que um leitor novo olha o diagrama:
-
-1. **Qual é o sistema em escopo?** Uma única caixa, com o nome e a descrição do que ele faz. A fila de casos, o banco de dados e a tela do analista estão dentro dessa caixa e só aparecem no nível 2, na sessão 2.
-2. **Quem usa o sistema?** Analista e gestor usam o sistema diretamente. O consumidor usa o portal, que é de outra empresa.
-3. **Com quem o sistema troca informação?** Com quatro sistemas externos. O CRM e os sistemas de tratativa são da própria operadora, mas mantidos por outras equipes, por isso ficam fora da fronteira.
-4. **O que cada seta diz?** Cada rótulo tem verbo e objeto. Uma seta como "integra com" seria trocada por um rótulo que diga o que é enviado ou consultado ([Brown, c4model.com](../referencia/bibliografia.md#brown-c4-model)).
 
 ## Limites do diagrama de contexto
 
