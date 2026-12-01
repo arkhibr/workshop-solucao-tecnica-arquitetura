@@ -6,13 +6,13 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: bacb8b078b676e7b243a4ebe19dc22cbb404c5a913a03ecc04cbf4c8f8d9bbd9
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/index.md
   autor: wksp-organizador
   humanizer: ok
   tom: ok
   sha256: a791855241939aa4427c8b876529cd84fccb599f33ea716a59dc84f5f55a9749
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/index.md
   autor: wksp-organizador
   humanizer: ok
@@ -30,7 +30,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 45f95b209431c32fb27121212f9a23b77af3c809d2e4aee6d83a46827751efda
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md
   autor: wksp-conteudista
   humanizer: ok
@@ -78,4 +78,4 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: b6f92c712856bffb0b47977137530943c0d506e39227277f614e3ab396fb7863
-  curadoria: pendente
+  curadoria: ok

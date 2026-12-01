@@ -1,10 +1,37 @@
 # Parecer de curadoria (F6, sessão 1)
 
-Curadoria final da sessão 1 do workshop, feita pelo `wksp-curador`. A primeira rodada foi em 1º de dezembro de 2026, sobre o commit `4a47617` do ramo `wksp/ARKH-6`. A conferência das devoluções foi feita sobre o `f9f4080`. A revisão das alterações do solicitante foi feita sobre o `f56e5aa`, e a revisão geral de links (F7-A4), sobre o `f438409`. A sessão 2 está fora deste parecer, porque continua com `completa = false` até o solicitante aprovar a proposta.
+Curadoria final da sessão 1 do workshop, feita pelo `wksp-curador`. A primeira rodada foi em 1º de dezembro de 2026, sobre o commit `4a47617` do ramo `wksp/ARKH-6`. A conferência das devoluções foi feita sobre o `f9f4080`. A revisão das alterações do solicitante foi feita sobre o `f56e5aa`, a revisão geral de links (F7-A4), sobre o `f438409`, e a varredura de informação frágil, sobre o `bc640a4`. A sessão 2 está fora deste parecer, porque continua com `completa = false` até o solicitante aprovar a proposta.
 
 ## Veredito
 
-**Pronto para revisão humana.** A revisão geral de links pedida pelo solicitante (F7-A4) não encontrou link quebrado nem âncora inexistente no repositório nem no site publicado (veja [Revisão geral de links](#revisao-de-links)). As 10 páginas que voltaram a pendente depois dos ajustes F7-A1 a F7-A3 foram conferidas, e as 13 páginas do `nav` estão com `curadoria: ok`. G1 a G7 e a anonimização estão verdes. As seções que vêm depois de "Revisão geral de links" registram as rodadas anteriores. Os números de exercício, os tempos e os casos citados nelas se referem a versões anteriores do material.
+**Pronto para revisão humana.** A varredura final pela regra de informação frágil (revisão 4 da skill) não encontrou dia, data, horário nem total da agenda no texto publicado, e os minutos aparecem só na coluna Tempo do roteiro (veja [Varredura de informação frágil](#informacao-fragil)). As 4 páginas que voltaram a pendente foram conferidas, e as 13 páginas do `nav` estão com `curadoria: ok`. G1 a G7, a anonimização e os links do site publicado estão verdes. As seções que vêm depois da varredura registram as rodadas anteriores, e os números de exercício, tempos e casos citados nelas se referem a versões anteriores do material.
+
+<a id="informacao-fragil"></a>
+
+## Varredura de informação frágil (revisão 4 da skill)
+
+A varredura foi feita sobre o commit `bc640a4`, que é também o commit publicado (execução 46701258944 de `Publicar site`, `success`).
+
+**O que procurei:** dias da semana; datas e meses; horários (`1h51`, `das 10h`); totais por extenso (`120 minutos`, `duas horas`); minutos e horas em qualquer lugar; e palavras de agenda (semana, amanhã, próximo encontro, manhã, tarde, noite). A busca cobriu o Markdown de `docs/`, o texto e o `<desc>` dos 22 SVGs, `mkdocs.yml` e `workshop.toml`. No site publicado, conferi as páginas inicial, da S1, dos exercícios e da oficina.
+
+| Onde apareceu | Classificação | Decisão |
+|---|---|---|
+| Coluna Tempo do roteiro da S1 e a linha de soma (**111 min**) | Permitido pela regra; a linha de soma é conferida pelo G1 | Fica |
+| `docs/index.md`: "dois encontros remotos de cerca de duas horas cada" | Formulação indicada pela própria regra | Fica |
+| Dias da semana e horários dentro dos casos e cenários: "Segunda-feira depois de feriado", "Manutenção de terça-feira, das 1h às 5h", "toda terça-feira, das 1h às 5h", "pico de segunda-feira de manhã", "Turno da noite", "Primeira semana de trabalho" | Dados do exercício | Ficam |
+| Medidas dos cenários, dos exemplos do FURPS+ e das figuras ("até 2 min", "4 horas", "30 min de treinamento", "99% em 30 min") | Dados do exercício | Ficam |
+| Anos nas citações (Grady, 1992; Bass et al., 2021) | Referência bibliográfica | Ficam |
+| Pergunta-guia da S1 ("entender amanhã a solução") e visão geral da S2 ("conferir mais tarde") | Uso retórico, não é agenda | Ficam |
+
+**Fora da coluna Tempo:** "Como conduzir" e a oficina falam só em "o tempo do bloco", "nos minutos finais do bloco" e "no tempo do bloco 9", sem número. O título do roteiro é `## Roteiro da sessão`, também no site publicado. Não sobrou "quarta", "sexta", "1h51", "120 min", "20 minutos" nem "fim dos 20" no Markdown nem no HTML publicado.
+
+**Correções pontuais:** nenhuma foi necessária.
+
+**Observação, sem devolução:** "Como conduzir" pede para distribuir o modelo `.drawio` "antes do bloco 5". No roteiro, o bloco 5 é o estudo de caso, e a oficina é o bloco 6. A instrução continua correta, porque o modelo chega antes da oficina, mas fica a dúvida se o número é intencional. Dono: organizador.
+
+**Portões e links no `bc640a4`:** G1 ✅ (113 testes) · G2 ✅ · G3 ✅ · G4 ✅ (`--estrito`, 0 ocorrências) · G5 ✅ (19 links, 0 falhas) · G7 ✅ · anonimização ✅. Links internos e âncoras: 819 no build local e 832 no site publicado, sem erro (`build_type: workflow`, `mkdocs-material-9.7.6`).
+
+**Curadoria:** `docs/index.md`, `sessao-01/index.md`, `exercicios.md` e `oficina-de-ferramentas.md` mudaram só para tirar informação frágil, sem citação nova. Agora estão com `curadoria: ok`.
 
 <a id="revisao-de-links"></a>
 
