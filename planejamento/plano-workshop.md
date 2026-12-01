@@ -57,3 +57,7 @@ Limite de 3 devoluções por item. Na terceira devolução sem solução, a issu
 | F6-D1 origem do "+" do FURPS+ atribuída a Eeles | `requisitos-furps.md` | wksp-conteudista | curador (F6) | 1 | resolvido (`dba510e`) |
 | F6-D2 escalabilidade "costuma aparecer em P" | `requisitos-furps.md` ‖ `exercicios.md` | wksp-conteudista ‖ wksp-pedagogo | curador (F6) | 1 | resolvido (`dba510e`, `15f8b2e`) |
 | F6-D3 passo incompleto para ativar as formas C4 | `oficina-de-ferramentas.md` | wksp-tecnico | curador (F6) | 1 | resolvido (`694ed13`) |
+| F7-A1 novos tempos do roteiro, sem as linhas 10 e 11 | `docs/sessao-01-*/index.md`, `docs/index.md`, `workshop.toml` | wksp-organizador | solicitante (F7) | 1 | devolvido |
+| F7-A2 exercício 3 com um cenário QAW por categoria do FURPS+; exercício 4 removido | `exercicios.md`, `plano-pedagogico.md` | wksp-pedagogo | solicitante (F7) | 1 | devolvido |
+| F7-A3 referências ao exercício 4 e aos quatro pedidos do exercício 3 | páginas de teoria e síntese ‖ oficina e `s1-percurso-sessao.svg` | wksp-conteudista ‖ wksp-tecnico | solicitante (F7) | 1 | devolvido |
+| F7-A4 revisão geral de links | site inteiro | wksp-curador | solicitante (F7) | 0 | depois de A1 a A3 |
