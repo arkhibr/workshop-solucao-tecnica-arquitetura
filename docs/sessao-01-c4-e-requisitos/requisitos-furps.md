@@ -1,0 +1,49 @@
+# Requisitos com FURPS+
+
+O diagrama de contexto mostra com quem o sistema conversa, mas não diz que qualidades ele precisa ter enquanto conversa. Esta página apresenta o FURPS+, uma classificação de requisitos que ajuda a organizar o que o sistema faz e as qualidades que ele precisa garantir, e mostra em que categoria entram os oito atributos da agenda desta sessão.
+
+## As categorias do FURPS e o "+"
+
+Robert Grady propôs o FURPS na Hewlett-Packard como um modelo para classificar requisitos e atributos de qualidade de software ([Grady, 1992](../referencia/bibliografia.md#grady-1992-furps)). Peter Eeles retomou o modelo para requisitos de arquitetura e acrescentou o "+", que reúne restrições que limitam a solução sem serem qualidades do sistema em si ([Eeles, 2005](../referencia/bibliografia.md#eeles-2005-furps-plus)).
+
+| Letra | Categoria | O que cobre | Exemplo no Sistema de Agendamento de Vistorias |
+|---|---|---|---|
+| F | Funcionalidade (*functionality*) | O que o sistema faz, incluindo segurança e controle de acesso | Só o gestor de operações cancela uma vistoria confirmada |
+| U | Usabilidade (*usability*) | Facilidade de uso e de aprendizado, acessibilidade, consistência da interface | Um atendente novo registra um pedido sozinho depois de 30 minutos de treinamento |
+| R | Confiabilidade (*reliability*) | Disponibilidade, tolerância a falhas, recuperação, precisão | A confirmação é reenviada em até 10 minutos quando o envio de SMS falha |
+| P | Desempenho (*performance*) | Tempo de resposta, vazão, capacidade, uso de recursos | A consulta responde em até 2 segundos com 200 atendentes conectados |
+| S | Suportabilidade (*supportability*) | Manutenibilidade, testabilidade, adaptabilidade, configurabilidade | As regras de escolha do vistoriador são testadas sem o Sistema de Apólices no ar |
+| + | Restrições | Restrições de projeto, de implementação, de interface e físicas | A integração usa o serviço que o Sistema de Apólices já oferece |
+
+A primeira letra cobre os requisitos funcionais, e as letras U, R, P e S cobrem os atributos de qualidade, que em muitas equipes recebem o nome de requisitos não funcionais. O "+" separa as restrições, porque uma restrição não se negocia com o mesmo critério de um atributo de qualidade: ela vem de uma decisão já tomada, de um contrato ou de um sistema existente ([Eeles, 2005](../referencia/bibliografia.md#eeles-2005-furps-plus)).
+
+!!! question "Antes de continuar"
+    A frase "o sistema deve usar o banco de dados corporativo" é um requisito de desempenho, de suportabilidade ou uma restrição? Decida antes de seguir. Ela limita a solução por uma decisão já tomada, por isso entra no "+", como restrição de projeto.
+
+## Os oito atributos da agenda
+
+A agenda desta sessão traz oito atributos de qualidade. Alguns deles têm categoria evidente no FURPS+ e outros aparecem em categorias diferentes conforme o autor, por isso a tabela abaixo registra a escolha adotada neste workshop. Quando um atributo admite duas categorias, escolha uma, registre a escolha no documento da solução e use a mesma categoria em todos os requisitos.
+
+| Atributo | Categoria no FURPS+ | Observação |
+|---|---|---|
+| Interoperabilidade | "+" (restrição de interface) ou S | Na norma ISO/IEC 25010, interoperabilidade é parte da compatibilidade ([ISO/IEC 25010](../referencia/bibliografia.md#iso-25010)) |
+| Usabilidade | U | Inclui o tempo para aprender a usar e a taxa de erros de quem opera o sistema |
+| Performance (desempenho) | P | Tempo de resposta e vazão, sempre com a carga em que foram medidos |
+| Segurança | F | Eeles trata a segurança dentro de funcionalidade; a ISO/IEC 25010 trata como característica própria |
+| Escalabilidade | P | Entra como capacidade: quanto o sistema atende quando o volume cresce |
+| Tolerância a falhas | R | Na ISO/IEC 25010 é uma subcaracterística da confiabilidade |
+| Manutenibilidade | S | Esforço para alterar o sistema sem efeito em outras partes |
+| Testabilidade | S | Na ISO/IEC 25010 é uma subcaracterística da manutenibilidade |
+
+A norma ISO/IEC 25010 entra aqui como vocabulário de apoio, porque ela define cada característica de qualidade de produto com mais detalhe que o FURPS+ ([ISO/IEC 25010](../referencia/bibliografia.md#iso-25010)). A classificação usada nos exercícios continua sendo a do FURPS+.
+
+## Do requisito vago ao requisito classificado
+
+Documentos de solução costumam registrar atributos de qualidade como adjetivos: o sistema deve ser rápido, seguro, escalável e fácil de manter. Classificar a frase numa categoria do FURPS+ é o primeiro passo, e o segundo é transformar o adjetivo numa situação concreta com medida, o que a página seguinte faz com os cenários de qualidade do QAW ([Barbacci et al., 2003](../referencia/bibliografia.md#barbacci-2003-qaw)).
+
+Uma frase como "o sistema deve ser escalável" vira, depois dos dois passos, algo como "às segundas-feiras de manhã, com até 3 mil pedidos por hora, o registro de um pedido continua respondendo em até 3 segundos". A categoria continua sendo P, e agora existe um número que permite testar se o sistema atende ao requisito.
+
+!!! tip "Aplique agora"
+    Classifique os seis requisitos do [exercício 5](exercicios.md#5-classificacao-em-furps) antes de abrir a resposta. Depois, pegue um requisito de qualidade do documento de uma solução do seu trabalho e diga em que categoria do FURPS+ ele entra e se ele tem um número que permita testá-lo.
+
+**Próxima página:** [Cenários de atributos de qualidade (QAW)](cenarios-de-qualidade-qaw.md)
