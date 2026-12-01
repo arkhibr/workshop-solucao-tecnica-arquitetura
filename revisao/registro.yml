@@ -11,7 +11,7 @@ paginas:
   autor: wksp-organizador
   humanizer: ok
   tom: ok
-  sha256: 29a2c16540a0efa307044c0431c65e9c3ba12af1ee6d6cb7c017b32697b52825
+  sha256: f49aedc1d41224616f3988a49adb1e96bdd21888c6369db61d47e065abdc26a1
   curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/index.md
   autor: wksp-organizador
