@@ -11,6 +11,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 | [Brown (2018), *The C4 Model for Software Architecture*](#brown-2018-infoq) | Modelo C4 | S1: [Modelo C4: contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
 | [Brown (2026), *The C4 Model*](#brown-2026-livro-c4) | Modelo C4, níveis 2 e 3 | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
 | [Brown, *The C4 model for visualising software architecture*](#brown-c4-model) | Modelo C4 | S1: [Espaço do problema e da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Modelo C4: contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
+| [Cockburn (2005), *Hexagonal Architecture*](#cockburn-2005-hexagonal) | Isolamento de integrações (porta e adaptador) | [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
 | [draw.io, *C4 models and diagrams*](#drawio-c4) | draw.io | S1: [Modelo C4: contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Oficina de ferramentas](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
 | [draw.io, documentação oficial](#drawio-docs) | draw.io | S1: [Oficina de ferramentas](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2) |
 | [Eeles (2005), *Capturing Architectural Requirements*](#eeles-2005-furps-plus) | FURPS+ | S1: [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
@@ -46,7 +47,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Autores:** Len Bass, Paul Clements e Rick Kazman.
 - **Publicação:** Addison-Wesley (série SEI), 4ª edição, 2021.
 - **Link oficial:** <https://www.sei.cmu.edu/library/software-architecture-in-practice-fourth-edition/>
-- **Uso no workshop:** definição de atributo de qualidade e formato do cenário em seis partes (fonte do estímulo, estímulo, artefato, ambiente, resposta e medida da resposta), além dos capítulos sobre disponibilidade, integrabilidade, modificabilidade, desempenho, segurança, testabilidade e usabilidade.
+- **Uso no workshop:** definição de atributo de qualidade e formato do cenário em seis partes (fonte do estímulo, estímulo, artefato, ambiente, resposta e medida da resposta), além dos capítulos sobre disponibilidade, integrabilidade, modificabilidade, desempenho, segurança, testabilidade e usabilidade. Na S2, as táticas de cada atributo ligam os cenários da S1 aos mecanismos técnicos, como múltiplas cópias de processamento para escala horizontal e as táticas de usabilidade para a validação na interface.
 - **Páginas que citam:** S1: [Espaço do problema e da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Cenários de qualidade (QAW)](../sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
 
 <a id="brown-2018-infoq"></a>
@@ -91,6 +92,16 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
     - Diagrama de implantação: <https://c4model.com/diagrams/deployment>
 - **Uso no workshop:** referência normativa para os elementos, o escopo de cada nível e as regras de notação (título, legenda, rótulo nas relações) que os diagramas do workshop seguem. Na S2, as páginas de contêiner e componente definem o que entra nos níveis 2 e 3, e as de diagrama dinâmico e de implantação servem de apoio para mostrar o fluxo de um cenário e a infraestrutura.
 - **Páginas que citam:** S1: [Espaço do problema e da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Modelo C4: contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
+
+<a id="cockburn-2005-hexagonal"></a>
+
+### Cockburn (2005) — Hexagonal Architecture
+
+- **Autor:** Alistair Cockburn.
+- **Publicação:** artigo original no site do autor, 2005.
+- **Link oficial:** <https://alistair.cockburn.us/hexagonal-architecture/>
+- **Uso no workshop:** padrão porta e adaptador (*ports and adapters*), em que a aplicação fala com o mundo externo por portas e cada tecnologia ou fornecedor fica num adaptador. Sustenta o mecanismo de isolamento de integrações e o componente adaptador do nível 3.
+- **Páginas que citam:** [S2](../sessao-02-c4-conteineres-e-componentes/index.md), em produção (páginas listadas na curadoria da S2).
 
 <a id="drawio-c4"></a>
 

@@ -23,7 +23,7 @@ paginas:
   autor: wksp-curador
   humanizer: ok
   tom: ok
-  sha256: 9bea9bd5fc21bcd1df184bfa18308ef2ab3e19a9172525bc57d91d85509a2405
+  sha256: e308ff11fda57dd0a868142012ff6b83f12ab6fe73940018c08b498d80bf519d
   curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/exercicios.md
   autor: wksp-pedagogo
