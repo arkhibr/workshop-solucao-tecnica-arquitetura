@@ -14,7 +14,11 @@ titulo = "Espaço da solução, modelo C4 de contexto e requisitos FURPS+"
 duracao_min = 120
 horario = "quarta-feira"
 completa = true
-imagens = []
+imagens = [
+  "reclame-aqui-contexto.svg",
+  "agendamento-vistorias-contexto.svg",
+  "modelo-c4-nivel-1.svg",
+]
 
 [[sessoes]]
 slug = "sessao-02-c4-conteineres-e-componentes"

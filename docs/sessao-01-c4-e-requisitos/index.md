@@ -29,10 +29,10 @@ Ao final desta sessão, o participante deve ser capaz de:
 | 4 | [Exemplo arquitetural: a jornada de uma reclamação](exemplo-arquitetural.md) | Exemplo Reclame Aqui | 20 min | Diagrama de contexto da jornada lido em conjunto; turma aponta um problema do tipo cobrado no [exercício 9](exercicios.md#9-o-que-esta-errado-neste-diagrama-de-contexto) |
 | 5 | [Estudo de caso: uma solução atual](estudo-de-caso.md) | Exemplo de uma solução atual | 8 min | Demonstração da passagem do texto do caso fictício para o diagrama de contexto |
 | 6 | [Oficina: C4 nível 1 no draw.io](oficina-de-ferramentas.md) | Exemplo de uma solução atual | 12 min | Duplas em salas simultâneas resolvem o [exercício 7](exercicios.md#7-diagrama-de-contexto-do-sistema-de-agendamento-de-vistorias) a partir do modelo `.drawio` distribuído |
-| 7 | [Requisitos com FURPS+](requisitos-furps.md) | Organização de requisitos | 6 min | Requisitos classificados nas categorias do FURPS+; [exercícios 2](exercicios.md#2-as-letras-do-furps) e [5](exercicios.md#5-classificacao-em-furps) como enquete |
-| 8 | [Cenários de atributos de qualidade (QAW)](cenarios-de-qualidade-qaw.md) | Organização de requisitos | 6 min | Participante nomeia as seis partes de um cenário; [exercício 3](exercicios.md#3-as-partes-de-um-cenario-de-qualidade) como enquete |
-| 9 | [Exercícios](exercicios.md) | Organização de requisitos | 12 min | Duplas escrevem três cenários do [exercício 8](exercicios.md#8-cenarios-de-qualidade-para-o-sistema-de-agendamento-de-vistorias) |
-| 10 | [Exercícios](exercicios.md) | Organização de requisitos | 6 min | Dois cenários discutidos com a turma, com foco na medida da resposta |
+| 7 | [Requisitos com FURPS+](requisitos-furps.md) | Organização de requisitos | 10 min | Oito atributos da agenda situados nas categorias do FURPS+; [exercícios 2](exercicios.md#2-as-letras-do-furps) e [5](exercicios.md#5-classificacao-em-furps) como enquete |
+| 8 | [Cenários de atributos de qualidade (QAW)](cenarios-de-qualidade-qaw.md) | Organização de requisitos | 6 min | Participante nomeia as seis partes de um cenário, a partir do exemplo completo da página; [exercício 3](exercicios.md#3-as-partes-de-um-cenario-de-qualidade) como enquete |
+| 9 | [Exercícios](exercicios.md) | Organização de requisitos | 10 min | Duplas escrevem três cenários do [exercício 8](exercicios.md#8-cenarios-de-qualidade-para-o-sistema-de-agendamento-de-vistorias) |
+| 10 | [Exercícios](exercicios.md) | Organização de requisitos | 4 min | Dois cenários de duplas voluntárias discutidos com a turma, com foco na medida da resposta |
 | 11 | Intervalo e folga, com fechamento pela [Síntese e referências](sintese-e-referencias.md) | Folga | 10 min | Pausa curta, perguntas em aberto respondidas, atrasos de blocos absorvidos e tarefa para a S2 combinada |
 | | | | **120 min** | |
 
@@ -45,6 +45,8 @@ Depois da aula, fora da soma: os exercícios [9](exercicios.md#9-o-que-esta-erra
 - Nas enquetes, comente a resposta logo em seguida. O resultado mostra o que precisa ser retomado no bloco seguinte e não vale nota.
 - Nas salas simultâneas, cada dupla tem uma pessoa no draw.io e outra lendo o enunciado. Visite as salas e não desenhe pelo participante: aponte o elemento fora do nível ou o relacionamento sem rótulo e deixe a dupla corrigir.
 - Quando alguém desenhar banco de dados, fila ou API no diagrama de contexto, pare e pergunte quem é o usuário daquela caixa. Esse é o erro mais comum do grupo e volta na S2, quando a caixa do sistema for aberta.
+- Na oficina, avise as salas quando faltarem 2 minutos. Aos 12 minutos, encerre as salas mesmo que alguma dupla esteja no meio do experimento B: a dupla salva o `.drawio` no ponto em que parou, confere o ponto mínimo de entrega descrito na oficina e conclui o diagrama depois da aula, antes de começar o exercício 11. Não tire minutos do bloco de requisitos para estender a oficina; se for preciso fechar as salas com calma, use até 3 minutos da folga.
+- No bloco de requisitos, os 10 minutos do FURPS+ cobrem a leitura dos oito atributos e as enquetes dos exercícios 2 e 5. Se a enquete mostrar que a turma já domina as categorias, passe direto aos cenários e dê o tempo ganho ao exercício 8. A dupla que não terminar os três cenários nos 10 minutos entrega dois em aula e completa o terceiro depois, junto com o exercício 11.
 - Os 10 minutos de folga são reserva. Se os blocos atrasarem, a folga cobre o atraso e o fechamento fica em dois minutos: lembre o exercício 11 e o que cada participante traz para a S2.
 - Diagramas de sistemas reais dos participantes não são publicados. Quem quiser mostrar o próprio trabalho na S2 pode trocar os nomes por nomes genéricos.
 
