@@ -6,25 +6,25 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: df4212d0519c38a46128dbbdf22ca1e4ace80f7b6ff8f10c04f78b3153947eea
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/index.md
   autor: wksp-organizador
   humanizer: ok
   tom: ok
   sha256: f49aedc1d41224616f3988a49adb1e96bdd21888c6369db61d47e065abdc26a1
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/index.md
   autor: wksp-organizador
   humanizer: ok
   tom: ok
   sha256: 8dd99f750660f7432a178c1a7e54112a1b1bc3b48ea292a6d19223dd04c4346b
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/referencia/bibliografia.md
   autor: wksp-curador
   humanizer: ok
   tom: ok
-  sha256: 8c59b54fa23a649a6d301fff579450d8bd62abfa15e2283676e642064d0adc01
-  curadoria: pendente
+  sha256: dc27b295c21dba03d6c2d82b9d0c8f5edf7f6e57aa0164019a52f48ff29799d3
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/exercicios.md
   autor: wksp-pedagogo
   humanizer: ok
@@ -36,13 +36,13 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 0b50a8026973831af1ca4c1d64758a0c7d9b8e2129d8a990be36b01d5e24b04b
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/modelo-c4-contexto.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
   sha256: 2b1da918afb1b85ae10808112a0efac31c9293b123c6553835697a18e306ec40
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/requisitos-furps.md
   autor: wksp-conteudista
   humanizer: ok
@@ -54,25 +54,25 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 37bed2770c628c3f9b23d4e97d92238be7404742c69efec0888ffc35262d005e
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/exemplo-arquitetural.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
   sha256: 60ffdcfd28abf4f868c16c0594f22903e56bb6e6c942d322f6cbef874019bdc2
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/estudo-de-caso.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
   sha256: 2b0fb830557a2d0081a2cd8d0f9fb53f35916be4a3f80dfe0370bd54439ec0b3
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/sintese-e-referencias.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
   sha256: 26fe336dcc26b3b3252f52b946f9f3b3e46754e49e68ac6cfd0b0ee920ab615d
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/oficina-de-ferramentas.md
   autor: wksp-tecnico
   humanizer: ok

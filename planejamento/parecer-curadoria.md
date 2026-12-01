@@ -1,0 +1,70 @@
+# Parecer de curadoria (F6, sessão 1)
+
+Curadoria final da sessão 1 do workshop, feita pelo `wksp-curador` em 1º de dezembro de 2026 sobre o commit `4a47617` do ramo `wksp/ARKH-6`. A sessão 2 está fora deste parecer, porque continua com `completa = false` até o solicitante aprovar a proposta.
+
+## Veredito
+
+**Devoluções.** A sessão está pronta para a revisão humana assim que os três itens abaixo forem resolvidos. Os três são pequenos e não mudam estrutura, roteiro nem exercícios. O D1 corrige uma atribuição de fonte que contradiz o texto da fonte citada. Os portões G1 a G7 e a anonimização estão verdes.
+
+## Portões
+
+| Portão | Resultado | Observação |
+|---|---|---|
+| G1 | ✅ 111 testes | |
+| G2 | ✅ | |
+| G3 | ✅ sem avisos | |
+| G4 | ✅ `revisar_tom.py --estrito`, 0 ocorrências em `docs/` | Nada a justificar |
+| G5 | ✅ 19 links externos, 0 falhas | Nenhum link em `links_ignorados` |
+| G6 | ✅ 3 diagramas | Conferido pelo executor na F5 |
+| G7 | ✅ | Hash de todas as 13 páginas do `nav` conferido |
+| Anonimização | ✅ | |
+
+## Bibliografia contra as citações
+
+Todas as citações das páginas da sessão 1 apontam para uma âncora que existe em `docs/referencia/bibliografia.md`, e as 10 fontes da bibliografia são citadas por pelo menos uma página. Os links externos fora da bibliografia são só o endereço do draw.io no navegador (`docs/index.md` e a oficina), que consta da entrada `drawio-docs`.
+
+Conferi cada afirmação atribuída a uma fonte contra o texto da fonte:
+
+| Fonte | Afirmações conferidas | Resultado |
+|---|---|---|
+| Jackson (2001) | Requisitos descrevem o mundo do problema e a especificação descreve a máquina | Confere |
+| Brown, c4model.com | Sistema em escopo como caixa única; nível 4 gerado por ferramenta; lista de verificação (título, legenda, rótulo com intenção); fronteira do sistema ligada à equipe que constrói, é dona e implanta | Confere com as páginas de abstrações, de código e de lista de verificação |
+| Brown (2018) | Quatro níveis de zoom, analogia com mapa, tecnologia nas relações do nível 2 | Confere |
+| Barbacci et al. (2003) | Oito etapas do QAW, aplicação antes de a arquitetura estar definida | Confere |
+| Bass, Clements e Kazman (2021) | Cenário em seis partes | Confere |
+| ISO/IEC 25010 | Interoperabilidade em compatibilidade, tolerância a falhas em confiabilidade, testabilidade em manutenibilidade, segurança como característica própria | Confere |
+| draw.io | Biblioteca de formas C4 | Confere; o caminho do menu está impreciso (D3) |
+| Grady (1992) e Eeles (2005) | Origem do FURPS+ e categorias | Diverge em dois pontos (D1 e D2) |
+
+### Ajustes feitos na bibliografia
+
+- A coluna e o campo "Sessões" viraram "Páginas que citam", com link para cada página de tema da S1. A S2 aparece como prevista nas fontes de C4, draw.io e cenários.
+- A entrada do site do C4 ganhou as três páginas citadas que faltavam: lista de verificação, sistema de software e diagrama de código.
+- As entradas de Grady e Eeles agora dizem que o "+" é de Grady (1992), como o próprio Eeles registra, e listam onde Eeles coloca segurança, testabilidade, manutenibilidade e escalabilidade.
+
+## Devoluções
+
+| Item | Dono | Arquivo e trecho | Problema | Correção sugerida |
+|---|---|---|---|---|
+| F6-D1 | wksp-conteudista | `docs/sessao-01-c4-e-requisitos/requisitos-furps.md`, 2º parágrafo: "Peter Eeles retomou o modelo para requisitos de arquitetura e acrescentou o '+'" | O artigo de Eeles atribui o FURPS+ completo, com o "+", a Robert Grady, "as presented in Robert Grady, Practical Software Metrics…, 1992". Eeles não criou o "+". | Atribuir o FURPS+ a Grady (1992) e dizer que Eeles o aplica a requisitos de arquitetura e descreve o "+" como categorias que em geral representam restrições. Opcional, no 3º parágrafo: Eeles só diz que o "+" reúne restrições; o motivo ("vem de uma decisão já tomada, de um contrato ou de um sistema existente") é explicação do workshop, e a citação fica melhor logo depois da primeira oração. |
+| F6-D2 | wksp-conteudista ‖ wksp-pedagogo | `requisitos-furps.md`, tabela dos oito atributos, linha "Escalabilidade" ‖ `docs/sessao-01-c4-e-requisitos/exercicios.md`, linha 117: "Escalabilidade costuma aparecer em P (capacidade)" | Eeles, a fonte do FURPS+ citada no material, lista escalabilidade em suportabilidade (S). A página diz que a categoria varia "conforme o autor" sem mostrar a variação, e o exercício afirma que P é o usual. | Manter P como escolha do workshop e registrar a alternativa. Na tabela, a observação pode dizer que Eeles lista escalabilidade em S e que o workshop adota P, como capacidade. No exercício, trocar "costuma aparecer em P" por uma frase que apresente P como a escolha do workshop e S como a classificação de Eeles. O gabarito do exercício 5 não muda. |
+| F6-D3 | wksp-tecnico | `docs/sessao-01-c4-e-requisitos/oficina-de-ferramentas.md`, último parágrafo: "fica em **Mais formas > C4**" | Segundo a página oficial do draw.io, o caminho é *Mais formas*, depois a biblioteca C4 na seção *Software*, depois *Aplicar*. Sem o último passo a biblioteca não aparece. | Completar o caminho: **Mais formas**, marcar **C4** na seção *Software* e clicar em **Aplicar**. |
+
+## Decisão F5-O3: abas "macOS" e "Windows e Linux"
+
+**Decisão: as abas ficam como estão.** O padrão pede o par "macOS / Linux" e "Windows" porque, nas oficinas de terminal, os comandos de macOS e Linux são iguais. Nesta oficina não há comando de terminal. O conteúdo das abas são atalhos de teclado do draw.io no navegador, e nesse caso o par muda: o macOS usa Cmd, enquanto Windows e Linux usam Ctrl. Seguir o rótulo do padrão ao pé da letra poria o atalho errado na aba do Linux. A regra que importa no padrão é que o participante de cada plataforma encontre a sua aba, e isso se mantém. O G2 já aceita esse par e continua reprovando uma aba "macOS" sem par (teste do técnico na F4). A exceção vale para oficinas sem comandos de terminal e deve ser repetida, com o mesmo critério, se a S2 tiver oficina no draw.io.
+
+## Revisão editorial
+
+Usei o humanizer como lista de conferência nas 13 páginas do `nav`: contrastes artificiais, fechos de uma linha, tríades forçadas, inflação, excesso de negrito, travessões e vocabulário de chavão. Não encontrei ocorrências que peçam correção. O negrito aparece só nos rótulos exigidos pelo padrão e nos termos do exercício, e o texto mantém voz ativa e "você" nas oficinas e exercícios. Não fiz correção editorial pontual em página de outro autor.
+
+## Registro de curadoria (`revisao/registro.yml`)
+
+- `curadoria: ok` em 10 páginas: `docs/index.md`, as páginas `index.md` das duas sessões, `bibliografia.md`, `espaco-do-problema-e-da-solucao.md`, `modelo-c4-contexto.md`, `cenarios-de-qualidade-qaw.md`, `exemplo-arquitetural.md`, `estudo-de-caso.md` e `sintese-e-referencias.md`.
+- Ficam com `curadoria: pendente` as três páginas com devolução: `requisitos-furps.md` (D1 e D2), `exercicios.md` (D2) e `oficina-de-ferramentas.md` (D3). Depois da correção, o autor registra de novo e eu marco `ok` ao conferir.
+
+## Riscos para a revisão humana
+
+- **Jornada do Reclame Aqui sem citação.** O `exemplo-arquitetural.md` descreve o fluxo público do portal (reclamação, resposta, réplica e avaliação) sem fonte na bibliografia. O site do Reclame Aqui responde 403 a qualquer verificação automática, e uma citação dele reprovaria o G5 ou exigiria uma entrada em `links_ignorados`. Mantive a descrição sem fonte, porque ela registra o que qualquer visitante vê no portal e não faz afirmação técnica. Se o revisor preferir uma citação, a entrada é minha e a exceção no G5 é do técnico.
+- **Links fora do site oficial.** Eeles (cópia no Internet Archive, porque a IBM desativou o endereço), Grady (registro no Internet Archive) e ISO/IEC 25010 (portal iso25000.com, porque o iso.org responde 403 à verificação automática). O motivo está escrito em cada entrada.
+- **Fontes da S2.** Os mecanismos técnicos da S2 vão precisar de fontes novas depois que a proposta for aprovada.
