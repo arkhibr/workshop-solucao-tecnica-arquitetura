@@ -8,12 +8,11 @@ O diagrama de contexto da S1 mostra a solução como uma caixa só. Para discuti
 
 ## Visão geral
 
-A S2 parte do que cada participante produziu no exercício 4 da S1: o diagrama de contexto de uma solução do próprio trabalho e pelo menos três cenários de qualidade priorizados. Com esse material, o encontro desenha os níveis 2 (contêineres) e 3 (componentes) do modelo C4 no draw.io e relaciona os cenários de qualidade a mecanismos técnicos de arquitetura, como integração por API ou mensageria, persistência, autenticação e autorização, cache, observabilidade e tratamento de falhas.
+A S2 parte do que cada participante produziu na S1: o diagrama de contexto do exercício 1 ou do exercício 2 e os cenários de qualidade do exercício 3, um para cada categoria do FURPS+. Com esse material, o encontro desenha os níveis 2 (contêineres) e 3 (componentes) do modelo C4 no draw.io e relaciona os cenários de qualidade a mecanismos técnicos de arquitetura, como integração por API ou mensageria, persistência, autenticação e autorização, cache, observabilidade e tratamento de falhas.
 
 Os objetivos de aprendizagem, o roteiro cronometrado e a prática desta sessão ainda aguardam aprovação, e esta página recebe o roteiro completo assim que a proposta for aprovada.
 
 ## Material trazido da S1
 
-- O arquivo `.drawio` com o diagrama de contexto, exportado também em PNG ou SVG.
-- A tabela com pelo menos três cenários de qualidade no formato do QAW, em categorias diferentes do FURPS+, com prioridade atribuída.
-- O parágrafo que descreve o problema que a solução resolve, separado da descrição da solução.
+- O arquivo `.drawio` com o diagrama de contexto do exercício 1 ou do exercício 2, exportado também em PNG ou SVG.
+- Os cenários de qualidade do exercício 3, no formato do QAW, um para cada categoria do FURPS+.

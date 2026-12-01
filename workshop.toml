@@ -11,7 +11,7 @@ caso_aplicado = "Jornada de uma reclamação no Reclame Aqui (exemplo arquitetur
 [[sessoes]]
 slug = "sessao-01-c4-e-requisitos"
 titulo = "Espaço da solução, modelo C4 de contexto e requisitos FURPS+"
-duracao_min = 120
+duracao_min = 111
 horario = "quarta-feira"
 completa = true
 imagens = [

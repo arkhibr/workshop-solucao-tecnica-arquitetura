@@ -37,16 +37,15 @@ Antes do encontro 1:
 1. Teste o acesso ao draw.io em <https://app.diagrams.net> no navegador que você vai usar na aula e crie um diagrama em branco.
 2. Escolha onde salvar os arquivos: Google Drive, OneDrive ou o próprio computador.
 3. Confira câmera, microfone e compartilhamento de tela na plataforma de videoconferência. Na prática em duplas, uma pessoa compartilha a tela com o draw.io.
-4. Pense numa solução do seu trabalho que você conhece bem. Ela será o tema do exercício 4, feito entre os dois encontros.
 
-Entre os encontros 1 e 2, faça o [exercício 4 da S1](sessao-01-c4-e-requisitos/exercicios.md#4-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho). O diagrama de contexto e os cenários de qualidade produzidos nele são o ponto de partida do encontro 2.
+Entre os encontros 1 e 2, termine o [exercício 3 da S1](sessao-01-c4-e-requisitos/exercicios.md#3-requisitos-de-qualidade-no-formato-do-qaw), com um cenário de qualidade para cada categoria do FURPS+, e, se puder, faça o exercício 2. Os cenários do exercício 3 e o diagrama de contexto do exercício 1 ou do exercício 2 são o ponto de partida do encontro 2.
 
 ## Critérios de sucesso
 
 Ao final dos dois encontros, cada participante tem:
 
-- o diagrama de contexto (C4 nível 1) de uma solução do próprio trabalho, em `.drawio` e exportado em PNG ou SVG;
-- pelo menos três cenários de qualidade no formato do QAW, com medida da resposta e prioridade atribuída;
+- um diagrama de contexto (C4 nível 1) em `.drawio`, exportado em PNG ou SVG, feito no exercício 1 ou no exercício 2;
+- um cenário de qualidade no formato do QAW para cada categoria do FURPS+, com medida da resposta;
 - os diagramas de contêineres e de componentes da mesma solução, depois de aprovada a proposta do encontro 2.
 
 ## Fora de escopo
