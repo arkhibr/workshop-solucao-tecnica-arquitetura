@@ -3,7 +3,7 @@
 import re
 import unittest
 
-from scripts.validate_content import CONFIG, DOCS, DURACAO, HORARIO, IMAGES, ROOT, SESSOES
+from scripts.validate_content import CONFIG, DOCS, DURACAO, IMAGES, ROOT, SESSOES
 
 ARQUIVOS_OBRIGATORIOS = (
     "README.md",
@@ -23,13 +23,10 @@ ARQUIVOS_OBRIGATORIOS = (
 NAV_PAGINA_RE = re.compile(r"(?m):\s+[\"']?([\w./-]+\.md)[\"']?\s*$")
 
 
-def duracao_legivel(minutos: int) -> str:
-    horas, resto = divmod(minutos, 60)
-    if horas and not resto:
-        return f"{horas}h"
-    if horas:
-        return f"{horas}h{resto:02d}"
-    return f"{resto} min"
+DIA_DA_SEMANA_RE = re.compile(
+    r"(segunda|terça|terca|quarta|quinta|sexta)(-feira)?|s[áa]bado|domingo", re.IGNORECASE
+)
+TITULO_ROTEIRO_RE = re.compile(r"(?m)^## Roteiro da sessão.*$")
 
 
 class ParametrosTest(unittest.TestCase):
@@ -116,18 +113,20 @@ class EstruturaTest(unittest.TestCase):
             with self.subTest(slug=slug):
                 self.assertEqual(["index.md"], [p.name for p in (DOCS / slug).glob("*.md")])
 
-    def test_roteiro_declara_duracao_e_horario_do_workshop_toml(self):
-        """O título do roteiro traz a duração e, se declarado, o horário."""
+    def test_roteiro_tem_titulo_sem_informacao_fragil(self):
+        """Informação frágil: o título é só '## Roteiro da sessão', sem duração, dia ou horário.
+
+        A duração continua conferida pela soma das linhas (test_roteiro_soma_a_duracao_declarada).
+        """
         for slug, (_, completa, _) in SESSOES.items():
             if not completa:
                 continue
             with self.subTest(slug=slug):
                 indice = (DOCS / slug / "index.md").read_text(encoding="utf-8")
-                partes = [duracao_legivel(DURACAO[slug])]
-                if slug in HORARIO:
-                    partes.append(HORARIO[slug])
-                self.assertIn(f"## Roteiro da sessão ({', '.join(partes)})", indice)
-
+                titulos = TITULO_ROTEIRO_RE.findall(indice)
+                self.assertEqual(1, len(titulos), "a sessão completa precisa de um único título de roteiro")
+                self.assertNotRegex(titulos[0], DIA_DA_SEMANA_RE, "dia da semana no título do roteiro")
+                self.assertEqual("## Roteiro da sessão", titulos[0].rstrip())
 
 if __name__ == "__main__":
     unittest.main()

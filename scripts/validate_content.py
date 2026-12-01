@@ -54,9 +54,6 @@ SESSOES: dict[str, tuple[str, bool, tuple[str, ...]]] = carregar_sessoes(CONFIG)
 DURACAO: dict[str, int] = {
     sessao["slug"]: int(sessao.get("duracao_min", 120)) for sessao in CONFIG.get("sessoes", ())
 }
-HORARIO: dict[str, str] = {
-    sessao["slug"]: sessao["horario"] for sessao in CONFIG.get("sessoes", ()) if sessao.get("horario")
-}
 
 # As seis páginas de papel fixo. Tudo o mais numa sessão é página temática de teoria.
 PAGINAS_FIXAS = (
