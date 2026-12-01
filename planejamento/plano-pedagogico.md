@@ -18,7 +18,7 @@ Não é preciso conhecer o modelo C4, FURPS+, o *Quality Attribute Workshop* (QA
 
 ## Formato e restrições
 
-- Dois encontros remotos, numa quarta e numa sexta-feira da mesma semana. A agenda reserva 2h para cada um; o roteiro da sessão 1 ocupa 111 minutos, e os 9 restantes ficam sem bloco.
+- Dois encontros remotos de cerca de duas horas cada, na mesma semana. O roteiro da sessão 1 não ocupa todo o encontro, e o tempo restante fica sem bloco. Pela regra de informação frágil, dia da semana, data, horário e total por extenso não aparecem no material publicado; os minutos de cada bloco ficam só na coluna Tempo do roteiro.
 - Ferramenta: draw.io no navegador (app.diagrams.net), sem instalação. O participante precisa de uma conta onde salvar arquivos (Google Drive, OneDrive ou o próprio computador).
 - Só modelagem. Não há código nem ambiente para instalar.
 - O caso público usado em aula é a jornada de uma reclamação registrada no portal Reclame Aqui. A "solução atual" e os exercícios usam a Operadora Horizonte, uma operadora de telecomunicações fictícia. Nenhum material cita a empresa do público.
@@ -84,7 +84,7 @@ Sem nota: as enquetes mostram ao facilitador o que precisa ser retomado no bloco
 ### Riscos pedagógicos
 
 - **Descer de nível cedo demais.** Analistas que conhecem a solução por dentro tendem a desenhar banco de dados, API e fila no diagrama de contexto. O exercício 2 trata esse ponto, porque o texto cita o banco de propostas e o motor de preços.
-- **Seis cenários em 20 minutos.** O exercício 3 dá pouco mais de 3 minutos por cenário. Se a dupla não terminar, entrega em aula os pedidos A a D e completa E e F antes da sessão 2.
+- **Seis cenários num bloco curto.** No tempo do bloco do exercício 3, cada cenário tem pouco mais de 3 minutos. Se a dupla não terminar, entrega em aula os pedidos A a D e completa E e F antes da sessão 2.
 - **Pedido "+" pouco familiar.** O pedido E é uma restrição de interface, e o grupo tende a não ver nele um requisito de qualidade. A resposta explica que o cenário confere se a restrição é respeitada.
 
 ## Sessão 2: C4 de contêineres e componentes e mecanismos técnicos (proposta preliminar)

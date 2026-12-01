@@ -1,6 +1,6 @@
 # Exercícios da sessão 1
 
-Os três exercícios desta página são aplicados e feitos em dupla, no draw.io ou numa tabela de cenários, e cada um traz a resposta num bloco recolhido no fim do enunciado. O diagrama do exercício 1 ou do 2 e os seis cenários do exercício 3 são o ponto de partida da sessão 2 de sexta-feira.
+Os três exercícios desta página são aplicados e feitos em dupla, no draw.io ou numa tabela de cenários, e cada um traz a resposta num bloco recolhido no fim do enunciado. O diagrama do exercício 1 ou do 2 e os seis cenários do exercício 3 são o ponto de partida da sessão 2.
 
 | Exercício | Produto | Quando |
 |---|---|---|

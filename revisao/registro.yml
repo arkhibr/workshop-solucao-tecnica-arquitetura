@@ -29,8 +29,8 @@ paginas:
   autor: wksp-pedagogo
   humanizer: ok
   tom: ok
-  sha256: 5e3237be2e1860993c4d471139e4086ba5b246bb080d296530e814f0e97ad0ac
-  curadoria: ok
+  sha256: 45f95b209431c32fb27121212f9a23b77af3c809d2e4aee6d83a46827751efda
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md
   autor: wksp-conteudista
   humanizer: ok
