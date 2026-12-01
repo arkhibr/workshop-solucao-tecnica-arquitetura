@@ -35,26 +35,26 @@ paginas:
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: c47008565c4662ee11d071fd14fd9140ec1dbb3087a7f46c8844f4a0c96fe8ef
-  curadoria: ok
+  sha256: 863c35b9479ab517282a3425feb512d3349c98dc4e7101ad67cc2800d7b28bf9
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/modelo-c4-contexto.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: 32565f48ca7942089e116c2d4281ed6df94efb7a173fe3bf9b6092a026cbd733
-  curadoria: ok
+  sha256: 4594c7ef9007cee7542c436e7fd30dc6e10dcac96faee1decd010553e9c05ee0
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/requisitos-furps.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: bea904f9114cc3a7c711fd493de7622239c725069ce77dc4312e346c7f27ef45
-  curadoria: ok
+  sha256: 2a4681a73e079a03f532fca352154815d6dc4dbd3346435d86a2d0dfa8f26cd3
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: e9082c7936f93707903b8d0c097f7e959ec18849e6b1cedfb0f08abead4367d0
-  curadoria: ok
+  sha256: 62be5cf436fa60fe88c52b7342a9144032120cf4db1450b2c15fa059a149fa50
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/exemplo-arquitetural.md
   autor: wksp-conteudista
   humanizer: ok
@@ -71,8 +71,8 @@ paginas:
   autor: wksp-conteudista
   humanizer: ok
   tom: ok
-  sha256: 163c5c8b070c4eeca280f86bcd1ce229f402eea4eeea57620a970d7bbb789e88
-  curadoria: ok
+  sha256: 1cbf773a8d2d7c1ce0d477673114229789131d8d40883522884d4a7e17a350a2
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/oficina-de-ferramentas.md
   autor: wksp-tecnico
   humanizer: ok

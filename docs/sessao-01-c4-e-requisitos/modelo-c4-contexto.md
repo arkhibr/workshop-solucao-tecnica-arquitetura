@@ -52,6 +52,6 @@ Desenhar o contexto de uma solução que já existe começa pela lista de quem a
 Quando a lista estiver pronta, desenhe primeiro a caixa do sistema no centro, as pessoas acima e os sistemas externos ao redor, e só então trace as setas com os rótulos. O [estudo de caso](estudo-de-caso.md) mostra esse percurso aplicado ao Sistema de Ativação de Rede de uma operadora, e o [exemplo arquitetural](exemplo-arquitetural.md) mostra o resultado para a jornada de uma reclamação publicada no Reclame Aqui.
 
 !!! tip "Aplique agora"
-    Escolha uma solução do seu trabalho e liste, em duas colunas, as pessoas que a usam e os sistemas com os quais ela troca informação. Para cada item, escreva um verbo que descreva a relação. Essa lista é o rascunho do diagrama do [exercício 4](exercicios.md#4-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho).
+    Escolha uma solução do seu trabalho e liste, em duas colunas, as pessoas que a usam e os sistemas com os quais ela troca informação. Para cada item, escreva um verbo que descreva a relação. Essa lista é o rascunho do diagrama de contexto da sua solução, no mesmo formato dos exercícios [1](exercicios.md#1-diagrama-de-contexto-da-jornada-de-uma-reclamacao) e [2](exercicios.md#2-diagrama-de-contexto-da-contratacao-de-banda-larga).
 
 **Próxima página:** [Exemplo arquitetural: a jornada de uma reclamação](exemplo-arquitetural.md)

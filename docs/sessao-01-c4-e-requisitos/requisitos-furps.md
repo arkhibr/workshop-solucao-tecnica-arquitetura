@@ -46,6 +46,6 @@ Documentos de solução costumam registrar atributos de qualidade como adjetivos
 Uma frase como "o sistema deve ser escalável" vira, depois dos dois passos, algo como "em campanha de vendas, com até 8 mil ativações por dia, cada serviço fica ativo em até 4 horas depois da instalação física". A categoria continua sendo P, e agora existe um número que permite testar se o sistema atende ao requisito.
 
 !!! tip "Aplique agora"
-    Leia os quatro pedidos do [exercício 3](exercicios.md#3-requisitos-de-qualidade-no-formato-do-qaw) e indique a letra do FURPS+ de cada um antes de escrever os cenários. Depois, pegue um requisito de qualidade de uma solução do seu trabalho e diga em que categoria do FURPS+ ele entra e se ele tem um número que permita testá-lo.
+    Leia os pedidos do [exercício 3](exercicios.md#3-requisitos-de-qualidade-no-formato-do-qaw), que cobrem as seis categorias do FURPS+, e indique a letra de cada um antes de escrever os cenários. Depois, pegue um requisito de qualidade de uma solução do seu trabalho e diga em que categoria do FURPS+ ele entra e se ele tem um número que permita testá-lo.
 
 **Próxima página:** [Cenários de atributos de qualidade (QAW)](cenarios-de-qualidade-qaw.md)

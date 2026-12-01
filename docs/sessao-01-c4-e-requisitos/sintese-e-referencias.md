@@ -1,6 +1,6 @@
 # Síntese e referências
 
-Esta página reúne as ideias da sessão 1, uma lista para conferir antes de encerrar o encontro e as referências usadas. O material produzido no [exercício 4](exercicios.md#4-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho) é o ponto de partida da sessão 2.
+Esta página reúne as ideias da sessão 1, uma lista para conferir antes de encerrar o encontro e as referências usadas. Os seis cenários do [exercício 3](exercicios.md#3-requisitos-de-qualidade-no-formato-do-qaw) e o diagrama de contexto do [exercício 1](exercicios.md#1-diagrama-de-contexto-da-jornada-de-uma-reclamacao) ou do [exercício 2](exercicios.md#2-diagrama-de-contexto-da-contratacao-de-banda-larga) são o ponto de partida da sessão 2.
 
 ## 6 ideias essenciais
 
@@ -18,7 +18,7 @@ Esta página reúne as ideias da sessão 1, uma lista para conferir antes de enc
 - [ ] Toda seta do diagrama tem direção e rótulo com verbo.
 - [ ] O diagrama tem título e legenda.
 - [ ] Cada cenário de qualidade tem as seis partes e uma medida com número e unidade.
-- [ ] Sei o que preciso trazer para a sessão 2: o `.drawio` com a imagem exportada, três cenários priorizados e o parágrafo do problema.
+- [ ] Sei o que preciso trazer para a sessão 2: o `.drawio` do exercício 1 ou 2 com a imagem exportada e os seis cenários do exercício 3, um por categoria do FURPS+.
 
 ## Autoavaliação
 

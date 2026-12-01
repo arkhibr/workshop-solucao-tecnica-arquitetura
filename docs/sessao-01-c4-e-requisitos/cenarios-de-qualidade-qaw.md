@@ -15,7 +15,7 @@ O QAW é um método do Software Engineering Institute para levantar, com as part
 7. Priorização por votação entre as partes interessadas.
 8. Refinamento dos cenários mais votados, com as seis partes descritas abaixo.
 
-Nesta sessão você pratica as etapas 5 e 8, escrevendo cenários e detalhando cada um. A priorização da etapa 7 aparece no [exercício 4](exercicios.md#4-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho), em que você atribui prioridade para o negócio e dificuldade técnica a cada cenário.
+Nesta sessão você pratica as etapas 5 e 8, escrevendo cenários e detalhando cada um. A priorização da etapa 7 fica para a sessão 2, que parte dos seis cenários do [exercício 3](exercicios.md#3-requisitos-de-qualidade-no-formato-do-qaw).
 
 ## As seis partes de um cenário
 
@@ -146,6 +146,6 @@ Os problemas mais comuns em cenários escritos pela primeira vez se repetem de e
 - Vários atributos no mesmo cenário. Separe desempenho e disponibilidade em cenários diferentes, para que cada um tenha a sua medida.
 
 !!! tip "Aplique agora"
-    Comece a tabela do [exercício 3](exercicios.md#3-requisitos-de-qualidade-no-formato-do-qaw) pelo pedido B e use a instabilidade do birô de crédito em dias de pico como ambiente do primeiro cenário.
+    Comece a tabela do [exercício 3](exercicios.md#3-requisitos-de-qualidade-no-formato-do-qaw) pelo pedido da categoria R e use uma condição de operação do caso do exercício 2, como um dia de pico de vendas, para preencher o ambiente do primeiro cenário.
 
 **Próxima página:** [Exercícios](exercicios.md)

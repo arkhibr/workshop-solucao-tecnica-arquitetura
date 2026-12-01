@@ -26,7 +26,7 @@ A distinção importa na prática porque uma frase do espaço da solução escri
 
 Uma leitura em três passos ajuda a separar o que está misturado. Primeiro, marque as frases que citam tecnologia, tela, integração ou funcionalidade; elas pertencem ao espaço da solução e ficam guardadas para depois. Em seguida, para cada frase marcada, pergunte que dificuldade ela pretende resolver e escreva essa dificuldade com as palavras do negócio. Por fim, confira se cada dificuldade tem uma consequência e, quando possível, um número que permita saber se ela foi resolvida, como um prazo, um volume ou um custo.
 
-O resultado é um parágrafo curto sobre o problema, que serve de ponto de partida para o diagrama de contexto e para os cenários de qualidade. O [exercício 4](exercicios.md#4-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho) pede exatamente esse parágrafo, com até cinco linhas e sem citar tecnologia.
+O resultado é um parágrafo curto sobre o problema, que serve de ponto de partida para o diagrama de contexto e para os cenários de qualidade. Para uma solução do seu trabalho, escreva esse parágrafo com até cinco linhas e sem citar tecnologia antes de desenhar o contexto dela.
 
 ## A separação no restante da sessão
 
