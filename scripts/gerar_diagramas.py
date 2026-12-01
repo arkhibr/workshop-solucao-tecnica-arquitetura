@@ -403,6 +403,34 @@ def ativacao_rede() -> Diagrama:
     )
 
 
+def reclamacoes_exercicio_1() -> Diagrama:
+    """Resposta do exercício 1 de docs/sessao-01-c4-e-requisitos/exercicios.md."""
+    E = Elemento
+    return Diagrama(
+        nome="reclamacoes-exercicio-1",
+        pagina="Contexto",
+        titulo="Sistema de Coordenação de Reclamações: diagrama de contexto (C4 nível 1)",
+        subtitulo="Versão reduzida do exercício 1",
+        largura=1180, altura=740,
+        elementos=[
+            E("consumidor", "pessoa", "Consumidor", "Cliente da operadora que reclama no portal.", 40, 100),
+            E("analista", "pessoa", "Analista de atendimento", "Trata os casos e redige as respostas.", 820, 100),
+            E("portal", "externo", "Portal Reclame Aqui", "Portal público de reclamações. Outra empresa.", 20, 420),
+            E("sistema", "sistema", "Sistema de Coordenação de Reclamações",
+              "Recebe as reclamações, distribui os casos e publica as respostas.", 450, 415, 260, 130),
+            E("crm", "externo", "CRM", "Cadastro de clientes. Outra equipe.", 870, 420),
+        ],
+        relacoes=[
+            Relacao("consumidor", "portal", "publica a reclamação em"),
+            Relacao("portal", "sistema", "envia as reclamações para", (1, 0.3), (0, 0.3)),
+            Relacao("sistema", "portal", "publica as respostas em", (0, 0.7), (1, 0.7)),
+            Relacao("analista", "sistema", "trata os casos em"),
+            Relacao("sistema", "crm", "consulta o cliente em"),
+        ],
+        legenda_y=600,
+    )
+
+
 def contratacao_banda_larga() -> Diagrama:
     """Resposta do exercício 2 de docs/sessao-01-c4-e-requisitos/exercicios.md."""
     E = Elemento
@@ -550,7 +578,7 @@ def modelo_nivel_1() -> Diagrama:
 
 
 DIAGRAMAS = (
-    (modelo_nivel_1, reclame_aqui, ativacao_rede, contratacao_banda_larga)
+    (modelo_nivel_1, reclame_aqui, reclamacoes_exercicio_1, ativacao_rede, contratacao_banda_larga)
     + tuple((lambda n=n: passo(reclame_aqui, PASSOS_RECLAME_AQUI, "reclame-aqui", n))
             for n in range(1, len(PASSOS_RECLAME_AQUI) + 1))
     + tuple((lambda n=n: passo(ativacao_rede, PASSOS_ATIVACAO, "ativacao-rede", n))

@@ -17,7 +17,7 @@ Arquivos usados na oficina:
 
 Tempo estimado: 12 minutos em aula, nos três experimentos abaixo. Quem terminar antes compara o resultado com a resposta do exercício 1.
 
-**Decisão em foco:** onde passa a fronteira do sistema. Tudo o que a equipe do Sistema de Coordenação de Reclamações constrói e mantém, como a fila de casos e o banco de dados, fica dentro de uma única caixa azul. Fica fora, em cinza, o que outra equipe ou outra empresa mantém, como o portal Reclame Aqui e o CRM.
+**Decisão em foco:** cada tipo de elemento tem a sua forma. O sistema em escopo é a única caixa azul, as pessoas usam a forma de pessoa e os sistemas de outra equipe ou de outra empresa, como o portal Reclame Aqui e o CRM, ficam em cinza.
 
 ## Experimento A: abrir o modelo
 
@@ -47,11 +47,11 @@ Uma pessoa da dupla compartilha a tela e faz os passos; a outra acompanha o enun
 
 ## Experimento B: desenhar o contexto do caso
 
-Abra os blocos do [exercício 1](exercicios.md#1-diagrama-de-contexto-da-jornada-de-uma-reclamacao) e monte o diagrama a partir das formas do modelo.
+Abra as tabelas do [exercício 1](exercicios.md#1-diagrama-de-contexto-da-jornada-de-uma-reclamacao) e monte o diagrama a partir das formas do modelo.
 
 1. Troque o título: dê dois cliques no texto `[Nome do sistema]` e escreva o nome do Sistema de Coordenação de Reclamações.
 2. Edite a caixa azul com o nome e uma frase sobre o que o sistema faz.
-3. Para cada pessoa dos blocos, selecione a forma de pessoa, duplique e edite o texto. Faça o mesmo com a caixa cinza para cada sistema externo.
+3. Para cada pessoa da tabela, selecione a forma de pessoa, duplique e edite o texto. Faça o mesmo com a caixa cinza para cada sistema externo.
 4. Para ligar duas formas, passe o mouse sobre a forma de origem, arraste uma das setas azuis que aparecem nas bordas e solte sobre a forma de destino. Dê dois cliques na seta para escrever o rótulo com verbo.
 5. Apague as formas de exemplo que sobrarem e confira a lista da caixa "Antes de entregar, confira:".
 
@@ -75,11 +75,11 @@ Atalhos usados neste experimento:
     Delete    apaga a forma selecionada
     ```
 
-**Saída esperada:** três pessoas, uma caixa azul, quatro caixas cinza e uma seta rotulada para cada interação dos blocos. Se a dupla desenhou a fila de casos ou o banco de dados como caixas separadas, volte à decisão em foco: os dois fazem parte do sistema em escopo e ficam dentro da caixa azul.
+**Saída esperada:** duas pessoas, uma caixa azul, duas caixas cinza e as cinco setas da tabela, cada uma com o seu rótulo. Confira que o consumidor se liga ao portal e não à caixa azul.
 
 ### Entrega mínima no tempo da aula
 
-Quem usa o draw.io pela primeira vez costuma precisar de mais do que os 12 minutos do bloco. Quando faltarem 3 minutos, pare de desenhar onde estiver e confira se o diagrama já tem a entrega mínima, que são o título, a caixa azul do sistema, o analista e o gestor com a seta rotulada para o sistema e o portal Reclame Aqui com as duas setas da reclamação. Com isso pronto, passe direto ao experimento C e salve e exporte o que a dupla tiver, para não perder o trabalho ao sair da sala.
+Quem usa o draw.io pela primeira vez costuma precisar de mais do que os 12 minutos do bloco. Quando faltarem 3 minutos, pare de desenhar onde estiver e confira se o diagrama já tem a entrega mínima, que são o título, a caixa azul do sistema, o analista com a seta rotulada para o sistema e o portal Reclame Aqui com as duas setas da reclamação. Com isso pronto, passe direto ao experimento C e salve e exporte o que a dupla tiver, para não perder o trabalho ao sair da sala.
 
 Os sistemas externos e as setas que faltarem ficam para depois da aula, no mesmo arquivo `reclamacoes-contexto.drawio`. Termine o exercício 1 antes do [exercício 2](exercicios.md#2-diagrama-de-contexto-da-contratacao-de-banda-larga) e do [exercício 4](exercicios.md#4-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho), porque os três usam o mesmo modelo e as mesmas regras de conferência.
 

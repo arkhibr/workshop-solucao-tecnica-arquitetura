@@ -13,33 +13,28 @@ Os quatro exercícios desta página são aplicados e feitos em dupla no draw.io 
 
 ### 1. Diagrama de contexto da jornada de uma reclamação
 
-A Operadora Horizonte vai construir o Sistema de Coordenação de Reclamações para tratar as reclamações publicadas no Reclame Aqui. Desenhe o diagrama de contexto com os dez blocos e as cinco interações abaixo, decidindo quais blocos ficam dentro da caixa do sistema.
+Desenhe no draw.io o diagrama de contexto do Sistema de Coordenação de Reclamações de uma operadora de telecomunicações, usando os elementos e as setas das duas tabelas abaixo.
 
-| Bloco | Descrição |
+| Elemento | Tipo |
 |---|---|
-| Consumidor | Publica a reclamação no portal, replica a resposta e avalia o atendimento |
-| Analista de atendimento | Trata cada caso e redige a resposta pública |
-| Gestor do canal | Acompanha prazos, volume de casos e avaliações |
-| Sistema de Coordenação de Reclamações | Recebe as reclamações, distribui os casos, controla prazos e publica as respostas |
-| Portal Reclame Aqui | Portal público de reclamações, de outra empresa |
-| CRM | Cadastro de clientes e protocolos, de outra equipe da operadora |
-| Sistemas de tratativa | Sistemas de cobrança e instalação, de outras equipes |
-| Plataforma de mensagens | Serviço contratado para falar com o consumidor por aplicativo de mensagens |
-| Fila de casos | Lista de casos à espera de um analista, construída pela equipe do sistema |
-| Banco de dados de casos | Base onde o sistema guarda os casos e os prazos |
+| Consumidor | Pessoa |
+| Analista de atendimento | Pessoa |
+| Sistema de Coordenação de Reclamações | Sistema em escopo |
+| Portal Reclame Aqui | Sistema externo |
+| CRM | Sistema externo |
 
-| Interação |
-|---|
-| O portal envia as reclamações publicadas e as réplicas |
-| O sistema publica as respostas no portal |
-| O sistema consulta o cliente e registra o protocolo no CRM |
-| O sistema abre a tratativa nas áreas responsáveis |
-| O sistema contata o consumidor por aplicativo de mensagens |
+| Origem | Destino | Rótulo da seta |
+|---|---|---|
+| Consumidor | Portal Reclame Aqui | publica a reclamação em |
+| Portal Reclame Aqui | Sistema de Coordenação de Reclamações | envia as reclamações para |
+| Sistema de Coordenação de Reclamações | Portal Reclame Aqui | publica as respostas em |
+| Analista de atendimento | Sistema de Coordenação de Reclamações | trata os casos em |
+| Sistema de Coordenação de Reclamações | CRM | consulta o cliente em |
 
 ??? success "Ver resposta"
-    ![Diagrama de contexto C4 do Sistema de Coordenação de Reclamações com consumidor, analista e gestor como pessoas e quatro sistemas externos](../assets/images/reclame-aqui-contexto.svg)
+    ![Diagrama de contexto C4 do Sistema de Coordenação de Reclamações com consumidor e analista como pessoas e o portal Reclame Aqui e o CRM como sistemas externos](../assets/images/reclamacoes-exercicio-1.svg)
 
-    A fila de casos e o banco de dados são construídos pela equipe do sistema e ficam dentro da caixa azul. Os dois aparecem como contêineres no nível 2, na sessão 2.
+    O consumidor se liga ao portal e não ao sistema, porque ele nunca usa o sistema da operadora diretamente. O diagrama completo da jornada está no [exemplo arquitetural](exemplo-arquitetural.md).
 
 ### 2. Diagrama de contexto da contratação de banda larga
 
