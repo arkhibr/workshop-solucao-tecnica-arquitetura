@@ -5,8 +5,8 @@ paginas:
   autor: wksp-organizador
   humanizer: ok
   tom: ok
-  sha256: bacb8b078b676e7b243a4ebe19dc22cbb404c5a913a03ecc04cbf4c8f8d9bbd9
-  curadoria: ok
+  sha256: 05333d0e841d124c25f5edd44a062481742d3a5bc41299339154497017c402d4
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/index.md
   autor: wksp-organizador
   humanizer: ok
@@ -17,8 +17,8 @@ paginas:
   autor: wksp-organizador
   humanizer: ok
   tom: ok
-  sha256: a23234d9194a0724449e42b4fe0e925324a0bacf0e77af711a4f86212c33d905
-  curadoria: ok
+  sha256: e5a82209fef6d35b4d450d407ccdfd3d551a28db12f6fce8a482930966f7302a
+  curadoria: pendente
 - caminho: docs/referencia/bibliografia.md
   autor: wksp-curador
   humanizer: ok

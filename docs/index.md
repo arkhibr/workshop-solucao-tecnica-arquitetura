@@ -18,7 +18,7 @@ Este workshop prepara analistas de TI para descrever uma solução de software d
 | Sessão | Tema | Situação |
 |---|---|---|
 | [S1](sessao-01-c4-e-requisitos/index.md) | Espaço da solução, modelo C4 de contexto e requisitos FURPS+ | Roteiro completo |
-| [S2](sessao-02-c4-conteineres-e-componentes/index.md) | Modelos C4 de contêineres e componentes e mecanismos técnicos | Visão geral; roteiro em aprovação |
+| [S2](sessao-02-c4-conteineres-e-componentes/index.md) | Modelos C4 de contêineres e componentes e mecanismos técnicos | Roteiro completo |
 
 ## Pré-requisitos
 
@@ -40,13 +40,15 @@ Antes do encontro 1:
 
 Entre os encontros 1 e 2, termine o [exercício 3 da S1](sessao-01-c4-e-requisitos/exercicios.md#3-requisitos-de-qualidade-no-formato-do-qaw), com um cenário de qualidade para cada categoria do FURPS+, e, se puder, faça o exercício 2. Os cenários do exercício 3 e o diagrama de contexto do exercício 1 ou do exercício 2 são o ponto de partida do encontro 2.
 
+Depois do encontro 2, faça o exercício 4 da S2 com uma solução do seu trabalho. Pense desde já em qual solução você vai usar: ela precisa ser uma que você conhece bem e cujos nomes você possa trocar por nomes genéricos, porque os diagramas não são publicados.
+
 ## Critérios de sucesso
 
 Ao final dos dois encontros, cada participante tem:
 
 - um diagrama de contexto (C4 nível 1) em `.drawio`, exportado em PNG ou SVG, feito no exercício 1 ou no exercício 2;
 - um cenário de qualidade no formato do QAW para cada categoria do FURPS+, com medida da resposta;
-- os diagramas de contexto, de contêineres e de componentes de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que os justifique, depois de aprovada a proposta do encontro 2.
+- os diagramas de contexto, de contêineres e de componentes de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que compare duas alternativas.
 
 ## Fora de escopo
 

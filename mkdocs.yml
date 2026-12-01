@@ -41,7 +41,7 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
 
-# A chave nav é do organizador (wksp-organizador). A ordem da S1 segue o roteiro.
+# A chave nav é do organizador (wksp-organizador). A ordem de cada sessão segue o roteiro.
 nav:
   - Início: index.md
   - S1 — C4 e requisitos:
@@ -57,5 +57,15 @@ nav:
       - Síntese e referências: sessao-01-c4-e-requisitos/sintese-e-referencias.md
   - S2 — Contêineres e componentes:
       - Visão geral: sessao-02-c4-conteineres-e-componentes/index.md
+      - Diagrama de contêineres: sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md
+      - Exemplo arquitetural: sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md
+      - "Oficina: contêineres no draw.io": sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md
+      - Diagrama de componentes: sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md
+      - Estudo de caso: sessao-02-c4-conteineres-e-componentes/estudo-de-caso.md
+      - "Oficina: componentes no draw.io": sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md
+      - Mecanismos técnicos de arquitetura: sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md
+      - "Oficina: mecanismos nos diagramas": sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md
+      - Exercícios: sessao-02-c4-conteineres-e-componentes/exercicios.md
+      - Síntese e referências: sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md
   - Referência:
       - Bibliografia: referencia/bibliografia.md
