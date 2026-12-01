@@ -163,18 +163,18 @@ Em dupla, desenhe no draw.io o diagrama de contexto (C4 nível 1) do Sistema de 
 
 Em dupla, escreva três cenários de atributos de qualidade para o Sistema de Agendamento de Vistorias, usando as condições de operação do caso. Cada cenário deve tratar de um atributo diferente: escolha três entre desempenho, disponibilidade, segurança, tolerância a falhas e manutenibilidade, e preencha uma linha da tabela abaixo para cada cenário.
 
-| Atributo | Fonte do estímulo | Estímulo | Artefato | Ambiente | Resposta | Medida da resposta |
-|---|---|---|---|---|---|---|
-| | | | | | | |
+| Atributo | Categoria FURPS+ | Fonte do estímulo | Estímulo | Artefato | Ambiente | Resposta | Medida da resposta |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
 
 **Critérios de avaliação**
 
 | Critério | Peso | O que evidencia atendimento adequado |
 |---|---|---|
-| Seis partes preenchidas | 20% | Cada cenário tem as seis colunas preenchidas, sem repetir o mesmo texto em colunas diferentes |
+| Seis partes preenchidas | 20% | Cada cenário tem as seis partes do QAW preenchidas, sem repetir o mesmo texto em colunas diferentes |
 | Medida verificável | 35% | Cada medida tem número e unidade (segundos, minutos, percentual, quantidade) que permitem um teste dizer se o sistema passou |
 | Ligação com o caso | 25% | O estímulo ou o ambiente usa uma condição descrita no caso (pico de segunda-feira, janela de manutenção, dados pessoais, prazo de 48 horas) |
-| Atributos diferentes | 10% | Os três cenários tratam de três atributos distintos e cada um está na categoria correta do FURPS+ |
+| Atributos diferentes | 10% | Os três cenários tratam de três atributos distintos e a coluna Categoria FURPS+ traz a letra correta de cada um (F, U, R, P, S ou "+") |
 | Resposta observável | 10% | A resposta descreve o comportamento do sistema, sem nomear a tecnologia |
 
 **Como verificar antes de entregar:** para cada cenário, descreva em uma frase o teste que provaria que o sistema atende à medida. Se você não conseguir descrever o teste, reescreva a medida.
