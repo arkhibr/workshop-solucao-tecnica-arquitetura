@@ -86,9 +86,14 @@ class Fig:
         top = y + 2 * r - 4
         self.solid(cx - w / 2, top, w, h, PESSOA, title, desc, "[Pessoa]", rx=22)
 
-    def badge(self, x, y, n, fill=ESCURO):
+    def badge(self, x, y, n, fill=ESCURO, cor=None):
+        """Selo numerado. `cor` troca o branco do número (selo claro sobre faixa colorida)."""
         self.add(f'<circle cx="{x}" cy="{y}" r="14" fill="{fill}"/>')
-        self.text(x, y + 5, str(n), "n", "middle")
+        if cor is None:
+            self.text(x, y + 5, str(n), "n", "middle")
+        else:
+            self.add(f'<text x="{x}" y="{y + 5}" text-anchor="middle" '
+                     f'style="fill:{cor};font:700 14px Arial, sans-serif">{n}</text>')
 
     def arrow(self, x1, y1, x2, y2, label=None, lx=None, ly=None, dashed=False, color=ESCURO, anchor="middle"):
         dash = ' stroke-dasharray="7 5"' if dashed else ""
@@ -319,20 +324,19 @@ f.save("s1-cenario-qaw-seis-partes.svg")
 
 # 6. Percurso da sessão ---------------------------------------------------
 f = Fig(1100, 300, "Percurso da sessão 1",
-        "Cinco etapas da esquerda para a direita: espaço do problema, diagrama de contexto C4, FURPS+, cenários do QAW e exercício 4. "
+        "Cinco etapas da esquerda para a direita: espaço do problema, diagrama de contexto C4, FURPS+, cenários do QAW e exercício 3. "
         "Abaixo de cada etapa aparece o produto dela: parágrafo do problema, diagrama de nível 1, requisitos classificados, "
-        "cenários com medida e o material de entrada da sessão 2.")
+        "cenários com medida e seis cenários QAW, um por categoria do FURPS+, que são a entrada da sessão 2.")
 steps = [("Problema", "parágrafo sem", "tecnologia"),
          ("C4 nível 1", "diagrama de", "contexto"),
          ("FURPS+", "requisitos", "classificados"),
          ("QAW", "cenários", "com medida"),
-         ("Exercício 4", "entrada da", "sessão 2")]
+         ("Exercício 3", "seis cenários QAW", "para a sessão 2")]
 for j, (nome, a, b) in enumerate(steps):
     x = 30 + j * 214
     fill = ESCOPO if j == 1 else (ESCURO if j == 4 else VERDE)
     f.add(f'<path d="M{x} 40 H{x + 176} L{x + 200} 90 L{x + 176} 140 H{x} L{x + 24 if j else x} 90 Z" fill="{fill}"/>')
-    f.badge(x + (48 if j else 30), 90, j + 1, "#FFFFFF")
-    f.add(f'<text x="{x + (48 if j else 30)}" y="95" text-anchor="middle" style="fill:{fill};font:700 14px Arial, sans-serif">{j + 1}</text>')
+    f.badge(x + (48 if j else 30), 90, j + 1, "#FFFFFF", cor=fill)
     f.text(x + (70 if j else 52), 96, nome, "w")
     f.add(f'<rect x="{x + 10}" y="170" width="176" height="90" rx="12" class="card"/>')
     f.lines(x + 98, 208, [a, b], "d", "middle")

@@ -1,6 +1,6 @@
 # Oficina: C4 nível 1 no draw.io
 
-Nesta oficina você desenha, em dupla, o diagrama de contexto do Sistema de Coordenação de Reclamações no draw.io, direto no navegador. O ponto de partida é um modelo `.drawio` que já traz as formas do C4 nível 1 nas cores da biblioteca C4 do draw.io ([draw.io, C4 models and diagrams](../referencia/bibliografia.md#drawio-c4)). Com as formas prontas, os 12 minutos do bloco ficam para as decisões do diagrama. O resultado é a entrega do [exercício 1](exercicios.md#1-diagrama-de-contexto-da-jornada-de-uma-reclamacao).
+Nesta oficina você desenha, em dupla, o diagrama de contexto do Sistema de Coordenação de Reclamações no draw.io, direto no navegador. O ponto de partida é um modelo `.drawio` que já traz as formas do C4 nível 1 nas cores da biblioteca C4 do draw.io ([draw.io, C4 models and diagrams](../referencia/bibliografia.md#drawio-c4)). Com as formas prontas, os 20 minutos do bloco ficam para as decisões do diagrama. O resultado é a entrega do [exercício 1](exercicios.md#1-diagrama-de-contexto-da-jornada-de-uma-reclamacao).
 
 **Objetivo Bloom:** **Aplicar** a notação do C4 nível 1 no draw.io para representar uma solução descrita em texto.
 
@@ -15,7 +15,7 @@ Arquivos usados na oficina:
 | [modelo-c4-nivel-1.drawio](../assets/diagramas/modelo-c4-nivel-1.drawio) | Modelo com pessoa, sistema em escopo, sistema externo, relacionamentos, legenda e a lista de conferência |
 | `exemplos/modelo-c4-nivel-1.drawio` | O mesmo arquivo no repositório do workshop |
 
-Tempo estimado: 12 minutos em aula, nos três experimentos abaixo. Quem terminar antes compara o resultado com a resposta do exercício 1.
+Tempo estimado: 20 minutos em aula, nos três experimentos abaixo. Quem terminar antes compara o resultado com a resposta do exercício 1.
 
 **Decisão em foco:** cada tipo de elemento tem a sua forma. O sistema em escopo é a única caixa azul, as pessoas usam a forma de pessoa e os sistemas de outra equipe ou de outra empresa, como o portal Reclame Aqui e o CRM, ficam em cinza.
 
@@ -79,9 +79,9 @@ Atalhos usados neste experimento:
 
 ### Entrega mínima no tempo da aula
 
-Quem usa o draw.io pela primeira vez costuma precisar de mais do que os 12 minutos do bloco. Quando faltarem 3 minutos, pare de desenhar onde estiver e confira se o diagrama já tem a entrega mínima, que são o título, a caixa azul do sistema, o analista com a seta rotulada para o sistema e o portal Reclame Aqui com as duas setas da reclamação. Com isso pronto, passe direto ao experimento C e salve e exporte o que a dupla tiver, para não perder o trabalho ao sair da sala.
+Os 20 minutos do bloco cobrem os três experimentos para quem já conhece o draw.io, e quem usa a ferramenta pela primeira vez pode precisar de mais tempo. Quando faltarem 3 minutos, pare de desenhar onde estiver e confira se o diagrama já tem a entrega mínima, que são o título, a caixa azul do sistema, o analista com a seta rotulada para o sistema e o portal Reclame Aqui com as duas setas da reclamação. Com isso pronto, passe direto ao experimento C e salve e exporte o que a dupla tiver, para não perder o trabalho ao sair da sala.
 
-Os sistemas externos e as setas que faltarem ficam para depois da aula, no mesmo arquivo `reclamacoes-contexto.drawio`. Termine o exercício 1 antes do [exercício 2](exercicios.md#2-diagrama-de-contexto-da-contratacao-de-banda-larga) e do [exercício 4](exercicios.md#4-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho), porque os três usam o mesmo modelo e as mesmas regras de conferência.
+Os sistemas externos e as setas que faltarem ficam para depois da aula, no mesmo arquivo `reclamacoes-contexto.drawio`. Termine o exercício 1 antes do [exercício 2](exercicios.md#2-diagrama-de-contexto-da-contratacao-de-banda-larga), porque os dois usam o mesmo modelo e as mesmas regras de conferência.
 
 !!! tip "Aplique agora"
     Cubra a legenda e peça à outra pessoa da dupla que explique o diagrama só pelo desenho. Toda seta que gerar uma pergunta precisa de um rótulo mais completo.
@@ -110,6 +110,6 @@ O exercício 1 pede o arquivo editável e uma imagem PNG.
 !!! question "Antes de continuar"
     Que elemento do diagrama da sua dupla mais mudou depois de ler a lista "Antes de entregar, confira:"? Guarde a resposta para a discussão do exercício 1 com a turma.
 
-Depois da aula, use o mesmo modelo no [exercício 2](exercicios.md#2-diagrama-de-contexto-da-contratacao-de-banda-larga) e, com uma solução do seu trabalho, no [exercício 4](exercicios.md#4-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho). Para usar a biblioteca completa de formas C4 do draw.io, clique em **Mais formas** no pé do painel de formas, marque **C4** na seção *Software* e clique em **Aplicar**. A biblioteca passa a aparecer no painel da esquerda, como mostra a página [C4 models and diagrams](../referencia/bibliografia.md#drawio-c4).
+Depois da aula, use o mesmo modelo no [exercício 2](exercicios.md#2-diagrama-de-contexto-da-contratacao-de-banda-larga) e em qualquer solução do seu trabalho que você queira representar. Para usar a biblioteca completa de formas C4 do draw.io, clique em **Mais formas** no pé do painel de formas, marque **C4** na seção *Software* e clique em **Aplicar**. A biblioteca passa a aparecer no painel da esquerda, como mostra a página [C4 models and diagrams](../referencia/bibliografia.md#drawio-c4).
 
 **Próxima página:** [Requisitos com FURPS+](requisitos-furps.md)

@@ -191,6 +191,27 @@ class DiagramasTest(unittest.TestCase):
         )
         self.assertEqual(0, resultado.returncode, resultado.stderr)
 
+    def test_figuras_de_conceito_estao_iguais_ao_gerador(self):
+        """scripts/gerar_figuras.py, rodado numa cópia isolada, reproduz cada SVG publicado."""
+        import shutil
+
+        with tempfile.TemporaryDirectory() as pasta:
+            raiz = Path(pasta)
+            (raiz / "scripts").mkdir()
+            (raiz / "docs" / "assets" / "images").mkdir(parents=True)
+            shutil.copy(ROOT / "scripts" / "gerar_figuras.py", raiz / "scripts")
+            resultado = subprocess.run(
+                [sys.executable, "-I", "scripts/gerar_figuras.py"], cwd=raiz, capture_output=True, text=True
+            )
+            self.assertEqual(0, resultado.returncode, resultado.stderr)
+            geradas = sorted((raiz / "docs" / "assets" / "images").glob("*.svg"))
+            self.assertTrue(geradas)
+            for gerada in geradas:
+                with self.subTest(figura=gerada.name):
+                    publicada = ROOT / "docs" / "assets" / "images" / gerada.name
+                    self.assertTrue(publicada.is_file())
+                    self.assertEqual(gerada.read_bytes(), publicada.read_bytes(), "rode scripts/gerar_figuras.py")
+
     def test_diagramas_do_repositorio_passam(self):
         resultado = subprocess.run(
             [sys.executable, "scripts/validar_diagramas.py"], cwd=ROOT, capture_output=True, text=True
