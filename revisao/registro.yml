@@ -85,3 +85,39 @@ paginas:
   tom: ok
   sha256: 8cb699a4be388e28f5923e5dc11343a2e3441450bdc8fed5173100e21d266fbd
   curadoria: pendente
+- caminho: docs/sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md
+  autor: wksp-conteudista
+  humanizer: ok
+  tom: ok
+  sha256: 3addf0c9eeb9edc9f95bc02ee4d3e2acdfa855165417a503334b5debab9d5ad7
+  curadoria: pendente
+- caminho: docs/sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md
+  autor: wksp-conteudista
+  humanizer: ok
+  tom: ok
+  sha256: ffe5f1c45a3857a43d50ffb62da42efa693ea10cbe48073522658cf93309864d
+  curadoria: pendente
+- caminho: docs/sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md
+  autor: wksp-conteudista
+  humanizer: ok
+  tom: ok
+  sha256: f1091766b8f347609f6f64ba7aae83a926c8de7087324c458c6758b8e8fe9138
+  curadoria: pendente
+- caminho: docs/sessao-02-c4-conteineres-e-componentes/estudo-de-caso.md
+  autor: wksp-conteudista
+  humanizer: ok
+  tom: ok
+  sha256: 4c4f04787b4ebdf981606949be69512a35c70947227928db4dbe3df980d56bc7
+  curadoria: pendente
+- caminho: docs/sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md
+  autor: wksp-conteudista
+  humanizer: ok
+  tom: ok
+  sha256: 3368790df58e37aa0c759956bcacefe31d2896455a2c46f7a9fe1b782f189b40
+  curadoria: pendente
+- caminho: docs/sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md
+  autor: wksp-conteudista
+  humanizer: ok
+  tom: ok
+  sha256: 65629beaba8ea4c8f3e64ade2fdb0e1f7abe7ca0e6bd163453c0a9b31b4e826c
+  curadoria: pendente
