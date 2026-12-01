@@ -1,6 +1,6 @@
 # Síntese e referências
 
-Esta página reúne as ideias da sessão 1, uma lista para conferir antes de encerrar o encontro e as referências usadas. O material produzido no [exercício 11](exercicios.md#11-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho) é o ponto de partida da sessão 2.
+Esta página reúne as ideias da sessão 1, uma lista para conferir antes de encerrar o encontro e as referências usadas. O material produzido no [exercício 4](exercicios.md#4-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho) é o ponto de partida da sessão 2.
 
 ## 6 ideias essenciais
 

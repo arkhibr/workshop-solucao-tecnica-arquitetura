@@ -30,22 +30,22 @@
   <circle cx="94" cy="124" r="14" fill="#16243A"/>
   <text x="94" y="129" class="n" text-anchor="middle">1</text>
   <text x="116" y="130" class="t">Quem sofre</text>
-  <text x="82" y="154" class="d">o gestor de operações não vê</text>
+  <text x="82" y="154" class="d">o gestor de ativação não vê</text>
   <text x="82" y="174" class="d">em que etapa o pedido parou</text>
   <rect x="56" y="204" width="348" height="92" rx="12" class="card"/>
   <rect x="56" y="204" width="10" height="92" rx="4" fill="#2E7D32"/>
   <circle cx="94" cy="232" r="14" fill="#16243A"/>
   <text x="94" y="237" class="n" text-anchor="middle">2</text>
   <text x="116" y="238" class="t">Consequência</text>
-  <text x="82" y="262" class="d">vistoria fora do prazo gera</text>
-  <text x="82" y="282" class="d">multa contratual</text>
+  <text x="82" y="262" class="d">serviço ativado com atraso</text>
+  <text x="82" y="282" class="d">gera reclamação do cliente</text>
   <rect x="56" y="312" width="348" height="92" rx="12" class="card"/>
   <rect x="56" y="312" width="10" height="92" rx="4" fill="#2E7D32"/>
   <circle cx="94" cy="340" r="14" fill="#16243A"/>
   <text x="94" y="345" class="n" text-anchor="middle">3</text>
   <text x="116" y="346" class="t">Medida</text>
-  <text x="82" y="370" class="d">vistoria em até 48 horas</text>
-  <text x="82" y="390" class="d">depois do pedido</text>
+  <text x="82" y="370" class="d">serviço ativo em até 4 horas</text>
+  <text x="82" y="390" class="d">depois da instalação</text>
   <rect x="670" y="24" width="400" height="400" rx="16" class="bound"/>
   <text x="692" y="54" class="zone">ESPAÇO DA SOLUÇÃO</text>
   <text x="692" y="76" class="sub">escolhas sobre a máquina</text>
@@ -57,8 +57,8 @@
   <rect x="696" y="204" width="348" height="92" rx="12" class="card"/>
   <rect x="696" y="204" width="10" height="92" rx="4" fill="#1061B0"/>
   <text x="722" y="238" class="t">Integração</text>
-  <text x="722" y="262" class="d">mensageria com o</text>
-  <text x="722" y="282" class="d">Sistema de Apólices</text>
+  <text x="722" y="262" class="d">mensageria com a</text>
+  <text x="722" y="282" class="d">Gerência de Rede</text>
   <rect x="696" y="312" width="348" height="92" rx="12" class="card"/>
   <rect x="696" y="312" width="10" height="92" rx="4" fill="#1061B0"/>
   <text x="722" y="346" class="t">Tecnologia</text>

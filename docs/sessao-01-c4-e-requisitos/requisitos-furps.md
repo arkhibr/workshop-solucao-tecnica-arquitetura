@@ -6,16 +6,16 @@ O diagrama de contexto mostra com quem o sistema conversa, mas não diz que qual
 
 Robert Grady propôs o FURPS na Hewlett-Packard como um modelo para classificar requisitos e atributos de qualidade de software, já com o "+", que reúne restrições que limitam a solução sem serem qualidades do sistema em si ([Grady, 1992](../referencia/bibliografia.md#grady-1992-furps)). Peter Eeles aplica o FURPS+ de Grady a requisitos de arquitetura e descreve as categorias do "+" como as que em geral representam restrições ([Eeles, 2005](../referencia/bibliografia.md#eeles-2005-furps-plus)).
 
-![O FURPS+ separa a funcionalidade, os atributos de qualidade U, R, P e S e as restrições do sinal de mais, com um exemplo do Sistema de Agendamento de Vistorias em cada categoria.](../assets/images/s1-furps-categorias.svg)
+![O FURPS+ separa a funcionalidade, os atributos de qualidade U, R, P e S e as restrições do sinal de mais, com um exemplo do Sistema de Ativação de Rede em cada categoria.](../assets/images/s1-furps-categorias.svg)
 
-| Letra | Categoria | O que cobre | Exemplo no Sistema de Agendamento de Vistorias |
+| Letra | Categoria | O que cobre | Exemplo no Sistema de Ativação de Rede |
 |---|---|---|---|
-| F | Funcionalidade (*functionality*) | O que o sistema faz, incluindo segurança e controle de acesso | Só o gestor de operações cancela uma vistoria confirmada |
-| U | Usabilidade (*usability*) | Facilidade de uso e de aprendizado, acessibilidade, consistência da interface | Um atendente novo registra um pedido sozinho depois de 30 minutos de treinamento |
-| R | Confiabilidade (*reliability*) | Disponibilidade, tolerância a falhas, recuperação, precisão | A confirmação é reenviada em até 10 minutos quando o envio de SMS falha |
-| P | Desempenho (*performance*) | Tempo de resposta, vazão, capacidade, uso de recursos | A consulta responde em até 2 segundos com 200 atendentes conectados |
-| S | Suportabilidade (*supportability*) | Manutenibilidade, testabilidade, adaptabilidade, configurabilidade | As regras de escolha do vistoriador são testadas sem o Sistema de Apólices no ar |
-| + | Restrições | Restrições de projeto, de implementação, de interface e físicas | A integração usa o serviço que o Sistema de Apólices já oferece |
+| F | Funcionalidade (*functionality*) | O que o sistema faz, incluindo segurança e controle de acesso | Só o gestor de ativação cancela uma ativação em andamento |
+| U | Usabilidade (*usability*) | Facilidade de uso e de aprendizado, acessibilidade, consistência da interface | Um analista novo do NOC trata uma ativação com falha sozinho depois de 1 hora de treinamento |
+| R | Confiabilidade (*reliability*) | Disponibilidade, tolerância a falhas, recuperação, precisão | A configuração que falhou na Gerência de Rede é reenviada em até 10 minutos |
+| P | Desempenho (*performance*) | Tempo de resposta, vazão, capacidade, uso de recursos | Com 8 mil ativações por dia em campanha, cada serviço fica ativo em até 4 horas depois da instalação |
+| S | Suportabilidade (*supportability*) | Manutenibilidade, testabilidade, adaptabilidade, configurabilidade | As regras de reserva de porta são testadas sem o Inventário de Rede no ar |
+| + | Restrições | Restrições de projeto, de implementação, de interface e físicas | A integração usa a interface que o fornecedor da Gerência de Rede já oferece |
 
 A primeira letra cobre os requisitos funcionais, e as letras U, R, P e S cobrem os atributos de qualidade, que em muitas equipes recebem o nome de requisitos não funcionais. O "+" separa as restrições de projeto, de implementação, de interface e físicas ([Eeles, 2005](../referencia/bibliografia.md#eeles-2005-furps-plus)). Neste workshop, essa separação ajuda porque uma restrição não se negocia com o mesmo critério de um atributo de qualidade: ela vem de uma decisão anterior, de um contrato ou de um sistema existente.
 
@@ -43,9 +43,9 @@ A norma ISO/IEC 25010 entra aqui como vocabulário de apoio, porque ela define c
 
 Documentos de solução costumam registrar atributos de qualidade como adjetivos: o sistema deve ser rápido, seguro, escalável e fácil de manter. Classificar a frase numa categoria do FURPS+ é o primeiro passo, e o segundo é transformar o adjetivo numa situação concreta com medida, o que a página seguinte faz com os cenários de qualidade do QAW ([Barbacci et al., 2003](../referencia/bibliografia.md#barbacci-2003-qaw)).
 
-Uma frase como "o sistema deve ser escalável" vira, depois dos dois passos, algo como "às segundas-feiras de manhã, com até 3 mil pedidos por hora, o registro de um pedido continua respondendo em até 3 segundos". A categoria continua sendo P, e agora existe um número que permite testar se o sistema atende ao requisito.
+Uma frase como "o sistema deve ser escalável" vira, depois dos dois passos, algo como "em campanha de vendas, com até 8 mil ativações por dia, cada serviço fica ativo em até 4 horas depois da instalação física". A categoria continua sendo P, e agora existe um número que permite testar se o sistema atende ao requisito.
 
 !!! tip "Aplique agora"
-    Classifique os seis requisitos do [exercício 5](exercicios.md#5-classificacao-em-furps) antes de abrir a resposta. Depois, pegue um requisito de qualidade do documento de uma solução do seu trabalho e diga em que categoria do FURPS+ ele entra e se ele tem um número que permita testá-lo.
+    Leia os quatro pedidos do [exercício 3](exercicios.md#3-requisitos-de-qualidade-no-formato-do-qaw) e indique a letra do FURPS+ de cada um antes de escrever os cenários. Depois, pegue um requisito de qualidade de uma solução do seu trabalho e diga em que categoria do FURPS+ ele entra e se ele tem um número que permita testá-lo.
 
 **Próxima página:** [Cenários de atributos de qualidade (QAW)](cenarios-de-qualidade-qaw.md)

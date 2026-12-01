@@ -24,11 +24,11 @@ O diagrama de contexto admite poucos tipos de elemento, e essa restrição é o 
 - **Pessoa:** um papel humano que usa o sistema, como segurado, atendente ou gestor. O diagrama nomeia o papel e não o indivíduo.
 - **Sistema em escopo:** uma única caixa para o sistema que a sua equipe constrói ou mantém, com nome e uma frase que diz o que ele faz.
 - **Sistema externo:** outro sistema de software com o qual o sistema em escopo troca informação, mantido por outra equipe ou por outra organização. Ele aparece com estilo diferente, em geral cinza.
-- **Relacionamento:** uma seta com direção e um rótulo com verbo que diz o que é feito ou o que trafega, como "consulta a apólice em" ou "envia a confirmação por".
+- **Relacionamento:** uma seta com direção e um rótulo com verbo que diz o que é feito ou o que trafega, como "reserva a porta da OLT em" ou "envia a configuração do modem para".
 
 ![Diagrama de contexto genérico com pessoa, sistema em escopo, dois sistemas externos e setas rotuladas, ao lado da lista do que fica fora do nível 1.](../assets/images/s1-c4-elementos-nivel-1.svg)
 
-O banco de dados, a API, a fila e o portal web do próprio sistema ficam fora do nível 1, porque são partes da caixa do sistema em escopo e aparecem como contêineres no nível 2. Esse é o erro mais frequente de quem conhece a solução por dentro, e os exercícios [6](exercicios.md#6-isso-cabe-no-diagrama-de-contexto) e [9](exercicios.md#9-o-que-esta-errado-neste-diagrama-de-contexto) tratam dele.
+O banco de dados, a API, a fila e o portal web do próprio sistema ficam fora do nível 1, porque são partes da caixa do sistema em escopo e aparecem como contêineres no nível 2. Esse é o erro mais frequente de quem conhece a solução por dentro, e os exercícios [1](exercicios.md#1-diagrama-de-contexto-da-jornada-de-uma-reclamacao) e [2](exercicios.md#2-diagrama-de-contexto-da-contratacao-de-banda-larga) tratam dele.
 
 !!! question "Antes de continuar"
     Num diagrama de contexto de um sistema que você conhece, o banco de dados desse sistema aparece? E o sistema de cobrança mantido por outra equipe? Responda antes de seguir e confira a regra acima: o que pertence à caixa do sistema não aparece separado no nível 1.
@@ -37,7 +37,7 @@ O banco de dados, a API, a fila e o portal web do próprio sistema ficam fora do
 
 O site do modelo traz uma lista de verificação de notação que vale para os quatro níveis ([Brown, c4model.com](../referencia/bibliografia.md#brown-c4-model)). No diagrama de contexto, as regras que mais pesam na leitura de quem não conhece o sistema são as cinco abaixo:
 
-1. O diagrama tem um título que diz o tipo de diagrama e o sistema, por exemplo "Contexto do Sistema de Agendamento de Vistorias".
+1. O diagrama tem um título que diz o tipo de diagrama e o sistema, por exemplo "Contexto do Sistema de Ativação de Rede".
 2. Uma legenda explica cada cor, forma e estilo de linha, inclusive a diferença entre sistema em escopo e sistema externo.
 3. Cada elemento traz o nome, o tipo e uma frase curta de descrição.
 4. Cada seta vai numa só direção e tem um rótulo que descreve a intenção da relação; uma seta sem rótulo obriga o leitor a adivinhar o que ela significa.
@@ -49,9 +49,9 @@ O C4 não exige uma ferramenta nem um conjunto de formas, desde que as regras ac
 
 Desenhar o contexto de uma solução que já existe começa pela lista de quem a usa e de com quem ela conversa. Uma forma prática é percorrer o processo de negócio do início ao fim e anotar, em cada etapa, a pessoa que age e o sistema que entrega ou recebe informação. Depois, decida a fronteira: tudo o que a equipe constrói, implanta e opera entra na caixa do sistema em escopo, e o que outra equipe ou outra empresa mantém vira sistema externo.
 
-Quando a lista estiver pronta, desenhe primeiro a caixa do sistema no centro, as pessoas acima e os sistemas externos ao redor, e só então trace as setas com os rótulos. O [estudo de caso](estudo-de-caso.md) mostra esse percurso aplicado ao Sistema de Agendamento de Vistorias, e o [exemplo arquitetural](exemplo-arquitetural.md) mostra o resultado para a jornada de uma reclamação publicada no Reclame Aqui.
+Quando a lista estiver pronta, desenhe primeiro a caixa do sistema no centro, as pessoas acima e os sistemas externos ao redor, e só então trace as setas com os rótulos. O [estudo de caso](estudo-de-caso.md) mostra esse percurso aplicado ao Sistema de Ativação de Rede de uma operadora, e o [exemplo arquitetural](exemplo-arquitetural.md) mostra o resultado para a jornada de uma reclamação publicada no Reclame Aqui.
 
 !!! tip "Aplique agora"
-    Escolha uma solução do seu trabalho e liste, em duas colunas, as pessoas que a usam e os sistemas com os quais ela troca informação. Para cada item, escreva um verbo que descreva a relação. Essa lista é o rascunho do diagrama do [exercício 11](exercicios.md#11-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho).
+    Escolha uma solução do seu trabalho e liste, em duas colunas, as pessoas que a usam e os sistemas com os quais ela troca informação. Para cada item, escreva um verbo que descreva a relação. Essa lista é o rascunho do diagrama do [exercício 4](exercicios.md#4-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho).
 
 **Próxima página:** [Exemplo arquitetural: a jornada de uma reclamação](exemplo-arquitetural.md)

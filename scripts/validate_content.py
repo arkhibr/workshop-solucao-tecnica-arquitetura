@@ -85,12 +85,10 @@ def nao_tematica(slug: str) -> frozenset[str]:
 # Páginas que encerram a sessão e por isso não carregam transição de saída.
 SEM_TRANSICAO = frozenset({"exercicios.md", "sintese-e-referencias.md"})
 
-BLOOM = ("Recordar", "Compreender", "Aplicar", "Analisar", "Avaliar", "Criar")
-BLOOM_COM_GABARITO = ("Recordar", "Compreender")
-BLOOM_COM_RUBRICA = ("Aplicar",)
-# Nos exercícios de Aplicar, cada exercício traz "**Critérios de avaliação**"
-# seguido da tabela | Critério | Peso | O que evidencia atendimento adequado |,
-# com os pesos somando 100%.
+# Todos os exercícios são aplicados: cada um traz "**Critérios de avaliação**"
+# seguido da tabela | Critério | Peso | ... |, com os pesos somando 100%.
+# A resposta, quando existe, usa o bloco recolhível "??? success", porque o
+# Markdown dentro de <details> cru não é interpretado e a tabela sai sem formato.
 ROTULO_RUBRICA_RE = re.compile(r"\*\*Critérios de avaliação\*\*")
 CABECALHO_RUBRICA_RE = re.compile(r"(?im)^\|\s*Critério\s*\|\s*Peso\s*\|.*\|\s*$")
 LINHA_RUBRICA_RE = re.compile(r"(?m)^\|[^|\n]+\|\s*(\d+(?:[.,]\d+)?)\s*%\s*\|.*\|\s*$")
@@ -305,45 +303,24 @@ def validate_references(
             validate_anchor(path, destination, target, errors)
 
 
-def bloom_sections(text: str) -> dict[str, str]:
-    """Mapeia cada nível de Bloom para o corpo da sua seção."""
+def exercise_blocks(text: str) -> list[tuple[str, str]]:
+    """Divide a página em exercícios numerados (### N.) e devolve título e corpo."""
     prose = strip_fences(text)
-    headings = list(HEADING_RE.finditer(prose))
-    sections: dict[str, str] = {}
-    for index, match in enumerate(headings):
-        level, title = len(match.group(1)), match.group(2).strip()
-        if title not in BLOOM:
-            continue
-        end = len(prose)
-        for later in headings[index + 1 :]:
-            if len(later.group(1)) <= level:
-                end = later.start()
-                break
-        sections[title] = prose[match.end() : end]
-    return sections
+    partes = EXERCICIO_RE.split(prose)[1:]
+    titulos = [m.group(0) + prose[m.end():].split("\n", 1)[0] for m in EXERCICIO_RE.finditer(prose)]
+    return list(zip(titulos, partes))
 
 
 def validate_exercises(path: Path, text: str, errors: list[str], counts: Counts) -> None:
-    sections = bloom_sections(text)
-    counts.exercises += len(sections)
-    for level in BLOOM:
-        if level not in sections:
-            errors.append(f"{path.relative_to(ROOT)}: seção de Bloom ausente: {level}")
-
-    for level in BLOOM_COM_GABARITO:
-        section = sections.get(level, "")
-        if not re.search(r"<details(?:\s|>)", section, re.IGNORECASE) or not re.search(
-            r"</details\s*>", section, re.IGNORECASE
-        ):
-            errors.append(f"{path.relative_to(ROOT)}: {level} requer bloco <details> com gabarito")
-
-    for level in BLOOM_COM_RUBRICA:
-        section = sections.get(level, "")
-        partes = EXERCICIO_RE.split(section)[1:] or [section]
-        titulos = EXERCICIO_RE.findall(section) or [level]
-        for titulo, corpo in zip(titulos, partes):
-            nome = titulo.strip("# ")
-            validate_rubrica(path, level, nome, corpo, errors)
+    relativo = path.relative_to(ROOT)
+    blocos = exercise_blocks(text)
+    counts.exercises += len(blocos)
+    if not blocos:
+        errors.append(f"{relativo}: página de exercícios sem exercício numerado (### N.)")
+    if re.search(r"<details(?:\s|>)", strip_fences(text), re.IGNORECASE):
+        errors.append(f"{relativo}: resposta em <details> cru; use o bloco ??? success \"Ver resposta\"")
+    for titulo, corpo in blocos:
+        validate_rubrica(path, "Exercício", titulo.strip("# "), corpo, errors)
 
 
 def validate_rubrica(path: Path, level: str, nome: str, corpo: str, errors: list[str]) -> None:
@@ -489,7 +466,7 @@ def main() -> int:
 
     print(
         f"Páginas: {counts.pages} | Palavras: {counts.words} | "
-        f"Imagens: {counts.images} | Níveis de exercício: {counts.exercises}"
+        f"Imagens: {counts.images} | Exercícios: {counts.exercises}"
     )
     if errors:
         print(f"Validação falhou com {len(errors)} erro(s):", file=sys.stderr)

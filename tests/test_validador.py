@@ -11,7 +11,6 @@ import scripts.validate_content as validador
 from scripts.validate_content import (
     Counts,
     ROOT,
-    bloom_sections,
     document_anchors,
     slugify,
     validate_exercises,
@@ -116,7 +115,7 @@ class ReferenciasTest(unittest.TestCase):
         self.assertEqual([], errors)
 
 
-class BloomTest(unittest.TestCase):
+class ExerciciosTest(unittest.TestCase):
     def setUp(self):
         self.pagina = ROOT / "docs" / "exercicios-ficticios.md"
 
@@ -125,69 +124,57 @@ class BloomTest(unittest.TestCase):
         validate_exercises(self.pagina, texto, errors, counts)
         return errors, counts
 
-    def test_secao_termina_no_cabecalho_de_mesmo_nivel(self):
-        secoes = bloom_sections("## Recordar\n\ncorpo A\n\n## Compreender\n\ncorpo B\n")
+    RUBRICA = (
+        "**Critérios de avaliação**\n\n| Critério | Peso | Evidência |\n|---|---|---|\n"
+        "| Atores | 40% | ... |\n| Sistemas externos | 60% | ... |\n"
+    )
 
-        self.assertIn("corpo A", secoes["Recordar"])
-        self.assertNotIn("corpo B", secoes["Recordar"])
+    def test_pagina_sem_exercicio_numerado_e_reprovada(self):
+        errors, _ = self.validar("## Exercícios aplicados\n\ntexto solto\n")
 
-    def test_subsecao_continua_dentro_do_nivel(self):
-        secoes = bloom_sections("## Recordar\n\n### 1. Item\n\ncorpo\n\n## Compreender\n")
+        self.assertTrue(any("sem exercício numerado" in erro for erro in errors), errors)
 
-        self.assertIn("corpo", secoes["Recordar"])
-
-    def test_nivel_ausente_e_reprovado(self):
-        errors, _ = self.validar("## Recordar\n\n<details><summary>x</summary>y</details>\n")
-
-        self.assertTrue(any("Bloom ausente: Criar" in erro for erro in errors), errors)
-
-    def test_recordar_sem_gabarito_e_reprovado(self):
-        errors, _ = self.validar("## Recordar\n\nenunciado sem gabarito\n")
-
-        self.assertTrue(any("Recordar requer bloco <details>" in erro for erro in errors), errors)
-
-    def test_aplicar_sem_criterios_e_reprovado(self):
-        errors, _ = self.validar("## Aplicar\n\nenunciado sem critérios\n")
-
-        self.assertTrue(any("Aplicar requer critérios de avaliação" in erro for erro in errors), errors)
-
-    def test_rubrica_com_pesos_somando_100_e_aceita(self):
-        errors, _ = self.validar(
-            "## Aplicar\n\n### 7. Contexto\n\nenunciado\n\n**Critérios de avaliação**\n\n| Critério | Peso | O que evidencia atendimento adequado |\n|---|---|---|\n"
-            "| Atores | 40% | ... |\n| Sistemas externos | 60% | ... |\n"
+    def test_exercicio_com_rubrica_e_resposta_recolhivel_e_aceito(self):
+        errors, counts = self.validar(
+            "### 1. Contexto\n\nenunciado\n\n" + self.RUBRICA + '\n??? success "Ver resposta"\n    | a | b |\n'
         )
 
-        self.assertFalse(any("Aplicar" in erro for erro in errors), errors)
+        self.assertEqual([], errors)
+        self.assertEqual(1, counts.exercises)
+
+    def test_resposta_em_details_cru_e_reprovada(self):
+        errors, _ = self.validar(
+            "### 1. Contexto\n\n" + self.RUBRICA + "\n<details><summary>Ver</summary>x</details>\n"
+        )
+
+        self.assertTrue(any("<details> cru" in erro for erro in errors), errors)
+
+    def test_exercicio_sem_criterios_e_reprovado(self):
+        errors, _ = self.validar("### 1. Contexto\n\nenunciado sem critérios\n")
+
+        self.assertTrue(any("requer critérios de avaliação" in erro for erro in errors), errors)
 
     def test_rubrica_sem_coluna_de_peso_e_reprovada(self):
         errors, _ = self.validar(
-            "## Aplicar\n\n### 7. Contexto\n\n**Critérios de avaliação**\n\n"
-            "| Critério | O que evidencia atendimento adequado |\n|---|---|\n| Atores | ... |\n"
+            "### 1. Contexto\n\n**Critérios de avaliação**\n\n"
+            "| Critério | Evidência |\n|---|---|\n| Atores | ... |\n"
         )
 
         self.assertTrue(any("Critério | Peso" in erro for erro in errors), errors)
 
     def test_pesos_que_nao_somam_100_sao_reprovados(self):
         errors, _ = self.validar(
-            "## Aplicar\n\n### 7. Contexto\n\n**Critérios de avaliação**\n\n| Critério | Peso | O que evidencia atendimento adequado |\n|---|---|---|\n| Atores | 40% | ... |\n| Limites | 50% | ... |\n"
+            "### 1. Contexto\n\n**Critérios de avaliação**\n\n| Critério | Peso | Evidência |\n|---|---|---|\n"
+            "| Atores | 40% | ... |\n| Limites | 50% | ... |\n"
         )
 
         self.assertTrue(any("somam 90%" in erro for erro in errors), errors)
 
-    def test_cada_exercicio_de_aplicar_precisa_da_rubrica(self):
-        errors, _ = self.validar(
-            "## Aplicar\n\n### 7. Um\n\n**Critérios de avaliação**\n\n| Critério | Peso | O que evidencia atendimento adequado |\n|---|---|---|\n| Atores | 100% | ... |\n\n"
-            "### 8. Dois\n\nsem critérios\n"
-        )
+    def test_cada_exercicio_precisa_da_rubrica(self):
+        errors, _ = self.validar("### 1. Um\n\n" + self.RUBRICA + "\n### 2. Dois\n\nsem critérios\n")
 
         self.assertEqual(1, sum("critérios de avaliação" in erro for erro in errors), errors)
-        self.assertTrue(any("8." in erro for erro in errors), errors)
-
-    def test_niveis_superiores_a_aplicar_nao_exigem_rubrica(self):
-        """Convenção do padrão: rubrica só no nível Aplicar."""
-        errors, _ = self.validar("## Analisar\n\nenunciado curto\n")
-
-        self.assertFalse(any("Analisar requer" in erro for erro in errors), errors)
+        self.assertTrue(any("2." in erro for erro in errors), errors)
 
 
 class MultiplataformaTest(unittest.TestCase):

@@ -1,60 +1,83 @@
-# Estudo de caso: uma solução atual
+# Estudo de caso da ativação de rede numa operadora
 
-Este estudo de caso mostra a passagem de uma descrição em texto para o diagrama de contexto, usando o Sistema de Agendamento de Vistorias da Seguradora Aurora, uma empresa fictícia. É o mesmo caso dos exercícios: a demonstração percorre o primeiro parágrafo do caso, e as duplas completam o diagrama no [exercício 7](exercicios.md#7-diagrama-de-contexto-do-sistema-de-agendamento-de-vistorias), logo depois da [oficina](oficina-de-ferramentas.md).
+Este estudo de caso mostra a passagem de uma descrição em texto para o diagrama de contexto do Sistema de Ativação de Rede da Operadora Horizonte, uma operadora de telecomunicações fictícia. A ativação é a etapa que transforma uma venda de banda larga em serviço funcionando na casa do cliente. As duplas repetem o mesmo raciocínio nos exercícios 1 e 2 da página de [exercícios](exercicios.md), com a jornada de uma reclamação e com a contratação de banda larga.
 
 ## O caso
 
-A descrição completa está no início da página de [exercícios](exercicios.md). Para a demonstração, basta o primeiro trecho: o segurado pede a vistoria do veículo pelo aplicativo da seguradora, que já existe e é mantido por outra equipe, ou liga para a central de atendimento, onde um atendente registra o pedido no novo sistema. O sistema consulta a apólice no Sistema de Apólices, um sistema legado de outra equipe.
+| Etapa | O que acontece |
+|---|---|
+| Pedido | A Gestão de Pedidos, mantida por outra equipe, envia ao Sistema de Ativação de Rede cada pedido de banda larga vendido. |
+| Reserva | O sistema reserva no Inventário de Rede uma porta livre na OLT do bairro e um endereço IP para o cliente. |
+| Visita técnica | O sistema pede uma visita ao Despacho de Campo, que agenda o técnico. O técnico instala o modem e confirma a instalação no aplicativo do Despacho de Campo. |
+| Configuração | Com a instalação confirmada, o sistema envia a configuração da porta e do modem à Gerência de Rede, software do fornecedor dos equipamentos. |
+| Liberação | O sistema cadastra as credenciais do assinante na Autenticação de Assinantes e informa ao Faturamento que o serviço está ativo. |
+| Acompanhamento | O analista do NOC trata as ativações que falharam, e o gestor de ativação acompanha o prazo de cada pedido num painel do próprio sistema. |
 
-## Passo 1: listar pessoas e sistemas
+A sigla OLT vem de *optical line terminal* e designa o equipamento da operadora que liga as fibras dos clientes de uma região à rede. A sigla NOC vem de *network operations center* e designa o centro que monitora a rede da operadora.
 
-A primeira leitura procura substantivos que nomeiam papéis humanos e sistemas de software, e a segunda procura os verbos que ligam esses substantivos. No trecho acima aparecem duas pessoas, o segurado e o atendente, e três sistemas: o aplicativo da seguradora, o Sistema de Apólices e o próprio Sistema de Agendamento de Vistorias.
+| Condição de operação | Valor |
+|---|---|
+| Volume normal | 2 mil ativações por dia |
+| Campanha de vendas | até 8 mil ativações por dia |
+| Manutenção da Gerência de Rede | toda terça-feira, das 1h às 5h |
+| Prazo prometido ao cliente | serviço ativo em até 4 horas depois da instalação física |
+
+## Lista de pessoas e sistemas
+
+A primeira leitura do caso procura os substantivos que nomeiam papéis humanos e sistemas de software. A segunda leitura procura os verbos que ligam esses substantivos e que servem de rótulo para as setas no passo de desenho.
 
 | Trecho do caso | Elemento | Tipo provisório |
 |---|---|---|
-| "o segurado pede a vistoria" | Segurado | Pessoa |
-| "pelo aplicativo da seguradora, que já existe e é mantido por outra equipe" | Aplicativo da seguradora | Sistema externo |
-| "um atendente registra o pedido no novo sistema" | Atendente da central | Pessoa |
-| "o novo sistema" | Sistema de Agendamento de Vistorias | Sistema em escopo |
-| "consulta a apólice no Sistema de Apólices, um sistema legado de outra equipe" | Sistema de Apólices | Sistema externo |
+| "o analista do NOC trata as ativações que falharam" | Analista do NOC | Pessoa |
+| "o gestor de ativação acompanha o prazo" | Gestor de ativação | Pessoa |
+| "o técnico instala o modem e confirma a instalação" | Técnico de campo | Pessoa |
+| "o Sistema de Ativação de Rede" | Sistema de Ativação de Rede | Sistema em escopo |
+| "a Gestão de Pedidos, mantida por outra equipe" | Gestão de Pedidos | Sistema externo |
+| "reserva no Inventário de Rede uma porta livre" | Inventário de Rede | Sistema externo |
+| "pede uma visita ao Despacho de Campo" | Despacho de Campo | Sistema externo |
+| "envia a configuração à Gerência de Rede" | Gerência de Rede | Sistema externo |
+| "cadastra as credenciais na Autenticação de Assinantes" | Autenticação de Assinantes | Sistema externo |
+| "informa ao Faturamento que o serviço está ativo" | Faturamento | Sistema externo |
+| "num painel do próprio sistema" | Painel do gestor | Parte do sistema em escopo |
 
-## Passo 2: decidir a fronteira
+## Decisão da fronteira
 
-O tipo de cada elemento ainda é provisório porque depende de onde passa a fronteira do sistema em escopo. O critério usado neste workshop tem duas perguntas, e a resposta à primeira decide a maior parte dos casos:
+O tipo de cada elemento ainda é provisório porque depende de onde passa a fronteira do sistema em escopo. Para cada elemento da lista, o critério deste workshop faz as duas perguntas abaixo, na ordem em que aparecem.
 
-1. **A equipe que constrói o Sistema de Agendamento de Vistorias também constrói, implanta e opera este elemento?** Se sim, ele está dentro da caixa do sistema e não aparece separado no nível 1. Se não, ele é um sistema externo.
-2. **O sistema depende deste elemento para cumprir o que o caso descreve?** Se sim, o sistema externo entra no diagrama, mesmo que a troca de informação seja pequena. Se não, ele fica de fora, para o diagrama não perder o foco.
+1. **A equipe do Sistema de Ativação de Rede constrói, implanta e opera este elemento?** Se sim, ele fica dentro da caixa do sistema e não aparece separado no nível 1. Se não, ele é um sistema externo.
+2. **O sistema depende deste elemento para cumprir o que o caso descreve?** Se sim, o sistema externo entra no diagrama. Se não, ele fica de fora para o diagrama não perder o foco.
 
-O critério vem da definição de sistema de software do modelo C4, que trata a fronteira como a do que uma equipe é dona e implanta ([Brown, c4model.com](../referencia/bibliografia.md#brown-c4-model)). Aplicado ao trecho, ele confirma a tabela: o aplicativo é mantido por outra equipe e vira sistema externo, mesmo pertencendo à mesma seguradora, e o Sistema de Apólices também.
+O critério vem da definição de sistema de software do modelo C4, que delimita a fronteira pelo que uma equipe possui e implanta ([Brown, c4model.com](../referencia/bibliografia.md#brown-c4-model)). O painel do gestor é construído pela mesma equipe do sistema e por isso fica dentro da caixa. A Gerência de Rede pertence à operadora e é operada por outra equipe com o software do fornecedor dos equipamentos. Por isso a Gerência de Rede entra no diagrama como sistema externo, ao lado do Inventário de Rede e do Faturamento.
 
 !!! question "Antes de continuar"
-    O segurado usa o aplicativo e o aplicativo envia o pedido ao Sistema de Agendamento de Vistorias. O segurado deve ter uma seta direta para o sistema em escopo? Decida antes de seguir. Não deve, porque ele não usa o sistema diretamente: a seta vai do segurado para o aplicativo, e do aplicativo para o sistema.
+    A confirmação de instalação feita pelo técnico de campo chega ao Sistema de Ativação de Rede. O técnico deve ter uma seta direta para o sistema em escopo? A resposta é não, porque o técnico usa o aplicativo do Despacho de Campo e a confirmação chega ao sistema por meio desse sistema externo.
 
-## Passo 3: desenhar e rotular
+## Desenho e rótulos
 
-Com a lista e a fronteira decididas, o desenho segue a ordem da página sobre o [modelo C4](modelo-c4-contexto.md): a caixa do sistema no centro, as pessoas acima, os sistemas externos ao redor e as setas por último. No trecho da demonstração, as quatro relações e os rótulos de cada uma ficam como na tabela abaixo:
+Com a lista e a fronteira decididas, o desenho segue a ordem descrita na página sobre o [modelo C4](modelo-c4-contexto.md). A caixa do sistema fica no centro e as pessoas ficam acima dela. Os sistemas externos ficam ao redor da caixa e as setas são traçadas por último.
 
 | Origem | Destino | Rótulo |
 |---|---|---|
-| Segurado | Aplicativo da seguradora | pede a vistoria do veículo pelo |
-| Aplicativo da seguradora | Sistema de Agendamento de Vistorias | envia os pedidos de vistoria para |
-| Atendente da central | Sistema de Agendamento de Vistorias | registra os pedidos recebidos por telefone em |
-| Sistema de Agendamento de Vistorias | Sistema de Apólices | consulta a apólice e envia o resultado aprovado para |
+| Gestão de Pedidos | Sistema de Ativação de Rede | envia os pedidos vendidos para |
+| Sistema de Ativação de Rede | Gestão de Pedidos | devolve a situação da ativação para |
+| Analista do NOC | Sistema de Ativação de Rede | trata as ativações com falha em |
+| Gestor de ativação | Sistema de Ativação de Rede | acompanha os prazos em |
+| Técnico de campo | Despacho de Campo | recebe a ordem e confirma a instalação em |
+| Sistema de Ativação de Rede | Despacho de Campo | pede a visita e recebe a confirmação da instalação em |
+| Sistema de Ativação de Rede | Inventário de Rede | reserva a porta da OLT e o endereço IP em |
+| Sistema de Ativação de Rede | Gerência de Rede | envia a configuração da porta e do modem para |
+| Sistema de Ativação de Rede | Autenticação de Assinantes | cadastra as credenciais do assinante em |
+| Sistema de Ativação de Rede | Faturamento | informa o serviço ativo para iniciar a cobrança em |
 
-O rótulo da relação com o Sistema de Apólices já inclui o envio do resultado aprovado, descrito mais adiante no caso, porque o diagrama de contexto usa uma única seta para cada par de sistemas e o rótulo dela resume tudo o que trafega nessa direção.
+![Diagrama de contexto C4 do Sistema de Ativação de Rede com três pessoas e seis sistemas externos ligados por setas rotuladas](../assets/images/ativacao-rede-contexto.svg)
 
-## Decisões que o restante do caso exige
+O arquivo editável está em [ativacao-rede-contexto.drawio](../assets/diagramas/ativacao-rede-contexto.drawio).
 
-O restante do caso traz mais pessoas e sistemas e três decisões de fronteira que as duplas tomam no exercício 7, usando o mesmo critério. O portal web em que o vistoriador registra o resultado é do próprio sistema, construído pela mesma equipe, por isso fica dentro da caixa, e o vistoriador aparece como pessoa que usa o sistema. O provedor de SMS e o provedor de identidade corporativo são mantidos por terceiros e o sistema depende deles para confirmar o agendamento e autenticar os usuários, por isso entram como sistemas externos. O painel do gestor também é parte do sistema e não vira caixa separada.
+## Condições de operação fora do diagrama
 
-As condições de operação do caso, como o pico de segunda-feira e a janela de manutenção do Sistema de Apólices, não aparecem no diagrama de contexto. Elas entram nos cenários de qualidade do [exercício 8](exercicios.md#8-cenarios-de-qualidade-para-o-sistema-de-agendamento-de-vistorias), em que a dependência do Sistema de Apólices vira um cenário de tolerância a falhas com ambiente e medida ([Bass, Clements e Kazman, 2021](../referencia/bibliografia.md#bass-2021-saip)).
-
-??? success "Diagrama completo (abra depois do exercício 7)"
-    ![Diagrama de contexto C4 do Sistema de Agendamento de Vistorias, com segurado, atendente, vistoriador e gestor de operações como pessoas, e aplicativo da seguradora, Sistema de Apólices, provedor de SMS e provedor de identidade como sistemas externos](../assets/images/agendamento-vistorias-contexto.svg)
-
-    Compare o diagrama da sua dupla com este usando os critérios de avaliação do exercício 7. Diferenças no posicionamento das caixas e nas cores não importam, desde que a legenda as explique.
+As condições de operação do caso não aparecem no diagrama de contexto. Elas entram nos [cenários de qualidade](cenarios-de-qualidade-qaw.md) descritos por Bass, Clements e Kazman ([2021](../referencia/bibliografia.md#bass-2021-saip)). A campanha de vendas com até 8 mil ativações por dia leva a um cenário de desempenho. A janela de manutenção da Gerência de Rede às terças-feiras leva a um cenário de tolerância a falhas. O prazo de 4 horas depois da instalação física fornece a medida da resposta dos dois cenários.
 
 !!! tip "Aplique agora"
-    Antes de abrir o draw.io, leia o restante do caso e acrescente à tabela do passo 1 as pessoas e os sistemas que faltam, com o tipo de cada um. Use as duas perguntas do passo 2 para cada item que gerar dúvida.
+    Escolha um dos sistemas externos do diagrama e escreva o que deve acontecer com a ativação quando esse sistema estiver fora do ar. A frase resultante é o ponto de partida de um cenário de tolerância a falhas para o Sistema de Ativação de Rede.
 
 **Próxima página:** [Oficina: C4 nível 1 no draw.io](oficina-de-ferramentas.md)

@@ -331,38 +331,89 @@ def gerar_svg(d: Diagrama) -> str:
 # ---------------------------------------------------------------- diagramas
 
 
-def agendamento() -> Diagrama:
+def ativacao_rede() -> Diagrama:
+    """Segue o estudo de caso de docs/sessao-01-c4-e-requisitos/estudo-de-caso.md."""
     E = Elemento
     return Diagrama(
-        nome="agendamento-vistorias-contexto",
+        nome="ativacao-rede-contexto",
         pagina="Contexto",
-        titulo="Sistema de Agendamento de Vistorias: diagrama de contexto (C4 nível 1)",
-        subtitulo="Seguradora Aurora, caso fictício do workshop",
-        largura=1400, altura=1080,
+        titulo="Sistema de Ativação de Rede: diagrama de contexto (C4 nível 1)",
+        subtitulo="Operadora Horizonte, caso fictício do workshop",
+        largura=1560, altura=1100,
         elementos=[
-            E("segurado", "pessoa", "Segurado", "Cliente com seguro de automóvel que precisa vistoriar o veículo.", 40, 400),
-            E("atendente", "pessoa", "Atendente da central", "Atende o segurado na central telefônica.", 720, 110),
-            E("gestor", "pessoa", "Gestor de operações", "Acompanha o cumprimento do prazo de 48 horas.", 1060, 110),
-            E("vistoriador", "pessoa", "Vistoriador", "Prestador externo credenciado que faz a vistoria.", 1160, 400),
-            E("sistema", "sistema", "Sistema de Agendamento de Vistorias",
-              "Recebe os pedidos, escolhe o vistoriador e acompanha cada vistoria até o resultado.", 640, 420, 260, 130),
-            E("app", "externo", "Aplicativo da seguradora", "Aplicativo do segurado, mantido por outra equipe.", 330, 150),
-            E("sms", "externo", "Provedor de SMS", "Provedor de mensagens contratado.", 330, 740),
-            E("apolices", "externo", "Sistema de Apólices", "Sistema legado de outra equipe, com as apólices de automóvel.", 650, 740),
-            E("identidade", "externo", "Provedor de identidade", "Provedor de identidade corporativo.", 1060, 740),
+            E("noc", "pessoa", "Analista do NOC",
+              "Trata as ativações que falharam na rede.", 420, 100),
+            E("gestor", "pessoa", "Gestor de ativação", "Acompanha o prazo de ativação de cada pedido.", 800, 100),
+            E("tecnico", "pessoa", "Técnico de campo", "Instala o modem na casa do cliente.", 1220, 100),
+            E("sistema", "sistema", "Sistema de Ativação de Rede",
+              "Recebe os pedidos vendidos, configura a rede e libera o serviço do cliente.", 640, 440, 260, 130),
+            E("pedidos", "externo", "Gestão de Pedidos",
+              "Registra os pedidos vendidos. Mantido por outra equipe.", 120, 445),
+            E("despacho", "externo", "Despacho de Campo",
+              "Agenda e acompanha as visitas técnicas. Mantido por outra equipe.", 1200, 445),
+            E("inventario", "externo", "Inventário de Rede",
+              "Cadastro de portas, equipamentos e endereços IP. Outra equipe.", 120, 800),
+            E("gerencia", "externo", "Gerência de Rede",
+              "Configura OLTs e modens. Software do fornecedor dos equipamentos.", 470, 800),
+            E("autenticacao", "externo", "Autenticação de Assinantes",
+              "Valida o acesso do modem à internet. Outra equipe.", 820, 800),
+            E("faturamento", "externo", "Faturamento",
+              "Gera a conta mensal do cliente. Outra equipe.", 1200, 800),
         ],
         relacoes=[
-            Relacao("segurado", "app", "pede a vistoria do veículo pelo"),
-            Relacao("app", "sistema", "envia os pedidos de vistoria para"),
-            Relacao("atendente", "sistema", "registra os pedidos recebidos por telefone em"),
-            Relacao("gestor", "sistema", "acompanha os prazos das vistorias em"),
-            Relacao("vistoriador", "sistema", "recebe as ordens e registra o resultado com fotos em"),
-            Relacao("sistema", "apolices", "consulta a apólice e envia o resultado aprovado para"),
-            Relacao("sistema", "sms", "envia a confirmação do agendamento por"),
-            Relacao("sms", "segurado", "entrega o SMS de confirmação para"),
-            Relacao("sistema", "identidade", "autentica atendentes, vistoriadores e gestores com"),
+            Relacao("pedidos", "sistema", "envia os pedidos vendidos para", (1, 0.3), (0, 0.3)),
+            Relacao("sistema", "pedidos", "devolve a situação da ativação para", (0, 0.7), (1, 0.7)),
+            Relacao("noc", "sistema", "trata as ativações com falha em"),
+            Relacao("gestor", "sistema", "acompanha os prazos em"),
+            Relacao("tecnico", "despacho", "recebe a ordem e confirma a instalação em"),
+            Relacao("sistema", "despacho", "pede a visita e recebe a confirmação da instalação em"),
+            Relacao("sistema", "inventario", "reserva a porta da OLT e o endereço IP em"),
+            Relacao("sistema", "gerencia", "envia a configuração da porta e do modem para"),
+            Relacao("sistema", "autenticacao", "cadastra as credenciais do assinante em"),
+            Relacao("sistema", "faturamento", "informa o serviço ativo para iniciar a cobrança em"),
         ],
-        legenda_y=940,
+        legenda_y=960,
+    )
+
+
+def contratacao_banda_larga() -> Diagrama:
+    """Resposta do exercício 2 de docs/sessao-01-c4-e-requisitos/exercicios.md."""
+    E = Elemento
+    return Diagrama(
+        nome="contratacao-banda-larga-contexto",
+        pagina="Contexto",
+        titulo="Sistema de Contratação de Banda Larga: diagrama de contexto (C4 nível 1)",
+        subtitulo="Operadora Horizonte, exercício 2 do workshop",
+        largura=1720, altura=1120,
+        elementos=[
+            E("cliente", "pessoa", "Cliente", "Contrata a banda larga pela loja on-line.", 300, 90),
+            E("vendedor", "pessoa", "Vendedor da loja", "Registra a contratação de quem vai à loja física.", 760, 90),
+            E("backoffice", "pessoa", "Analista de backoffice",
+              "Revisa as propostas que o crédito não aprovou sozinho.", 1220, 90),
+            E("sistema", "sistema", "Sistema de Contratação de Banda Larga",
+              "Consulta cobertura e crédito, formaliza o contrato e gera o pedido.", 700, 440, 320, 130),
+            E("inventario", "externo", "Inventário de Rede",
+              "Informa se há cobertura e porta livre no endereço. Outra equipe.", 120, 445),
+            E("crm", "externo", "CRM", "Cadastro de clientes da operadora. Outra equipe.", 1360, 445),
+            E("credito", "externo", "Birô de crédito", "Empresa contratada que devolve a pontuação de crédito.", 40, 820),
+            E("pagamentos", "externo", "Gateway de pagamentos", "Empresa contratada que valida o cartão.", 370, 820),
+            E("assinatura", "externo", "Assinatura eletrônica", "Empresa contratada que colhe a assinatura do contrato.", 700, 820),
+            E("despacho", "externo", "Despacho de Campo", "Oferece os horários de instalação. Outra equipe.", 1030, 820),
+            E("pedidos", "externo", "Gestão de Pedidos", "Recebe o pedido vendido para ativação. Outra equipe.", 1360, 820),
+        ],
+        relacoes=[
+            Relacao("cliente", "sistema", "contrata a banda larga em"),
+            Relacao("vendedor", "sistema", "registra as contratações da loja em"),
+            Relacao("backoffice", "sistema", "aprova ou recusa as propostas pendentes em"),
+            Relacao("sistema", "inventario", "consulta a cobertura do endereço em"),
+            Relacao("sistema", "crm", "cadastra o cliente em"),
+            Relacao("sistema", "credito", "consulta a pontuação de crédito em"),
+            Relacao("sistema", "pagamentos", "valida o cartão do cliente em"),
+            Relacao("sistema", "assinatura", "envia o contrato para assinatura em"),
+            Relacao("sistema", "despacho", "reserva o horário de instalação em"),
+            Relacao("sistema", "pedidos", "envia o pedido vendido para"),
+        ],
+        legenda_y=980,
     )
 
 
@@ -436,7 +487,7 @@ def modelo_nivel_1() -> Diagrama:
     )
 
 
-DIAGRAMAS = (modelo_nivel_1, reclame_aqui, agendamento)
+DIAGRAMAS = (modelo_nivel_1, reclame_aqui, ativacao_rede, contratacao_banda_larga)
 
 
 def arquivos(d: Diagrama) -> dict[Path, str]:

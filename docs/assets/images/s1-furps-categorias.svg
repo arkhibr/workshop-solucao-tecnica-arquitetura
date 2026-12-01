@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
   <title id="title">Categorias do FURPS+</title>
-  <desc id="desc">Três faixas separam os requisitos. A primeira traz F, funcionalidade. A segunda traz os atributos de qualidade U, R, P e S, com um exemplo do Sistema de Agendamento de Vistorias em cada. A terceira traz o sinal de mais, com as restrições de projeto, implementação, interface e físicas.</desc>
+  <desc id="desc">Três faixas separam os requisitos. A primeira traz F, funcionalidade. A segunda traz os atributos de qualidade U, R, P e S, com um exemplo do Sistema de Ativação de Rede em cada. A terceira traz o sinal de mais, com as restrições de projeto, implementação, interface e físicas.</desc>
   <defs>
     <style>
       .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
@@ -32,8 +32,8 @@
   <text x="56" y="240" class="lk">Exemplo</text>
   <text x="56" y="260" class="lk"></text>
   <text x="56" y="264" class="d">só o gestor cancela</text>
-  <text x="56" y="284" class="d">uma vistoria</text>
-  <text x="56" y="304" class="d">confirmada</text>
+  <text x="56" y="284" class="d">uma ativação</text>
+  <text x="56" y="304" class="d">em andamento</text>
   <rect x="300" y="24" width="520" height="472" rx="16" class="bound"/>
   <text x="322" y="54" class="zone">ATRIBUTOS DE QUALIDADE</text>
   <text x="322" y="76" class="sub">quanto e em que condição</text>
@@ -42,29 +42,29 @@
   <rect x="326" y="136" width="226" height="16" fill="#2E7D32"/>
   <text x="348" y="134" class="big">U</text>
   <text x="388" y="130" class="w">Usabilidade</text>
-  <text x="348" y="190" class="d">atendente novo registra</text>
-  <text x="348" y="210" class="d">sozinho após 30 min</text>
+  <text x="348" y="190" class="d">analista novo do NOC</text>
+  <text x="348" y="210" class="d">trata falha após 1 h</text>
   <rect x="572" y="96" width="226" height="176" rx="12" class="card"/>
   <rect x="572" y="96" width="226" height="56" rx="12" fill="#2E7D32"/>
   <rect x="572" y="136" width="226" height="16" fill="#2E7D32"/>
   <text x="594" y="134" class="big">R</text>
   <text x="634" y="130" class="w">Confiabilidade</text>
-  <text x="594" y="190" class="d">SMS que falhou volta</text>
-  <text x="594" y="210" class="d">em até 10 min</text>
+  <text x="594" y="190" class="d">configuração que falhou</text>
+  <text x="594" y="210" class="d">volta em até 10 min</text>
   <rect x="326" y="292" width="226" height="176" rx="12" class="card"/>
   <rect x="326" y="292" width="226" height="56" rx="12" fill="#2E7D32"/>
   <rect x="326" y="332" width="226" height="16" fill="#2E7D32"/>
   <text x="348" y="330" class="big">P</text>
   <text x="388" y="326" class="w">Desempenho</text>
-  <text x="348" y="386" class="d">consulta em até 2 s</text>
-  <text x="348" y="406" class="d">com 200 atendentes</text>
+  <text x="348" y="386" class="d">8 mil ativações por dia,</text>
+  <text x="348" y="406" class="d">cada uma em até 4 h</text>
   <rect x="572" y="292" width="226" height="176" rx="12" class="card"/>
   <rect x="572" y="292" width="226" height="56" rx="12" fill="#2E7D32"/>
   <rect x="572" y="332" width="226" height="16" fill="#2E7D32"/>
   <text x="594" y="330" class="big">S</text>
   <text x="634" y="326" class="w">Suportabilidade</text>
-  <text x="594" y="386" class="d">regras testadas sem</text>
-  <text x="594" y="406" class="d">o sistema legado</text>
+  <text x="594" y="386" class="d">reserva testada sem</text>
+  <text x="594" y="406" class="d">o Inventário no ar</text>
   <rect x="840" y="24" width="230" height="472" rx="16" class="bound"/>
   <text x="862" y="54" class="zone">RESTRIÇÕES</text>
   <text x="862" y="76" class="sub">decisões já tomadas</text>
@@ -76,7 +76,7 @@
   <text x="866" y="272" class="lk">• de implementação</text>
   <text x="866" y="300" class="lk">• de interface</text>
   <text x="866" y="328" class="lk">• físicas</text>
-  <text x="866" y="372" class="d">usa o serviço SOAP</text>
-  <text x="866" y="392" class="d">que o Sistema de</text>
-  <text x="866" y="412" class="d">Apólices já oferece</text>
+  <text x="866" y="372" class="d">usa a interface que</text>
+  <text x="866" y="392" class="d">o fornecedor da Gerência</text>
+  <text x="866" y="412" class="d">de Rede já oferece</text>
 </svg>

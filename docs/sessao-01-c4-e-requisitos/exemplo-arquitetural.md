@@ -57,6 +57,6 @@ O diagrama de contexto não mostra a sequência das etapas da jornada, quanto te
 As integrações do diagrama apontam para atributos de qualidade que valem um cenário cada. A dependência do portal externo leva a um cenário de tolerância a falhas, como o da página de [cenários de qualidade](cenarios-de-qualidade-qaw.md), e o prazo de resposta pública leva a um cenário de desempenho medido em horas. A troca de informação com quatro sistemas mantidos por outras equipes leva a cenários de interoperabilidade, que no FURPS+ entram como restrição de interface ([Eeles, 2005](../referencia/bibliografia.md#eeles-2005-furps-plus)).
 
 !!! tip "Aplique agora"
-    Abra as tabelas do [exercício 9](exercicios.md#9-o-que-esta-errado-neste-diagrama-de-contexto), que descrevem outra versão deste mesmo diagrama, e compare com as tabelas acima. Aponte um problema da outra versão e diga qual regra do C4 ele contraria; o diagnóstico completo fica para depois da aula.
+    O [exercício 1](exercicios.md#1-diagrama-de-contexto-da-jornada-de-uma-reclamacao) pede este mesmo diagrama a partir de blocos soltos, com dois blocos que pertencem à caixa do sistema. Na oficina, a dupla refaz o desenho sem consultar esta página e confere o resultado com a resposta do exercício.
 
 **Próxima página:** [Estudo de caso: uma solução atual](estudo-de-caso.md)

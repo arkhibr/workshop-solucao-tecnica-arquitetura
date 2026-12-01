@@ -6,7 +6,7 @@
 [workshop]
 titulo = "Solução técnica e arquitetura: representação de soluções com o modelo C4"
 idioma = "pt-BR"
-caso_aplicado = "Jornada de uma reclamação no Reclame Aqui (exemplo arquitetural) e solução fictícia (estudo de caso)"
+caso_aplicado = "Jornada de uma reclamação no Reclame Aqui (exemplo arquitetural) e ativação de rede numa operadora fictícia (estudo de caso)"
 
 [[sessoes]]
 slug = "sessao-01-c4-e-requisitos"
@@ -16,15 +16,15 @@ horario = "quarta-feira"
 completa = true
 imagens = [
   "reclame-aqui-contexto.svg",
-  "agendamento-vistorias-contexto.svg",
   "modelo-c4-nivel-1.svg",
+  "ativacao-rede-contexto.svg",
+  "contratacao-banda-larga-contexto.svg",
   "s1-percurso-sessao.svg",
   "s1-espaco-problema-solucao.svg",
   "s1-c4-quatro-niveis.svg",
   "s1-c4-elementos-nivel-1.svg",
   "s1-furps-categorias.svg",
   "s1-cenario-qaw-seis-partes.svg",
-  "s1-ex9-diagrama-com-problemas.svg",
 ]
 
 [[sessoes]]

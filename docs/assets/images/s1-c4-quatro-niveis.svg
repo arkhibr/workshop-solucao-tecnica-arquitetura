@@ -71,9 +71,9 @@
   <rect x="610" y="158" width="150" height="54" rx="10" fill="#5A9BD8"/>
   <text x="685" y="191" class="w" text-anchor="middle">Pedidos</text>
   <rect x="610" y="230" width="150" height="54" rx="10" fill="#5A9BD8"/>
-  <text x="685" y="263" class="w" text-anchor="middle">Agenda</text>
+  <text x="685" y="263" class="w" text-anchor="middle">Reserva</text>
   <rect x="610" y="302" width="150" height="54" rx="10" fill="#5A9BD8"/>
-  <text x="685" y="335" class="w" text-anchor="middle">Apólices</text>
+  <text x="685" y="335" class="w" text-anchor="middle">Configuração</text>
   <rect x="880" y="132" width="150" height="104" rx="4" class="card"/>
   <line x1="880" y1="164" x2="1030" y2="164" stroke="#16243A" stroke-width="2"/>
   <text x="955" y="154" class="lk" text-anchor="middle">Pedido</text>
@@ -81,9 +81,9 @@
   <text x="896" y="208" class="d">+ prazo</text>
   <rect x="880" y="260" width="150" height="104" rx="4" class="card"/>
   <line x1="880" y1="292" x2="1030" y2="292" stroke="#16243A" stroke-width="2"/>
-  <text x="955" y="282" class="lk" text-anchor="middle">Vistoria</text>
-  <text x="896" y="316" class="d">+ data</text>
-  <text x="896" y="336" class="d">+ resultado</text>
+  <text x="955" y="282" class="lk" text-anchor="middle">Ativação</text>
+  <text x="896" y="316" class="d">+ porta</text>
+  <text x="896" y="336" class="d">+ situação</text>
   <line x1="955" y1="236" x2="955" y2="260" stroke="#16243A" stroke-width="2"/>
   <rect x="30" y="424" width="230" height="52" rx="26" fill="#2E7D32"/>
   <text x="145" y="456" class="w" text-anchor="middle">Sessão 1</text>

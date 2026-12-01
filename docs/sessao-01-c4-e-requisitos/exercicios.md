@@ -1,235 +1,151 @@
 # Exercícios da sessão 1
 
-Os exercícios de Recordar e Compreender trazem a resposta num bloco recolhido para conferência imediata durante a aula.
+Os quatro exercícios desta página são aplicados e feitos em dupla no draw.io ou numa tabela de cenários. Os exercícios 1 a 3 trazem a resposta num bloco recolhido no fim do enunciado. O exercício 4 é obrigatório antes da sessão 2 de sexta-feira.
 
-Os exercícios de Aplicar são feitos em dupla no draw.io durante a aula. Os exercícios 9 a 11 dos níveis Analisar, Avaliar e Criar ficam para depois do encontro de quarta-feira.
+| Exercício | Produto | Quando |
+|---|---|---|
+| 1 | Diagrama de contexto da jornada de uma reclamação | Na oficina |
+| 2 | Diagrama de contexto da contratação de banda larga | Depois da aula |
+| 3 | Quatro requisitos de qualidade no formato do QAW | Na aula |
+| 4 | Contexto e cenários de uma solução do seu trabalho | Antes da sessão 2 |
 
-O exercício 11 é obrigatório antes da sessão 2.
+## Exercícios aplicados
 
-!!! note "Caso dos exercícios 5 a 10: Sistema de Agendamento de Vistorias"
-    Seguradora Aurora, empresa fictícia, seguro de automóvel.
+### 1. Diagrama de contexto da jornada de uma reclamação
 
-    - **Pedido:** o segurado pede a vistoria pelo aplicativo da seguradora (outra equipe) ou pela central, onde um atendente registra o pedido.
-    - **Apólice:** o sistema consulta o Sistema de Apólices, legado de outra equipe.
-    - **Vistoriador:** prestador externo, escolhido por região e agenda, recebe a ordem e registra o resultado com fotos num portal web do sistema.
-    - **Confirmação:** SMS ao segurado por um provedor contratado.
-    - **Resultado:** o aprovado volta ao Sistema de Apólices. O gestor de operações acompanha os prazos num painel.
-    - **Acesso:** atendentes, vistoriadores e gestores entram pelo provedor de identidade corporativo.
+A Operadora Horizonte vai construir o Sistema de Coordenação de Reclamações para tratar as reclamações publicadas no Reclame Aqui. Desenhe o diagrama de contexto com os dez blocos e as cinco interações abaixo, decidindo quais blocos ficam dentro da caixa do sistema.
+
+| Bloco | Descrição |
+|---|---|
+| Consumidor | Publica a reclamação no portal, replica a resposta e avalia o atendimento |
+| Analista de atendimento | Trata cada caso e redige a resposta pública |
+| Gestor do canal | Acompanha prazos, volume de casos e avaliações |
+| Sistema de Coordenação de Reclamações | Recebe as reclamações, distribui os casos, controla prazos e publica as respostas |
+| Portal Reclame Aqui | Portal público de reclamações, de outra empresa |
+| CRM | Cadastro de clientes e protocolos, de outra equipe da operadora |
+| Sistemas de tratativa | Sistemas de cobrança e instalação, de outras equipes |
+| Plataforma de mensagens | Serviço contratado para falar com o consumidor por aplicativo de mensagens |
+| Fila de casos | Lista de casos à espera de um analista, construída pela equipe do sistema |
+| Banco de dados de casos | Base onde o sistema guarda os casos e os prazos |
+
+| Interação |
+|---|
+| O portal envia as reclamações publicadas e as réplicas |
+| O sistema publica as respostas no portal |
+| O sistema consulta o cliente e registra o protocolo no CRM |
+| O sistema abre a tratativa nas áreas responsáveis |
+| O sistema contata o consumidor por aplicativo de mensagens |
+
+**Critérios de avaliação**
+
+| Critério | Peso | Evidência |
+|---|---|---|
+| Fronteira | 30% | Fila e banco de dados ficam dentro da caixa do sistema |
+| Tipos | 20% | Três pessoas e quatro sistemas externos em cinza |
+| Setas rotuladas | 30% | Toda seta com direção e verbo |
+| Consumidor | 10% | O consumidor se liga ao portal e não ao sistema |
+| Título e legenda | 10% | Nome do sistema, nível e legenda de cores |
+
+??? success "Ver resposta"
+    ![Diagrama de contexto C4 do Sistema de Coordenação de Reclamações com consumidor, analista e gestor como pessoas e quatro sistemas externos](../assets/images/reclame-aqui-contexto.svg)
+
+    A fila de casos e o banco de dados são construídos pela equipe do sistema e ficam dentro da caixa azul. Os dois aparecem como contêineres no nível 2, na sessão 2.
+
+### 2. Diagrama de contexto da contratação de banda larga
+
+Desenhe no draw.io o diagrama de contexto do sistema descrito abaixo.
+
+!!! note "Sistema de Contratação de Banda Larga da Operadora Horizonte"
+    A Operadora Horizonte quer um sistema único para vender banda larga na loja on-line e nas lojas físicas. O cliente escolhe o plano na loja on-line e informa o endereço. O sistema consulta o Inventário de Rede da equipe de engenharia para saber se há cobertura e porta livre naquele endereço. Na loja física, o vendedor faz a mesma contratação em nome do cliente, numa tela do próprio sistema.
+
+    Com a cobertura confirmada, o sistema consulta a pontuação de crédito num birô de crédito contratado. Quando o birô não aprova a proposta sozinho, ela fica pendente para um analista de backoffice, que aprova ou recusa numa tela do sistema. O preço final é calculado por um motor de preços que a própria equipe do sistema construiu.
+
+    O cliente paga a taxa de instalação com cartão validado por um gateway de pagamentos contratado. Ele assina o contrato por um serviço de assinatura eletrônica também contratado. As propostas ficam guardadas num banco de dados do próprio sistema. Por fim, o sistema reserva o horário de instalação no Despacho de Campo e cadastra o cliente no CRM, ambos mantidos por outras equipes da operadora. O pedido vendido segue para a Gestão de Pedidos, que também pertence a outra equipe e dispara a ativação do serviço.
 
     | Condição de operação | Valor |
     |---|---|
-    | Pico | 3 mil pedidos por hora, segunda-feira de manhã |
-    | Manutenção do Sistema de Apólices | Domingo, das 0h às 6h |
-    | Dados pessoais | Fotos e dados do segurado |
-    | Prazo da vistoria | 48 horas depois do pedido |
-
-## Recordar
-
-### 1. Os níveis do modelo C4
-
-Cite os quatro níveis do C4 e a pergunta de cada um.
-
-<details>
-<summary>Ver resposta</summary>
-
-| Nível | Diagrama | Pergunta |
-|---|---|---|
-| 1 | Contexto | Quem usa o sistema e com quais sistemas ele conversa? |
-| 2 | Contêineres | Que aplicações e bancos formam o sistema? |
-| 3 | Componentes | Como um contêiner se divide por dentro? |
-| 4 | Código | Como um componente é implementado? |
-
-</details>
-
-### 2. As letras do FURPS+
-
-O que significa cada letra e o "+"?
-
-<details>
-<summary>Ver resposta</summary>
-
-| Letra | Categoria |
-|---|---|
-| F | Funcionalidade, inclusive segurança |
-| U | Usabilidade |
-| R | Confiabilidade |
-| P | Desempenho |
-| S | Suportabilidade |
-| + | Restrições de projeto, implementação, interface e físicas |
-
-</details>
-
-### 3. As partes de um cenário de qualidade
-
-Quais são as seis partes de um cenário do QAW?
-
-<details>
-<summary>Ver resposta</summary>
-
-| # | Parte |
-|---|---|
-| 1 | Fonte do estímulo |
-| 2 | Estímulo |
-| 3 | Artefato |
-| 4 | Ambiente |
-| 5 | Resposta |
-| 6 | Medida da resposta |
-
-Sem a medida da resposta, nenhum teste consegue dizer se o sistema atendeu ao cenário.
-
-</details>
-
-## Compreender
-
-### 4. Problema ou solução?
-
-Marque P (problema) ou S (solução).
-
-| # | Frase | P ou S |
-|---|---|---|
-| 1 | "Os analistas consultam cinco sistemas para saber o estado de uma reclamação." | |
-| 2 | "Vamos criar uma fila de mensagens entre o portal e o CRM." | |
-| 3 | "Reclamações respondidas depois de seis dias prejudicam a reputação." | |
-| 4 | "O painel do gestor vai mostrar os casos por vencimento." | |
-| 5 | "O gestor não sabe em que etapa as reclamações ficam paradas." | |
-| 6 | "A API de casos será escrita em Java com Spring Boot." | |
-
-<details>
-<summary>Ver resposta</summary>
-
-| Frase | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| Espaço | P | S | P | S | P | S |
-
-As frases de problema descrevem uma dificuldade ou uma consequência de negócio. As frases de solução escolhem um mecanismo ou uma tecnologia antes de o problema estar claro.
-
-</details>
-
-### 5. Classificação em FURPS+
-
-Dê a letra de cada requisito do caso.
-
-| # | Requisito | Letra |
-|---|---|---|
-| 1 | Só o gestor cancela uma vistoria confirmada. | |
-| 2 | Atendente novo registra pedido sozinho após 30 minutos de treino. | |
-| 3 | SMS que falhou é reenviado em até 10 minutos. | |
-| 4 | Consulta responde em até 2 s com 200 atendentes conectados. | |
-| 5 | Regras de escolha do vistoriador testáveis sem o Sistema de Apólices. | |
-| 6 | Integração usa o serviço SOAP que o Sistema de Apólices já oferece. | |
-
-<details>
-<summary>Ver resposta</summary>
-
-| Requisito | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| Letra | F | U | R | P | S | + restrição de interface |
-
-</details>
-
-### 6. Isso cabe no diagrama de contexto?
-
-Diga se cada elemento aparece no diagrama de nível 1 e indique o nível do C4 dos elementos que ficam de fora.
-
-1. Segurado
-2. Banco PostgreSQL dos pedidos
-3. Sistema de Apólices
-4. Portal web do vistoriador
-5. Provedor de SMS
-6. Componente que calcula a agenda
-
-<details>
-<summary>Ver resposta</summary>
-
-| # | Resposta |
-|---|---|
-| 1 | Sim, pessoa |
-| 2 | Não, contêiner (nível 2) |
-| 3 | Sim, sistema externo |
-| 4 | Não, contêiner do próprio sistema (nível 2) |
-| 5 | Sim, sistema externo |
-| 6 | Não, componente (nível 3) |
-
-</details>
-
-## Aplicar
-
-### 7. Diagrama de contexto do Sistema de Agendamento de Vistorias
-
-Em dupla, desenhe no draw.io o diagrama C4 de nível 1 do caso a partir do modelo distribuído na aula.
-
-Salve o arquivo `agendamento-vistorias-contexto.drawio` e exporte uma imagem PNG do diagrama.
+    | Volume normal | 1.500 contratações por hora |
+    | Black Friday | até 20 mil contratações por hora |
+    | Birô de crédito | fica instável em dias de pico |
+    | Dados do cliente | CPF, endereço e cartão são dados pessoais |
 
 **Critérios de avaliação**
 
 | Critério | Peso | Evidência |
 |---|---|---|
-| Fronteira | 25% | Uma só caixa para o sistema, sem portal, painel ou banco separados |
-| Pessoas | 20% | Segurado, atendente, vistoriador e gestor |
-| Sistemas externos | 20% | Aplicativo, Sistema de Apólices, provedor de SMS e provedor de identidade, em cinza |
-| Setas rotuladas | 25% | Toda seta com direção e verbo |
+| Fronteira | 30% | Loja on-line, motor de preços e banco de propostas ficam dentro da caixa |
+| Pessoas | 15% | Cliente, vendedor e analista de backoffice |
+| Sistemas externos | 25% | Os sete sistemas de outras equipes ou empresas, em cinza |
+| Setas rotuladas | 20% | Toda seta com direção e verbo |
 | Título e legenda | 10% | Nome do sistema, nível e legenda de cores |
 
-**Conferência:** a outra pessoa da dupla explica o diagrama sem a legenda. Se ela perguntar o que uma seta significa, o rótulo está incompleto.
+??? success "Ver resposta"
+    ![Diagrama de contexto C4 do Sistema de Contratação de Banda Larga com cliente, vendedor e analista de backoffice como pessoas e sete sistemas externos](../assets/images/contratacao-banda-larga-contexto.svg)
 
-### 8. Cenários de qualidade para o Sistema de Agendamento de Vistorias
+    | Elemento do texto | Decisão |
+    |---|---|
+    | Loja on-line, tela do vendedor e tela do backoffice | Dentro da caixa do sistema |
+    | Motor de preços | Dentro da caixa, construído pela mesma equipe |
+    | Banco de dados de propostas | Dentro da caixa, aparece no nível 2 |
+    | Birô, gateway e assinatura eletrônica | Sistemas externos de empresas contratadas |
+    | Inventário, Despacho, CRM e Gestão de Pedidos | Sistemas externos de outras equipes |
 
-Em dupla, escreva três cenários de atributos diferentes, cada um ligado a uma condição de operação do caso.
+    O arquivo editável está em [contratacao-banda-larga-contexto.drawio](../assets/diagramas/contratacao-banda-larga-contexto.drawio).
 
-| Atributo | FURPS+ | Fonte | Estímulo | Artefato | Ambiente | Resposta | Medida |
+### 3. Requisitos de qualidade no formato do QAW
+
+Os patrocinadores do Sistema de Contratação de Banda Larga do exercício 2 escreveram os quatro pedidos abaixo. Reescreva cada pedido como cenário de qualidade com as seis partes do QAW e indique a categoria do FURPS+.
+
+| Pedido | Texto do patrocinador |
+|---|---|
+| A | "A loja precisa aguentar a Black Friday." |
+| B | "Se o birô de crédito cair, a venda não pode parar." |
+| C | "Os dados dos clientes precisam estar protegidos." |
+| D | "Deve ser fácil trocar o gateway de pagamentos." |
+
+| Pedido | FURPS+ | Fonte | Estímulo | Artefato | Ambiente | Resposta | Medida |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| A | | | | | | | |
+| B | | | | | | | |
+| C | | | | | | | |
+| D | | | | | | | |
 
 **Critérios de avaliação**
 
 | Critério | Peso | Evidência |
 |---|---|---|
+| Categoria FURPS+ | 20% | Letra correta para cada pedido |
 | Seis partes | 20% | Todas preenchidas, sem repetição entre colunas |
 | Medida verificável | 35% | Número e unidade em cada medida |
-| Ligação com o caso | 25% | Pico, manutenção, dados pessoais ou prazo de 48 h |
-| Atributos diferentes | 10% | Três atributos e letra FURPS+ correta |
+| Ligação com o caso | 15% | Ambiente ou estímulo usa uma condição de operação do exercício 2 |
 | Resposta observável | 10% | Comportamento, sem tecnologia |
 
-**Conferência:** descreva em uma frase o teste de cada cenário. Sem teste possível, reescreva a medida.
+??? success "Ver resposta"
+    | Pedido | FURPS+ | Fonte | Estímulo | Artefato | Ambiente | Resposta | Medida |
+    |---|---|---|---|---|---|---|---|
+    | A | P | Clientes na loja on-line | 20 mil contratações iniciadas em uma hora | Sistema de Contratação | Pico da Black Friday | Conclui as contratações sem recusar clientes | 95% das contratações concluídas em até 3 min |
+    | B | R | Birô de crédito | Deixa de responder às consultas | Integração com o birô | Dia de pico | Aceita a proposta como pendente e avisa o backoffice | Nenhuma venda perdida e 90% das pendentes decididas em até 2 h |
+    | C | F | Usuário interno sem perfil de backoffice | Tenta abrir uma proposta com CPF e cartão | Tela de propostas | Operação normal | Nega o acesso e registra a tentativa | 100% das tentativas negadas e registradas em até 1 min |
+    | D | S | Equipe de desenvolvimento | Precisa trocar o gateway de pagamentos | Integração de pagamentos | Novo contrato com outro fornecedor | Troca só a integração de pagamentos | Até 5 dias de um desenvolvedor, sem mudar outras partes |
 
-## Analisar
+    A segurança fica em F segundo Eeles. Se a equipe preferir a ISO/IEC 25010, que trata segurança como característica própria, a escolha deve ser registrada e mantida em todo o documento.
 
-### 9. O que está errado neste diagrama de contexto
+### 4. Contexto e cenários de qualidade de uma solução do seu trabalho
 
-Diagrama de contexto de um sistema que coordena reclamações do Reclame Aqui, sem título e sem legenda:
-
-![Diagrama de contexto sem título e sem legenda que liga cliente e analista ao Sistema de Coordenação de Reclamações e à API de Casos, além do banco PostgreSQL e de três sistemas externos](../assets/images/s1-ex9-diagrama-com-problemas.svg)
-
-1. Liste os problemas e a regra do C4 que cada um contraria.
-2. Desenhe a versão corrigida.
-3. Aponte dois atributos de qualidade que as integrações corrigidas revelam.
-
-## Avaliar
-
-### 10. Qual cenário pode ser verificado?
-
-| Req. | Texto |
-|---|---|
-| A | "O sistema deve ser rápido." |
-| B | "Com 200 atendentes consultando em operação normal, a consulta responde em até 2 s em 95% das requisições." |
-| C | "Se o Sistema de Apólices cair, o sistema deve tratar o erro adequadamente." |
-| D | "Trocar o provedor de SMS exige mudar só o adaptador de mensagens, em até 3 dias de um desenvolvedor." |
-
-1. Quais podem ser testados? Que partes do QAW faltam nos outros?
-2. Reescreva A e C como cenários completos.
-3. Classifique os quatro requisitos como alta, média ou baixa em importância e em dificuldade. Justifique o primeiro colocado.
-
-## Criar
-
-### 11. Contexto e cenários de qualidade de uma solução do seu trabalho
-
-Com uma solução que você conhece, produza o material de entrada da sessão 2:
+Escolha uma solução que você conhece e produza o material de entrada da sessão 2.
 
 1. O problema em até cinco linhas, sem tecnologia.
-2. O C4 nível 1 no draw.io, exportado em PNG ou SVG.
-3. Três cenários no formato do exercício 8, em três categorias do FURPS+.
-4. Prioridade e dificuldade de cada cenário.
+2. O diagrama de contexto no draw.io, exportado em PNG ou SVG.
+3. Três cenários no formato do exercício 3, em três categorias do FURPS+.
+4. Prioridade para o negócio e dificuldade técnica de cada cenário.
 
-Os critérios dos exercícios 7 e 8 servem para revisar o material antes da sessão 2.
+**Critérios de avaliação**
 
-Na apresentação, os nomes de sistemas internos podem ser substituídos por nomes genéricos como "CRM".
+| Critério | Peso | Evidência |
+|---|---|---|
+| Problema | 15% | Parágrafo sem tecnologia nem funcionalidade |
+| Diagrama de contexto | 35% | Critérios do exercício 2 atendidos |
+| Cenários | 35% | Critérios do exercício 3 atendidos |
+| Priorização | 15% | Prioridade e dificuldade em cada cenário |
+
+Nomes de sistemas internos podem ser trocados por nomes genéricos como "CRM" na apresentação da sessão 2.

@@ -37,9 +37,9 @@ Antes do encontro 1:
 1. Teste o acesso ao draw.io em <https://app.diagrams.net> no navegador que você vai usar na aula e crie um diagrama em branco.
 2. Escolha onde salvar os arquivos: Google Drive, OneDrive ou o próprio computador.
 3. Confira câmera, microfone e compartilhamento de tela na plataforma de videoconferência. Na prática em duplas, uma pessoa compartilha a tela com o draw.io.
-4. Pense numa solução do seu trabalho que você conhece bem. Ela será o tema do exercício 11, feito entre os dois encontros.
+4. Pense numa solução do seu trabalho que você conhece bem. Ela será o tema do exercício 4, feito entre os dois encontros.
 
-Entre os encontros 1 e 2, faça o [exercício 11 da S1](sessao-01-c4-e-requisitos/exercicios.md#11-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho). O diagrama de contexto e os cenários de qualidade produzidos nele são o ponto de partida do encontro 2.
+Entre os encontros 1 e 2, faça o [exercício 4 da S1](sessao-01-c4-e-requisitos/exercicios.md#4-contexto-e-cenarios-de-qualidade-de-uma-solucao-do-seu-trabalho). O diagrama de contexto e os cenários de qualidade produzidos nele são o ponto de partida do encontro 2.
 
 ## Critérios de sucesso
 
