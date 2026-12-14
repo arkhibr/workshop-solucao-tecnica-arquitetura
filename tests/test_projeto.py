@@ -8,7 +8,7 @@ from scripts.validate_content import CONFIG, DOCS, DURACAO, EM_PRODUCAO, IMAGES,
 ARQUIVOS_OBRIGATORIOS = (
     "README.md",
     "workshop.toml",
-    "mkdocs.yml",
+    "zensical.toml",
     "requirements.txt",
     "scripts/validate_content.py",
     "scripts/revisar_tom.py",
@@ -20,7 +20,7 @@ ARQUIVOS_OBRIGATORIOS = (
     "docs/index.md",
     "docs/referencia/bibliografia.md",
 )
-NAV_PAGINA_RE = re.compile(r"(?m):\s+[\"']?([\w./-]+\.md)[\"']?\s*$")
+NAV_PAGINA_RE = re.compile(r"(?m)=\s+[\"']([\w./-]+\.md)[\"']\s*\}")
 
 
 DIA_DA_SEMANA_RE = re.compile(
@@ -67,7 +67,7 @@ class EstruturaTest(unittest.TestCase):
                 self.assertTrue((DOCS / slug / "index.md").is_file())
 
     def test_toda_pagina_do_disco_aparece_no_nav(self):
-        config = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+        config = (ROOT / "zensical.toml").read_text(encoding="utf-8")
         declaradas = set(re.findall(r"([\w./-]+\.md)", config))
 
         for caminho in sorted(DOCS.rglob("*.md")):
@@ -78,7 +78,7 @@ class EstruturaTest(unittest.TestCase):
                 self.assertIn(relativo, declaradas)
 
     def test_o_nav_nao_aponta_para_pagina_inexistente(self):
-        config = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+        config = (ROOT / "zensical.toml").read_text(encoding="utf-8")
 
         for relativo in NAV_PAGINA_RE.findall(config):
             with self.subTest(pagina=relativo):

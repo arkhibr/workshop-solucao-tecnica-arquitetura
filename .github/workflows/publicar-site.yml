@@ -5,15 +5,12 @@ name: Publicar site no GitHub Pages
 # workflow consulta a API do Pages antes de publicar (passo a passo no README).
 # Até lá, o workflow termina verde sem publicar, e nada fica bloqueado.
 #
-# Revisão antes do merge: o push no ramo wksp/ARKH-6 também publica, para o
-# solicitante revisar o site pelo navegador. O disparo manual só funciona
-# depois que este arquivo existir na main. Depois do merge, o ramo é apagado
-# e a linha dele pode sair.
+# Revisão antes do merge: o PR roda os portões em validar.yml, sem publicar.
+# Só a main publica; nenhum ramo de revisão sobrescreve o site de produção.
 on:
   push:
     branches:
       - main
-      - wksp/ARKH-6
   workflow_dispatch:
 
 permissions:
@@ -50,7 +47,7 @@ jobs:
         run: python scripts/validate_content.py --all
 
       - name: Construir o site
-        run: mkdocs build --strict
+        run: zensical build --strict
 
       - name: Conferir se o GitHub Pages está ligado
         id: pages

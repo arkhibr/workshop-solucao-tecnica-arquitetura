@@ -42,7 +42,7 @@ jobs:
         run: python scripts/validate_content.py --all
 
       - name: G3 — build estrito do site
-        run: mkdocs build --strict
+        run: zensical build --strict
 
       - name: G4 — relatório de tom (bloqueia só na etapa do curador, com --estrito)
         run: python scripts/revisar_tom.py --resumo

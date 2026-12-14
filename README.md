@@ -1,6 +1,6 @@
 # Workshop: Solução técnica e arquitetura com o modelo C4
 
-Material do workshop para analistas de TI sobre representação de soluções com o modelo C4, organização de requisitos com FURPS+ e cenários de atributos de qualidade. São dois encontros remotos de 120 minutos, com modelagem no draw.io (<https://app.diagrams.net>), sem código. O site é publicado com MkDocs Material em pt-BR em <https://arkhibr.github.io/workshop-solucao-tecnica-arquitetura/> depois que o GitHub Pages for habilitado (veja [Publicação](#publicacao)).
+Material do workshop para analistas de TI sobre representação de soluções com o modelo C4, organização de requisitos com FURPS+ e cenários de atributos de qualidade. São dois encontros remotos de 120 minutos, com modelagem no draw.io (<https://app.diagrams.net>), sem código. O site é publicado com Zensical em pt-BR em <https://arkhibr.github.io/workshop-solucao-tecnica-arquitetura/> depois que o GitHub Pages for habilitado (veja [Publicação](#publicacao)).
 
 ## Estrutura
 
@@ -21,13 +21,15 @@ O material usa casos públicos ou fictícios. Documentos e imagens recebidos do 
 
 ## Ambiente local
 
+O site usa o [Zensical](https://zensical.org) com o tema Arkhi (repositório `tema-zensical`): a configuração fica em `zensical.toml`, os ajustes de tema em `overrides/` e `docs/stylesheets/arkhi.css`. O zoom das imagens vem do GLightbox, carregado por `docs/javascripts/zoom.js`.
+
 Requer Python 3.11 ou mais recente.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-mkdocs serve                       # http://127.0.0.1:8000
+zensical serve                       # http://127.0.0.1:8000
 ```
 
 ## Portões de qualidade
@@ -38,7 +40,7 @@ Rode G1, G2, G3 e G6 antes de cada push. G4, G5 e G7 bloqueiam nas etapas finais
 |---|---|---|
 | G1 | `python -m unittest discover -s tests` | Estrutura, `nav` × disco, roteiro × duração do `workshop.toml`, tema verde, pt-BR, workflows, anonimização e insumos fora do repositório |
 | G2 | `python scripts/validate_content.py --all` | Links locais, âncoras, exercícios aplicados e numerados, rubrica opcional com pesos que somam 100%, respostas em bloco recolhível sem `<details>` cru, imagens declaradas, abas Windows, transições e marcadores proibidos |
-| G3 | `mkdocs build --strict` | Build do site sem avisos |
+| G3 | `zensical build --strict` | Build do site sem avisos |
 | G4 | `python scripts/revisar_tom.py` | Relatório de tom em pt-BR; na curadoria, `--estrito` reprova qualquer ocorrência |
 | G5 | `python scripts/verificar_links.py` | Todo link externo de `docs/` responde 2xx ou 3xx, com novas tentativas |
 | G6 | `python scripts/validar_diagramas.py` | Cada `.drawio` de `exemplos/` é XML válido do draw.io, com páginas nomeadas e desenhadas, e tem a imagem exportada em `docs/assets/images/` |
@@ -91,18 +93,11 @@ O registro grava o SHA-256 do arquivo. Se a página mudar depois, o G7 reprova a
 
 ## Publicação
 
-O workflow `publicar-site.yml` roda a cada push na `main`: executa os portões e constrói o site. Antes de publicar, o próprio workflow consulta a API do Pages (`gh api repos/<repo>/pages`, com o token da execução) e só publica se o Pages estiver ligado com Source = GitHub Actions (`build_type: workflow`). Com a origem *Deploy from a branch* (`legacy`), o Pages mostra o README do ramo, e não o site do MkDocs. Com o Pages desligado, o workflow termina verde com um aviso e não publica nada, de modo que o merge não depende do Pages. Até 1º/12/2026 essa condição era a variável de repositório `PAGES_HABILITADO`; ela saiu porque o token dos agentes não pode criar variáveis, e a consulta ao Pages dispensa o passo manual. Os workflows usam GitHub Actions.
+O workflow `publicar-site.yml` roda a cada push na `main`: executa os portões e constrói o site. Antes de publicar, o próprio workflow consulta a API do Pages (`gh api repos/<repo>/pages`, com o token da execução) e só publica se o Pages estiver ligado com Source = GitHub Actions (`build_type: workflow`). Com a origem *Deploy from a branch* (`legacy`), o Pages mostra o README do ramo, e não o site do Zensical. Com o Pages desligado, o workflow termina verde com um aviso e não publica nada, de modo que o merge não depende do Pages. Até 1º/12/2026 essa condição era a variável de repositório `PAGES_HABILITADO`; ela saiu porque o token dos agentes não pode criar variáveis, e a consulta ao Pages dispensa o passo manual. Os workflows usam GitHub Actions.
 
-### Revisão pelo navegador antes do merge
+### Revisão antes do merge
 
-Enquanto o PR está aberto, `publicar-site.yml` também roda a cada push no ramo `wksp/ARKH-6`, com os mesmos portões antes do build, e publica o site do ramo no mesmo endereço do Pages. Para publicar de novo depois de um ajuste, basta enviar o commit ao ramo (`git push origin wksp/ARKH-6`) ou executar de novo a última execução:
-
-```bash
-gh run list --repo arkhibr/workshop-solucao-tecnica-arquitetura --workflow publicar-site.yml --branch wksp/ARKH-6 --limit 1
-gh run rerun <id> --repo arkhibr/workshop-solucao-tecnica-arquitetura
-```
-
-Para o ramo poder publicar, o ambiente `github-pages` precisa aceitar o ramo: *Settings* → *Environments* → `github-pages` → *Deployment branches and tags* → *Add deployment branch or tag rule* → `wksp/ARKH-6`. Depois do merge, a `main` volta a ser a única origem do site.
+Nenhum ramo de revisão publica no Pages: um push fora da `main` sobrescreveria o site de produção. Para revisar um PR, rode `zensical serve` localmente ou use as capturas de tela anexadas ao PR. Os portões G1 a G7 rodam a cada pull request em `validar.yml`, sem publicar.
 
 Para publicar o site:
 

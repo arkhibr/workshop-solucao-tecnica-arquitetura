@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 IMAGES = DOCS / "assets" / "images"
 # Documentos internos que ficassem dentro de docs/ precisariam de `exclude_docs`
-# no mkdocs.yml. O planejamento fica em planejamento/, na raiz, fora do site.
+# no zensical.toml. O planejamento fica em planejamento/, na raiz, fora do site.
 INTERNOS = DOCS / "_internos"
 
 # Os parâmetros do workshop ficam em workshop.toml, e não no código do portão.
@@ -470,8 +470,8 @@ def validate_shared_pages(
 
 
 def validate_nav(errors: list[str]) -> None:
-    """Toda página de docs/ precisa aparecer no nav do mkdocs."""
-    config = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+    """Toda página de docs/ precisa aparecer no nav do zensical."""
+    config = (ROOT / "zensical.toml").read_text(encoding="utf-8")
     declaradas = set(re.findall(r"([\w./-]+\.md)", config))
     for path in sorted(DOCS.rglob("*.md")):
         if INTERNOS in path.parents:
@@ -480,7 +480,7 @@ def validate_nav(errors: list[str]) -> None:
         if relativa not in declaradas:
             if path.parent.name in EM_PRODUCAO:
                 continue  # o organizador inclui no nav ao montar o roteiro da sessão
-            errors.append(f"docs/{relativa}: página fora do nav do mkdocs.yml")
+            errors.append(f"docs/{relativa}: página fora do nav do zensical.toml")
 
 
 def parse_args() -> argparse.Namespace:
