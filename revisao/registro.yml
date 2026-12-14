@@ -2,11 +2,11 @@
 # Atualize com scripts/registrar_revisao.py; não edite o hash à mão.
 paginas:
 - caminho: docs/index.md
-  autor: wksp-organizador
+  autor: dev-full-stack
   humanizer: ok
   tom: ok
-  sha256: 05333d0e841d124c25f5edd44a062481742d3a5bc41299339154497017c402d4
-  curadoria: ok
+  sha256: b60ca0a87170559786402899dda4c4c30c57a1bf57056d232660a5fe3f6a1066
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/index.md
   autor: wksp-organizador
   humanizer: ok

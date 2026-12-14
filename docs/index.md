@@ -1,3 +1,38 @@
+---
+template: home.html
+title: "Início"
+hide:
+  - navigation
+  - toc
+  - footer
+banner:
+  title: "Solução técnica e arquitetura com o modelo C4"
+  text: "Workshop para analistas de TI: representar uma solução com o modelo C4 no draw.io e escrever requisitos de qualidade como cenários verificáveis."
+  button:
+    label: "Começar pela S1"
+    link: "sessao-01-c4-e-requisitos/"
+  button2:
+    label: "Ir para a S2"
+    link: "sessao-02-c4-conteineres-e-componentes/"
+cards_title: "Sessões do workshop"
+cards:
+  - section: "Encontro 1"
+    icon: "lucide/layers"
+    title: "S1 — C4 e requisitos"
+    text: "Espaço do problema e da solução, diagrama de contexto do C4, requisitos com FURPS+ e cenários de qualidade (QAW)."
+    link: "sessao-01-c4-e-requisitos/"
+  - section: "Encontro 2"
+    icon: "lucide/blocks"
+    title: "S2 — Contêineres e componentes"
+    text: "Diagramas de contêineres e de componentes do C4 e mecanismos técnicos de arquitetura."
+    link: "sessao-02-c4-conteineres-e-componentes/"
+  - section: "Referência"
+    icon: "lucide/book-open"
+    title: "Bibliografia"
+    text: "As fontes do workshop para aprofundar cada tema."
+    link: "referencia/bibliografia/"
+---
+
 # Workshop: Solução técnica e arquitetura com o modelo C4
 
 Este workshop prepara analistas de TI para descrever uma solução de software de modo que outra equipe, um arquiteto ou um gestor entenda o que ela faz, com quem conversa e que qualidades precisa garantir. A representação usa o modelo C4 no draw.io, e os requisitos de qualidade são escritos como cenários verificáveis, organizados com FURPS+ e com o *Quality Attribute Workshop* (QAW).

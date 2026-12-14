@@ -148,7 +148,7 @@ class OrganizacaoTematicaTest(unittest.TestCase):
                 self.assertEqual(DURACAO[slug], soma)
 
     def test_ordem_do_nav_segue_a_ordem_do_roteiro(self):
-        config = (DOCS.parent / "mkdocs.yml").read_text(encoding="utf-8")
+        config = (DOCS.parent / "zensical.toml").read_text(encoding="utf-8")
         for slug in PRONTAS:
             with self.subTest(slug=slug):
                 no_nav = re.findall(rf"{slug}/([a-z0-9.-]+\.md)", config)

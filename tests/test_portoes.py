@@ -298,7 +298,7 @@ class RegistroDeRevisaoTest(unittest.TestCase):
         erros = self.problemas([self.entrada(), self.entrada(caminho="docs/sumiu.md")])
         self.assertTrue(any("sumiu.md" in e for e in erros), erros)
 
-    def test_paginas_do_nav_saem_do_mkdocs(self):
+    def test_paginas_do_nav_saem_do_zensical(self):
         paginas = registro_revisao.paginas_do_nav()
         self.assertIn("docs/index.md", paginas)
         self.assertIn("docs/referencia/bibliografia.md", paginas)

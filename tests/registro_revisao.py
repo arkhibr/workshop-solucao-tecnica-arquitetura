@@ -21,13 +21,13 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-MKDOCS = ROOT / "mkdocs.yml"
+ZENSICAL = ROOT / "zensical.toml"
 REGISTRO = ROOT / "revisao" / "registro.yml"
-NAV_PAGINA_RE = re.compile(r"(?m):\s+[\"']?([\w./-]+\.md)[\"']?\s*$")
+NAV_PAGINA_RE = re.compile(r"(?m)=\s+[\"']([\w./-]+\.md)[\"']\s*\}")
 CURADORIA_VALIDA = ("pendente", "ok")
 
 
-def paginas_do_nav(mkdocs: Path = MKDOCS) -> list[str]:
+def paginas_do_nav(mkdocs: Path = ZENSICAL) -> list[str]:
     """Caminhos `docs/...` de todas as páginas do nav, na ordem do arquivo."""
     return [f"docs/{p}" for p in NAV_PAGINA_RE.findall(mkdocs.read_text(encoding="utf-8"))]
 
