@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="title desc">
+  <title id="title">Zonas de rede e ligação entre datacenter e nuvem</title>
+  <desc id="desc">À esquerda, o nó Nuvem pública. O tráfego da Internet entra pelo firewall de borda, com HTTPS da internet, e chega à DMZ, a sub-rede pública, onde ficam o firewall de aplicação web e o balanceador de carga. Do balanceador, só o tráfego liberado passa pelo firewall interno até a sub-rede de aplicações, onde roda a instância da API. A API grava em SQL no banco da sub-rede de dados, que não tem acesso da internet. A API também fala com o gateway de VPN da nuvem, ligado por um túnel VPN IPsec ao gateway de VPN do nó Datacenter da operadora, de onde a chamada em JSON/HTTPS pela VPN chega ao CRM, na rede interna. Selos: 1 entrada pela DMZ, 2 firewall entre zonas, 3 dados sem acesso da internet, 4 ligação híbrida.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="700" fill="#FFFFFF"/>
+  <rect x="190" y="24" width="160" height="40" rx="20" class="pill"/>
+  <text x="270" y="50" class="lk" text-anchor="middle">Internet</text>
+  <rect x="30" y="84" width="630" height="556" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="42" y="106" style="fill:#333333;font:700 14px Arial, sans-serif">Nuvem pública</text>
+  <text x="42" y="124" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <line x1="270" y1="64" x2="270" y2="138" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="282" y="112" class="lk">HTTPS da internet</text>
+  <rect x="200" y="140" width="140" height="44" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="270.0" y="167.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Firewall</text>
+  <rect x="60" y="206" width="440" height="100" rx="16" class="bound"/>
+  <text x="82" y="236" class="zone">DMZ</text>
+  <text x="82" y="258" class="sub">sub-rede pública</text>
+  <circle cx="45" cy="236" r="14" fill="#16243A"/>
+  <text x="45" y="241" class="n" text-anchor="middle">1</text>
+  <line x1="270" y1="184" x2="270" y2="224" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="200" y="226" width="140" height="64" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="270.0" y="254.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Firewall de</text>
+  <text x="270.0" y="272.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">aplicação web</text>
+  <line x1="340" y1="258" x2="358" y2="258" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="360" y="226" width="130" height="64" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="425.0" y="254.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Balanceador</text>
+  <text x="425.0" y="272.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">de carga</text>
+  <line x1="425" y1="290" x2="425" y2="328" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="355" y="330" width="140" height="40" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="425.0" y="355.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Firewall interno</text>
+  <circle cx="330" cy="350" r="14" fill="#16243A"/>
+  <text x="330" y="355" class="n" text-anchor="middle">2</text>
+  <text x="310" y="355" class="lk" text-anchor="end">só tráfego liberado</text>
+  <rect x="60" y="392" width="440" height="96" rx="16" class="bound"/>
+  <text x="82" y="422" class="zone">SUB-REDE DE APLICAÇÕES</text>
+  <text x="82" y="444" class="sub">privada</text>
+  <line x1="425" y1="370" x2="425" y2="408" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="355" y="410" width="140" height="60" rx="12" fill="#23A2D9"/>
+  <text x="425.0" y="446.0" class="w" text-anchor="middle">API</text>
+  <rect x="60" y="512" width="440" height="104" rx="16" class="bound"/>
+  <text x="82" y="542" class="zone">SUB-REDE DE DADOS</text>
+  <text x="82" y="564" class="sub">sem acesso da internet</text>
+  <circle cx="45" cy="542" r="14" fill="#16243A"/>
+  <text x="45" y="547" class="n" text-anchor="middle">3</text>
+  <line x1="425" y1="470" x2="425" y2="526" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="435" y="505" class="lk">SQL</text>
+  <path d="M355.0 538 V590 A70.0 10 0 0 0 495.0 590 V538" fill="#23A2D9"/>
+  <ellipse cx="425" cy="538" rx="70.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="425" y="574.0" class="wd" text-anchor="middle">Banco</text>
+  <line x1="495" y1="440" x2="518" y2="440" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="520" y="412" width="124" height="64" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="582.0" y="440.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Gateway</text>
+  <text x="582.0" y="458.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">de VPN</text>
+  <rect x="760" y="84" width="310" height="556" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="772" y="106" style="fill:#333333;font:700 14px Arial, sans-serif">Datacenter da operadora</text>
+  <text x="772" y="124" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <rect x="915" y="412" width="150" height="64" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="990.0" y="440.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Gateway</text>
+  <text x="990.0" y="458.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">de VPN</text>
+  <defs><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker></defs>
+  <line x1="646" y1="444" x2="911" y2="444" stroke="#16243A" stroke-width="5" marker-end="url(#t)"/>
+  <text x="710" y="410" class="lk" text-anchor="middle">túnel</text>
+  <text x="710" y="428" class="lk" text-anchor="middle">VPN IPsec</text>
+  <circle cx="710" cy="476" r="14" fill="#16243A"/>
+  <text x="710" y="481" class="n" text-anchor="middle">4</text>
+  <rect x="780" y="540" width="280" height="92" rx="16" class="bound"/>
+  <text x="802" y="570" class="zone">REDE INTERNA</text>
+  <line x1="990" y1="476" x2="990" y2="566" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="978" y="500" class="lk" text-anchor="end">JSON/HTTPS</text>
+  <text x="978" y="518" class="lk" text-anchor="end">pela VPN</text>
+  <rect x="930" y="568" width="120" height="50" rx="12" fill="#8C8496"/>
+  <text x="990.0" y="599.0" class="w" text-anchor="middle">CRM</text>
+  <text x="30" y="680" class="d">1 entrada pela DMZ  ·  2 firewall entre zonas  ·  3 dados sem acesso da internet  ·  4 ligação híbrida</text>
+</svg>

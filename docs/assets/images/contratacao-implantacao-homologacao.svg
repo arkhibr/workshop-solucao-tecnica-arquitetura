@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1400" viewBox="0 0 1920 1400" role="img">
+  <title>Sistema de Contratação de Banda Larga: diagrama de implantação, ambiente de homologação. Operadora Horizonte, exercício 1 da sessão 3</title>
+  <desc>Diagrama de implantação do modelo C4, com um único ambiente. Nós de implantação: Computador do cliente [Computador ou celular]; Navegador [Qualquer navegador atual], dentro de Computador do cliente; Nuvem pública [Região principal do provedor]; Cluster Kubernetes de homologação [Kubernetes gerenciado], dentro de Nuvem pública; Pod do Portal [Pod do Kubernetes], dentro de Cluster Kubernetes de homologação; Pod da API [Pod do Kubernetes], dentro de Cluster Kubernetes de homologação; Pod do Worker [Pod do Kubernetes], dentro de Cluster Kubernetes de homologação; Máquina virtual de dados [Linux com RabbitMQ e PostgreSQL], dentro de Nuvem pública; Datacenter da operadora [Datacenter próprio]. Nós de infraestrutura: Balanceador de carga [Balanceador gerenciado], dentro de Nuvem pública (Recebe o HTTPS da internet). Instâncias de contêiner: Loja On-line [Aplicação de página única no navegador], dentro de Navegador (Página em que o cliente contrata a banda larga); Portal de Vendas [Aplicação web], dentro de Pod do Portal (Tela em que o vendedor registra a contratação); API de Contratação [Java e Spring Boot], dentro de Pod da API (Recebe as propostas e coordena a venda); Worker de Integrações [Java e Spring Boot], dentro de Pod do Worker (Consulta o birô fora do fluxo da venda); Fila de Pendências [RabbitMQ], dentro de Máquina virtual de dados (Guarda os pedidos de análise de crédito); Banco de Propostas [PostgreSQL], dentro de Máquina virtual de dados (Guarda as propostas e a situação de cada uma). Sistemas externos: Inventário de Rede, dentro de Datacenter da operadora (Ambiente de homologação da outra equipe); Birô de Crédito (Ambiente de testes da empresa contratada). Relações: Loja On-line envia as propostas para Balanceador de carga (JSON/HTTPS); Balanceador de carga encaminha o acesso dos vendedores para Portal de Vendas (HTTPS); Balanceador de carga encaminha as propostas da loja para API de Contratação (JSON/HTTPS); Portal de Vendas envia as propostas para API de Contratação (JSON/HTTPS); API de Contratação publica os pedidos de análise de crédito em Fila de Pendências (AMQP); Worker de Integrações consome os pedidos de análise de crédito de Fila de Pendências (AMQP); API de Contratação lê e grava propostas em Banco de Propostas (SQL); Worker de Integrações atualiza a situação da proposta em Banco de Propostas (SQL); API de Contratação consulta a cobertura em Inventário de Rede (JSON/HTTPS, pela VPN); Worker de Integrações consulta a pontuação de crédito em Birô de Crédito (JSON/HTTPS). Legenda: nó de implantação em caixa branca de borda cinza, com o número de instâncias no canto; nó de infraestrutura em cinza-azulado; instância de contêiner em azul-claro, com cilindro para banco ou fila; sistema externo em cinza; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="0" y="0" width="1920" height="1400" fill="#ffffff" />
+  <text x="40.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="20" font-weight="bold">Sistema de Contratação de Banda Larga: diagrama de implantação, ambiente de homologação</tspan>
+    <tspan x="40.0" font-size="13" dy="16.9">Operadora Horizonte, exercício 1 da sessão 3</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="420" y="110" width="1060" height="1060" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="450" y="330" width="1000" height="530" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="470" y="920" width="680" height="220" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="40" y="150" width="330" height="310" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="1540" y="110" width="340" height="300" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="60" y="210" width="290" height="230" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="490" y="390" width="290" height="200" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="1000" y="390" width="290" height="200" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="490" y="630" width="290" height="200" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+  </g>
+  <g opacity="0.35" />
+  <g>
+    <line x1="325.0" y1="330.6" x2="860.0" y2="244.4" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <line x1="919.5" y1="275.0" x2="707.6" y2="450.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <line x1="1008.9" y1="275.0" x2="1110.3" y2="450.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <line x1="755.0" y1="510.0" x2="1025.0" y2="510.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <line x1="1087.2" y1="570.0" x2="677.8" y2="995.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <line x1="632.0" y1="810.0" x2="623.0" y2="995.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <line x1="1127.9" y1="570.0" x2="1007.1" y2="995.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <line x1="704.8" y1="810.0" x2="920.2" y2="995.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <line x1="1265.0" y1="458.0" x2="1590.0" y2="317.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <line x1="755.0" y1="745.0" x2="1590.0" y2="710.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="428" y="116" width="297" height="34" fill="#ffffff" />
+    <rect x="458" y="336" width="285" height="34" fill="#ffffff" />
+    <rect x="478" y="926" width="315" height="34" fill="#ffffff" />
+    <rect x="48" y="156" width="256" height="34" fill="#ffffff" />
+    <rect x="1548" y="116" width="238" height="34" fill="#ffffff" />
+    <rect x="68" y="216" width="274" height="34" fill="#ffffff" />
+    <rect x="498" y="396" width="232" height="34" fill="#ffffff" />
+    <rect x="1008" y="396" width="232" height="34" fill="#ffffff" />
+    <rect x="498" y="636" width="232" height="34" fill="#ffffff" />
+    <rect x="523.1" y="271.5" width="138.8" height="32.0" fill="#ffffff" />
+    <rect x="789.3" y="305.0" width="133.2" height="45.0" fill="#ffffff" />
+    <rect x="964.3" y="305.0" width="150.0" height="45.0" fill="#ffffff" />
+    <rect x="820.6" y="494.0" width="138.8" height="32.0" fill="#ffffff" />
+    <rect x="818.7" y="760.0" width="127.6" height="45.0" fill="#ffffff" />
+    <rect x="563.7" y="880.0" width="127.6" height="45.0" fill="#ffffff" />
+    <rect x="998.1" y="766.5" width="138.8" height="32.0" fill="#ffffff" />
+    <rect x="745.9" y="880.0" width="133.2" height="45.0" fill="#ffffff" />
+    <rect x="1358.1" y="371.5" width="138.8" height="32.0" fill="#ffffff" />
+    <rect x="1103.1" y="705.0" width="138.8" height="45.0" fill="#ffffff" />
+    <rect x="420" y="110" width="1060" height="1060" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="450" y="330" width="1000" height="530" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="470" y="920" width="680" height="220" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="40" y="150" width="330" height="310" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="1540" y="110" width="340" height="300" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="60" y="210" width="290" height="230" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="490" y="390" width="290" height="200" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="1000" y="390" width="290" height="200" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="490" y="630" width="290" height="200" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
+    <text x="432.0" y="132.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="432.0" font-size="14" font-weight="bold">Nuvem pública</tspan>
+      <tspan x="432.0" font-size="11" dy="14.3">[Nó de implantação: Região principal do provedor]</tspan>
+    </text>
+    <text x="462.0" y="352.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="462.0" font-size="14" font-weight="bold">Cluster Kubernetes de homologação</tspan>
+      <tspan x="462.0" font-size="11" dy="14.3">[Nó de implantação: Kubernetes gerenciado]</tspan>
+    </text>
+    <text x="482.0" y="942.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="482.0" font-size="14" font-weight="bold">Máquina virtual de dados</tspan>
+      <tspan x="482.0" font-size="11" dy="14.3">[Nó de implantação: Linux com RabbitMQ e PostgreSQL]</tspan>
+    </text>
+    <text x="52.0" y="172.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="52.0" font-size="14" font-weight="bold">Computador do cliente</tspan>
+      <tspan x="52.0" font-size="11" dy="14.3">[Nó de implantação: Computador ou celular]</tspan>
+    </text>
+    <text x="1552.0" y="132.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="1552.0" font-size="14" font-weight="bold">Datacenter da operadora</tspan>
+      <tspan x="1552.0" font-size="11" dy="14.3">[Nó de implantação: Datacenter próprio]</tspan>
+    </text>
+    <text x="72.0" y="232.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="72.0" font-size="14" font-weight="bold">Navegador</tspan>
+      <tspan x="72.0" font-size="11" dy="14.3">[Nó de implantação: Qualquer navegador atual]</tspan>
+    </text>
+    <text x="502.0" y="412.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="502.0" font-size="14" font-weight="bold">Pod do Portal</tspan>
+      <tspan x="502.0" font-size="11" dy="14.3">[Nó de implantação: Pod do Kubernetes]</tspan>
+    </text>
+    <text x="768.0" y="414.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="end">
+      <tspan x="768.0" font-size="16" font-weight="bold">x1</tspan>
+    </text>
+    <text x="1012.0" y="412.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="1012.0" font-size="14" font-weight="bold">Pod da API</tspan>
+      <tspan x="1012.0" font-size="11" dy="14.3">[Nó de implantação: Pod do Kubernetes]</tspan>
+    </text>
+    <text x="1278.0" y="414.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="end">
+      <tspan x="1278.0" font-size="16" font-weight="bold">x1</tspan>
+    </text>
+    <text x="502.0" y="652.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="502.0" font-size="14" font-weight="bold">Pod do Worker</tspan>
+      <tspan x="502.0" font-size="11" dy="14.3">[Nó de implantação: Pod do Kubernetes]</tspan>
+    </text>
+    <text x="768.0" y="654.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="end">
+      <tspan x="768.0" font-size="16" font-weight="bold">x1</tspan>
+    </text>
+    <text x="592.5" y="284.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="592.5" font-size="10">envia as propostas para</tspan>
+      <tspan x="592.5" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="855.9" y="318.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="855.9" font-size="10">encaminha o acesso dos</tspan>
+      <tspan x="855.9" font-size="10" dy="13.0">vendedores para</tspan>
+      <tspan x="855.9" font-size="10" dy="13.0">[HTTPS]</tspan>
+    </text>
+    <text x="1039.3" y="318.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1039.3" font-size="10">encaminha as propostas da</tspan>
+      <tspan x="1039.3" font-size="10" dy="13.0">loja para</tspan>
+      <tspan x="1039.3" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="890.0" y="507.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="890.0" font-size="10">envia as propostas para</tspan>
+      <tspan x="890.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="882.5" y="773.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="882.5" font-size="10">publica os pedidos de</tspan>
+      <tspan x="882.5" font-size="10" dy="13.0">análise de crédito em</tspan>
+      <tspan x="882.5" font-size="10" dy="13.0">[AMQP]</tspan>
+    </text>
+    <text x="627.5" y="893.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="627.5" font-size="10">consome os pedidos de</tspan>
+      <tspan x="627.5" font-size="10" dy="13.0">análise de crédito de</tspan>
+      <tspan x="627.5" font-size="10" dy="13.0">[AMQP]</tspan>
+    </text>
+    <text x="1067.5" y="779.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1067.5" font-size="10">lê e grava propostas em</tspan>
+      <tspan x="1067.5" font-size="10" dy="13.0">[SQL]</tspan>
+    </text>
+    <text x="812.5" y="893.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="812.5" font-size="10">atualiza a situação da</tspan>
+      <tspan x="812.5" font-size="10" dy="13.0">proposta em</tspan>
+      <tspan x="812.5" font-size="10" dy="13.0">[SQL]</tspan>
+    </text>
+    <text x="1427.5" y="384.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1427.5" font-size="10">consulta a cobertura em</tspan>
+      <tspan x="1427.5" font-size="10" dy="13.0">[JSON/HTTPS, pela VPN]</tspan>
+    </text>
+    <text x="1172.5" y="718.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1172.5" font-size="10">consulta a pontuação de</tspan>
+      <tspan x="1172.5" font-size="10" dy="13.0">crédito em</tspan>
+      <tspan x="1172.5" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <rect x="85" y="285" width="240" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="205.0" y="326.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="205.0" font-size="14" font-weight="bold">Loja On-line</tspan>
+      <tspan x="205.0" font-size="11" dy="14.3">[Instância de contêiner: Aplicação de</tspan>
+      <tspan x="205.0" font-size="11" dy="14.3">página única no navegador]</tspan>
+      <tspan x="205.0" font-size="11" dy="14.3">Página em que o cliente contrata a</tspan>
+      <tspan x="205.0" font-size="11" dy="14.3">banda larga.</tspan>
+    </text>
+    <rect x="860" y="175" width="240" height="100" rx="12" fill="#ECEFF1" stroke="#546E7A" />
+    <text x="980.0" y="208.5" fill="#263238" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="980.0" font-size="14" font-weight="bold">Balanceador de carga</tspan>
+      <tspan x="980.0" font-size="11" dy="14.3">[Nó de infraestrutura: Balanceador</tspan>
+      <tspan x="980.0" font-size="11" dy="14.3">gerenciado]</tspan>
+      <tspan x="980.0" font-size="11" dy="14.3">Recebe o HTTPS da internet.</tspan>
+    </text>
+    <rect x="515" y="450" width="240" height="120" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="635.0" y="486.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="635.0" font-size="14" font-weight="bold">Portal de Vendas</tspan>
+      <tspan x="635.0" font-size="11" dy="14.3">[Instância de contêiner: Aplicação</tspan>
+      <tspan x="635.0" font-size="11" dy="14.3">web]</tspan>
+      <tspan x="635.0" font-size="11" dy="14.3">Tela em que o vendedor registra a</tspan>
+      <tspan x="635.0" font-size="11" dy="14.3">contratação.</tspan>
+    </text>
+    <rect x="1025" y="450" width="240" height="120" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="1145.0" y="486.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1145.0" font-size="14" font-weight="bold">API de Contratação</tspan>
+      <tspan x="1145.0" font-size="11" dy="14.3">[Instância de contêiner: Java e Spring</tspan>
+      <tspan x="1145.0" font-size="11" dy="14.3">Boot]</tspan>
+      <tspan x="1145.0" font-size="11" dy="14.3">Recebe as propostas e coordena a</tspan>
+      <tspan x="1145.0" font-size="11" dy="14.3">venda.</tspan>
+    </text>
+    <rect x="515" y="690" width="240" height="120" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="635.0" y="726.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="635.0" font-size="14" font-weight="bold">Worker de Integrações</tspan>
+      <tspan x="635.0" font-size="11" dy="14.3">[Instância de contêiner: Java e Spring</tspan>
+      <tspan x="635.0" font-size="11" dy="14.3">Boot]</tspan>
+      <tspan x="635.0" font-size="11" dy="14.3">Consulta o birô fora do fluxo da</tspan>
+      <tspan x="635.0" font-size="11" dy="14.3">venda.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 500 1007 L 500 1103 A 120.0 12 0 0 0 740 1103 L 740 1007 A 120.0 12 0 0 0 500 1007 Z" />
+    <ellipse cx="620.0" cy="1007" rx="120.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="620.0" y="1050.5" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="620.0" font-size="14" font-weight="bold">Fila de Pendências</tspan>
+      <tspan x="620.0" font-size="11" dy="14.3">[Instância de contêiner: RabbitMQ]</tspan>
+      <tspan x="620.0" font-size="11" dy="14.3">Guarda os pedidos de análise de</tspan>
+      <tspan x="620.0" font-size="11" dy="14.3">crédito.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 870 1007 L 870 1103 A 120.0 12 0 0 0 1110 1103 L 1110 1007 A 120.0 12 0 0 0 870 1007 Z" />
+    <ellipse cx="990.0" cy="1007" rx="120.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="990.0" y="1050.5" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="990.0" font-size="14" font-weight="bold">Banco de Propostas</tspan>
+      <tspan x="990.0" font-size="11" dy="14.3">[Instância de contêiner: PostgreSQL]</tspan>
+      <tspan x="990.0" font-size="11" dy="14.3">Guarda as propostas e a situação de</tspan>
+      <tspan x="990.0" font-size="11" dy="14.3">cada uma.</tspan>
+    </text>
+    <rect x="1590" y="200" width="240" height="130" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="1710.0" y="248.5" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1710.0" font-size="14" font-weight="bold">Inventário de Rede</tspan>
+      <tspan x="1710.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="1710.0" font-size="11" dy="14.3">Ambiente de homologação da outra</tspan>
+      <tspan x="1710.0" font-size="11" dy="14.3">equipe.</tspan>
+    </text>
+    <rect x="1590" y="640" width="240" height="130" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="1710.0" y="688.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1710.0" font-size="14" font-weight="bold">Birô de Crédito</tspan>
+      <tspan x="1710.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="1710.0" font-size="11" dy="14.3">Ambiente de testes da empresa</tspan>
+      <tspan x="1710.0" font-size="11" dy="14.3">contratada.</tspan>
+    </text>
+  </g>
+  <text x="40.0" y="1238.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="13" font-weight="bold">Legenda</tspan>
+  </text>
+  <rect x="40" y="1270" width="200" height="80" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+  <text x="52.0" y="1292.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="52.0" font-size="12" font-weight="bold">Nó de implantação</tspan>
+    <tspan x="52.0" font-size="11" dy="14.3">Onde a instância roda</tspan>
+  </text>
+  <rect x="270" y="1270" width="200" height="80" rx="12" fill="#ECEFF1" stroke="#546E7A" />
+  <text x="370.0" y="1307.0" fill="#263238" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="370.0" font-size="12" font-weight="bold">Nó de infraestrutura</tspan>
+    <tspan x="370.0" font-size="11" dy="14.3">Balanceador, firewall, VPN</tspan>
+  </text>
+  <rect x="500" y="1270" width="200" height="80" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+  <text x="600.0" y="1307.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="600.0" font-size="12" font-weight="bold">Instância de contêiner</tspan>
+    <tspan x="600.0" font-size="11" dy="14.3">Contêiner em execução</tspan>
+  </text>
+  <path fill="#23A2D9" stroke="#0E7DAD" d="M 730 1282 L 730 1338 A 100.0 12 0 0 0 930 1338 L 930 1282 A 100.0 12 0 0 0 730 1282 Z" />
+  <ellipse cx="830.0" cy="1282" rx="100.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+  <text x="830.0" y="1319.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="830.0" font-size="12" font-weight="bold">Instância de banco</tspan>
+    <tspan x="830.0" font-size="11" dy="14.3">Banco ou fila em execução</tspan>
+  </text>
+  <rect x="960" y="1270" width="200" height="80" rx="12" fill="#8C8496" stroke="#736782" />
+  <text x="1060.0" y="1307.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="1060.0" font-size="12" font-weight="bold">Sistema externo</tspan>
+    <tspan x="1060.0" font-size="11" dy="14.3">Outra equipe ou empresa</tspan>
+  </text>
+  <line x1="1190.0" y1="1305.0" x2="1300.0" y2="1305.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+  <text x="1245.0" y="1330.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="1245.0" font-size="10">verbo + o que</tspan>
+    <tspan x="1245.0" font-size="10" dy="13.0">é feito ou trafega</tspan>
+    <tspan x="1245.0" font-size="10" dy="13.0">[tecnologia]</tspan>
+  </text>
+</svg>

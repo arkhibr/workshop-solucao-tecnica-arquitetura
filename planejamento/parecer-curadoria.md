@@ -1,6 +1,128 @@
 # Parecer de curadoria
 
-Curadoria do workshop, feita pelo `wksp-curador`. A primeira parte trata da sessão 2 (estágio 12, ARKH-24), conferida sobre o commit `0fc1c6a` do ramo `wksp/ARKH-6`. A partir de "Veredito da sessão 1" ficam os registros da sessão 1, na ordem em que foram feitos.
+Curadoria do workshop, feita pelo `wksp-curador`. A primeira parte trata da sessão 3 (ARKH-168, rodada 1 de 2), conferida sobre o commit `4d73e16` do ramo `wksp/ARKH-168`. Em seguida vem a sessão 2 (estágio 12, ARKH-24), conferida sobre o commit `0fc1c6a` do ramo `wksp/ARKH-6`. A partir de "Veredito da sessão 1" ficam os registros da sessão 1, na ordem em que foram feitos.
+
+## Sessão 3 (ARKH-168, rodada 1 de 2)
+
+Conferida sobre o commit `4d73e16` do ramo `wksp/ARKH-168`, PR #5 em rascunho, com o relatório de execução da mesma rodada.
+
+**Veredito atual da sessão 3: aprovado para a revisão humana, com ressalvas** (rodada 3, commit `80c2e0e`; ver a seção "Rodada 3" abaixo). Na rodada 1 foram cinco falhas, e na rodada 2 restou uma. As duas estão resolvidas. Os portões estão verdes (G1 a G3, G5, G7 e o G6 da CI no commit final). Os históricos das rodadas 1 e 2 seguem abaixo.
+
+### Portões
+
+| Verificação | Resultado |
+|---|---|
+| G1 | ✅ 130 testes |
+| Anonimização | ✅ |
+| G2 | ✅ 32 páginas, 64 imagens, 10 exercícios |
+| G3 | ✅ `zensical build --strict` sem avisos |
+| G4 | ⚠️ 7 ocorrências, todas justificadas abaixo |
+| G5 | ✅ 47 links externos, 0 falhas |
+| G6 (CI, run `51390943927`) | ✅ os dois jobs. Confere build e imagens, não o passo a passo |
+| G7 | ✅ hashes conferidos. Os marcadores de curadoria estão atualizados (ver a seção de registro) |
+
+### Falhas
+
+**Falha 1. Caminho de exportação das oficinas não existe no draw.io em português.**
+
+- Arquivos e linhas: `docs/sessao-03-c4-implantacao/oficina-de-ferramentas.md:97` e `docs/sessao-03-c4-implantacao/oficina-de-producao.md:80`.
+- Trecho: "Exporte a imagem pelo menu **Arquivo > Exportar como > PNG**, com **Incluir uma cópia do meu diagrama** marcada, e clique em **Exportar**."
+- Obtido: o menu **Arquivo** tem **Exportar...**. O diálogo abre com PNG já escolhido, a caixa **Incluir uma cópia do meu diagrama** já marcada, e o botão de confirmação **Exportar PNG**.
+- Esperado: o caminho que o participante encontra na interface.
+- Correção: "Arquivo > Exportar...", formato PNG, com **Incluir uma cópia do meu diagrama** marcada, e clique em **Exportar PNG**.
+- Nota: a mesma frase aparece nas sessões 1 e 2 (`sessao-01-c4-e-requisitos/oficina-de-ferramentas.md:94`, `sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md:95` e `oficina-de-componentes.md:94`, além de `oficina-de-mecanismos.md:79` para salvar). Essas sessões já estavam curadas. A líder decide se a correção vai para elas também. Verifiquei só a interface nova, que é a padrão. A interface clássica não foi conferida.
+
+**Falha 2. Enunciado do exercício 2 em parágrafos corridos.**
+
+- Arquivo e linhas: `docs/sessao-03-c4-implantacao/exercicios.md:68` a `:75` (a instrução da linha 68 e a `!!! note` das linhas 70 a 75, com o texto da produção).
+- Trecho: três parágrafos com os nós, as sub-redes, as réplicas, a VPN, o banco em espera e as rotinas de operação.
+- Problema: o padrão diz que o enunciado tem uma ou duas frases e que os dados vêm em tabela, "nunca em parágrafo longo". O degrau 2 admite texto corrido com dois ou três elementos internos, e aqui são mais de dez.
+- Correção: enunciado de uma ou duas frases, mais uma tabela de elementos com as colunas Elemento, Tipo, Dentro de e Cópias, como no exercício 1. As rotinas de cópia de segurança e de revisão de firewall, que a resposta põe fora do diagrama, podem ficar numa linha da tabela ou ser cortadas.
+
+**Falha 3. Atribuição a Bass, Clements e Kazman não verificada.**
+
+- Arquivos e linhas: `docs/sessao-03-c4-implantacao/disponibilidade-e-ambientes.md:7` (réplicas como tática de desempenho e de disponibilidade), `:17` (redundância ativa, passiva e reserva fria), `sintese-e-referencias.md:11` (ideia 5) e a entrada em `sintese-e-referencias.md:35`.
+- Obtido: a página do SEI é só a ficha do livro, e não contém o trecho. Não achei fonte secundária confiável. Isto não prova erro, só que a atribuição não foi conferida.
+- Esperado: página ou capítulo do livro que sustente as três formas e a classificação, ou uma fonte secundária verificável. Se não houver, tirar a atribuição nominal e apresentar a ideia como conceito geral.
+
+**Falha 4. Padrões de contraste no texto.**
+
+- `docs/sessao-03-c4-implantacao/docker-e-kubernetes-no-c4.md:36`: "Um diagrama de implantação não substitui o arquivo de configuração do cluster nem o inventário de servidores: ele mostra as decisões…". É o padrão "não é X, é Y" do humanizer. Correção: afirmar o que o diagrama mostra, sem a negação.
+- `docs/sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md:20`: "Se o desenho mostrar uma seta assim, ou a seta está errada ou a rede está." É um fecho de efeito com "ou… ou". Correção: frase afirmativa, sem o remate.
+
+**Falha 5. Termo em inglês sem itálico na primeira aparição.**
+
+- `docs/sessao-03-c4-implantacao/index.md:15`: "…zonas de rede, réplicas, balanceador e failover…". A regra pede o termo em itálico na primeira aparição. Correção: *failover*.
+
+### G4, justificativas
+
+As 7 ocorrências do relatório de tom foram lidas no contexto. Nenhuma é cacoete, metáfora ou coloquialismo. Justifico cada uma:
+
+| Arquivo | Ocorrência | Justificativa |
+|---|---|---|
+| `estudo-de-caso.md` | `STACCATO-MEDIA` 13,0, "A equipe da ativação tomou quatro decisões…" | Frases de fato, curtas por necessidade. Sem efeito de ritmo |
+| `estudo-de-caso.md` | `STACCATO-MEDIA` 13,7, "O orquestrador roda em dois servidores…" | Idem. Descreve a topologia |
+| `estudo-de-caso.md` | `STACCATO-MEDIA` 12,5, "O arquivo editável está em…" | Linha de referência ao `.drawio`, repetida em todas as páginas com diagrama |
+| `estudo-de-caso.md` | `REMATE-SEM-DADO`, "O banco primário fica num servidor próprio, na mesma zona." | É informação da topologia, e não remate retórico |
+| `exemplo-arquitetural.md` | `STACCATO-MEDIA` 12,5, "O arquivo editável está em…" | Igual à linha de referência acima |
+| `oficina-de-ferramentas.md` | `STACCATO-MEDIA` 13,0, "Os demais nós, instâncias e sistemas externos ficam para depois da aula…" | Instrução de procedimento |
+| `oficina-de-producao.md` | `REMATE-SEM-DADO`, "Com isso pronto, passe ao experimento C." | Instrução de procedimento |
+| `exercicios.md` (rodada 2) | `REMATE-SEM-DADO`, "Decida o tipo de cada elemento e quais linhas não entram no diagrama." | Instrução de procedimento do enunciado |
+
+### Itens não executados ou não conferidos
+
+- Entrega mínima "cabe no bloco": não cronometrei. Não aprovo.
+- Desenho completo no draw.io: não refiz as oficinas B e C no navegador. Conferi o modelo e as respostas de referência por leitura do XML.
+- Exercício 4: sem resposta de referência, por ser do participante.
+- NIST SP 800-41 e 800-77: os links respondem, mas o conteúdo não foi conferido em profundidade. A conferência do capítulo fica para a revisão humana.
+- Humanizer: a declaração de `humanizer: ok` no registro não foi reproduzida.
+- Trechos da documentação do Kubernetes: conferidos por resumo. Conferir a redação literal antes de citar.
+
+### Conferido sem falha
+
+- Escopo do diagrama de implantação, nó de implantação e contêiner Docker, no c4model.com.
+- Paridade entre ambientes, no *The Twelve-Factor App*, em texto literal.
+- Objetivos do `index.md` da S3 iguais aos do plano pedagógico.
+- Bibliografia: as sessões que citam cada fonte conferem com as páginas.
+- Coerência com as sessões 1 e 2: cenário da Black Friday, contêineres, sistemas externos.
+- Respostas de referência dos exercícios 1 e 2 conferem com os diagramas `.drawio` de referência.
+- Informação frágil: nenhum dia, data ou horário. Os minutos aparecem só na coluna Tempo.
+- Marcadores proibidos: nenhum.
+
+### Registro (G7) e curadoria
+
+- Marcados `curadoria: ok`: `diagrama-de-implantacao.md`, `exemplo-arquitetural.md` e `estudo-de-caso.md` (S3); `docs/index.md` (inicial); e, da S2, `index.md`, `exercicios.md`, `exemplo-arquitetural.md` e `sintese-e-referencias.md`. Os quatro da S2 foram alterados neste PR e as mudanças foram conferidas agora.
+- Mantidos `curadoria: pendente`: `disponibilidade-e-ambientes.md`, `docker-e-kubernetes-no-c4.md`, `zonas-de-rede-e-nuvem-hibrida.md`, `sintese-e-referencias.md`, `exercicios.md`, `oficina-de-ferramentas.md`, `oficina-de-producao.md` e `index.md` (S3); `oficina-de-ferramentas.md`, `oficina-de-componentes.md` e `oficina-de-mecanismos.md` (S2); e `docs/referencia/bibliografia.md`.
+
+### Histórico
+
+- Rodada 1 (ARKH-168, commit `4d73e16`): cinco falhas devolvidas à autora de workshops: exportação das oficinas, enunciado do exercício 2, atribuição a Bass não conferida, dois contrastes no texto e `*failover*` sem itálico.
+- Rodada 2 (ARKH-168, commit `e35964a`): as falhas 1, 2, 4 e 5 estão resolvidas, e a parte da falha 3 que trata da atribuição a Bass também. Falha residual: a ideia 5 de `sintese-e-referencias.md` cita o c4model.com para réplicas, número de cópias no canto e seta de replicação. O site define instâncias de software num ambiente, e não isso. A citação precisa sair dessa parte da frase ou ser trocada por uma fonte que sustente a afirmação.
+- Correção fora de rodada, autorizada pela coordenadora (Diana Lopes), commits `5b5183f` e `80c2e0e`: a ideia 5 da síntese passou a citar o c4model.com só pelo que o site sustenta, e as duas setas e as bordas dos diagramas de implantação foram corrigidas. Os links do NIST passaram para DOI, e o `verificar_links.py` ganhou conferência por GET quando o HEAD dá 404.
+- **Veredito final da sessão 3, após a conferência da rodada 3: aprovado para a revisão humana, com ressalvas** (ver a seção "Rodada 3" abaixo). A falha residual da rodada 2 está resolvida.
+
+### Rodada 3 — conferência autorizada (commit `80c2e0e`)
+
+Escopo fixado pela coordenadora: a ideia 5 da síntese, as setas e as bordas, a CI no último commit e este parecer.
+
+| Item | Resultado | Evidência |
+|---|---|---|
+| Ideia 5 da síntese | ✅ | A citação ao c4model.com cobre só as instâncias. Número de cópias e seta de replicação aparecem como convenção deste workshop, sem citação |
+| Seta de replicação em `contratacao-implantacao-producao` | ✅ | Conferida no PNG renderizado: a seta do banco primário ao banco em espera aparece com ponta, e o rótulo está acima da linha |
+| Seta do firewall para a Gerência de Rede em `ativacao-rede-implantacao-producao` | ✅ | Conferida no PNG renderizado: seta visível com ponta, e o rótulo abaixo da linha |
+| Bordas dos nós nesses dois diagramas | ✅ | As bordas do banco primário, do banco em espera e do Banco de Ativações aparecem inteiras |
+| CI no `80c2e0e` | ✅ | Execução `51395425598` com `headSha` igual ao commit, e os dois jobs com `success` |
+| Demais diagramas (homologação, modelo, outros passos) | não conferidos por mim | Fora do escopo autorizado. A autora informa ter convertido e aberto os seis diagramas e os oito passos |
+| G1, G2, G3, G5, G7 e `gerar_diagramas.py --verificar` | ✅ | G5 em duas execuções seguidas: 47 links, 0 falhas. Os DOIs do NIST respondem 200 |
+
+**Ressalvas que seguem sem execução** (a própria autora as lista para o solicitante):
+
+- o tempo das oficinas não foi cronometrado, e a entrega mínima "cabe no bloco" não está comprovada;
+- os experimentos B e C das oficinas não foram refeitos no draw.io pelo participante;
+- o conteúdo das publicações do NIST não foi conferido em profundidade, só os endereços;
+- a mudança em `scripts/verificar_links.py`, que faz GET quando o HEAD dá 404, foi feita pela autora. Ela não afrouxa o gate para link quebrado, porque o GET também reprova, mas merece revisão humana.
+
+**Veredito, em uma frase:** aprovado para a revisão humana. As falhas devolvidas estão resolvidas. Os itens das ressalvas não foram executados por mim, e por isso não aparecem como aprovados.
 
 ## Sessão 2 (estágio 12)
 

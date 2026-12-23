@@ -1,6 +1,6 @@
 # Workshop: Solução técnica e arquitetura com o modelo C4
 
-Material do workshop para analistas de TI sobre representação de soluções com o modelo C4, organização de requisitos com FURPS+ e cenários de atributos de qualidade. São dois encontros remotos de 120 minutos, com modelagem no draw.io (<https://app.diagrams.net>), sem código. O site é publicado com Zensical em pt-BR em <https://arkhibr.github.io/workshop-solucao-tecnica-arquitetura/> depois que o GitHub Pages for habilitado (veja [Publicação](#publicacao)).
+Material do workshop para analistas de TI sobre representação de soluções com o modelo C4, do diagrama de contexto ao de implantação, organização de requisitos com FURPS+ e cenários de atributos de qualidade. São três encontros remotos de 120 minutos, com modelagem no draw.io (<https://app.diagrams.net>), sem código. O site é publicado com Zensical em pt-BR em <https://arkhibr.github.io/workshop-solucao-tecnica-arquitetura/> depois que o GitHub Pages for habilitado (veja [Publicação](#publicacao)).
 
 ## Estrutura
 
@@ -57,7 +57,7 @@ O workshop não tem código nem Docker. Cada diagrama fica em `exemplos/<nome>.d
 
 O G6 confere a estrutura do `.drawio` (XML puro ou compactado), a presença e a validade da imagem e a igualdade da cópia de download. A fidelidade do desenho é conferida pelo executor e pelo curador.
 
-Os diagramas C4 das duas sessões, nos níveis 1, 2 e 3, e os passos de construção dos exemplos são descritos em `scripts/gerar_diagramas.py`, que grava o `.drawio`, a cópia de download e o SVG a partir dos mesmos dados. Os passos só têm o SVG. As figuras de conceito (`s1-*` e `s2-*`) são descritas em `scripts/gerar_figuras.py`, e o G1 reprova se alguma figura publicada divergir do script:
+Os diagramas C4 das três sessões, nos níveis 1, 2 e 3 e de implantação, e os passos de construção dos exemplos são descritos em `scripts/gerar_diagramas.py`, que grava o `.drawio`, a cópia de download e o SVG a partir dos mesmos dados. Os passos só têm o SVG. As figuras de conceito (`s1-*`, `s2-*` e `s3-*`) são descritas em `scripts/gerar_figuras.py`, e o G1 reprova se alguma figura publicada divergir do script:
 
 ```bash
 python scripts/gerar_diagramas.py              # grava os arquivos
@@ -73,11 +73,11 @@ A seção `[portoes]` do `workshop.toml` ajusta os portões a cada sessão:
 
 - `sessoes_em_producao`: sessão já marcada como `completa = true` cujas páginas ainda estão sendo escritas. Enquanto estiver na lista, os portões não exigem as páginas de papel fixo, o roteiro, a transição nem que cada página já esteja no `nav`, mas validam por inteiro tudo o que já existe (links, exercícios, oficinas, abas, imagens declaradas). A sessão sai da lista quando a última página dela for entregue; aí todas as exigências voltam a valer.
 - `sessoes_sem_intervalo`: sessões cujo roteiro não tem linha de intervalo, por decisão do solicitante.
-- `[portoes.roteiros.<slug>]`: forma do roteiro, conferida assim que ele existir: `blocos` (linhas com tempo), `minutos_por_bloco` e `tipos`, que conta as linhas cuja coluna Bloco contém a palavra. A S2 declara 6 blocos de 20 min, 3 com "Teoria" e 3 com "Prática".
+- `[portoes.roteiros.<slug>]`: forma do roteiro, conferida assim que ele existir: `blocos` (linhas com tempo), `minutos_por_bloco` e `tipos`, que conta as linhas cuja coluna Bloco contém a palavra. A S2 declara 6 blocos de 20 min, 3 com "Teoria" e 3 com "Prática", e a S3 declara 4 blocos de 30 min, 2 de cada tipo.
 
 Toda página `oficina-*.md` é prática guiada, e uma sessão pode ter mais de uma. O G2 exige em cada oficina `**Objetivo Bloom:**`, `## Ferramenta`, `**Decisão em foco:**`, ao menos um `## Experimento A` e uma seção de entrega mínima.
 
-No G6, `[[portoes.diagramas.niveis]]` liga o nome do arquivo ao nível C4: um `.drawio` com `conteineres` no nome precisa ter, em cada página, um elemento com `[Contêiner` no texto; com `componentes`, um elemento com `[Componente`.
+No G6, `[[portoes.diagramas.niveis]]` liga o nome do arquivo ao nível C4: um `.drawio` com `conteineres` no nome precisa ter, em cada página, um elemento com `[Contêiner` no texto; com `componentes`, um elemento com `[Componente`; com `implantacao`, um elemento com `[Nó de implantação`. Nos diagramas de implantação, cada instância e cada nó interno é filho, no draw.io, do nó que o contém, e mover o nó move o conteúdo.
 
 ### Registro de revisão (G7)
 

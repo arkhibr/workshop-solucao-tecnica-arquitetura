@@ -1,19 +1,21 @@
 # Bibliografia
 
-Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor, título, ano, o link que a confirma e as páginas que a citam. As páginas das sessões remetem à âncora da entrada, e uma fonte só entra no material depois de constar aqui. A preferência é por fonte primária: documentação oficial, especificação técnica, relatório técnico e livro ou artigo original. Os links foram conferidos em 1º de dezembro de 2026, na curadoria final de cada sessão. As fontes dos mecanismos técnicos da S2 cobrem a lista aprovada pelo solicitante no plano pedagógico.
+Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor, título, ano, o link que a confirma e as páginas que a citam. As páginas das sessões remetem à âncora da entrada, e uma fonte só entra no material depois de constar aqui. A preferência é por fonte primária: documentação oficial, especificação técnica, relatório técnico e livro ou artigo original. Os links foram conferidos em 1º de dezembro de 2026, na curadoria final de cada sessão. As fontes dos mecanismos técnicos da S2 cobrem a lista aprovada pelo solicitante no plano pedagógico. As fontes da S3 tratam do diagrama de implantação e dos quatro temas da sessão: Docker e Kubernetes, zonas de rede e ligação híbrida, disponibilidade e ambientes; os links novos foram conferidos em 23 de dezembro de 2026.
 
 ## Índice Alfabético
 
 | Fonte | Tema | Páginas que citam |
 |---|---|---|
 | [Barbacci et al. (2003), *Quality Attribute Workshops (QAWs)*](#barbacci-2003-qaw) | QAW | S1: [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Cenários de qualidade (QAW)](../sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
+| [Barker et al. (2020), NIST SP 800-77 Rev. 1 *Guide to IPsec VPNs*](#barker-2020-ipsec-vpn) | VPN entre redes | S3: [Zonas de rede e nuvem híbrida](../sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md) |
 | [Bass, Clements e Kazman (2021), *Software Architecture in Practice*](#bass-2021-saip) | Cenários de atributos de qualidade | S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Cenários de qualidade (QAW)](../sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
 | [Brown (2018), *The C4 Model for Software Architecture*](#brown-2018-infoq) | Modelo C4 | S1: [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
 | [Brown (2026), *The C4 Model*](#brown-2026-livro-c4) | Modelo C4, níveis 2 e 3 | S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Estudo de caso](../sessao-02-c4-conteineres-e-componentes/estudo-de-caso.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
-| [Brown, *The C4 model for visualising software architecture*](#brown-c4-model) | Modelo C4 | S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Exemplo arquitetural](../sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md), [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [Brown, *The C4 model for visualising software architecture*](#brown-c4-model) | Modelo C4 | S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Exemplo arquitetural](../sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md), [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md); S3: [Diagrama de implantação](../sessao-03-c4-implantacao/diagrama-de-implantacao.md), [Docker e Kubernetes no C4](../sessao-03-c4-implantacao/docker-e-kubernetes-no-c4.md), [Disponibilidade e ambientes](../sessao-03-c4-implantacao/disponibilidade-e-ambientes.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md) |
 | [Cockburn (2005), *Hexagonal Architecture*](#cockburn-2005-hexagonal) | Isolamento de integrações (porta e adaptador) | S2: [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Estudo de caso](../sessao-02-c4-conteineres-e-componentes/estudo-de-caso.md), [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
-| [draw.io, *C4 models and diagrams*](#drawio-c4) | draw.io | S1: [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md) |
-| [draw.io, documentação oficial](#drawio-docs) | draw.io | S1: [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Oficina: mecanismos nos diagramas](../sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md) |
+| [Docker, *What is a container?*](#docker-container) | Contêiner Docker | S3: [Docker e Kubernetes no C4](../sessao-03-c4-implantacao/docker-e-kubernetes-no-c4.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md) |
+| [draw.io, *C4 models and diagrams*](#drawio-c4) | draw.io | S1: [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md); S3: [Oficina: implantação no draw.io](../sessao-03-c4-implantacao/oficina-de-ferramentas.md) |
+| [draw.io, documentação oficial](#drawio-docs) | draw.io | S1: [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Oficina: mecanismos nos diagramas](../sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md); S3: [Oficina: implantação no draw.io](../sessao-03-c4-implantacao/oficina-de-ferramentas.md), [Oficina: o ambiente de produção](../sessao-03-c4-implantacao/oficina-de-producao.md) |
 | [Eeles (2005), *Capturing Architectural Requirements*](#eeles-2005-furps-plus) | FURPS+ | S1: [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
 | [Fielding (2000), *Architectural Styles and the Design of Network-based Software Architectures*](#fielding-2000-rest) | Integração por API (REST) | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
 | [Fielding, Nottingham e Reschke (2022), RFC 9111 *HTTP Caching*](#fielding-2022-rfc9111) | Cache | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
@@ -24,11 +26,14 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 | [Hohpe e Woolf (2003), *Enterprise Integration Patterns*](#hohpe-woolf-2003-eip) | Integração por mensageria | S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Exemplo arquitetural](../sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md), [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
 | [ISO/IEC 25010, modelo de qualidade de produto](#iso-25010) | Atributos de qualidade | S1: [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
 | [Jackson (2001), *Problem Frames*](#jackson-2001-problem-frames) | Espaço do problema e espaço da solução | S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md) |
+| [Kubernetes, documentação oficial](#kubernetes-docs) | Pod, nó e cluster | S3: [Docker e Kubernetes no C4](../sessao-03-c4-implantacao/docker-e-kubernetes-no-c4.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md) |
 | [Microsoft, *Cache-Aside pattern*](#microsoft-cache-aside) | Cache | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
 | [Nygard (2018), *Release It!*, 2ª edição](#nygard-2018-release-it) | Tratamento de falhas | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
 | [OpenAPI Initiative, *OpenAPI Specification*](#openapi-3-2) | Integração por API | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
 | [OpenTelemetry, *Observability primer*](#opentelemetry-observabilidade) | Observabilidade | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
 | [Sakimura et al. (2014), *OpenID Connect Core 1.0*](#sakimura-2014-oidc) | Autenticação e autorização | S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md) |
+| [Scarfone e Hoffman (2009), NIST SP 800-41 Rev. 1 *Guidelines on Firewalls and Firewall Policy*](#scarfone-hoffman-2009-firewalls) | Firewall e DMZ | S3: [Zonas de rede e nuvem híbrida](../sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md) |
+| [Wiggins, *The Twelve-Factor App*](#wiggins-12factor) | Paridade entre ambientes | S3: [Disponibilidade e ambientes](../sessao-03-c4-implantacao/disponibilidade-e-ambientes.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md) |
 
 <a id="barbacci-2003-qaw"></a>
 
@@ -39,6 +44,16 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Link oficial:** <https://www.sei.cmu.edu/library/quality-attribute-workshops-qaws-third-edition/>
 - **Uso no workshop:** descrição original do método QAW, com as etapas do encontro entre partes interessadas, o levantamento e a priorização de cenários de atributos de qualidade e o refinamento dos cenários mais votados.
 - **Páginas que citam:** S1: [Requisitos com FURPS+](../sessao-01-c4-e-requisitos/requisitos-furps.md), [Cenários de qualidade (QAW)](../sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md).
+
+<a id="barker-2020-ipsec-vpn"></a>
+
+### Barker et al. (2020) — Guide to IPsec VPNs (NIST SP 800-77 Rev. 1)
+
+- **Autores:** Elaine Barker, Quynh Dang, Sheila Frankel, Karen Scarfone e Paul Wouters.
+- **Publicação:** National Institute of Standards and Technology (NIST), Special Publication 800-77, revisão 1, junho de 2020.
+- **Link oficial:** <https://doi.org/10.6028/NIST.SP.800-77r1>
+- **Uso no workshop:** guia do NIST sobre redes privadas virtuais com IPsec, usado para descrever a ligação entre o datacenter próprio e a nuvem, com um gateway em cada ponta.
+- **Páginas que citam:** S3: [Zonas de rede e nuvem híbrida](../sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md).
 
 <a id="bass-2021-saip"></a>
 
@@ -90,8 +105,8 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
     - Componente: <https://c4model.com/abstractions/component>
     - Diagrama dinâmico: <https://c4model.com/diagrams/dynamic>
     - Diagrama de implantação: <https://c4model.com/diagrams/deployment>
-- **Uso no workshop:** referência normativa para os elementos, o escopo de cada nível e as regras de notação (título, legenda, rótulo nas relações) que os diagramas do workshop seguem. Na S2, as páginas de contêiner e componente definem o que entra nos níveis 2 e 3, e as de diagrama dinâmico e de implantação servem de apoio para mostrar o fluxo de um cenário e a infraestrutura.
-- **Páginas que citam:** S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Exemplo arquitetural](../sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md), [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
+- **Uso no workshop:** referência normativa para os elementos, o escopo de cada nível e as regras de notação (título, legenda, rótulo nas relações) que os diagramas do workshop seguem. Na S2, as páginas de contêiner e componente definem o que entra nos níveis 2 e 3, e as de diagrama dinâmico e de implantação servem de apoio para mostrar o fluxo de um cenário e a infraestrutura. Na S3, a página do diagrama de implantação define o escopo (um ambiente), o público e os elementos: nó de implantação, que pode ficar dentro de outro, nó de infraestrutura e instância de contêiner. A página de contêiner esclarece que o termo não se refere ao Docker.
+- **Páginas que citam:** S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Exemplo arquitetural](../sessao-01-c4-e-requisitos/exemplo-arquitetural.md), [Estudo de caso](../sessao-01-c4-e-requisitos/estudo-de-caso.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Diagrama de contêineres](../sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md), [Exemplo arquitetural](../sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md), [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md); S3: [Diagrama de implantação](../sessao-03-c4-implantacao/diagrama-de-implantacao.md), [Docker e Kubernetes no C4](../sessao-03-c4-implantacao/docker-e-kubernetes-no-c4.md), [Disponibilidade e ambientes](../sessao-03-c4-implantacao/disponibilidade-e-ambientes.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md).
 
 <a id="cockburn-2005-hexagonal"></a>
 
@@ -103,6 +118,16 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Uso no workshop:** padrão porta e adaptador (*ports and adapters*), em que a aplicação fala com o mundo externo por portas e cada tecnologia ou fornecedor fica num adaptador. Sustenta o mecanismo de isolamento de integrações e o componente adaptador do nível 3.
 - **Páginas que citam:** S2: [Diagrama de componentes](../sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md), [Estudo de caso](../sessao-02-c4-conteineres-e-componentes/estudo-de-caso.md), [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
 
+<a id="docker-container"></a>
+
+### Docker — What is a container?
+
+- **Autor:** Docker Inc.
+- **Publicação:** documentação oficial do Docker, consultada em 23 de dezembro de 2026.
+- **Link oficial:** <https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/>
+- **Uso no workshop:** definição de contêiner Docker como processo que roda isolado no computador, usada para separar o contêiner Docker, que é nó de implantação, do contêiner do C4, que é aplicação ou armazenamento de dados.
+- **Páginas que citam:** S3: [Docker e Kubernetes no C4](../sessao-03-c4-implantacao/docker-e-kubernetes-no-c4.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md).
+
 <a id="drawio-c4"></a>
 
 ### draw.io — C4 models and diagrams
@@ -111,7 +136,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Publicação:** documentação oficial do draw.io, consultada em 30 de novembro de 2026.
 - **Link oficial:** <https://www.drawio.com/docs/diagram-types/c4-modelling/>
 - **Uso no workshop:** biblioteca de formas C4 do draw.io e passo a passo para montar diagramas de contexto, contêineres e componentes.
-- **Páginas que citam:** S1: [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md).
+- **Páginas que citam:** S1: [Modelo C4: diagrama de contexto](../sessao-01-c4-e-requisitos/modelo-c4-contexto.md), [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md); S3: [Oficina: implantação no draw.io](../sessao-03-c4-implantacao/oficina-de-ferramentas.md).
 
 <a id="drawio-docs"></a>
 
@@ -124,7 +149,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
     - Aplicação no navegador, sem instalação: <https://app.diagrams.net/>
     - Versão para computador (Windows, macOS e Linux): <https://github.com/jgraph/drawio-desktop/releases>
 - **Uso no workshop:** uso da ferramenta (criar, salvar e exportar diagramas em SVG ou PNG) e opções de instalação para os participantes.
-- **Páginas que citam:** S1: [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Oficina: mecanismos nos diagramas](../sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md).
+- **Páginas que citam:** S1: [Oficina: C4 nível 1 no draw.io](../sessao-01-c4-e-requisitos/oficina-de-ferramentas.md); S2: [Oficina: contêineres no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md), [Oficina: componentes no draw.io](../sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md), [Oficina: mecanismos nos diagramas](../sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md); S3: [Oficina: implantação no draw.io](../sessao-03-c4-implantacao/oficina-de-ferramentas.md), [Oficina: o ambiente de produção](../sessao-03-c4-implantacao/oficina-de-producao.md).
 
 <a id="eeles-2005-furps-plus"></a>
 
@@ -228,6 +253,20 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Uso no workshop:** base para separar o problema, que está no mundo e é descrito pelos requisitos, da máquina que o resolve, descrita pela especificação. Essa distinção sustenta o bloco sobre espaço do problema e espaço da solução.
 - **Páginas que citam:** S1: [Espaço do problema e espaço da solução](../sessao-01-c4-e-requisitos/espaco-do-problema-e-da-solucao.md), [Síntese e referências](../sessao-01-c4-e-requisitos/sintese-e-referencias.md).
 
+<a id="kubernetes-docs"></a>
+
+### Kubernetes — documentação oficial
+
+- **Autor:** The Kubernetes Authors, projeto da Cloud Native Computing Foundation.
+- **Publicação:** documentação oficial do Kubernetes, consultada em 23 de dezembro de 2026.
+- **Link oficial:** <https://kubernetes.io/docs/concepts/workloads/pods/>
+- **Páginas citadas:**
+    - Pods: <https://kubernetes.io/docs/concepts/workloads/pods/>
+    - Arquitetura do cluster: <https://kubernetes.io/docs/concepts/architecture/>
+    - Nós: <https://kubernetes.io/docs/concepts/architecture/nodes/>
+- **Uso no workshop:** definições de pod (menor unidade implantável, com um ou mais contêineres que compartilham armazenamento e rede), de cluster (plano de controle e máquinas de trabalho) e de nó (máquina virtual ou física), usadas para situar cada um como nó de implantação no C4.
+- **Páginas que citam:** S3: [Docker e Kubernetes no C4](../sessao-03-c4-implantacao/docker-e-kubernetes-no-c4.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md).
+
 <a id="microsoft-cache-aside"></a>
 
 ### Microsoft — Cache-Aside pattern
@@ -277,3 +316,23 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 - **Link oficial:** <https://openid.net/specs/openid-connect-core-1_0.html>
 - **Uso no workshop:** camada de identidade sobre o OAuth 2.0, com o *ID Token*, para separar autenticação (quem é o usuário) de autorização (o que ele pode fazer) no mecanismo de autenticação e autorização.
 - **Páginas que citam:** S2: [Mecanismos técnicos de arquitetura](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), [Síntese e referências](../sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md).
+
+<a id="scarfone-hoffman-2009-firewalls"></a>
+
+### Scarfone e Hoffman (2009) — Guidelines on Firewalls and Firewall Policy (NIST SP 800-41 Rev. 1)
+
+- **Autores:** Karen Scarfone e Paul Hoffman.
+- **Publicação:** National Institute of Standards and Technology (NIST), Special Publication 800-41, revisão 1, setembro de 2009.
+- **Link oficial:** <https://doi.org/10.6028/NIST.SP.800-41r1>
+- **Uso no workshop:** guia do NIST sobre firewalls, que controlam o tráfego entre redes com posturas de segurança diferentes. A seção 3 descreve arranjos de rede com firewall, entre eles a DMZ para os servidores voltados para a internet (figura 3-2).
+- **Páginas que citam:** S3: [Zonas de rede e nuvem híbrida](../sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md).
+
+<a id="wiggins-12factor"></a>
+
+### Wiggins — The Twelve-Factor App
+
+- **Autor:** Adam Wiggins.
+- **Publicação:** site da metodologia, com a página "X. Dev/prod parity", atualizado em 2017 e consultado em 23 de dezembro de 2026.
+- **Link oficial:** <https://12factor.net/dev-prod-parity>
+- **Uso no workshop:** recomendação de manter desenvolvimento, homologação e produção tão parecidos quanto possível, com o mesmo tipo e a mesma versão de cada serviço de apoio em todos os ambientes. Sustenta a comparação entre os diagramas de implantação de cada ambiente.
+- **Páginas que citam:** S3: [Disponibilidade e ambientes](../sessao-03-c4-implantacao/disponibilidade-e-ambientes.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md).

@@ -2,11 +2,11 @@
 # Atualize com scripts/registrar_revisao.py; não edite o hash à mão.
 paginas:
 - caminho: docs/index.md
-  autor: dev-full-stack
+  autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: b60ca0a87170559786402899dda4c4c30c57a1bf57056d232660a5fe3f6a1066
-  curadoria: pendente
+  sha256: ec8dbd3284fe44e36b888b67321f57164bbd705cbe2fcd2eba54ff48bd17f697
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/index.md
   autor: wksp-organizador
   humanizer: ok
@@ -14,16 +14,16 @@ paginas:
   sha256: a791855241939aa4427c8b876529cd84fccb599f33ea716a59dc84f5f55a9749
   curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/index.md
-  autor: wksp-organizador
+  autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: e5a82209fef6d35b4d450d407ccdfd3d551a28db12f6fce8a482930966f7302a
+  sha256: 482f91152f7dd617b3a2b3b0a9327fc267b690c0293d398931ad87699a993232
   curadoria: ok
 - caminho: docs/referencia/bibliografia.md
-  autor: wksp-curador
+  autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 15f5118ca3e894ea8f6a782c2a1b6f3e4b97da5e7ecdaee4a2f627bee9fcfc48
+  sha256: eb78e2f5610d653da13e40b4a3f8aa1a1a9eb748e4629f187f489b3a410b3c1f
   curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/exercicios.md
   autor: wksp-pedagogo
@@ -74,16 +74,16 @@ paginas:
   sha256: 1cbf773a8d2d7c1ce0d477673114229789131d8d40883522884d4a7e17a350a2
   curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/oficina-de-ferramentas.md
-  autor: wksp-tecnico
+  autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: b6f92c712856bffb0b47977137530943c0d506e39227277f614e3ab396fb7863
+  sha256: d899783a92556148669d589413d0a539a7df2414a08b4c5aa625730f8024d1e7
   curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/exercicios.md
-  autor: wksp-pedagogo
+  autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 8cb699a4be388e28f5923e5dc11343a2e3441450bdc8fed5173100e21d266fbd
+  sha256: bcdf340206afc425dce08a4de9422527e9c9d9b53b9b27d4e36823f6a7287d17
   curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md
   autor: wksp-conteudista
@@ -92,10 +92,10 @@ paginas:
   sha256: 3addf0c9eeb9edc9f95bc02ee4d3e2acdfa855165417a503334b5debab9d5ad7
   curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md
-  autor: wksp-conteudista
+  autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: ffe5f1c45a3857a43d50ffb62da42efa693ea10cbe48073522658cf93309864d
+  sha256: 1dfcdfd1f327f655ced1447601372c6a757fd32c0d9c2cbe44bf587e56d72da7
   curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md
   autor: wksp-conteudista
@@ -116,26 +116,92 @@ paginas:
   sha256: 3368790df58e37aa0c759956bcacefe31d2896455a2c46f7a9fe1b782f189b40
   curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/sintese-e-referencias.md
-  autor: wksp-conteudista
+  autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 65629beaba8ea4c8f3e64ade2fdb0e1f7abe7ca0e6bd163453c0a9b31b4e826c
+  sha256: a2993f858a1aca18eb49c44f037bc335ded951bb024d5276c5081aded4cd87b3
   curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md
-  autor: wksp-tecnico
+  autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: c373e76436b74f27dcd1cf9c952de25f8b1b922e1f7b55374ea8f1ae1f02ff90
+  sha256: 5ab557d714bf1f758721f97c58b3f163628f29dfeb4b12f278efee3b11d1e33a
   curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md
-  autor: wksp-tecnico
+  autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 1d8fe6de377e3f08d145e23a1a9fe061373c5b62ac2168e346fbbe3afa0638db
+  sha256: 0e493a62f0ec53a1989da9d82a99f68e526a7af3cacb73f58480562151d2d746
   curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md
-  autor: wksp-tecnico
+  autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 2e74870156cc48bc6f45602cd3f182c31555d11faa07ca2370846c88c7d1207c
+  sha256: 97221463e78b4950f893e3e9df4ec47c040b33afe8141df252b07e93f9513a1c
+  curadoria: ok
+- caminho: docs/sessao-03-c4-implantacao/diagrama-de-implantacao.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: cf0f620fc9f064800c16cb80f6a82c2cec3a67c08914f4049873c00fd87d9425
+  curadoria: ok
+- caminho: docs/sessao-03-c4-implantacao/disponibilidade-e-ambientes.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 908828b720774e50d443669f0dd315a5b4eab347f302f53dd7fd3736e8d84db2
+  curadoria: ok
+- caminho: docs/sessao-03-c4-implantacao/docker-e-kubernetes-no-c4.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 3639cddbc52a736069366272703d2d29548cb1987463330cf0fbd71bc9deb181
+  curadoria: ok
+- caminho: docs/sessao-03-c4-implantacao/estudo-de-caso.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 075926ff9d9e0cafb1fb502de5c2e325acda553a7d1976bd4e553971417e309e
+  curadoria: ok
+- caminho: docs/sessao-03-c4-implantacao/exemplo-arquitetural.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: e3e0f2fae4d8f154e41b9550fab14c294282425aa41ab6dd4dd8e60a1ef14fce
+  curadoria: ok
+- caminho: docs/sessao-03-c4-implantacao/exercicios.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 9247a963c5e1504e60a43eb820a904654409196d6042ca839f93287d00c1413e
+  curadoria: ok
+- caminho: docs/sessao-03-c4-implantacao/index.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 71a9ec83a8c6adca8d68f3d962e3f54ccabf5e76bfec3b651b1cbcf3ee5a5805
+  curadoria: ok
+- caminho: docs/sessao-03-c4-implantacao/oficina-de-ferramentas.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: d6cfb68229bcb6b31178f217effdeb3ffdec22d7dd7fa69a2fe7340d48029b2e
+  curadoria: ok
+- caminho: docs/sessao-03-c4-implantacao/oficina-de-producao.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 1df4c16125ff04b2da2b9999ebc18675adeb88bb919192e11092df60fb4f0696
+  curadoria: ok
+- caminho: docs/sessao-03-c4-implantacao/sintese-e-referencias.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 060e3cf4115308052d6a85149c52a9329636be7a3a7a8593a9e2ce8ef9866001
+  curadoria: ok
+- caminho: docs/sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: f7152ee11f0281c8c84d49f194ebc9c180779d8e92ea8014d47a1c0a84cc86fc
   curadoria: ok

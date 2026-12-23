@@ -82,7 +82,7 @@ Atalhos usados neste experimento:
 
 O bloco comporta a entrega mínima, e o diagrama completo, com as dez setas da tabela, fica para depois da aula. Nos minutos finais do bloco, pare de desenhar onde estiver e confira se o diagrama já tem a entrega mínima, que são o título, a fronteira com o nome do sistema e a API de Contratação ligada ao Banco de Propostas e à Fila de Pendências, com as duas setas rotuladas e a tecnologia de cada uma. Com isso pronto, passe direto ao experimento C e salve e exporte o que a dupla tiver.
 
-As aplicações, o worker e os sistemas externos que faltarem ficam para depois da aula, no mesmo arquivo `contratacao-conteineres.drawio`. Termine o exercício 1 antes do exercício 4, que pede o diagrama de contêineres de uma solução do seu trabalho com as mesmas regras.
+As aplicações, o worker e os sistemas externos que faltarem ficam para depois da aula, no mesmo arquivo `contratacao-conteineres.drawio`. Termine o exercício 1 antes do exercício 4 da S3, que pede o diagrama de contêineres de uma solução do seu trabalho com as mesmas regras.
 
 !!! tip "Aplique agora"
     Escolha uma seta do diagrama e pergunte à outra pessoa da dupla o que trafega por ela e com que protocolo. Se a resposta não estiver escrita no rótulo, complete o rótulo.
@@ -92,7 +92,7 @@ As aplicações, o worker e os sistemas externos que faltarem ficam para depois 
 O exercício 1 pede o arquivo editável e uma imagem PNG.
 
 1. Salve o diagrama com o nome `contratacao-conteineres.drawio` pelo menu **Arquivo > Salvar como**.
-2. Exporte a imagem pelo menu **Arquivo > Exportar como > PNG**, com **Incluir uma cópia do meu diagrama** marcada, e clique em **Exportar**.
+2. Exporte a imagem pelo menu **Arquivo > Exportar...**, escolha **PNG**, deixe **Incluir uma cópia do meu diagrama** marcada e clique em **Exportar PNG**.
 
 === "macOS"
 

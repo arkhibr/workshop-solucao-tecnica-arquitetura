@@ -1,13 +1,12 @@
 # Exercícios da sessão 2
 
-Os quatro exercícios desta página abrem a caixa do Sistema de Contratação de Banda Larga da Operadora Horizonte, o mesmo sistema do exercício 2 da sessão 1. Os três primeiros são feitos em dupla, nos blocos de prática, e trazem a resposta num bloco recolhido. O último aplica o percurso dos dois encontros a uma solução do seu trabalho.
+Os três exercícios desta página abrem a caixa do Sistema de Contratação de Banda Larga da Operadora Horizonte, o mesmo sistema do exercício 2 da sessão 1. Os três são feitos em dupla, nos blocos de prática, e trazem a resposta num bloco recolhido. O exercício que aplica o percurso do workshop a uma solução do seu trabalho fica no fim da sessão 3, como [exercício 4](../sessao-03-c4-implantacao/exercicios.md#4-uma-solucao-do-seu-trabalho-nos-quatro-diagramas), e inclui o diagrama de implantação.
 
 | Exercício | Produto | Quando |
 |---|---|---|
 | 1 | Diagrama de contêineres do Sistema de Contratação | Na prática 1 |
 | 2 | Diagrama de componentes da API de Contratação | Na prática 2 |
 | 3 | Mecanismo técnico para cada cenário de qualidade da sessão 1 | Na prática 3 |
-| 4 | Contexto, contêineres, componentes e uma decisão de uma solução do seu trabalho | Depois da aula |
 
 ## Exercícios aplicados
 
@@ -104,18 +103,3 @@ Para cada cenário de qualidade do exercício 3 da sessão 1, escolha um mecanis
     | F | Validação imediata dos dados na tela, com o endereço consultado antes da proposta | Portal de Vendas | Nenhuma caixa nova. A maior parte do cenário depende do desenho da tela |
 
     Em D, E e F o mecanismo não cria caixa nova. Registre-o na descrição do contêiner ou do componente que já existe, para que o leitor encontre no diagrama a resposta a cada cenário.
-
-### 4. Uma solução do seu trabalho nos três níveis
-
-Escolha uma solução que você mantém e produza no draw.io os diagramas de contexto, de contêineres e de componentes do contêiner principal, junto com os produtos da tabela abaixo.
-
-| Produto | Conteúdo |
-|---|---|
-| Problema | Até cinco linhas, sem tecnologia |
-| Diagrama de contexto | Pessoas, sistema em escopo e sistemas externos, com setas rotuladas |
-| Diagrama de contêineres | Contêineres com tecnologia e a fronteira do sistema |
-| Diagrama de componentes | Os componentes de um único contêiner, com a fronteira desse contêiner |
-| Cenários de qualidade | Três cenários no formato do QAW, em três categorias do FURPS+, cada um com o mecanismo escolhido |
-| Decisão arquitetural | A decisão mais importante, duas alternativas consideradas, a escolhida e a consequência dela |
-
-Os diagramas são seus e não são publicados. Se for mostrar o material a outra equipe, troque os nomes dos sistemas internos por nomes genéricos como "CRM".

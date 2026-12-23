@@ -18,14 +18,14 @@ Não é preciso conhecer o modelo C4, FURPS+, o *Quality Attribute Workshop* (QA
 
 ## Formato e restrições
 
-- Dois encontros remotos de cerca de duas horas cada, na mesma semana. O roteiro da sessão 1 não ocupa todo o encontro, e o tempo restante fica sem bloco. Pela regra de informação frágil, dia da semana, data, horário e total por extenso não aparecem no material publicado; os minutos de cada bloco ficam só na coluna Tempo do roteiro.
+- Três encontros remotos de cerca de duas horas cada. Os dois primeiros acontecem na mesma semana; o terceiro foi acrescentado depois, na ARKH-168. O roteiro da sessão 1 não ocupa todo o encontro, e o tempo restante fica sem bloco. Pela regra de informação frágil, dia da semana, data, horário e total por extenso não aparecem no material publicado; os minutos de cada bloco ficam só na coluna Tempo do roteiro.
 - Ferramenta: draw.io no navegador (app.diagrams.net), sem instalação. O participante precisa de uma conta onde salvar arquivos (Google Drive, OneDrive ou o próprio computador).
 - Só modelagem. Não há código nem ambiente para instalar.
 - O caso público usado em aula é a jornada de uma reclamação registrada no portal Reclame Aqui. A "solução atual" e os exercícios usam a Operadora Horizonte, uma operadora de telecomunicações fictícia. Nenhum material cita a empresa do público.
 
 ## Objetivo geral
 
-Ao final dos dois encontros, o participante representa uma solução do seu trabalho em diagramas C4 (contexto, contêineres e componentes) e documenta os atributos de qualidade dela como cenários verificáveis.
+Ao final dos três encontros, o participante representa uma solução do seu trabalho em diagramas C4 (contexto, contêineres, componentes e implantação) e documenta os atributos de qualidade dela como cenários verificáveis.
 
 ## Sessão 1: Espaço da solução, C4 de contexto e requisitos FURPS+
 
@@ -99,9 +99,8 @@ Ao final desta sessão, o participante deve ser capaz de:
 2. **Aplicar** a notação do C4 nível 2 no draw.io, partindo do diagrama de contexto do exercício 1 ou do exercício 2 da sessão 1.
 3. **Analisar** a descrição de um contêiner para separar os componentes dele, os outros contêineres do sistema e os sistemas externos.
 4. **Relacionar** cada cenário de qualidade do exercício 3 da sessão 1 a um mecanismo técnico de arquitetura e ao contêiner ou componente onde ele aparece.
-5. **Criar** os diagramas de contexto, de contêineres e de componentes de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que compare duas alternativas.
 
-A proposta preliminar trazia um objetivo próprio para avaliar alternativas de decomposição. Ele passou a fazer parte do objetivo 5, porque a decisão arquitetural do exercício 4 pede duas alternativas e a justificativa da escolhida.
+A proposta preliminar trazia um objetivo próprio para avaliar alternativas de decomposição. Ele passou a fazer parte do objetivo de criação, porque a decisão arquitetural do exercício final pede duas alternativas e a justificativa da escolhida. Com a sessão 3 (ARKH-168), esse objetivo e o exercício que o pratica passaram para o fim da sessão 3, que acrescenta o diagrama de implantação.
 
 ### Sequência dos blocos
 
@@ -114,10 +113,10 @@ A sessão tem seis blocos iguais, três de teoria e três de prática, alternado
 | 3 | Teoria 2 | 20 min | Diagrama de componentes: um diagrama por contêiner, nome, tecnologia e responsabilidade de cada componente, fronteira do contêiner, setas sem tecnologia dentro do mesmo processo, quando vale e quando não vale desenhar o nível 3, e montagem em passos, um fluxo de cada vez | 1, 3 | Leitura guiada do diagrama de componentes do estudo de caso, montado por fluxo |
 | 4 | Prática 2 | 20 min | O que fica dentro do contêiner | 3 | Exercício 2 em duplas: componentes da API de Contratação |
 | 5 | Teoria 3 | 20 min | Mecanismos técnicos de arquitetura e onde cada um aparece nos níveis 2 e 3 | 4 | Tabela de mecanismos e um cenário da sessão 1 resolvido em conjunto |
-| 6 | Prática 3 | 20 min | Dos cenários aos mecanismos | 4 | Exercício 3 em duplas e combinação do exercício 4 |
+| 6 | Prática 3 | 20 min | Dos cenários aos mecanismos | 4 | Exercício 3 em duplas e combinação do exercício 4 da sessão 3 |
 | | **Total** | **120 min** | | | |
 
-O exercício 4 fica para depois da aula e fecha o workshop: cada participante aplica os três níveis e os mecanismos a uma solução do próprio trabalho. A sessão não tem folga. Se um bloco de prática atrasar, a dupla segue a entrega mínima da oficina e completa o exercício depois da aula.
+O exercício que fecha o workshop, com uma solução do próprio trabalho, passou para a sessão 3, onde ganha o diagrama de implantação. A sessão não tem folga. Se um bloco de prática atrasar, a dupla segue a entrega mínima da oficina e completa o exercício depois da aula.
 
 ### Mecanismos técnicos propostos
 
@@ -144,12 +143,64 @@ O cenário F, de usabilidade, depende mais do desenho da tela do que da arquitet
 | Primeiro contato | 1. Contêineres do Sistema de Contratação | Diagrama de contexto do exercício 2 da sessão 1 | Elementos e setas já classificados; a dupla só desenha |
 | Fronteira | 2. Componentes da API de Contratação | Contêiner do exercício 1 | Texto corrido com componentes, outros contêineres, sistemas externos e elementos que não entram no diagrama |
 | Requisitos de qualidade | 3. Mecanismos para os seis cenários | Cenários do exercício 3 da sessão 1 | Um mecanismo por cenário e o lugar dele nos diagramas dos exercícios 1 e 2 |
-| Sistema do participante | 4. Uma solução do seu trabalho nos três níveis | Todo o percurso dos dois encontros | Problema, três diagramas, três cenários com mecanismo e uma decisão arquitetural |
+
+O degrau do sistema do participante é o exercício 4 da sessão 3, que reúne os três encontros.
 
 ### Riscos pedagógicos
 
 - **Contêiner confundido com contêiner Docker.** O grupo tende a ler "contêiner" como unidade de implantação. A teoria 1 define o termo do C4 antes do primeiro desenho.
 - **Componente confundido com classe ou com contêiner.** No exercício 2, o Motor de Preços e o Worker de Integrações foram colocados para provocar essa decisão.
 - **Diagrama de componentes poluído.** O capítulo de referência recomenda poucos componentes por diagrama e montagem por fluxo. O exercício 2 tem oito componentes, no limite do legível.
-- **Exercício 4 grande.** Ele reúne os dois encontros e fica para depois da aula. O facilitador combina na prática 3 qual solução cada participante vai usar.
-- **Material do participante exposto.** Os diagramas do exercício 4 não são publicados, e a orientação de trocar nomes internos por nomes genéricos se repete na página.
+- **Exercício final grande.** Ele fica na sessão 3 e reúne os três encontros. O facilitador já combina na prática 3 desta sessão qual solução cada participante vai usar.
+
+## Sessão 3: Diagrama de implantação do C4
+
+A sessão 3 (ARKH-168) mostra onde a solução roda. O solicitante definiu 120 min em quatro blocos de 30 min, dois de teoria alternados com dois de prática, infraestrutura híbrida (datacenter próprio e nuvem, com nós genéricos, sem fornecedor) e quatro temas além da notação: Docker e Kubernetes no C4, zonas de rede e segurança, disponibilidade e escala, e um diagrama por ambiente. Para caberem em dois blocos de teoria, os quatro temas entram pelo que mudam no diagrama, sem aula de Kubernetes nem de redes. Os casos continuam os da sessão 2, com os mesmos contêineres, nomes e tecnologias: Reclame Aqui no exemplo, Ativação de Rede no estudo de caso e Contratação de Banda Larga nos exercícios. Os ambientes são fictícios.
+
+### Objetivos de aprendizagem
+
+Ao final desta sessão, o participante deve ser capaz de:
+
+1. **Distinguir** nó de implantação, nó de infraestrutura e instância de contêiner, e situar contêiner Docker, pod e cluster do Kubernetes como nós de implantação.
+2. **Aplicar** a notação do diagrama de implantação no draw.io, partindo do diagrama de contêineres da S2, para um ambiente de homologação.
+3. **Analisar** a descrição de um ambiente de produção híbrido para decidir zonas de rede, réplicas, balanceador e *failover* (troca para a cópia de reserva), e comparar o resultado com a homologação.
+4. **Relacionar** cenários de qualidade de disponibilidade, desempenho e segurança aos elementos do diagrama de implantação que os atendem.
+5. **Criar** os diagramas de contexto, de contêineres, de componentes e de implantação de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que compare duas alternativas.
+
+### Sequência dos blocos
+
+| # | Bloco | Tempo | Tema | Objetivos | Produto |
+|---|---|---|---|---|---|
+| 1 | Teoria 1 | 30 min | Notação, nós e instâncias, passagem do diagrama de contêineres para o de implantação, contêiner do C4 e contêiner Docker, cluster e pod | 1 | Leitura guiada do diagrama de produção do exemplo arquitetural, montado em passos |
+| 2 | Prática 1 | 30 min | Um ambiente | 2 | Exercício 1 em duplas: homologação do Sistema de Contratação |
+| 3 | Teoria 2 | 30 min | Zonas de rede e ligação entre datacenter e nuvem, réplicas, balanceador e failover, diferenças entre homologação e produção | 1, 3, 4 | Leitura guiada da produção e da homologação do estudo de caso |
+| 4 | Prática 2 | 30 min | Produção comparada à homologação | 3 | Exercício 2 em duplas e combinação do exercício 4 |
+| | **Total** | **120 min** | | | |
+
+O exercício 3 (objetivo 4) e o exercício 4 (objetivo 5) ficam para depois da aula. A sessão não tem folga.
+
+### Onde cada tema aparece
+
+| Tema | Teoria | Diagrama ou exercício |
+|---|---|---|
+| Docker e Kubernetes no C4 | Docker e Kubernetes no C4 | Clusters e pods do exemplo e dos exercícios 1 e 2 |
+| Zonas de rede e segurança | Zonas de rede e nuvem híbrida | Estudo de caso (rede de gerência e firewall), exercício 2 (DMZ, aplicações e dados), pedido C do exercício 3 |
+| Disponibilidade e escala | Disponibilidade e ambientes | Réplicas do exemplo, failover do estudo de caso, banco em espera do exercício 2, pedidos A e B do exercício 3 |
+| Um diagrama por ambiente | Disponibilidade e ambientes | Produção e homologação do estudo de caso, exercícios 1 e 2 e pedido D do exercício 3 |
+
+### Exercícios em degraus
+
+| Degrau | Exercício | Parte de | Chega a |
+|---|---|---|---|
+| Primeiro contato | 1. Ambiente de homologação do Sistema de Contratação | Diagrama de contêineres do exercício 1 da sessão 2 | Nós, instâncias, infraestrutura e setas já classificados; a dupla só desenha |
+| Fronteira | 2. Ambiente de produção do Sistema de Contratação | Diagrama do exercício 1 | Tabela de elementos sem o tipo, com nós, infraestrutura, réplicas e rotinas que não entram no diagrama, e a tabela que compara os ambientes |
+| Requisitos de qualidade | 3. Cenários de qualidade no diagrama de implantação | Pedidos vagos do patrocinador | Cenários em seis partes, categoria do FURPS+ e o elemento do diagrama de produção que atende cada um |
+| Sistema do participante | 4. Uma solução do seu trabalho nos quatro diagramas | Todo o percurso dos três encontros | Problema, quatro diagramas, três cenários com mecanismo e elemento do diagrama, e uma decisão arquitetural |
+
+### Riscos pedagógicos
+
+- **Contêiner do C4 confundido com contêiner Docker.** A teoria 1 separa os dois sentidos numa página própria, e a figura mostra onde cada termo entra no diagrama.
+- **Quatro temas em dois blocos de teoria.** Cada tema entra pelo que muda no desenho. Dúvidas de configuração de Kubernetes, redes ou nuvem ficam registradas e não ocupam o bloco.
+- **Diagrama de produção carregado.** O estudo de caso e o exercício 2 têm muitos nós. O estudo de caso é montado em quatro passos, e a oficina da prática 2 pede uma entrega mínima com sub-redes, balanceador, réplicas da API e o banco em espera.
+- **Exercício 4 grande.** Ele reúne os três encontros e fica para depois da aula. O facilitador combina na prática 3 da sessão 2 e confirma na prática 2 desta sessão qual solução cada participante vai usar.
+- **Material do participante exposto.** Os diagramas do exercício 4 não são publicados. Nomes de servidores, endereços e regras de firewall reais ficam fora do material.

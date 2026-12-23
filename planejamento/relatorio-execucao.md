@@ -1,6 +1,82 @@
 # Relatório de execução
 
-Este relatório registra a execução das duas sessões como participante, feita por `wksp-executor`. A seção **Sessão 2** (estágio 11, ARKH-23) é a execução mais recente e vem primeiro. A seção **Sessão 1** traz a reexecução da F7, sobre o commit `f438409`, e a primeira execução (F5, commit `e4e40e3`) fica resumida no fim, com a situação de cada item.
+Este relatório registra a execução das duas sessões como participante, feita por `wksp-executor`. A seção **Sessão 3** (ARKH-168) é a execução mais recente e vem primeiro, seguida da **Sessão 2** (estágio 11, ARKH-23). A seção **Sessão 1** traz a reexecução da F7, sobre o commit `f438409`, e a primeira execução (F5, commit `e4e40e3`) fica resumida no fim, com a situação de cada item.
+
+## Sessão 3 — ARKH-168 (rodada 1 de 2)
+
+Execução sobre o commit `4d73e16` do ramo `wksp/ARKH-168`, PR #5 em rascunho, feita como participante a partir do site e dos arquivos do repositório.
+
+**Veredito:** falhas. Os portões G1 a G3, G5 e G7 e o G6 da CI passam. Falham a exportação das duas oficinas, o enunciado do exercício 2 e as conferências de atribuição e de humanizador. Cada falha, com arquivo, trecho e correção sugerida, está no parecer de curadoria.
+
+### Ambiente
+
+- Linux, Python 3.11.2, venv `.venv` com `pip install -r requirements.txt` (zensical 0.1.7 e PyYAML). O runtime não tem Docker.
+- draw.io em <https://app.diagrams.net/?lang=pt-br>, pelo navegador do runtime, só para conferir menus, atalhos e a janela de exportação. Não desenhei as oficinas nele.
+
+### Portões
+
+| Portão | Comando | Resultado | Evidência |
+|---|---|---|---|
+| G1 | `python -m unittest discover -s tests` | ok | 130 testes, OK |
+| Anonimização | `python scripts/verificar_anonimizacao.py` | ok | 1 termo vetado conferido |
+| G2 | `python scripts/validate_content.py --all` | ok | 32 páginas, 64 imagens, 10 exercícios, sem erros |
+| G3 | `zensical build --strict` | ok | build sem avisos |
+| G4 | `python scripts/revisar_tom.py` | 7 ocorrências, justificadas no parecer | 5 `STACCATO-MEDIA`, 2 `REMATE-SEM-DADO` |
+| G5 | `python scripts/verificar_links.py` | ok | 47 links externos, 0 falhas |
+| G6 | CI, `validar.yml`, run `51390943927` por `workflow_dispatch` no ramo `wksp/ARKH-168` | ok nos dois jobs | Job de portões: ok. Job G6: 18 diagramas verificados, sem erros |
+| G7 | `python -m unittest tests.registro_revisao` | ok | página do `nav` com hash conferido |
+
+O G6 confere o build dos diagramas e as imagens exportadas. Ele não reproduz o passo a passo do participante. A CI foi consultada depois de concluída, e não por um `gh run watch` bloqueante.
+
+### Oficinas, como participante
+
+**Oficina de ferramentas (prática 1) e oficina de produção (prática 2)**
+
+- Experimento A, abrir o modelo: o menu **Arquivo > Abrir de > Dispositivo...** existe. O modelo `exemplos/modelo-c4-implantacao.drawio` tem a página "Modelo", a caixa branca com dois nós internos, uma instância azul em cada nó interno, o sistema externo em cinza, as três setas com tecnologia, a caixa "Antes de entregar, confira:" e a legenda. Confere com a saída esperada, por leitura do XML.
+- Experimento B, desenhar: não desenhei no navegador. Conferi a saída esperada com os diagramas de referência, por leitura do XML. Homologação: 9 nós de implantação, 6 instâncias, 10 setas com verbo e tecnologia, pods `x1`. Produção: três sub-redes, pods `x2`, `x4` e `x2`, mensageria `x3`, banco primário e em espera ligados por replicação, dois gateways de VPN. Confere com o texto.
+- Experimento C, exportar: **falha**. O menu do draw.io em português tem **Exportar...**, e não **Exportar como**. O diálogo já vem com PNG escolhido e com **Incluir uma cópia do meu diagrama** marcada, e o botão de confirmação é **Exportar PNG**. Ver a falha 1 no parecer.
+- Atalhos conferidos no menu: Ctrl+O (Cmd+O), Ctrl+Shift+H ("Ajustar janela") e Ctrl+Shift+S ("Salvar como..."). Ctrl+D, Enter, F2 e Shift+Enter não foram exercitados.
+- Tempo: não verificado. Não cronometrei uma dupla real, e a afirmação de que a entrega mínima cabe no bloco fica sem aprovação.
+
+**Exercícios**
+
+- Exercício 1: o enunciado com as duas tabelas é suficiente, e a resposta de referência confere com `contratacao-implantacao-homologacao.drawio`.
+- Exercício 2: a resposta de referência confere com `contratacao-implantacao-producao.drawio`. O enunciado é um bloco de três parágrafos corridos, e não de uma a duas frases com os dados em tabela. Ver a falha 2.
+- Exercício 3: a resposta de referência é coerente com os cenários da S1 e com os diagramas. O pedido B repete o cenário A da S2, conforme o texto. Não resolvi o exercício às cegas.
+- Exercício 4: não executado. Depende de uma solução do participante, e não há resposta de referência.
+
+### Conteúdo e fontes
+
+- Docker, escopo de diagrama de implantação e nó de implantação com contêiner Docker: confirmados na página oficial do C4 (c4model.com).
+- Pod, cluster e nó no Kubernetes: confirmados na documentação oficial. Os trechos vieram de resumo da página, e não de texto literal. Conferir a redação exata antes de citar.
+- Paridade entre ambientes do *The Twelve-Factor App*: confirmada em texto literal.
+- Bass, Clements e Kazman, três formas de redundância e classificação das táticas: **não verificado**. A página do SEI é só a ficha do livro, e não achei fonte secundária. Ver a falha 3.
+- NIST SP 800-41 Rev. 1 e NIST SP 800-77 Rev. 1: os links respondem 200 no G5. O conteúdo não foi conferido em profundidade.
+- Objetivos do `index.md` da S3: iguais aos do plano pedagógico, nos cinco itens.
+- Coerência com as sessões 1 e 2: o cenário da Black Friday, os nomes de contêineres e os seis sistemas externos da Ativação conferem.
+- Informação frágil: nenhum dia, data ou horário. Os minutos aparecem só na coluna Tempo do roteiro.
+- Marcadores proibidos: nenhum.
+
+### Histórico
+
+- Rodada 3 (commit `80c2e0e`, autorizada pela coordenadora): conferi a ideia 5 da síntese, as setas de replicação e de failover e as bordas dos nós nos diagramas de implantação de produção (PNG renderizado). A CI no `80c2e0e` (execução `51395425598`) passou nos dois jobs. Não conferi os demais diagramas. O veredito atual é **aprovado para a revisão humana, com ressalvas** (tempo não cronometrado, experimentos B e C não refeitos no draw.io pelo participante, NIST só nos endereços). Os itens não executados não aparecem como aprovados.
+
+- Rodada 1: falhas 1 a 5 devolvidas à autora de workshops pelo comentário na issue.
+- Rodada 2 (commit `e35964a`): revalidei só as falhas 1 a 5 e o que elas tocam. As falhas 1, 2, 4 e 5 e a parte da falha 3 que trata da atribuição a Bass estão resolvidas. Resta uma falha residual: a ideia 5 da síntese cita o c4model.com para réplicas, número de cópias e seta de replicação, e o site não define isso. Veredito final: **falhas**, rodada 2 de 2, esgotada. Histórico para a autora levar ao solicitante.
+
+### Rodada 2 — checagem dos itens devolvidos (`e35964a`)
+
+| Item | Resultado | Evidência |
+|---|---|---|
+| 1. Exportação | ✅ | `Arquivo > Exportar...`, PNG, "Incluir uma cópia…" e "Exportar PNG" nas oficinas da S1 (1), S2 (3) e S3 (2). Conferido linha a linha |
+| 2. Exercício 2 | ✅ | Enunciado de duas frases, dados em tabela. Respostas de referência e `Cópias` batem com `contratacao-implantacao-producao.drawio` |
+| 3. Bass | ⚠️ parcial | Atribuição tirada de `disponibilidade-e-ambientes.md` e da bibliografia. Na ideia 5 da síntese, a citação ao c4model.com cobre também réplicas e seta de replicação, que o site não define |
+| 4. Contrastes | ✅ | As duas frases foram reescritas como afirmações |
+| 5. `*failover*` | ✅ | Itálico com glosa em `index.md:15` e em `plano-pedagogico.md:166`. Os objetivos de 1 a 5 continuam iguais |
+
+Portões na rodada 2: G1 ✅ (130 testes), G2 ✅, G3 ✅, G7 ✅. G5: uma falha transitória, 404 em `csrc.nist.gov/pubs/sp/800/77/r1/final` na primeira execução. Duas execuções seguintes deram 0 falhas, e o link responde 200 em requisições diretas. O link não mudou. G6 não foi reexecutado: o commit não altera `.drawio` nem SVG.
+
+G4 passou de 7 para 8 ocorrências. A nova é `REMATE-SEM-DADO` em `exercicios.md`, "Decida o tipo de cada elemento e quais linhas não entram no diagrama." É instrução de procedimento, como as outras justificadas no parecer.
 
 ## Sessão 2 — estágio 11 (ARKH-23)
 

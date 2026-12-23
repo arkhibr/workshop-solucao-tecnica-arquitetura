@@ -553,4 +553,241 @@ for i, nome in enumerate(itens):
         f.text(938, y + 25, extra[i], "d")
 f.save("s2-mecanismos-no-c4.svg")
 
+# ===================================================================== sessão 3
+NO_BORDA, INFRA_FUNDO, INFRA_BORDA, ALERTA = "#7A7A7A", "#ECEFF1", "#546E7A", "#B3261E"
+
+
+def no_impl(f, x, y, w, h, nome, linhas=("[Nó de implantação]",), rep=None):
+    """Nó de implantação: caixa branca de borda cinza, nome no alto à esquerda e, se houver, as cópias à direita."""
+    f.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#FFFFFF" stroke="{NO_BORDA}" stroke-width="2"/>')
+    f.add(f'<text x="{x + 12}" y="{y + 22}" style="fill:#333333;font:700 14px Arial, sans-serif">{escape(nome)}</text>')
+    for i, s in enumerate(linhas):
+        f.add(f'<text x="{x + 12}" y="{y + 40 + i * 18}" style="fill:#425466;font:400 14px Arial, sans-serif">{escape(s)}</text>')
+    if rep:
+        f.add(f'<text x="{x + w - 12}" y="{y + 24}" text-anchor="end" '
+              f'style="fill:#333333;font:700 16px Arial, sans-serif">{escape(rep)}</text>')
+
+
+def infra(f, x, y, w, h, nome):
+    """Nó de infraestrutura: cinza-azulado, com o nome centrado (uma ou duas linhas)."""
+    f.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{INFRA_FUNDO}" stroke="{INFRA_BORDA}" stroke-width="2"/>')
+    nomes = nome if isinstance(nome, (list, tuple)) else [nome]
+    y0 = y + h / 2 + 5 - (len(nomes) - 1) * 9
+    for i, s in enumerate(nomes):
+        f.add(f'<text x="{x + w / 2}" y="{y0 + i * 18}" text-anchor="middle" '
+              f'style="fill:#263238;font:700 14px Arial, sans-serif">{escape(s)}</text>')
+
+
+def seta_alerta(f, x1, y1, x2, y2):
+    f.add(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{ALERTA}" stroke-width="2.5" '
+          f'stroke-dasharray="7 5" marker-end="url(#r)"/>')
+
+
+# 13. Do diagrama de contêineres ao de implantação ------------------------------
+f = Fig(1100, 520, "Do diagrama de contêineres ao diagrama de implantação",
+        "Duas zonas. À esquerda, o nível 2, modelo estático desenhado uma vez: a fronteira do sistema em escopo com o "
+        "contêiner API e o banco de dados ligados por uma seta. À direita, o diagrama de implantação de um ambiente: "
+        "o nó Nuvem contém o nó Pod, marcado com x3, com a instância da API dentro, e o nó Servidor de banco, com a "
+        "instância do banco dentro. Setas verdes tracejadas levam cada contêiner à sua instância, com o rótulo vira "
+        "instância. Ao lado, as notas: x3 no canto indica três cópias da mesma instância, e a instância repete o nome e "
+        "a tecnologia do nível 2. Na base, a frase: o contêiner é desenhado uma vez; cada ambiente mostra onde e "
+        "quantas cópias dele rodam.")
+f.bound(30, 24, 400, 420, "NÍVEL 2 · CONTÊINERES", "modelo estático, desenhado uma vez")
+fronteira(f, 60, 100, 340, 320, "Sistema em escopo")
+f.solid(130, 140, 200, 64, CONTEINER, "API")
+f.arrow(230, 206, 230, 254)
+f.cylinder(230, 258, 160, 80, CONTEINER, "Banco")
+f.bound(500, 24, 570, 420, "IMPLANTAÇÃO · UM AMBIENTE", "onde e quantas cópias rodam")
+no_impl(f, 530, 90, 510, 340, "Nuvem")
+no_impl(f, 560, 150, 260, 120, "Pod", rep="x3")
+f.solid(580, 206, 220, 52, CONTEINER, "API")
+no_impl(f, 560, 290, 260, 126, "Servidor de banco")
+f.cylinder(690, 344, 180, 64, CONTEINER, "Banco")
+f.arrow(332, 172, 576, 232, ["vira", "instância"], lx=465, ly=168, color=VERDE, dashed=True)
+f.arrow(312, 300, 598, 372, ["vira", "instância"], lx=465, ly=296, color=VERDE, dashed=True)
+f.lines(850, 200, ["x3 no canto:", "três cópias da", "mesma instância"], "d")
+f.lines(850, 340, ["mesmo nome e", "tecnologia do", "nível 2"], "d")
+f.text(550, 490, "O contêiner é desenhado uma vez; cada ambiente mostra onde e quantas cópias dele rodam.", "d", "middle")
+f.save("s3-conteineres-para-implantacao.svg")
+
+# 14. Os três elementos do diagrama de implantação ------------------------------
+f = Fig(1100, 460, "Os três elementos do diagrama de implantação",
+        "Três zonas numeradas. 1 Nó de implantação: caixas brancas uma dentro da outra, Datacenter, Máquina virtual e "
+        "Servidor de aplicação, com a nota onde algo roda; um nó pode conter outros nós. 2 Nó de infraestrutura: quatro "
+        "caixas cinza-azuladas, balanceador de carga, firewall, DNS e gateway de VPN, com a nota apoia a implantação, "
+        "não é contêiner do sistema. 3 Instância de contêiner: a caixa azul API de Casos, Java e Spring Boot, dentro do "
+        "nó Pod da API marcado com x3, com a nota cópia em execução de um contêiner do nível 2.")
+f.bound(30, 24, 340, 410, "NÓ DE IMPLANTAÇÃO", "onde algo roda")
+f.badge(340, 54, 1)
+no_impl(f, 56, 96, 288, 250, "Datacenter")
+no_impl(f, 76, 150, 248, 180, "Máquina virtual")
+no_impl(f, 96, 204, 208, 110, "Servidor de aplicação")
+f.lines(56, 380, ["onde algo roda; um nó pode", "conter outros nós"], "d")
+f.bound(380, 24, 340, 410, "NÓ DE INFRAESTRUTURA", "apoia a implantação")
+f.badge(690, 54, 2)
+for i, nome in enumerate(["Balanceador de carga", "Firewall", "DNS", "Gateway de VPN"]):
+    infra(f, 406, 96 + i * 60, 288, 48, nome)
+f.lines(406, 380, ["apoia a implantação, mas não é", "contêiner do sistema"], "d")
+f.bound(730, 24, 340, 410, "INSTÂNCIA DE CONTÊINER", "o que roda dentro do nó")
+f.badge(1040, 54, 3)
+no_impl(f, 756, 96, 288, 220, "Pod da API", rep="x3")
+f.solid(786, 176, 228, 80, CONTEINER, "API de Casos", ["Java e Spring Boot"])
+f.lines(756, 380, ["cópia em execução de um", "contêiner do nível 2"], "d")
+f.save("s3-elementos-implantacao.svg")
+
+# 15. Contêiner do C4, contêiner Docker, pod e cluster --------------------------
+f = Fig(1100, 590, "Contêiner do C4, contêiner Docker, pod e cluster",
+        "Duas zonas. À esquerda, caixas uma dentro da outra: Cluster Kubernetes, Nó do cluster, Pod e Contêiner Docker, "
+        "todos nós de implantação, e no centro a instância azul API de Casos. À direita, cinco cartões dizem onde cada "
+        "termo entra no C4: contêiner do C4 é a aplicação ou o banco do nível 2 e vira instância; contêiner Docker é nó "
+        "de implantação, infraestrutura em contêiner; pod é nó de implantação com um ou mais contêineres; nó do cluster "
+        "é nó de implantação, máquina virtual ou física; cluster é o nó de implantação que reúne os nós. Na base, a nota: "
+        "no diagrama, mostre só os níveis que ajudam quem lê; muitas equipes desenham cluster, pod e instância.")
+f.bound(30, 24, 480, 500, "DO CLUSTER À INSTÂNCIA", "cada caixa branca é um nó")
+no_impl(f, 56, 96, 428, 400, "Cluster Kubernetes")
+no_impl(f, 76, 150, 388, 326, "Nó do cluster")
+no_impl(f, 96, 204, 348, 252, "Pod")
+no_impl(f, 116, 258, 308, 178, "Contêiner Docker")
+f.solid(146, 316, 248, 96, CONTEINER, "API de Casos", ["[Instância de contêiner]"])
+f.bound(540, 24, 530, 500, "ONDE CADA TERMO ENTRA NO C4", "o mesmo nome, papéis diferentes")
+termos = [("Contêiner do C4", "aplicação ou banco do nível 2; vira instância", CONTEINER),
+          ("Contêiner Docker", "nó de implantação (infraestrutura em contêiner)", NO_BORDA),
+          ("Pod", "nó de implantação; um ou mais contêineres", NO_BORDA),
+          ("Nó do cluster", "nó de implantação; máquina virtual ou física", NO_BORDA),
+          ("Cluster", "nó de implantação que reúne os nós", NO_BORDA)]
+for i, (nome, desc, cor) in enumerate(termos):
+    f.card(566, 96 + i * 78, 478, 68, nome, [desc], cor)
+f.text(30, 560, "No diagrama, mostre só os níveis que ajudam quem lê: muitas equipes desenham Cluster > Pod > instância.", "d")
+f.save("s3-conteiner-c4-docker-kubernetes.svg")
+
+# 16. Zonas de rede e ligação híbrida -------------------------------------------
+f = Fig(1100, 700, "Zonas de rede e ligação entre datacenter e nuvem",
+        "À esquerda, o nó Nuvem pública. O tráfego da Internet entra pelo firewall de borda, com HTTPS da internet, e "
+        "chega à DMZ, a sub-rede pública, onde ficam o firewall de aplicação web e o balanceador de carga. Do balanceador, "
+        "só o tráfego liberado passa pelo firewall interno até a sub-rede de aplicações, onde roda a instância da API. "
+        "A API grava em SQL no banco da sub-rede de dados, que não tem acesso da internet. A API também fala com o "
+        "gateway de VPN da nuvem, ligado por um túnel VPN IPsec ao gateway de VPN do nó Datacenter da operadora, de onde "
+        "a chamada em JSON/HTTPS pela VPN chega ao CRM, na rede interna. Selos: 1 entrada pela DMZ, 2 firewall entre "
+        "zonas, 3 dados sem acesso da internet, 4 ligação híbrida.")
+f.add(f'<rect x="190" y="24" width="160" height="40" rx="20" class="pill"/>')
+f.text(270, 50, "Internet", "lk", "middle")
+no_impl(f, 30, 84, 630, 556, "Nuvem pública")
+f.arrow(270, 64, 270, 138, "HTTPS da internet", lx=282, ly=112, anchor="start")
+infra(f, 200, 140, 140, 44, "Firewall")
+f.bound(60, 206, 440, 100, "DMZ", "sub-rede pública")
+f.badge(45, 236, 1)
+f.arrow(270, 184, 270, 224)
+infra(f, 200, 226, 140, 64, ["Firewall de", "aplicação web"])
+f.arrow(340, 258, 358, 258)
+infra(f, 360, 226, 130, 64, ["Balanceador", "de carga"])
+f.arrow(425, 290, 425, 328)
+infra(f, 355, 330, 140, 40, "Firewall interno")
+f.badge(330, 350, 2)
+f.text(310, 355, "só tráfego liberado", "lk", "end")
+f.bound(60, 392, 440, 96, "SUB-REDE DE APLICAÇÕES", "privada")
+f.arrow(425, 370, 425, 408)
+f.solid(355, 410, 140, 60, CONTEINER, "API")
+f.bound(60, 512, 440, 104, "SUB-REDE DE DADOS", "sem acesso da internet")
+f.badge(45, 542, 3)
+f.arrow(425, 470, 425, 526)
+f.text(435, 505, "SQL", "lk")
+f.cylinder(425, 528, 140, 72, CONTEINER, "Banco")
+f.arrow(495, 440, 518, 440)
+infra(f, 520, 412, 124, 64, ["Gateway", "de VPN"])
+no_impl(f, 760, 84, 310, 556, "Datacenter da operadora")
+infra(f, 915, 412, 150, 64, ["Gateway", "de VPN"])
+f.add(f'<defs><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" '
+      f'markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="{ESCURO}"/></marker></defs>')
+f.add(f'<line x1="646" y1="444" x2="911" y2="444" stroke="{ESCURO}" stroke-width="5" marker-end="url(#t)"/>')
+f.lines(710, 410, ["túnel", "VPN IPsec"], "lk", "middle", step=18)
+f.badge(710, 476, 4)
+f.bound(780, 540, 280, 92, "REDE INTERNA", None)
+f.arrow(990, 476, 990, 566)
+f.lines(978, 500, ["JSON/HTTPS", "pela VPN"], "lk", "end", step=18)
+f.solid(930, 568, 120, 50, EXTERNO, "CRM")
+f.text(30, 680, "1 entrada pela DMZ  ·  2 firewall entre zonas  ·  3 dados sem acesso da internet  ·  4 ligação híbrida", "d")
+f.save("s3-zonas-de-rede-hibrido.svg")
+
+# 17. Réplicas, balanceador e failover ------------------------------------------
+f = Fig(1100, 480, "Réplicas, balanceador e failover",
+        "Duas zonas. À esquerda, escala e disponibilidade da aplicação: o balanceador de carga, selo 2, envia as "
+        "chamadas ao nó Pod da API marcado com x3, com a instância API dentro. Abaixo, três cópias iguais da API, selo 1, "
+        "com a legenda x3 igual a três cópias iguais, e a nota: se uma réplica cai, o balanceador manda as chamadas para "
+        "as outras. À direita, disponibilidade dos dados: o banco primário, na zona A, replica cada gravação para o banco "
+        "em espera, na zona B. A API lê e grava no primário; uma seta vermelha tracejada, selo 3, mostra o failover: o "
+        "banco em espera assume quando o primário cai.")
+f.add(f'<defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" '
+      f'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{ALERTA}"/></marker></defs>')
+f.bound(30, 24, 560, 430, "ESCALA E DISPONIBILIDADE DA APLICAÇÃO", "réplicas atrás de um balanceador")
+infra(f, 60, 200, 150, 64, ["Balanceador", "de carga"])
+f.badge(135, 176, 2)
+no_impl(f, 260, 100, 300, 200, "Pod da API", rep="x3")
+f.solid(290, 176, 240, 80, CONTEINER, "API", ["instância de contêiner"])
+f.arrow(212, 228, 286, 220)
+f.badge(262, 350, 1)
+for i in range(3):
+    f.solid(290 + i * 85, 330, 70, 40, CONTEINER, "API")
+f.text(410, 394, "x3 = três cópias iguais", "lk", "middle")
+f.lines(56, 422, ["se uma réplica cai, o balanceador manda as chamadas para as outras"], "d")
+f.bound(620, 24, 450, 430, "DISPONIBILIDADE DOS DADOS", "primário e cópia em outra zona")
+f.lines(855, 140, ["replica cada", "gravação"], "lk", "middle", step=18)
+f.cylinder(730, 170, 160, 90, CONTEINER, "Banco primário")
+f.cylinder(980, 170, 160, 90, CONTEINER, "Banco em espera")
+f.arrow(812, 214, 896, 214)
+f.text(730, 282, "zona A", "d", "middle")
+f.text(980, 282, "zona B", "d", "middle")
+f.solid(760, 320, 200, 56, CONTEINER, "API")
+f.arrow(820, 318, 750, 290, "lê e grava", lx=760, ly=314, anchor="end")
+seta_alerta(f, 920, 318, 975, 292)
+f.badge(1010, 320, 3)
+f.text(845, 410, "failover: o banco em espera assume", "x", "middle")
+f.text(845, 430, "quando o primário cai", "x", "middle")
+f.save("s3-replicas-balanceador-failover.svg")
+
+# 18. Um diagrama por ambiente --------------------------------------------------
+f = Fig(1100, 660, "Um diagrama por ambiente: homologação e produção",
+        "Duas zonas lado a lado com as mesmas instâncias: Painel, Orquestrador e Banco. Em homologação, o orquestrador "
+        "roda num servidor x1, o banco num servidor x1, sem réplica e sem balanceador, e o orquestrador chama o "
+        "Simulador da Gerência de Rede. Em produção, o painel chama um balanceador, que reparte as chamadas entre os "
+        "orquestradores de um servidor x2; o banco primário tem uma réplica na nuvem; e o orquestrador chama a Gerência "
+        "de Rede real através de um firewall. Na base, quatro cartões do que muda entre ambientes: instâncias, "
+        "infraestrutura, sistemas externos e dados. O que não muda: os contêineres e as tecnologias.")
+f.bound(30, 24, 500, 430, "HOMOLOGAÇÃO", "o mínimo para testar")
+f.solid(80, 100, 160, 50, CONTEINER, "Painel")
+no_impl(f, 60, 170, 220, 110, "Servidor", rep="x1")
+f.solid(80, 216, 180, 50, CONTEINER, "Orquestrador")
+no_impl(f, 300, 170, 210, 110, "Servidor de banco", rep="x1")
+f.cylinder(405, 214, 150, 56, CONTEINER, "Banco")
+f.arrow(228, 150, 228, 214)
+f.arrow(262, 241, 328, 241)
+f.arrow(170, 268, 170, 328)
+f.solid(60, 330, 220, 64, EXTERNO, ["Simulador da", "Gerência de Rede"])
+f.lines(310, 350, ["sem réplica", "sem balanceador"], "d")
+f.bound(570, 24, 500, 430, "PRODUÇÃO", "o necessário para os cenários de qualidade")
+f.solid(600, 100, 100, 50, CONTEINER, "Painel")
+f.arrow(700, 125, 718, 125)
+infra(f, 720, 100, 130, 50, "Balanceador")
+no_impl(f, 600, 170, 220, 110, "Servidor", rep="x2")
+f.solid(620, 216, 180, 50, CONTEINER, "Orquestrador")
+f.arrow(770, 150, 770, 214)
+no_impl(f, 840, 170, 210, 110, "Servidor de banco")
+f.cylinder(945, 214, 150, 56, CONTEINER, "Primário")
+f.arrow(802, 241, 868, 241)
+no_impl(f, 840, 300, 210, 120, "Nuvem")
+f.cylinder(945, 352, 150, 56, CONTEINER, "Réplica")
+f.arrow(1008, 270, 1008, 354)
+f.arrow(710, 268, 710, 298)
+infra(f, 640, 300, 140, 40, "Firewall")
+f.arrow(710, 340, 710, 368)
+f.solid(600, 370, 220, 56, EXTERNO, "Gerência de Rede")
+f.text(30, 490, "O QUE MUDA ENTRE AMBIENTES", "zone")
+muda = [("Instâncias", ["x1 em homologação,", "x2 em produção"]),
+        ("Infraestrutura", ["balanceador, firewall", "e VPN só na produção"]),
+        ("Sistemas externos", ["simulador × sistema", "real"]),
+        ("Dados", ["dados de teste ×", "dados reais"])]
+for i, (nome, desc) in enumerate(muda):
+    f.card(30 + i * 260, 506, 250, 96, nome, desc, VERDE)
+f.text(30, 636, "O que não muda: os contêineres e as tecnologias.", "lk")
+f.save("s3-homologacao-producao.svg")
+
 print("figuras gravadas em", OUT)
