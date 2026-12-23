@@ -14,7 +14,6 @@ Ao final desta sessão, o participante deve ser capaz de:
 2. **Aplicar** a notação do C4 nível 2 no draw.io, partindo do diagrama de contexto do exercício 1 ou do exercício 2 da sessão 1.
 3. **Analisar** a descrição de um contêiner para separar os componentes dele, os outros contêineres do sistema e os sistemas externos.
 4. **Relacionar** cada cenário de qualidade do exercício 3 da sessão 1 a um mecanismo técnico de arquitetura e ao contêiner ou componente onde ele aparece.
-5. **Criar** os diagramas de contexto, de contêineres e de componentes de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que compare duas alternativas.
 
 ## Roteiro da sessão
 
@@ -27,8 +26,8 @@ A sessão alterna teoria e prática em seis blocos iguais, e cada prática resol
 | 3 | [Diagrama de componentes](diagrama-de-componentes.md) e [Estudo de caso](estudo-de-caso.md) | Teoria: componentes | 20 min | Participante lê o diagrama de componentes do estudo de caso montado por fluxo e decide quando vale e quando não vale desenhar o nível 3 |
 | 4 | [Oficina: componentes no draw.io](oficina-de-componentes.md) | Prática: o que fica dentro do contêiner | 20 min | Duplas resolvem o [exercício 2](exercicios.md#2-diagrama-de-componentes-da-api-de-contratacao), separando componentes, outros contêineres e sistemas externos |
 | 5 | [Mecanismos técnicos de arquitetura](mecanismos-tecnicos.md) | Teoria: mecanismos técnicos | 20 min | Tabela de mecanismos lida em conjunto e um cenário de qualidade da S1 resolvido com a turma, com o lugar do mecanismo nos níveis 2 e 3 |
-| 6 | [Oficina: mecanismos nos diagramas](oficina-de-mecanismos.md) | Prática: dos cenários aos mecanismos | 20 min | Duplas resolvem o [exercício 3](exercicios.md#3-mecanismos-tecnicos-para-os-cenarios-de-qualidade); combinação de qual solução cada participante usa no [exercício 4](exercicios.md#4-uma-solucao-do-seu-trabalho-nos-tres-niveis) |
-| | [Exercícios](exercicios.md) e [Síntese e referências](sintese-e-referencias.md) | Depois da aula | fora da soma | O exercício 4 fecha o workshop, e a síntese reúne as ideias essenciais dos dois encontros |
+| 6 | [Oficina: mecanismos nos diagramas](oficina-de-mecanismos.md) | Prática: dos cenários aos mecanismos | 20 min | Duplas resolvem o [exercício 3](exercicios.md#3-mecanismos-tecnicos-para-os-cenarios-de-qualidade); combinação de qual solução cada participante usa no [exercício 4 da S3](../sessao-03-c4-implantacao/exercicios.md#4-uma-solucao-do-seu-trabalho-nos-quatro-diagramas) |
+| | [Exercícios](exercicios.md) e [Síntese e referências](sintese-e-referencias.md) | Depois da aula | fora da soma | Os exercícios que não terminaram no bloco são concluídos, e a síntese reúne as ideias essenciais da sessão |
 | | | | **120 min** | |
 
 ## Como conduzir
@@ -38,7 +37,7 @@ A sessão alterna teoria e prática em seis blocos iguais, e cada prática resol
 - Na prática 2, o Motor de Preços e o Worker de Integrações foram colocados para provocar a decisão entre componente e contêiner. Deixe a dupla discutir antes de revelar a resposta.
 - Mantenha poucos componentes por diagrama e monte o diagrama por fluxo, um de cada vez. Se a dupla encher o diagrama, pergunte que fluxo cada seta atende.
 - A sessão não tem folga. Se uma prática atrasar, a dupla segue a entrega mínima da oficina correspondente e completa o exercício depois da aula. Não tire tempo do bloco seguinte.
-- Na prática 3, combine com cada participante qual solução do trabalho dele será usada no exercício 4, para que ninguém comece o exercício sem escolha feita.
+- Na prática 3, combine com cada participante qual solução do trabalho dele será usada no exercício 4 da S3, para que ninguém chegue à sessão 3 sem escolha feita.
 - Diagramas de sistemas reais dos participantes não são publicados. Quem quiser mostrar o próprio trabalho pode trocar os nomes por nomes genéricos.
 - Retome o que cada participante trouxe da S1: o diagrama de contexto do exercício 1 ou do exercício 2 e os cenários de qualidade do exercício 3. Eles são o ponto de partida dos exercícios 1 e 3 desta sessão.
 

@@ -7,13 +7,13 @@ hide:
   - footer
 banner:
   title: "Solução técnica e arquitetura com o modelo C4"
-  text: "Workshop para analistas de TI: representar uma solução com o modelo C4 no draw.io e escrever requisitos de qualidade como cenários verificáveis."
+  text: "Workshop para analistas de TI: representar uma solução com o modelo C4 no draw.io, do contexto à implantação, e escrever requisitos de qualidade como cenários verificáveis."
   button:
     label: "Começar pela S1"
     link: "sessao-01-c4-e-requisitos/"
   button2:
-    label: "Ir para a S2"
-    link: "sessao-02-c4-conteineres-e-componentes/"
+    label: "Ir para a S3"
+    link: "sessao-03-c4-implantacao/"
 cards_title: "Sessões do workshop"
 cards:
   - section: "Encontro 1"
@@ -26,6 +26,11 @@ cards:
     title: "S2 — Contêineres e componentes"
     text: "Diagramas de contêineres e de componentes do C4 e mecanismos técnicos de arquitetura."
     link: "sessao-02-c4-conteineres-e-componentes/"
+  - section: "Encontro 3"
+    icon: "lucide/server"
+    title: "S3 — Implantação"
+    text: "Diagrama de implantação do C4: nós e instâncias, Docker e Kubernetes, zonas de rede, nuvem híbrida, disponibilidade e ambientes."
+    link: "sessao-03-c4-implantacao/"
   - section: "Referência"
     icon: "lucide/book-open"
     title: "Bibliografia"
@@ -35,11 +40,11 @@ cards:
 
 # Workshop: Solução técnica e arquitetura com o modelo C4
 
-Este workshop prepara analistas de TI para descrever uma solução de software de modo que outra equipe, um arquiteto ou um gestor entenda o que ela faz, com quem conversa e que qualidades precisa garantir. A representação usa o modelo C4 no draw.io, e os requisitos de qualidade são escritos como cenários verificáveis, organizados com FURPS+ e com o *Quality Attribute Workshop* (QAW).
+Este workshop prepara analistas de TI para descrever uma solução de software de modo que outra equipe, um arquiteto ou um gestor entenda o que ela faz, com quem conversa, onde roda e que qualidades precisa garantir. A representação usa o modelo C4 no draw.io, e os requisitos de qualidade são escritos como cenários verificáveis, organizados com FURPS+ e com o *Quality Attribute Workshop* (QAW).
 
 **Público:** cerca de 20 analistas de TI, entre analistas de sistemas, analistas de negócio e desenvolvedores que mantêm ou evoluem soluções em produção.
 
-**Formato:** dois encontros remotos de cerca de duas horas cada, por videoconferência, com a modelagem feita no draw.io direto no navegador, sem código e sem instalação.
+**Formato:** três encontros remotos de cerca de duas horas cada, por videoconferência, com a modelagem feita no draw.io direto no navegador, sem código e sem instalação.
 
 ## Agenda
 
@@ -47,6 +52,7 @@ Este workshop prepara analistas de TI para descrever uma solução de software d
 |---|---|
 | 1 | Espaço do problema e espaço da solução, diagrama de contexto do C4 e requisitos com FURPS+ e QAW |
 | 2 | Diagramas de contêineres e de componentes do C4 e mecanismos técnicos de arquitetura |
+| 3 | Diagrama de implantação do C4, com Docker e Kubernetes, zonas de rede, nuvem híbrida, disponibilidade e ambientes |
 
 ## Sessões
 
@@ -54,6 +60,7 @@ Este workshop prepara analistas de TI para descrever uma solução de software d
 |---|---|---|
 | [S1](sessao-01-c4-e-requisitos/index.md) | Espaço da solução, modelo C4 de contexto e requisitos FURPS+ | Roteiro completo |
 | [S2](sessao-02-c4-conteineres-e-componentes/index.md) | Modelos C4 de contêineres e componentes e mecanismos técnicos | Roteiro completo |
+| [S3](sessao-03-c4-implantacao/index.md) | Diagrama de implantação do C4: ambientes, rede e disponibilidade | Roteiro completo |
 
 ## Pré-requisitos
 
@@ -75,19 +82,23 @@ Antes do encontro 1:
 
 Entre os encontros 1 e 2, termine o [exercício 3 da S1](sessao-01-c4-e-requisitos/exercicios.md#3-requisitos-de-qualidade-no-formato-do-qaw), com um cenário de qualidade para cada categoria do FURPS+, e, se puder, faça o exercício 2. Os cenários do exercício 3 e o diagrama de contexto do exercício 1 ou do exercício 2 são o ponto de partida do encontro 2.
 
-Depois do encontro 2, faça o exercício 4 da S2 com uma solução do seu trabalho. Pense desde já em qual solução você vai usar: ela precisa ser uma que você conhece bem e cujos nomes você possa trocar por nomes genéricos, porque os diagramas não são publicados.
+Entre os encontros 2 e 3, termine o [exercício 1 da S2](sessao-02-c4-conteineres-e-componentes/exercicios.md#1-diagrama-de-conteineres-do-sistema-de-contratacao). O diagrama de contêineres desse exercício é o ponto de partida do encontro 3, e vale anotar onde rodam hoje os contêineres da solução que você conhece.
+
+Depois do encontro 3, faça o [exercício 4 da S3](sessao-03-c4-implantacao/exercicios.md#4-uma-solucao-do-seu-trabalho-nos-quatro-diagramas) com uma solução do seu trabalho. Pense desde já em qual solução você vai usar: ela precisa ser uma que você conhece bem e cujos nomes você possa trocar por nomes genéricos, porque os diagramas não são publicados.
 
 ## Critérios de sucesso
 
-Ao final dos dois encontros, cada participante tem:
+Ao final dos três encontros, cada participante tem:
 
-- um diagrama de contexto (C4 nível 1) em `.drawio`, exportado em PNG ou SVG, feito no exercício 1 ou no exercício 2;
-- um cenário de qualidade no formato do QAW para cada categoria do FURPS+, com medida da resposta;
-- os diagramas de contexto, de contêineres e de componentes de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que compare duas alternativas.
+- Um diagrama de contexto (C4 nível 1) em `.drawio`, exportado em PNG ou SVG, feito no exercício 1 ou no exercício 2.
+- Um cenário de qualidade no formato do QAW para cada categoria do FURPS+, com medida da resposta.
+- Os diagramas de implantação dos ambientes de homologação e de produção de um caso, com nós, instâncias, zonas de rede, réplicas e failover.
+- Os diagramas de contexto, de contêineres, de componentes e de implantação de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que compare duas alternativas.
 
 ## Fora de escopo
 
-- Implementação, código e configuração de infraestrutura.
+- Implementação, código e configuração de infraestrutura: o encontro 3 desenha onde a solução roda, sem ensinar a configurar Docker, Kubernetes, redes ou nuvem.
+- Escolha de fornecedor de nuvem: os diagramas usam nós genéricos, sem serviços nem ícones de um provedor.
 - O nível 4 do C4 (código) e notações como UML e ArchiMate.
 - Ferramentas de modelagem além do draw.io.
 - Avaliação formal ou nota: os exercícios servem para o próprio participante conferir o resultado.

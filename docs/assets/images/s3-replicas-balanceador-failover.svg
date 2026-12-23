@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480" role="img" aria-labelledby="title desc">
+  <title id="title">Réplicas, balanceador e failover</title>
+  <desc id="desc">Duas zonas. À esquerda, escala e disponibilidade da aplicação: o balanceador de carga, selo 2, envia as chamadas ao nó Pod da API marcado com x3, com a instância API dentro. Abaixo, três cópias iguais da API, selo 1, com a legenda x3 igual a três cópias iguais, e a nota: se uma réplica cai, o balanceador manda as chamadas para as outras. À direita, disponibilidade dos dados: o banco primário, na zona A, replica cada gravação para o banco em espera, na zona B. A API lê e grava no primário; uma seta vermelha tracejada, selo 3, mostra o failover: o banco em espera assume quando o primário cai.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="480" fill="#FFFFFF"/>
+  <defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B3261E"/></marker></defs>
+  <rect x="30" y="24" width="560" height="430" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">ESCALA E DISPONIBILIDADE DA APLICAÇÃO</text>
+  <text x="52" y="76" class="sub">réplicas atrás de um balanceador</text>
+  <rect x="60" y="200" width="150" height="64" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="135.0" y="228.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Balanceador</text>
+  <text x="135.0" y="246.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">de carga</text>
+  <circle cx="135" cy="176" r="14" fill="#16243A"/>
+  <text x="135" y="181" class="n" text-anchor="middle">2</text>
+  <rect x="260" y="100" width="300" height="200" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="272" y="122" style="fill:#333333;font:700 14px Arial, sans-serif">Pod da API</text>
+  <text x="272" y="140" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <text x="548" y="124" text-anchor="end" style="fill:#333333;font:700 16px Arial, sans-serif">x3</text>
+  <rect x="290" y="176" width="240" height="80" rx="12" fill="#23A2D9"/>
+  <text x="410.0" y="206" class="w" text-anchor="middle">API</text>
+  <text x="410.0" y="230" class="wd" text-anchor="middle">instância de contêiner</text>
+  <line x1="212" y1="228" x2="286" y2="220" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <circle cx="262" cy="350" r="14" fill="#16243A"/>
+  <text x="262" y="355" class="n" text-anchor="middle">1</text>
+  <rect x="290" y="330" width="70" height="40" rx="12" fill="#23A2D9"/>
+  <text x="325.0" y="356.0" class="w" text-anchor="middle">API</text>
+  <rect x="375" y="330" width="70" height="40" rx="12" fill="#23A2D9"/>
+  <text x="410.0" y="356.0" class="w" text-anchor="middle">API</text>
+  <rect x="460" y="330" width="70" height="40" rx="12" fill="#23A2D9"/>
+  <text x="495.0" y="356.0" class="w" text-anchor="middle">API</text>
+  <text x="410" y="394" class="lk" text-anchor="middle">x3 = três cópias iguais</text>
+  <text x="56" y="422" class="d">se uma réplica cai, o balanceador manda as chamadas para as outras</text>
+  <rect x="620" y="24" width="450" height="430" rx="16" class="bound"/>
+  <text x="642" y="54" class="zone">DISPONIBILIDADE DOS DADOS</text>
+  <text x="642" y="76" class="sub">primário e cópia em outra zona</text>
+  <text x="855" y="140" class="lk" text-anchor="middle">replica cada</text>
+  <text x="855" y="158" class="lk" text-anchor="middle">gravação</text>
+  <path d="M650.0 180 V250 A80.0 10 0 0 0 810.0 250 V180" fill="#23A2D9"/>
+  <ellipse cx="730" cy="180" rx="80.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="730" y="225.0" class="wd" text-anchor="middle">Banco primário</text>
+  <path d="M900.0 180 V250 A80.0 10 0 0 0 1060.0 250 V180" fill="#23A2D9"/>
+  <ellipse cx="980" cy="180" rx="80.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="980" y="225.0" class="wd" text-anchor="middle">Banco em espera</text>
+  <line x1="812" y1="214" x2="896" y2="214" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="730" y="282" class="d" text-anchor="middle">zona A</text>
+  <text x="980" y="282" class="d" text-anchor="middle">zona B</text>
+  <rect x="760" y="320" width="200" height="56" rx="12" fill="#23A2D9"/>
+  <text x="860.0" y="354.0" class="w" text-anchor="middle">API</text>
+  <line x1="820" y1="318" x2="750" y2="290" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="760" y="314" class="lk" text-anchor="end">lê e grava</text>
+  <line x1="920" y1="318" x2="975" y2="292" stroke="#B3261E" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#r)"/>
+  <circle cx="1010" cy="320" r="14" fill="#16243A"/>
+  <text x="1010" y="325" class="n" text-anchor="middle">3</text>
+  <text x="845" y="410" class="x" text-anchor="middle">failover: o banco em espera assume</text>
+  <text x="845" y="430" class="x" text-anchor="middle">quando o primário cai</text>
+</svg>

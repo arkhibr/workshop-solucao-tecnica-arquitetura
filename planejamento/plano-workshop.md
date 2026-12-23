@@ -61,3 +61,39 @@ Limite de 3 devoluções por item. Na terceira devolução sem solução, a issu
 | F7-A2 exercício 3 com um cenário QAW por categoria do FURPS+; exercício 4 removido | `exercicios.md`, `plano-pedagogico.md` | wksp-pedagogo | solicitante (F7) | 1 | resolvido (`3109364`) |
 | F7-A3 referências ao exercício 4 e aos quatro pedidos do exercício 3 | páginas de teoria e síntese ‖ oficina e `s1-percurso-sessao.svg` | wksp-conteudista ‖ wksp-tecnico | solicitante (F7) | 1 | resolvido (`c747470`, `f0cabba`, `98e918f`) |
 | F7-A4 revisão geral de links | site inteiro | wksp-curador | solicitante (F7) | 0 | concluído (`e2afc1a`), sem link quebrado; reexecução do executor aprovada (`5242e2d`) |
+
+## Sessão 3 (ARKH-168)
+
+A sessão 3 foi pedida na ARKH-168 e coordenada pela Diana Lopes. Este bloco segue o mesmo formato do plano da ARKH-6 e registra as decisões, as etapas e as devoluções da S3. O ramo é `wksp/ARKH-168`, criado a partir da `main`.
+
+### Decisões do solicitante
+
+- 120 min em quatro blocos de 30 min: dois de teoria alternados com dois de prática, sem folga.
+- Infraestrutura híbrida, com datacenter próprio e nuvem. Sem fornecedor escolhido: os diagramas usam nós genéricos, sem serviços nem ícones de Azure ou AWS.
+- Quatro temas além da notação: disponibilidade e escala, um diagrama por ambiente, Docker e Kubernetes no C4, zonas de rede e segurança. Cada tema entra pelo que muda no diagrama.
+- Casos da S2 com os mesmos contêineres, nomes e tecnologias: Reclame Aqui no exemplo, Ativação de Rede no estudo de caso e Contratação de Banda Larga nos exercícios. Ambientes fictícios.
+- O exercício final, com uma solução do trabalho do participante, sai da S2 e fecha a S3, com o diagrama de implantação.
+- Site em Zensical. Anonimização mantida: o nome do cliente não aparece em arquivo, commit ou PR.
+
+### Etapas e critérios de aceite
+
+| Etapa | Responsável | Critério de aceite | Situação |
+|---|---|---|---|
+| Perguntas e decisões | Diana Lopes | Respostas do solicitante registradas na issue | concluída |
+| Bibliografia da S3 | Beatriz Rocha | Fontes com link oficial para C4 (implantação), Docker, Kubernetes, firewall e DMZ, VPN IPsec, táticas de disponibilidade e paridade entre ambientes | concluída |
+| Plano pedagógico e exercícios | Beatriz Rocha | Objetivos por Bloom, quatro degraus, cada tema em teoria e em ao menos um diagrama ou exercício | concluída |
+| Roteiro, `workshop.toml` e nav | Beatriz Rocha | Quatro blocos de 30 min (2 de teoria e 2 de prática) declarados e conferidos pelo G1 | concluída |
+| Teoria, exemplo, estudo de caso e síntese | Beatriz Rocha | Páginas de teoria com figura SVG; exemplo e estudo de caso montados em passos | concluída |
+| Diagramas, figuras e oficinas | Beatriz Rocha | Modelo `.drawio` por oficina, entrega mínima que cabe no bloco, nó de implantação, nó de infraestrutura e instância de contêiner distintos; G6 com o nível de implantação | concluída |
+| Coerência do site | Beatriz Rocha | Página inicial, agenda, critérios de sucesso, README e trechos da S2 atualizados e registrados de novo no G7 | concluída |
+| Portões locais | Beatriz Rocha | G1 a G7 verdes, com `arkhi-humanizer` em todas as páginas novas e alteradas | concluída |
+| Validação como participante e revisão editorial | Larissa | Parecer favorável, em até 2 rodadas de devolução | pendente |
+| Revisão e merge do PR | Marco Mendes (solicitante) | Merge, que vale como aceite | pendente |
+
+### Devoluções da S3
+
+Limite de 2 rodadas de devolução da Larissa; depois disso a issue vai para `blocked` e o caso volta à coordenação.
+
+| Item | Arquivo | Origem | Devoluções | Situação |
+|---|---|---|---|---|
+| Nenhuma até agora | | | 0 | |

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="title desc">
+  <title id="title">Contêiner do C4, contêiner Docker, pod e cluster</title>
+  <desc id="desc">Duas zonas. À esquerda, caixas uma dentro da outra: Cluster Kubernetes, Nó do cluster, Pod e Contêiner Docker, todos nós de implantação, e no centro a instância azul API de Casos. À direita, cinco cartões dizem onde cada termo entra no C4: contêiner do C4 é a aplicação ou o banco do nível 2 e vira instância; contêiner Docker é nó de implantação, infraestrutura em contêiner; pod é nó de implantação com um ou mais contêineres; nó do cluster é nó de implantação, máquina virtual ou física; cluster é o nó de implantação que reúne os nós. Na base, a nota: no diagrama, mostre só os níveis que ajudam quem lê; muitas equipes desenham cluster, pod e instância.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="590" fill="#FFFFFF"/>
+  <rect x="30" y="24" width="480" height="500" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">DO CLUSTER À INSTÂNCIA</text>
+  <text x="52" y="76" class="sub">cada caixa branca é um nó</text>
+  <rect x="56" y="96" width="428" height="400" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="68" y="118" style="fill:#333333;font:700 14px Arial, sans-serif">Cluster Kubernetes</text>
+  <text x="68" y="136" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <rect x="76" y="150" width="388" height="326" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="88" y="172" style="fill:#333333;font:700 14px Arial, sans-serif">Nó do cluster</text>
+  <text x="88" y="190" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <rect x="96" y="204" width="348" height="252" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="108" y="226" style="fill:#333333;font:700 14px Arial, sans-serif">Pod</text>
+  <text x="108" y="244" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <rect x="116" y="258" width="308" height="178" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="128" y="280" style="fill:#333333;font:700 14px Arial, sans-serif">Contêiner Docker</text>
+  <text x="128" y="298" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <rect x="146" y="316" width="248" height="96" rx="12" fill="#23A2D9"/>
+  <text x="270.0" y="346" class="w" text-anchor="middle">API de Casos</text>
+  <text x="270.0" y="370" class="wd" text-anchor="middle">[Instância de contêiner]</text>
+  <rect x="540" y="24" width="530" height="500" rx="16" class="bound"/>
+  <text x="562" y="54" class="zone">ONDE CADA TERMO ENTRA NO C4</text>
+  <text x="562" y="76" class="sub">o mesmo nome, papéis diferentes</text>
+  <rect x="566" y="96" width="478" height="68" rx="12" class="card"/>
+  <rect x="566" y="96" width="10" height="68" rx="4" fill="#23A2D9"/>
+  <text x="592" y="130" class="t">Contêiner do C4</text>
+  <text x="592" y="154" class="d">aplicação ou banco do nível 2; vira instância</text>
+  <rect x="566" y="174" width="478" height="68" rx="12" class="card"/>
+  <rect x="566" y="174" width="10" height="68" rx="4" fill="#7A7A7A"/>
+  <text x="592" y="208" class="t">Contêiner Docker</text>
+  <text x="592" y="232" class="d">nó de implantação (infraestrutura em contêiner)</text>
+  <rect x="566" y="252" width="478" height="68" rx="12" class="card"/>
+  <rect x="566" y="252" width="10" height="68" rx="4" fill="#7A7A7A"/>
+  <text x="592" y="286" class="t">Pod</text>
+  <text x="592" y="310" class="d">nó de implantação; um ou mais contêineres</text>
+  <rect x="566" y="330" width="478" height="68" rx="12" class="card"/>
+  <rect x="566" y="330" width="10" height="68" rx="4" fill="#7A7A7A"/>
+  <text x="592" y="364" class="t">Nó do cluster</text>
+  <text x="592" y="388" class="d">nó de implantação; máquina virtual ou física</text>
+  <rect x="566" y="408" width="478" height="68" rx="12" class="card"/>
+  <rect x="566" y="408" width="10" height="68" rx="4" fill="#7A7A7A"/>
+  <text x="592" y="442" class="t">Cluster</text>
+  <text x="592" y="466" class="d">nó de implantação que reúne os nós</text>
+  <text x="30" y="560" class="d">No diagrama, mostre só os níveis que ajudam quem lê: muitas equipes desenham Cluster &gt; Pod &gt; instância.</text>
+</svg>

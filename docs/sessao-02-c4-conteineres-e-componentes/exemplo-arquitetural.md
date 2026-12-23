@@ -86,7 +86,7 @@ Na aula, a leitura do diagrama completo segue quatro perguntas, na ordem em que 
 
 A fila entre a API e o integrador é a resposta do diagrama ao cenário de tolerância a falhas da sessão 1, em que o portal fica indisponível quando o sistema tenta publicar uma resposta ([cenário escrito do início ao fim](../sessao-01-c4-e-requisitos/cenarios-de-qualidade-qaw.md#um-cenario-escrito-do-inicio-ao-fim)). O mesmo diagrama mostra uma decisão que ainda não foi tomada: a API de Casos chama o CRM diretamente, e o cenário em que o CRM deixa de responder pede um mecanismo que a página de [mecanismos técnicos](mecanismos-tecnicos.md) discute.
 
-O diagrama não mostra servidores, quantidade de instâncias nem a rede em que os contêineres rodam. Essas informações pertencem ao diagrama de implantação do C4, que fica fora do escopo desta sessão ([Brown, c4model.com](../referencia/bibliografia.md#brown-c4-model)).
+O diagrama não mostra servidores, quantidade de instâncias nem a rede em que os contêineres rodam. Essas informações pertencem ao diagrama de implantação do C4, tema da [sessão 3](../sessao-03-c4-implantacao/index.md) ([Brown, c4model.com](../referencia/bibliografia.md#brown-c4-model)).
 
 !!! tip "Aplique agora"
     Escolha um dos contêineres do diagrama e escreva, em uma frase, o que aconteceria com o tratamento das reclamações se ele parasse. Repita para a Fila de Respostas e compare as duas frases: a diferença mostra o efeito da comunicação assíncrona no diagrama.

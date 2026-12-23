@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="460" viewBox="0 0 1100 460" role="img" aria-labelledby="title desc">
+  <title id="title">Os três elementos do diagrama de implantação</title>
+  <desc id="desc">Três zonas numeradas. 1 Nó de implantação: caixas brancas uma dentro da outra, Datacenter, Máquina virtual e Servidor de aplicação, com a nota onde algo roda; um nó pode conter outros nós. 2 Nó de infraestrutura: quatro caixas cinza-azuladas, balanceador de carga, firewall, DNS e gateway de VPN, com a nota apoia a implantação, não é contêiner do sistema. 3 Instância de contêiner: a caixa azul API de Casos, Java e Spring Boot, dentro do nó Pod da API marcado com x3, com a nota cópia em execução de um contêiner do nível 2.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="460" fill="#FFFFFF"/>
+  <rect x="30" y="24" width="340" height="410" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">NÓ DE IMPLANTAÇÃO</text>
+  <text x="52" y="76" class="sub">onde algo roda</text>
+  <circle cx="340" cy="54" r="14" fill="#16243A"/>
+  <text x="340" y="59" class="n" text-anchor="middle">1</text>
+  <rect x="56" y="96" width="288" height="250" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="68" y="118" style="fill:#333333;font:700 14px Arial, sans-serif">Datacenter</text>
+  <text x="68" y="136" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <rect x="76" y="150" width="248" height="180" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="88" y="172" style="fill:#333333;font:700 14px Arial, sans-serif">Máquina virtual</text>
+  <text x="88" y="190" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <rect x="96" y="204" width="208" height="110" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="108" y="226" style="fill:#333333;font:700 14px Arial, sans-serif">Servidor de aplicação</text>
+  <text x="108" y="244" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <text x="56" y="380" class="d">onde algo roda; um nó pode</text>
+  <text x="56" y="400" class="d">conter outros nós</text>
+  <rect x="380" y="24" width="340" height="410" rx="16" class="bound"/>
+  <text x="402" y="54" class="zone">NÓ DE INFRAESTRUTURA</text>
+  <text x="402" y="76" class="sub">apoia a implantação</text>
+  <circle cx="690" cy="54" r="14" fill="#16243A"/>
+  <text x="690" y="59" class="n" text-anchor="middle">2</text>
+  <rect x="406" y="96" width="288" height="48" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="550.0" y="125.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Balanceador de carga</text>
+  <rect x="406" y="156" width="288" height="48" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="550.0" y="185.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Firewall</text>
+  <rect x="406" y="216" width="288" height="48" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="550.0" y="245.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">DNS</text>
+  <rect x="406" y="276" width="288" height="48" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="550.0" y="305.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Gateway de VPN</text>
+  <text x="406" y="380" class="d">apoia a implantação, mas não é</text>
+  <text x="406" y="400" class="d">contêiner do sistema</text>
+  <rect x="730" y="24" width="340" height="410" rx="16" class="bound"/>
+  <text x="752" y="54" class="zone">INSTÂNCIA DE CONTÊINER</text>
+  <text x="752" y="76" class="sub">o que roda dentro do nó</text>
+  <circle cx="1040" cy="54" r="14" fill="#16243A"/>
+  <text x="1040" y="59" class="n" text-anchor="middle">3</text>
+  <rect x="756" y="96" width="288" height="220" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="768" y="118" style="fill:#333333;font:700 14px Arial, sans-serif">Pod da API</text>
+  <text x="768" y="136" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <text x="1032" y="120" text-anchor="end" style="fill:#333333;font:700 16px Arial, sans-serif">x3</text>
+  <rect x="786" y="176" width="228" height="80" rx="12" fill="#23A2D9"/>
+  <text x="900.0" y="206" class="w" text-anchor="middle">API de Casos</text>
+  <text x="900.0" y="230" class="wd" text-anchor="middle">Java e Spring Boot</text>
+  <text x="756" y="380" class="d">cópia em execução de um</text>
+  <text x="756" y="400" class="d">contêiner do nível 2</text>
+</svg>

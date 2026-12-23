@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1160" viewBox="0 0 1640 1160" role="img">
+  <title>[Nome do sistema]: diagrama de implantação, ambiente de [nome do ambiente]. [Organização ou caso] — duplique as formas abaixo (Ctrl+D ou Cmd+D) e troque os textos entre colchetes</title>
+  <desc>Diagrama de implantação do modelo C4, com um único ambiente. Nós de implantação: [Datacenter ou nuvem] [[tecnologia ou região]]; [Servidor, máquina virtual ou pod] [[tecnologia]], [n] instâncias, dentro de [Datacenter ou nuvem]; [Servidor de banco] [[tecnologia]], dentro de [Datacenter ou nuvem]. Nós de infraestrutura: [Balanceador, firewall ou gateway] [[tecnologia]], dentro de [Datacenter ou nuvem] ([O que ele faz com o tráfego]). Instâncias de contêiner: [Contêiner do nível 2] [[tecnologia]], dentro de [Servidor, máquina virtual ou pod] ([O que ele faz, em uma frase]); [Banco ou fila do nível 2] [[tecnologia]], dentro de [Servidor de banco] ([O que guarda]). Sistemas externos: [Nome do sistema externo] ([Quem mantém e para que serve]). Relações: [Balanceador, firewall ou gateway] [Verbo] para [Contêiner do nível 2] (HTTPS); [Contêiner do nível 2] [Verbo] em [Banco ou fila do nível 2] (SQL); [Contêiner do nível 2] [Verbo + o que trafega] em [Nome do sistema externo] (JSON/HTTPS). Antes de entregar, confira:: 1. Um diagrama por ambiente: o título traz o nome do sistema e o ambiente, como homologação ou produção; 2. Nó de implantação é onde algo roda: datacenter, nuvem, rede, servidor, máquina virtual, cluster ou pod. Um nó pode ficar dentro de outro; 3. Toda instância fica dentro do nó em que roda e repete o nome e a tecnologia do contêiner do nível 2; 4. Quando o nó se repete, o número de cópias fica no canto, como x2; 5. Balanceador, firewall e gateway de VPN são nós de infraestrutura, e não contêineres; 6. Toda seta tem direção, verbo e a tecnologia entre colchetes, e o diagrama tem legenda. Legenda: nó de implantação em caixa branca de borda cinza, com o número de instâncias no canto; nó de infraestrutura em cinza-azulado; instância de contêiner em azul-claro, com cilindro para banco ou fila; sistema externo em cinza; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <rect x="0" y="0" width="1640" height="1160" fill="#ffffff" />
+  <text x="40.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="20" font-weight="bold">[Nome do sistema]: diagrama de implantação, ambiente de [nome do ambiente]</tspan>
+    <tspan x="40.0" font-size="13" dy="16.9">[Organização ou caso] — duplique as formas abaixo (Ctrl+D ou Cmd+D) e troque os textos entre colchetes</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="60" y="120" width="1000" height="540" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="100" y="340" width="320" height="260" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="620" y="340" width="320" height="260" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+  </g>
+  <g opacity="0.35" />
+  <g>
+    <line x1="235.9" y1="290.0" x2="252.4" y2="430.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <line x1="380.0" y1="495.0" x2="660.0" y2="495.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <line x1="380.0" y1="456.0" x2="1240.0" y2="230.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+    <rect x="68" y="126" width="262" height="34" fill="#ffffff" />
+    <text x="72.0" y="142.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="72.0" font-size="14" font-weight="bold">[Datacenter ou nuvem]</tspan>
+      <tspan x="72.0" font-size="11" dy="14.3">[Nó de implantação: [tecnologia ou região]]</tspan>
+    </text>
+    <rect x="108" y="346" width="294" height="34" fill="#ffffff" />
+    <text x="112.0" y="362.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="112.0" font-size="14" font-weight="bold">[Servidor, máquina virtual ou pod]</tspan>
+      <tspan x="112.0" font-size="11" dy="14.3">[Nó de implantação: [tecnologia]]</tspan>
+    </text>
+    <text x="408.0" y="364.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="end">
+      <tspan x="408.0" font-size="16" font-weight="bold">x[n]</tspan>
+    </text>
+    <rect x="628" y="346" width="203" height="34" fill="#ffffff" />
+    <text x="632.0" y="362.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="632.0" font-size="14" font-weight="bold">[Servidor de banco]</tspan>
+      <tspan x="632.0" font-size="11" dy="14.3">[Nó de implantação: [tecnologia]]</tspan>
+    </text>
+    <rect x="201.4" y="309.0" width="77.2" height="32.0" fill="#ffffff" />
+    <text x="240.0" y="322.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="240.0" font-size="10">[Verbo] para</tspan>
+      <tspan x="240.0" font-size="10" dy="13.0">[HTTPS]</tspan>
+    </text>
+    <rect x="487.0" y="479.0" width="66.0" height="32.0" fill="#ffffff" />
+    <text x="520.0" y="492.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="520.0" font-size="10">[Verbo] em</tspan>
+      <tspan x="520.0" font-size="10" dy="13.0">[SQL]</tspan>
+    </text>
+    <rect x="947.2" y="270.5" width="155.6" height="32.0" fill="#ffffff" />
+    <text x="1025.0" y="283.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1025.0" font-size="10">[Verbo + o que trafega] em</tspan>
+      <tspan x="1025.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
+    </text>
+    <rect x="100" y="190" width="260" height="100" rx="12" fill="#ECEFF1" stroke="#546E7A" />
+    <text x="230.0" y="230.6" fill="#263238" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="230.0" font-size="14" font-weight="bold">[Balanceador, firewall ou gateway]</tspan>
+      <tspan x="230.0" font-size="11" dy="14.3">[Nó de infraestrutura: [tecnologia]]</tspan>
+      <tspan x="230.0" font-size="11" dy="14.3">[O que ele faz com o tráfego]</tspan>
+    </text>
+    <rect x="140" y="430" width="240" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="260.0" y="485.6" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="260.0" font-size="14" font-weight="bold">[Contêiner do nível 2]</tspan>
+      <tspan x="260.0" font-size="11" dy="14.3">[Instância de contêiner: [tecnologia]]</tspan>
+      <tspan x="260.0" font-size="11" dy="14.3">[O que ele faz, em uma frase]</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 660 442 L 660 548 A 120.0 12 0 0 0 900 548 L 900 442 A 120.0 12 0 0 0 660 442 Z" />
+    <ellipse cx="780.0" cy="442" rx="120.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="780.0" y="497.6" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="780.0" font-size="14" font-weight="bold">[Banco ou fila do nível 2]</tspan>
+      <tspan x="780.0" font-size="11" dy="14.3">[Instância de contêiner: [tecnologia]]</tspan>
+      <tspan x="780.0" font-size="11" dy="14.3">[O que guarda]</tspan>
+    </text>
+    <rect x="1240" y="170" width="240" height="120" rx="12" fill="#8C8496" stroke="#736782" />
+    <text x="1360.0" y="220.6" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="1360.0" font-size="14" font-weight="bold">[Nome do sistema externo]</tspan>
+      <tspan x="1360.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
+      <tspan x="1360.0" font-size="11" dy="14.3">[Quem mantém e para que serve]</tspan>
+    </text>
+  </g>
+  <rect x="60" y="720" width="1520" height="160" rx="0" fill="#F5F5F5" stroke="#BDBDBD" />
+  <text x="72.0" y="742.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="72.0" font-size="12" font-weight="bold">Antes de entregar, confira:</tspan>
+    <tspan x="72.0" font-size="11" dy="14.3">1. Um diagrama por ambiente: o título traz o nome do sistema e o ambiente, como homologação ou produção.</tspan>
+    <tspan x="72.0" font-size="11" dy="14.3">2. Nó de implantação é onde algo roda: datacenter, nuvem, rede, servidor, máquina virtual, cluster ou pod. Um nó pode ficar dentro de outro.</tspan>
+    <tspan x="72.0" font-size="11" dy="14.3">3. Toda instância fica dentro do nó em que roda e repete o nome e a tecnologia do contêiner do nível 2.</tspan>
+    <tspan x="72.0" font-size="11" dy="14.3">4. Quando o nó se repete, o número de cópias fica no canto, como x2.</tspan>
+    <tspan x="72.0" font-size="11" dy="14.3">5. Balanceador, firewall e gateway de VPN são nós de infraestrutura, e não contêineres.</tspan>
+    <tspan x="72.0" font-size="11" dy="14.3">6. Toda seta tem direção, verbo e a tecnologia entre colchetes, e o diagrama tem legenda.</tspan>
+  </text>
+  <text x="40.0" y="948.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="40.0" font-size="13" font-weight="bold">Legenda</tspan>
+  </text>
+  <rect x="40" y="980" width="200" height="80" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+  <text x="52.0" y="1002.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="52.0" font-size="12" font-weight="bold">Nó de implantação</tspan>
+    <tspan x="52.0" font-size="11" dy="14.3">Onde a instância roda</tspan>
+  </text>
+  <rect x="270" y="980" width="200" height="80" rx="12" fill="#ECEFF1" stroke="#546E7A" />
+  <text x="370.0" y="1017.1" fill="#263238" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="370.0" font-size="12" font-weight="bold">Nó de infraestrutura</tspan>
+    <tspan x="370.0" font-size="11" dy="14.3">Balanceador, firewall, VPN</tspan>
+  </text>
+  <rect x="500" y="980" width="200" height="80" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
+  <text x="600.0" y="1017.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="600.0" font-size="12" font-weight="bold">Instância de contêiner</tspan>
+    <tspan x="600.0" font-size="11" dy="14.3">Contêiner em execução</tspan>
+  </text>
+  <path fill="#23A2D9" stroke="#0E7DAD" d="M 730 992 L 730 1048 A 100.0 12 0 0 0 930 1048 L 930 992 A 100.0 12 0 0 0 730 992 Z" />
+  <ellipse cx="830.0" cy="992" rx="100.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+  <text x="830.0" y="1029.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="830.0" font-size="12" font-weight="bold">Instância de banco</tspan>
+    <tspan x="830.0" font-size="11" dy="14.3">Banco ou fila em execução</tspan>
+  </text>
+  <rect x="960" y="980" width="200" height="80" rx="12" fill="#8C8496" stroke="#736782" />
+  <text x="1060.0" y="1017.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="1060.0" font-size="12" font-weight="bold">Sistema externo</tspan>
+    <tspan x="1060.0" font-size="11" dy="14.3">Outra equipe ou empresa</tspan>
+  </text>
+  <line x1="1190.0" y1="1015.0" x2="1300.0" y2="1015.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
+  <text x="1245.0" y="1040.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="1245.0" font-size="10">verbo + o que</tspan>
+    <tspan x="1245.0" font-size="10" dy="13.0">é feito ou trafega</tspan>
+    <tspan x="1245.0" font-size="10" dy="13.0">[tecnologia]</tspan>
+  </text>
+</svg>

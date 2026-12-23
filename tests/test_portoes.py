@@ -193,9 +193,10 @@ class DiagramasTest(unittest.TestCase):
         self.imagem("contexto.svg")
         self.assertEqual([], g6.validar_arquivo(self.diagrama(mxfile(("Contexto", MODELO))), self.niveis()))
 
-    def test_g6_declara_os_niveis_de_conteineres_e_componentes(self):
+    def test_g6_declara_os_niveis_de_conteineres_componentes_e_implantacao(self):
         self.assertEqual(
-            {"conteineres": "[Contêiner", "componentes": "[Componente"}, dict(g6.carregar_parametros().niveis)
+            {"conteineres": "[Contêiner", "componentes": "[Componente", "implantacao": "[Nó de implantação"},
+            dict(g6.carregar_parametros().niveis),
         )
 
     def test_copia_para_download_ausente_ou_diferente_e_reprovada(self):

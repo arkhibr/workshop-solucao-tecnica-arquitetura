@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera os diagramas C4 nível 1 do workshop: o `.drawio` editável e o SVG exportado.
+"""Gera os diagramas C4 do workshop (níveis 1, 2 e 3 e implantação): o `.drawio` editável e o SVG exportado.
 
 Cada diagrama é descrito uma única vez, como dados (elementos, posições e
 relacionamentos), e o script grava:
@@ -46,11 +46,28 @@ COR = {
     "banco": ("#23A2D9", "#0E7DAD"),
     "componente": ("#63BEF2", "#2086C9"),
     "limite": ("none", "#666666"),
+    # Diagrama de implantação: o nó de implantação é uma caixa branca de borda
+    # cinza, que pode conter outros nós; o nó de infraestrutura é cinza-azulado;
+    # a instância de contêiner repete a cor e a forma do contêiner do nível 2.
+    "no": ("#FFFFFF", "#7A7A7A"),
+    "infra": ("#ECEFF1", "#546E7A"),
+    "instancia": ("#23A2D9", "#0E7DAD"),
+    "instancia-banco": ("#23A2D9", "#0E7DAD"),
 }
-COR_TEXTO = {"nota": "#333333", "componente": "#0B2A44", "limite": "#333333"}
+COR_TEXTO = {"nota": "#333333", "componente": "#0B2A44", "limite": "#333333", "no": "#333333", "infra": "#263238"}
 ROTULO_TIPO = {"pessoa": "[Pessoa]", "sistema": "[Sistema de software]", "externo": "[Sistema externo]"}
-ROTULO_TECNOLOGIA = {"conteiner": "Contêiner", "banco": "Contêiner", "componente": "Componente"}
-TIPOS_NIVEIS_2_3 = frozenset({"conteiner", "banco", "componente", "limite"})
+ROTULO_TECNOLOGIA = {
+    "conteiner": "Contêiner", "banco": "Contêiner", "componente": "Componente",
+    "no": "Nó de implantação", "infra": "Nó de infraestrutura",
+    "instancia": "Instância de contêiner", "instancia-banco": "Instância de contêiner",
+}
+TIPOS_IMPLANTACAO = frozenset({"no", "infra", "instancia", "instancia-banco"})
+TIPOS_NIVEIS_2_3 = frozenset({"conteiner", "banco", "componente", "limite"}) | TIPOS_IMPLANTACAO
+IMPLANTACAO = 0  # valor de Diagrama.nivel para o diagrama de implantação
+NOME_NIVEL = {
+    1: "Diagrama de contexto", 2: "Diagrama de contêineres", 3: "Diagrama de componentes",
+    IMPLANTACAO: "Diagrama de implantação",
+}
 
 
 def rotulo_tipo(e) -> str:
@@ -101,6 +118,14 @@ ESTILO = {
         "strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;"
         "spacingLeft=12;spacingBottom=6;metaEdit=1;connectable=0;"
     ),
+    "no": (
+        "rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7A7A7A;fontColor=#333333;"
+        "fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;metaEdit=1;container=1;"
+    ),
+    "infra": (
+        "rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ECEFF1;strokeColor=#546E7A;fontColor=#263238;"
+        "fontSize=11;align=center;metaEdit=1;"
+    ),
     "texto": "text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;",
     "relacao": (
         "endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;"
@@ -122,6 +147,10 @@ class Elemento:
     w: int = 0
     h: int = 0
     tecnologia: str = ""  # contêiner, banco, componente e fronteira de contêiner
+    # Diagrama de implantação: id do nó que contém o elemento e número de
+    # instâncias do nó, escrito no canto como "x3".
+    pai: str = ""
+    replicas: str = ""
 
     def __post_init__(self):
         if not self.w:
@@ -142,6 +171,10 @@ class Relacao:
     saida: tuple[float, float] | None = None
     entrada: tuple[float, float] | None = None
     tecnologia: str = ""  # protocolo da seta nos níveis 2 e 3, como "JSON/HTTPS"
+    posicao: float = 0.5  # onde fica o rótulo ao longo da seta: 0 na origem, 1 no destino
+    # Pontos intermediários da seta, para contornar os nós. Com pontos, o
+    # rótulo fica no trecho mais longo, na fração `posicao` desse trecho.
+    pontos: tuple[tuple[int, int], ...] = ()
 
     def estilo(self) -> str:
         extra = ""
@@ -151,6 +184,9 @@ class Relacao:
             extra += f"entryX={self.entrada[0]};entryY={self.entrada[1]};entryDx=0;entryDy=0;"
         return ESTILO["relacao"] + extra
 
+
+ESTILO["instancia"] = ESTILO["conteiner"]
+ESTILO["instancia-banco"] = ESTILO["banco"]
 
 @dataclass
 class Diagrama:
@@ -169,7 +205,7 @@ class Diagrama:
     novos: set[str] | None = None
     # Passos só têm a imagem SVG, sem .drawio nem cópia para download.
     somente_svg: bool = False
-    nivel: int = 1  # nível do C4: 1 contexto, 2 contêineres, 3 componentes
+    nivel: int = 1  # nível do C4: 1 contexto, 2 contêineres, 3 componentes; IMPLANTACAO (0) implantação
 
 
 def linhas(texto: str, largura: int) -> list[str]:
@@ -182,7 +218,7 @@ def linhas(texto: str, largura: int) -> list[str]:
 def valor_html(e: Elemento) -> str:
     if e.tipo == "nota":
         return f"<b>{e.nome}</b><br>{e.descricao}"
-    if e.tipo == "limite":
+    if e.tipo in ("limite", "no"):
         return f"<b>{e.nome}</b><div>{rotulo_tipo(e)}</div>"
     tamanho = 16 if e.tipo == "sistema" else 14
     return (
@@ -191,8 +227,9 @@ def valor_html(e: Elemento) -> str:
     )
 
 
-def celula(raiz: ET.Element, id_: str, valor: str, estilo: str, geo: tuple[int, int, int, int], **extra) -> None:
-    c = ET.SubElement(raiz, "mxCell", id=id_, value=valor, style=estilo, parent="1", **extra)
+def celula(raiz: ET.Element, id_: str, valor: str, estilo: str, geo: tuple[int, int, int, int], pai: str = "1",
+           **extra) -> None:
+    c = ET.SubElement(raiz, "mxCell", id=id_, value=valor, style=estilo, parent=pai, **extra)
     x, y, w, h = geo
     ET.SubElement(c, "mxGeometry", x=str(x), y=str(y), width=str(w), height=str(h), **{"as": "geometry"})
 
@@ -210,8 +247,26 @@ LEGENDA_NIVEIS_2_3 = (
 )
 
 
+LEGENDA_IMPLANTACAO = (
+    ("no", "Nó de implantação", "Onde a instância roda"),
+    ("infra", "Nó de infraestrutura", "Balanceador, firewall, VPN"),
+    ("instancia", "Instância de contêiner", "Contêiner em execução"),
+    ("instancia-banco", "Instância de banco", "Banco ou fila em execução"),
+    ("externo", "Sistema externo", "Outra equipe ou empresa"),
+)
+
+
 def legenda(d: Diagrama) -> list[Elemento]:
     y = d.legenda_y
+    if d.nivel == IMPLANTACAO:
+        presentes = {e.tipo for e in d.elementos}
+        itens, x = [], 40
+        for tipo, nome, desc in LEGENDA_IMPLANTACAO:
+            if tipo not in presentes:
+                continue
+            itens.append(Elemento(f"leg-{tipo}", tipo, nome, desc, x, y + 20, 200, 80))
+            x += 230
+        return itens
     if usa_niveis_2_3(d):
         presentes = {e.tipo for e in d.elementos}
         itens, x = [], 40
@@ -253,15 +308,32 @@ def gerar_drawio(d: Diagrama) -> str:
         f'<font style="font-size: 20px"><b>{d.titulo}</b></font><br><font style="font-size: 13px">{d.subtitulo}</font>',
         ESTILO["texto"], (40, 20, d.largura - 80, 60), vertex="1",
     )
-    ordenados = [e for e in d.elementos if e.tipo == "limite"] + [e for e in d.elementos if e.tipo != "limite"]
+    nos = sorted((e for e in d.elementos if e.tipo == "no"), key=lambda e: -e.w * e.h)
+    ordenados = (nos + [e for e in d.elementos if e.tipo == "limite"]
+                 + [e for e in d.elementos if e.tipo not in ("limite", "no")])
+    por_id = {e.id: e for e in d.elementos}
     for e in ordenados + d.notas:
-        celula(raiz, e.id, valor_html(e), ESTILO[e.tipo], (e.x, e.y, e.w, e.h), vertex="1")
+        # No diagrama de implantação, o elemento é filho do nó que o contém:
+        # no draw.io, mover o nó move tudo o que está dentro dele. A posição
+        # do filho é relativa ao canto do nó.
+        pai = por_id.get(e.pai)
+        px, py = (pai.x, pai.y) if pai else (0, 0)
+        celula(raiz, e.id, valor_html(e), ESTILO[e.tipo], (e.x - px, e.y - py, e.w, e.h),
+               pai.id if pai else "1", vertex="1")
+        if e.replicas:
+            celula(raiz, f"{e.id}-replicas", f'<font style="font-size: 16px"><b>{e.replicas}</b></font>',
+                   ESTILO["texto"].replace("align=left", "align=right"), (e.w - 70, 4, 60, 26), e.id, vertex="1")
     for i, r in enumerate(d.relacoes, start=1):
         c = ET.SubElement(
             raiz, "mxCell", id=f"rel-{i}", value="<br>".join(rotulo_relacao(r)),
             style=r.estilo(), parent="1", source=r.origem, target=r.destino, edge="1",
         )
-        ET.SubElement(c, "mxGeometry", relative="1", **{"as": "geometry"})
+        extra = {"x": f"{(r.posicao - 0.5) * 2:g}"} if r.posicao != 0.5 else {}
+        geo = ET.SubElement(c, "mxGeometry", relative="1", **extra, **{"as": "geometry"})
+        if r.pontos:
+            lista = ET.SubElement(geo, "Array", **{"as": "points"})
+            for px, py in r.pontos:
+                ET.SubElement(lista, "mxPoint", x=str(px), y=str(py))
 
     celula(raiz, "leg-titulo", "<b>Legenda</b>", ESTILO["texto"], (40, d.legenda_y - 30, 200, 24), vertex="1")
     for e in legenda(d):
@@ -337,7 +409,10 @@ def altura_linhas(linhas_: list[tuple[str, int, bool]]) -> float:
     return sum(t * 1.3 for _, t, _ in linhas_[1:])
 
 
-def forma_svg(svg: ET.Element, e: Elemento, nome: str, descricao: str, tipo_rotulo: str | None, tamanho_nome: int) -> None:
+def forma_svg(svg: ET.Element, e: Elemento, nome: str, descricao: str, tipo_rotulo: str | None, tamanho_nome: int,
+              parte: str = "tudo") -> None:
+    """`parte` vale para o nó de implantação: "caixa" desenha só o retângulo e
+    "rotulo" só o texto, sobre um fundo branco, para ficar acima das setas."""
     fundo, borda = COR[e.tipo]
     cor_texto = COR_TEXTO.get(e.tipo, "#ffffff")
     if e.tipo == "limite":
@@ -346,7 +421,22 @@ def forma_svg(svg: ET.Element, e: Elemento, nome: str, descricao: str, tipo_rotu
         texto_svg(svg, e.x + 14, e.y + e.h - 26, [(nome, 14, True), (tipo_rotulo or "", 11, False)],
                   cor_texto, ancora="start")
         return
-    if e.tipo == "banco":
+    if e.tipo == "no":
+        if parte in ("tudo", "caixa"):
+            ET.SubElement(svg, "rect", x=str(e.x), y=str(e.y), width=str(e.w), height=str(e.h), rx="6",
+                          fill=fundo, stroke=borda, **{"stroke-width": "1.5"})
+        if parte == "caixa":
+            return
+        if parte == "rotulo":
+            largura = max(len(nome) * 8.4, len(tipo_rotulo or descricao) * 5.9) + 8
+            ET.SubElement(svg, "rect", x=str(e.x + 8), y=str(e.y + 6), width=f"{largura:.0f}", height="34",
+                          fill="#ffffff")
+        texto_svg(svg, e.x + 12, e.y + 22, [(nome, 14 if tipo_rotulo else 12, True), (tipo_rotulo or descricao, 11, False)],
+                  cor_texto, ancora="start")
+        if e.replicas:
+            texto_svg(svg, e.x + e.w - 12, e.y + 24, [(e.replicas, 16, True)], cor_texto, ancora="end")
+        return
+    if e.tipo in ("banco", "instancia-banco"):
         ry = 12
         ET.SubElement(svg, "path", fill=fundo, stroke=borda, d=(
             f"M {e.x} {e.y + ry} L {e.x} {e.y + e.h - ry} "
@@ -381,13 +471,16 @@ def forma_svg(svg: ET.Element, e: Elemento, nome: str, descricao: str, tipo_rotu
     texto_svg(svg, e.x + e.w / 2, inicio, conteudo, cor_texto)
 
 
-def seta_svg(svg: ET.Element, a: tuple[float, float], b: tuple[float, float], rotulo, ) -> None:
-    ET.SubElement(svg, "line", x1=f"{a[0]:.1f}", y1=f"{a[1]:.1f}", x2=f"{b[0]:.1f}", y2=f"{b[1]:.1f}",
-                  stroke="#828282", **{"stroke-width": "1.2", "marker-end": "url(#seta)"})
-    if not rotulo:
+def seta_svg(svg: ET.Element, a: tuple[float, float], b: tuple[float, float], rotulo, parte: str = "tudo",
+             posicao: float = 0.5) -> None:
+    """`parte` separa a linha ("linha") do rótulo ("rotulo"), para o rótulo ficar acima dos nomes dos nós."""
+    if parte != "rotulo":
+        ET.SubElement(svg, "line", x1=f"{a[0]:.1f}", y1=f"{a[1]:.1f}", x2=f"{b[0]:.1f}", y2=f"{b[1]:.1f}",
+                      stroke="#828282", **{"stroke-width": "1.2", "marker-end": "url(#seta)"})
+    if not rotulo or parte == "linha":
         return
     partes = rotulo if isinstance(rotulo, list) else linhas(rotulo, LARGURA_ROTULO)
-    mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+    mx, my = a[0] + (b[0] - a[0]) * posicao, a[1] + (b[1] - a[1]) * posicao
     largura = max(len(p) for p in partes) * 5.6 + 10
     altura = len(partes) * 13 + 6
     ET.SubElement(svg, "rect", x=f"{mx - largura / 2:.1f}", y=f"{my - altura / 2:.1f}", width=f"{largura:.1f}",
@@ -410,7 +503,9 @@ def descricao_svg(d: Diagrama) -> str:
         ("Componentes", "componente"),
         ("Sistemas externos", "externo"),
     )
-    nome_nivel = {1: "Diagrama de contexto", 2: "Diagrama de contêineres", 3: "Diagrama de componentes"}[d.nivel]
+    if d.nivel == IMPLANTACAO:
+        return descricao_implantacao(d)
+    nome_nivel = NOME_NIVEL[d.nivel]
     partes = [f"{nome_nivel} do modelo C4 (nível {d.nivel})."]
     for e in d.elementos:
         if e.tipo == "limite":
@@ -447,6 +542,55 @@ def descricao_svg(d: Diagrama) -> str:
             "Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro azul-claro, "
             "componente em azul mais claro, sistema externo em cinza; cada seta leva um verbo, o que é feito "
             "ou trafega e, entre colchetes, a tecnologia."
+        )
+    return " ".join(partes)
+
+
+def descricao_implantacao(d: Diagrama) -> str:
+    """<desc> do diagrama de implantação: cada elemento com o nó que o contém."""
+    por_id = {e.id: e for e in d.elementos}
+
+    def onde(e: Elemento) -> str:
+        return f", dentro de {por_id[e.pai].nome}" if e.pai in por_id else ""
+
+    partes = ["Diagrama de implantação do modelo C4, com um único ambiente."]
+    if d.novos is not None:
+        novos = [e.nome for e in d.elementos if e.id in d.novos]
+        antigos = [e.nome for e in d.elementos if e.id not in d.novos]
+        partes.append(f"Entram neste passo, em cor plena: {', '.join(novos)}.")
+        if antigos:
+            partes.append(f"Aparecem esmaecidos, porque vieram de passos anteriores: {', '.join(antigos)}.")
+    grupos = (
+        ("Nós de implantação", ("no",)),
+        ("Nós de infraestrutura", ("infra",)),
+        ("Instâncias de contêiner", ("instancia", "instancia-banco")),
+        ("Sistemas externos", ("externo",)),
+    )
+    for rotulo, tipos in grupos:
+        itens = []
+        for e in d.elementos:
+            if e.tipo not in tipos:
+                continue
+            extra = f", {e.replicas.replace('x', '')} instâncias" if e.replicas and e.replicas != "x1" else ""
+            tec = f" [{e.tecnologia}]" if e.tecnologia else ""
+            desc = f" ({_sem_ponto(e.descricao)})" if e.descricao else ""
+            itens.append(f"{e.nome}{tec}{extra}{onde(e)}{desc}")
+        if itens:
+            partes.append(f"{rotulo}: {'; '.join(itens)}.")
+    if d.relacoes:
+        setas = [
+            f"{por_id[r.origem].nome} {r.rotulo} {por_id[r.destino].nome}{' (' + r.tecnologia + ')' if r.tecnologia else ''}"
+            for r in d.relacoes
+        ]
+        partes.append(f"Relações: {'; '.join(setas)}.")
+    for nota in d.notas:
+        itens = [_sem_ponto(i) for i in nota.descricao.split("<br>")]
+        partes.append(f"{_sem_ponto(nota.nome)}: {'; '.join(itens)}.")
+    if d.novos is None:
+        partes.append(
+            "Legenda: nó de implantação em caixa branca de borda cinza, com o número de instâncias no canto; "
+            "nó de infraestrutura em cinza-azulado; instância de contêiner em azul-claro, com cilindro para banco "
+            "ou fila; sistema externo em cinza; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia."
         )
     return " ".join(partes)
 
@@ -493,16 +637,42 @@ def gerar_svg(d: Diagrama) -> str:
     def camada_fundo(i: str) -> ET.Element:
         return fundo_destaque if d.novos is None or i in d.novos else fundo_esmaecido
 
+    nos = sorted((e for e in d.elementos if e.tipo == "no"), key=lambda e: -e.w * e.h)
+    for e in nos:
+        forma_svg(camada_fundo(e.id), e, e.nome, e.descricao, rotulo_tipo(e), 14, parte="caixa")
     for e in d.elementos:
         if e.tipo == "limite":
             forma_svg(camada_fundo(e.id), e, e.nome, e.descricao, rotulo_tipo(e), 14)
-    for r in d.relacoes:
-        origem, destino = por_id[r.origem], por_id[r.destino]
-        inicio = ponto_fixo(origem, r.saida) if r.saida else recorte(origem, ancora(destino))
-        fim = ponto_fixo(destino, r.entrada) if r.entrada else recorte(destino, ancora(origem))
-        seta_svg(camada(r.origem, r.destino), inicio, fim, rotulo_relacao(r) if niveis_2_3 else r.rotulo)
+    def setas(parte: str) -> None:
+        for r in d.relacoes:
+            origem, destino = por_id[r.origem], por_id[r.destino]
+            inicio = ponto_fixo(origem, r.saida) if r.saida else recorte(origem, ancora(destino))
+            fim = ponto_fixo(destino, r.entrada) if r.entrada else recorte(destino, ancora(origem))
+            rotulo = rotulo_relacao(r) if niveis_2_3 else r.rotulo
+            if r.pontos:
+                caminho = [inicio, *r.pontos, fim]
+                for k, (a, b) in enumerate(zip(caminho, caminho[1:])):
+                    ultimo = k == len(caminho) - 2
+                    if parte != "rotulo":
+                        ET.SubElement(camada(r.origem, r.destino), "line", x1=f"{a[0]:.1f}", y1=f"{a[1]:.1f}",
+                                      x2=f"{b[0]:.1f}", y2=f"{b[1]:.1f}", stroke="#828282",
+                                      **{"stroke-width": "1.2", **({"marker-end": "url(#seta)"} if ultimo else {})})
+                if parte != "linha":
+                    # O rótulo fica no trecho mais longo da seta.
+                    a, b = max(zip(caminho, caminho[1:]), key=lambda t: abs(t[1][0] - t[0][0]) + abs(t[1][1] - t[0][1]))
+                    seta_svg(camada(r.origem, r.destino), a, b, rotulo, "rotulo", r.posicao)
+                continue
+            seta_svg(camada(r.origem, r.destino), inicio, fim, rotulo, parte, r.posicao)
+
+    # No diagrama de implantação, as setas cruzam os nós: a linha fica abaixo
+    # do nome de cada nó, e o rótulo da seta fica acima dele.
+    setas("linha" if nos else "tudo")
+    for e in nos:
+        forma_svg(camada(e.id), e, e.nome, e.descricao, rotulo_tipo(e), 14, parte="rotulo")
+    if nos:
+        setas("rotulo")
     for e in d.elementos:
-        if e.tipo == "limite":
+        if e.tipo in ("limite", "no"):
             continue
         forma_svg(camada(e.id), e, e.nome, e.descricao, rotulo_tipo(e), 16 if e.tipo == "sistema" else 14)
     for nota in d.notas:
@@ -706,7 +876,7 @@ def passo(fabrica, passos, prefixo: str, n: int) -> Diagrama:
     completo = fabrica()
     visiveis = set().union(*(ids for _, ids in passos[:n]))
     titulo, novos = passos[n - 1]
-    tipo = {1: "de contexto", 2: "de contêineres", 3: "de componentes"}[completo.nivel]
+    tipo = {1: "de contexto", 2: "de contêineres", 3: "de componentes", IMPLANTACAO: "de implantação"}[completo.nivel]
     completo.subtitulo = f"{completo.titulo.split(':')[0]}, construção gradual do diagrama {tipo}"
     completo.nome = f"{prefixo}-passo-{n}"
     completo.titulo = f"Passo {n} de {len(passos)}: {titulo.lower()}"
@@ -1135,10 +1305,393 @@ PASSOS_ATIVACAO_COMPONENTES = (
 )
 
 
+
+# ---------------------------------------------------------------- sessão 3 (implantação)
+#
+# Os nós de implantação podem ficar um dentro do outro. O campo `pai` registra
+# o nó que contém o elemento (usado na descrição para leitor de tela), e as
+# coordenadas são absolutas, como nos demais diagramas.
+
+
+def modelo_implantacao() -> Diagrama:
+    E = Elemento
+    regras = (
+        "1. Um diagrama por ambiente: o título traz o nome do sistema e o ambiente, como homologação ou produção."
+        "<br>2. Nó de implantação é onde algo roda: datacenter, nuvem, rede, servidor, máquina virtual, cluster ou pod. Um nó pode ficar dentro de outro."
+        "<br>3. Toda instância fica dentro do nó em que roda e repete o nome e a tecnologia do contêiner do nível 2."
+        "<br>4. Quando o nó se repete, o número de cópias fica no canto, como x2."
+        "<br>5. Balanceador, firewall e gateway de VPN são nós de infraestrutura, e não contêineres."
+        "<br>6. Toda seta tem direção, verbo e a tecnologia entre colchetes, e o diagrama tem legenda."
+    )
+    return Diagrama(
+        nome="modelo-c4-implantacao",
+        pagina="Modelo",
+        titulo="[Nome do sistema]: diagrama de implantação, ambiente de [nome do ambiente]",
+        subtitulo="[Organização ou caso] — duplique as formas abaixo (Ctrl+D ou Cmd+D) e troque os textos entre colchetes",
+        largura=1640, altura=1160, nivel=IMPLANTACAO,
+        elementos=[
+            E("local", "no", "[Datacenter ou nuvem]", "", 60, 120, 1000, 540, tecnologia="[tecnologia ou região]"),
+            E("infra", "infra", "[Balanceador, firewall ou gateway]", "[O que ele faz com o tráfego]",
+              100, 190, 260, 100, tecnologia="[tecnologia]", pai="local"),
+            E("servidor", "no", "[Servidor, máquina virtual ou pod]", "", 100, 340, 320, 260,
+              tecnologia="[tecnologia]", pai="local", replicas="x[n]"),
+            E("instancia", "instancia", "[Contêiner do nível 2]", "[O que ele faz, em uma frase]",
+              140, 430, 240, 130, tecnologia="[tecnologia]", pai="servidor"),
+            E("servidor-banco", "no", "[Servidor de banco]", "", 620, 340, 320, 260,
+              tecnologia="[tecnologia]", pai="local"),
+            E("banco", "instancia-banco", "[Banco ou fila do nível 2]", "[O que guarda]",
+              660, 430, 240, 130, tecnologia="[tecnologia]", pai="servidor-banco"),
+            E("externo", "externo", "[Nome do sistema externo]", "[Quem mantém e para que serve]", 1240, 170),
+        ],
+        relacoes=[
+            Relacao("infra", "instancia", "[Verbo] para", tecnologia="HTTPS", posicao=0.25),
+            Relacao("instancia", "banco", "[Verbo] em", tecnologia="SQL"),
+            Relacao("instancia", "externo", "[Verbo + o que trafega] em", (1, 0.2), (0, 0.5), tecnologia="JSON/HTTPS",
+                    posicao=0.75),
+        ],
+        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 60, 720, 1520, 160)],
+        legenda_y=960,
+    )
+
+
+def reclame_aqui_implantacao() -> Diagrama:
+    """Segue as tabelas de docs/sessao-03-*/exemplo-arquitetural.md e os contêineres da S2."""
+    E = Elemento
+    return Diagrama(
+        nome="reclame-aqui-implantacao",
+        pagina="Produção",
+        titulo="Sistema de Coordenação de Reclamações: diagrama de implantação, ambiente de produção",
+        subtitulo="Tratamento de reclamações do Reclame Aqui numa operadora de telecomunicações, infraestrutura híbrida",
+        largura=1920, altura=1400, nivel=IMPLANTACAO,
+        elementos=[
+            E("pc", "no", "Computador do analista", "", 40, 140, 340, 310, tecnologia="Windows ou macOS"),
+            E("navegador", "no", "Navegador", "", 60, 200, 300, 230, tecnologia="Chrome, Edge ou Firefox", pai="pc"),
+            E("app", "instancia", "Aplicação de Atendimento", "Tela do analista e painel do gestor.",
+              90, 275, 240, 130, tecnologia="Aplicação de página única no navegador", pai="navegador"),
+            E("nuvem", "no", "Nuvem pública", "", 440, 110, 1000, 930, tecnologia="Região principal do provedor"),
+            E("balanceador", "infra", "Balanceador de carga", "Recebe o HTTPS e reparte entre as réplicas.",
+              1140, 180, 260, 110, tecnologia="Balanceador gerenciado", pai="nuvem"),
+            E("cluster", "no", "Cluster Kubernetes", "", 470, 340, 940, 300, tecnologia="Kubernetes gerenciado",
+              pai="nuvem"),
+            E("pod-int", "no", "Pod do Integrador", "", 495, 400, 300, 220, tecnologia="Pod do Kubernetes",
+              pai="cluster", replicas="x1"),
+            E("integrador", "instancia", "Integrador do Portal",
+              "Busca as reclamações novas e publica as respostas.",
+              525, 470, 240, 130, tecnologia="Java e Spring Boot, processo agendado", pai="pod-int"),
+            E("pod-api", "no", "Pod da API", "", 1080, 400, 300, 220, tecnologia="Pod do Kubernetes",
+              pai="cluster", replicas="x3"),
+            E("api", "instancia", "API de Casos", "Registra, distribui e controla os prazos dos casos.",
+              1110, 470, 240, 130, tecnologia="Java e Spring Boot", pai="pod-api"),
+            E("vm-fila", "no", "Máquina virtual de mensageria", "", 495, 770, 340, 240,
+              tecnologia="Linux com RabbitMQ", pai="nuvem"),
+            E("fila", "instancia-banco", "Fila de Respostas", "Guarda as respostas aprovadas até a publicação.",
+              545, 850, 240, 130, tecnologia="RabbitMQ", pai="vm-fila"),
+            E("db", "no", "Banco gerenciado", "", 1060, 770, 340, 240,
+              tecnologia="PostgreSQL gerenciado pelo provedor", pai="nuvem"),
+            E("banco", "instancia-banco", "Banco de Casos", "Guarda casos, prazos, histórico e respostas.",
+              1110, 850, 240, 130, tecnologia="PostgreSQL", pai="db"),
+            E("dc", "no", "Datacenter da operadora", "", 1500, 300, 380, 470, tecnologia="Datacenter próprio"),
+            E("crm", "externo", "CRM", "Cadastro de clientes e protocolos. Outra equipe.", 1570, 380, pai="dc"),
+            E("tratativa", "externo", "Sistemas de tratativa", "Sistemas das áreas que resolvem o caso.",
+              1570, 600, pai="dc"),
+            E("portal", "externo", "Portal Reclame Aqui", "Portal público de reclamações, na internet.", 80, 560),
+            E("mensagens", "externo", "Plataforma de mensagens", "Serviço contratado, na internet.", 1560, 1080),
+        ],
+        relacoes=[
+            Relacao("app", "balanceador", "lê e atualiza os casos por", tecnologia="JSON/HTTPS"),
+            Relacao("balanceador", "api", "reparte as chamadas entre as réplicas da", entrada=(0.85, 0), tecnologia="HTTPS"),
+            Relacao("integrador", "api", "registra as reclamações e réplicas novas por", tecnologia="JSON/HTTPS"),
+            Relacao("api", "fila", "publica as respostas aprovadas em", tecnologia="AMQP"),
+            Relacao("integrador", "fila", "consome as respostas a publicar de", tecnologia="AMQP"),
+            Relacao("api", "banco", "lê e grava casos, prazos e respostas em", tecnologia="SQL"),
+            Relacao("integrador", "portal", "busca as reclamações novas e publica as respostas em",
+                    tecnologia="JSON/HTTPS"),
+            Relacao("api", "crm", "consulta o cliente e registra o protocolo em", tecnologia="JSON/HTTPS, pela VPN"),
+            Relacao("api", "tratativa", "consulta a situação e abre a tratativa em", tecnologia="JSON/HTTPS, pela VPN"),
+            Relacao("api", "mensagens", "envia contato ao consumidor por", tecnologia="JSON/HTTPS"),
+        ],
+        legenda_y=1250,
+    )
+
+
+PASSOS_RECLAME_AQUI_IMPLANTACAO = (
+    ("Os nós de implantação", {"pc", "navegador", "nuvem", "cluster", "pod-int", "pod-api", "vm-fila", "db", "dc"}),
+    ("As instâncias de contêiner", {"app", "integrador", "api", "fila", "banco"}),
+    ("O nó de infraestrutura", {"balanceador"}),
+    ("Os sistemas externos", {"crm", "tratativa", "portal", "mensagens"}),
+)
+
+
+def ativacao_implantacao_producao() -> Diagrama:
+    """Segue as tabelas de docs/sessao-03-*/estudo-de-caso.md e os contêineres da S2."""
+    E = Elemento
+    return Diagrama(
+        nome="ativacao-rede-implantacao-producao",
+        pagina="Produção",
+        titulo="Sistema de Ativação de Rede: diagrama de implantação, ambiente de produção",
+        subtitulo="Operadora Horizonte, site principal no datacenter próprio e site de contingência na nuvem",
+        largura=1940, altura=1290, nivel=IMPLANTACAO,
+        elementos=[
+            E("estacao", "no", "Estação do NOC", "", 40, 150, 330, 310, tecnologia="Windows"),
+            E("navegador", "no", "Navegador", "", 60, 210, 290, 230, tecnologia="Chrome ou Edge", pai="estacao"),
+            E("painel", "instancia", "Painel de Ativação", "Tela do analista do NOC e do gestor de ativação.",
+              85, 285, 240, 130, tecnologia="Aplicação de página única no navegador", pai="navegador"),
+            E("dc", "no", "Datacenter da operadora", "", 420, 110, 1000, 940,
+              tecnologia="Site principal, datacenter próprio"),
+            E("rede-app", "no", "Rede de aplicações", "", 450, 165, 700, 465, tecnologia="Sub-rede interna",
+              pai="dc"),
+            E("balanceador", "infra", "Balanceador interno", "Reparte as chamadas entre as réplicas.",
+              510, 215, 240, 95, tecnologia="Balanceador de carga", pai="rede-app"),
+            E("vm-orq", "no", "Servidor de aplicação", "", 470, 385, 320, 220,
+              tecnologia="Máquina virtual Linux", pai="rede-app", replicas="x2"),
+            E("orquestrador", "instancia", "Orquestrador de Ativação", "Conduz cada ativação pelas etapas.",
+              510, 455, 240, 120, tecnologia="Java e Spring Boot", pai="vm-orq"),
+            E("vm-db", "no", "Servidor de banco primário", "", 820, 385, 320, 220,
+              tecnologia="Máquina virtual com PostgreSQL", pai="rede-app"),
+            E("banco", "instancia-banco", "Banco de Ativações", "Primário: recebe todas as gravações.",
+              860, 455, 240, 120, tecnologia="PostgreSQL", pai="vm-db"),
+            E("vpn-dc", "infra", "Gateway de VPN", "Ponta da VPN no datacenter.",
+              1190, 160, 200, 110, tecnologia="VPN IPsec", pai="dc"),
+            E("corp", "externo", "Sistemas corporativos",
+              "Pedidos, inventário, despacho, autenticação e faturamento. Outras equipes.", 500, 730, 260, 140, pai="dc"),
+            E("firewall", "infra", "Firewall interno", "Só deixa passar a API do fornecedor.",
+              800, 760, 180, 110, tecnologia="Firewall", pai="dc"),
+            E("rede-ger", "no", "Rede de gerência", "", 1080, 710, 320, 310, tecnologia="Sub-rede isolada", pai="dc"),
+            E("gerencia", "externo", "Gerência de Rede", "Configura OLTs e modens. Software do fornecedor.",
+              1130, 800, 240, 130, pai="rede-ger"),
+            E("nuvem", "no", "Nuvem pública", "", 1480, 110, 430, 940, tecnologia="Site de contingência"),
+            E("vpn-nuvem", "infra", "Gateway de VPN", "Ponta da VPN na nuvem.",
+              1575, 160, 240, 110, tecnologia="VPN gerenciada do provedor", pai="nuvem"),
+            E("vm-orq-cont", "no", "Servidor de contingência", "", 1505, 340, 380, 230,
+              tecnologia="Máquina virtual Linux", pai="nuvem", replicas="x1"),
+            E("orq-cont", "instancia", "Orquestrador de Ativação", "Em espera; assume as chamadas no failover.",
+              1575, 420, 240, 120, tecnologia="Java e Spring Boot", pai="vm-orq-cont"),
+            E("vm-db-rep", "no", "Servidor de banco réplica", "", 1505, 700, 380, 230,
+              tecnologia="Máquina virtual com PostgreSQL", pai="nuvem"),
+            E("banco-rep", "instancia-banco", "Banco de Ativações", "Réplica; vira primário no failover.",
+              1575, 780, 240, 120, tecnologia="PostgreSQL", pai="vm-db-rep"),
+        ],
+        relacoes=[
+            Relacao("painel", "balanceador", "consulta as ativações e pede reenvios por", tecnologia="JSON/HTTPS"),
+            Relacao("balanceador", "orquestrador", "reparte as chamadas entre as réplicas do", tecnologia="HTTPS",
+                    posicao=0.3),
+            Relacao("orquestrador", "banco", "lê e grava em", tecnologia="SQL"),
+            Relacao("orquestrador", "corp", "integra pedidos, visitas, credenciais e cobrança com",
+                    (0.5, 1), (0.5, 0), tecnologia="JSON/HTTPS"),
+            Relacao("orquestrador", "firewall", "envia a configuração da porta e do modem por",
+                    (0.95, 1), (0.5, 0), tecnologia="API do fornecedor"),
+            Relacao("firewall", "gerencia", "repassa o tráfego liberado para", tecnologia="API do fornecedor"),
+            Relacao("vpn-dc", "vpn-nuvem", "liga o datacenter à nuvem por", tecnologia="VPN IPsec"),
+            Relacao("banco", "banco-rep", "copia cada gravação, sem esperar a réplica, para",
+                    (0.5, 1), (0, 0.5), tecnologia="replicação do PostgreSQL, pela VPN", posicao=0.35),
+            Relacao("painel", "orq-cont", "chama, no failover, o", (0.5, 0), (0, 0.4),
+                    tecnologia="JSON/HTTPS", posicao=0.3, pontos=((205, 92), (1450, 92), (1450, 468))),
+            Relacao("orq-cont", "banco-rep", "lê e grava, depois do failover, em", tecnologia="SQL"),
+        ],
+        legenda_y=1130,
+    )
+
+
+PASSOS_ATIVACAO_IMPLANTACAO = (
+    ("Os locais e as zonas de rede", {"estacao", "navegador", "dc", "rede-app", "rede-ger", "nuvem"}),
+    ("As instâncias, as réplicas e o balanceador", {"painel", "vm-db", "banco", "vm-orq", "orquestrador", "balanceador"}),
+    ("O firewall e os sistemas de outras equipes", {"corp", "firewall", "gerencia"}),
+    ("A ligação com a nuvem e a contingência", {"vpn-dc", "vpn-nuvem", "vm-orq-cont", "orq-cont", "vm-db-rep", "banco-rep"}),
+)
+
+
+def ativacao_implantacao_homologacao() -> Diagrama:
+    """Segue a comparação entre ambientes de docs/sessao-03-*/estudo-de-caso.md."""
+    E = Elemento
+    return Diagrama(
+        nome="ativacao-rede-implantacao-homologacao",
+        pagina="Homologação",
+        titulo="Sistema de Ativação de Rede: diagrama de implantação, ambiente de homologação",
+        subtitulo="Operadora Horizonte, mesmos contêineres da produção, sem réplicas nem contingência",
+        largura=1400, altura=1000, nivel=IMPLANTACAO,
+        elementos=[
+            E("estacao", "no", "Estação do NOC", "", 40, 150, 330, 310, tecnologia="Windows"),
+            E("navegador", "no", "Navegador", "", 60, 210, 290, 230, tecnologia="Chrome ou Edge", pai="estacao"),
+            E("painel", "instancia", "Painel de Ativação", "Tela do analista do NOC e do gestor de ativação.",
+              85, 285, 240, 130, tecnologia="Aplicação de página única no navegador", pai="navegador"),
+            E("dc", "no", "Datacenter da operadora", "", 420, 110, 940, 680, tecnologia="Datacenter próprio"),
+            E("rede-hom", "no", "Rede de homologação", "", 450, 170, 880, 590, tecnologia="Sub-rede interna",
+              pai="dc"),
+            E("vm-orq", "no", "Servidor de aplicação", "", 480, 230, 320, 220,
+              tecnologia="Máquina virtual Linux", pai="rede-hom", replicas="x1"),
+            E("orquestrador", "instancia", "Orquestrador de Ativação", "Conduz cada ativação pelas etapas.",
+              520, 305, 240, 120, tecnologia="Java e Spring Boot", pai="vm-orq"),
+            E("vm-db", "no", "Servidor de banco", "", 980, 230, 320, 220,
+              tecnologia="Máquina virtual Linux com PostgreSQL", pai="rede-hom"),
+            E("banco", "instancia-banco", "Banco de Ativações", "Dados de teste, sem réplica.",
+              1020, 305, 240, 120, tecnologia="PostgreSQL", pai="vm-db"),
+            E("corp", "externo", "Sistemas corporativos de homologação",
+              "Ambientes de teste das outras equipes.", 500, 560, 280, 140, pai="rede-hom"),
+            E("simulador", "externo", "Simulador da Gerência de Rede",
+              "Responde como a gerência, sem configurar equipamento.", 1000, 560, 280, 140, pai="rede-hom"),
+        ],
+        relacoes=[
+            Relacao("painel", "orquestrador", "consulta as ativações e pede reenvios por", tecnologia="JSON/HTTPS"),
+            Relacao("orquestrador", "banco", "lê e grava em", tecnologia="SQL"),
+            Relacao("orquestrador", "corp", "integra pedidos, visitas, credenciais e cobrança com",
+                    tecnologia="JSON/HTTPS"),
+            Relacao("orquestrador", "simulador", "envia a configuração da porta e do modem para",
+                    tecnologia="API do fornecedor"),
+        ],
+        legenda_y=860,
+    )
+
+
+def contratacao_implantacao_homologacao() -> Diagrama:
+    """Segue as tabelas do exercício 1 de docs/sessao-03-*/exercicios.md."""
+    E = Elemento
+    return Diagrama(
+        nome="contratacao-implantacao-homologacao",
+        pagina="Homologação",
+        titulo="Sistema de Contratação de Banda Larga: diagrama de implantação, ambiente de homologação",
+        subtitulo="Operadora Horizonte, exercício 1 da sessão 3",
+        largura=1920, altura=1400, nivel=IMPLANTACAO,
+        elementos=[
+            E("pc", "no", "Computador do cliente", "", 40, 150, 330, 310, tecnologia="Computador ou celular"),
+            E("navegador", "no", "Navegador", "", 60, 210, 290, 230, tecnologia="Qualquer navegador atual", pai="pc"),
+            E("loja", "instancia", "Loja On-line", "Página em que o cliente contrata a banda larga.",
+              85, 285, 240, 130, tecnologia="Aplicação de página única no navegador", pai="navegador"),
+            E("nuvem", "no", "Nuvem pública", "", 420, 110, 1060, 1060, tecnologia="Região principal do provedor"),
+            E("balanceador", "infra", "Balanceador de carga", "Recebe o HTTPS da internet.",
+              860, 175, 240, 100, tecnologia="Balanceador gerenciado", pai="nuvem"),
+            E("cluster", "no", "Cluster Kubernetes de homologação", "", 450, 330, 1000, 530,
+              tecnologia="Kubernetes gerenciado", pai="nuvem"),
+            E("pod-portal", "no", "Pod do Portal", "", 490, 390, 290, 200, tecnologia="Pod do Kubernetes",
+              pai="cluster", replicas="x1"),
+            E("portal", "instancia", "Portal de Vendas", "Tela em que o vendedor registra a contratação.",
+              515, 450, 240, 120, tecnologia="Aplicação web", pai="pod-portal"),
+            E("pod-api", "no", "Pod da API", "", 1000, 390, 290, 200, tecnologia="Pod do Kubernetes",
+              pai="cluster", replicas="x1"),
+            E("api", "instancia", "API de Contratação", "Recebe as propostas e coordena a venda.",
+              1025, 450, 240, 120, tecnologia="Java e Spring Boot", pai="pod-api"),
+            E("pod-worker", "no", "Pod do Worker", "", 490, 630, 290, 200, tecnologia="Pod do Kubernetes",
+              pai="cluster", replicas="x1"),
+            E("worker", "instancia", "Worker de Integrações", "Consulta o birô fora do fluxo da venda.",
+              515, 690, 240, 120, tecnologia="Java e Spring Boot", pai="pod-worker"),
+            E("vm-dados", "no", "Máquina virtual de dados", "", 470, 920, 680, 220,
+              tecnologia="Linux com RabbitMQ e PostgreSQL", pai="nuvem"),
+            E("fila", "instancia-banco", "Fila de Pendências", "Guarda os pedidos de análise de crédito.",
+              500, 995, 240, 120, tecnologia="RabbitMQ", pai="vm-dados"),
+            E("banco", "instancia-banco", "Banco de Propostas", "Guarda as propostas e a situação de cada uma.",
+              870, 995, 240, 120, tecnologia="PostgreSQL", pai="vm-dados"),
+            E("dc", "no", "Datacenter da operadora", "", 1540, 110, 340, 300, tecnologia="Datacenter próprio"),
+            E("inventario", "externo", "Inventário de Rede", "Ambiente de homologação da outra equipe.",
+              1590, 200, 240, 130, pai="dc"),
+            E("biro", "externo", "Birô de Crédito", "Ambiente de testes da empresa contratada.", 1590, 640, 240, 130),
+        ],
+        relacoes=[
+            Relacao("loja", "balanceador", "envia as propostas para", tecnologia="JSON/HTTPS"),
+            Relacao("balanceador", "portal", "encaminha o acesso dos vendedores para", tecnologia="HTTPS",
+                    posicao=0.3),
+            Relacao("balanceador", "api", "encaminha as propostas da loja para", tecnologia="JSON/HTTPS",
+                    posicao=0.3),
+            Relacao("portal", "api", "envia as propostas para", tecnologia="JSON/HTTPS"),
+            Relacao("api", "fila", "publica os pedidos de análise de crédito em", tecnologia="AMQP"),
+            Relacao("worker", "fila", "consome os pedidos de análise de crédito de", tecnologia="AMQP"),
+            Relacao("api", "banco", "lê e grava propostas em", tecnologia="SQL"),
+            Relacao("worker", "banco", "atualiza a situação da proposta em", tecnologia="SQL"),
+            Relacao("api", "inventario", "consulta a cobertura em", tecnologia="JSON/HTTPS, pela VPN"),
+            Relacao("worker", "biro", "consulta a pontuação de crédito em", tecnologia="JSON/HTTPS"),
+        ],
+        legenda_y=1250,
+    )
+
+
+def contratacao_implantacao_producao() -> Diagrama:
+    """Segue o texto e a resposta do exercício 2 de docs/sessao-03-*/exercicios.md."""
+    E = Elemento
+    return Diagrama(
+        nome="contratacao-implantacao-producao",
+        pagina="Produção",
+        titulo="Sistema de Contratação de Banda Larga: diagrama de implantação, ambiente de produção",
+        subtitulo="Operadora Horizonte, exercício 2 da sessão 3",
+        largura=1960, altura=1720, nivel=IMPLANTACAO,
+        elementos=[
+            E("pc", "no", "Computador do cliente", "", 40, 150, 330, 310, tecnologia="Computador ou celular"),
+            E("navegador", "no", "Navegador", "", 60, 210, 290, 230, tecnologia="Qualquer navegador atual", pai="pc"),
+            E("loja", "instancia", "Loja On-line", "Página em que o cliente contrata a banda larga.",
+              85, 285, 240, 130, tecnologia="Aplicação de página única no navegador", pai="navegador"),
+            E("nuvem", "no", "Nuvem pública", "", 420, 110, 1080, 1430, tecnologia="Região principal do provedor"),
+            E("rede-pub", "no", "Sub-rede pública (DMZ)", "", 450, 170, 1020, 180, tecnologia="Sub-rede", pai="nuvem"),
+            E("waf", "infra", "Firewall de aplicação web", "Barra requisições maliciosas da internet.",
+              500, 220, 260, 110, tecnologia="Firewall gerenciado", pai="rede-pub"),
+            E("balanceador", "infra", "Balanceador de carga", "Reparte as chamadas entre as réplicas.",
+              1000, 220, 260, 110, tecnologia="Balanceador gerenciado", pai="rede-pub"),
+            E("rede-app", "no", "Sub-rede de aplicações", "", 450, 390, 1020, 610, tecnologia="Sub-rede privada",
+              pai="nuvem"),
+            E("cluster", "no", "Cluster Kubernetes de produção", "", 470, 450, 980, 530,
+              tecnologia="Kubernetes gerenciado, nós em duas zonas de disponibilidade", pai="rede-app"),
+            E("pod-portal", "no", "Pod do Portal", "", 490, 510, 290, 200, tecnologia="Pod do Kubernetes",
+              pai="cluster", replicas="x2"),
+            E("portal", "instancia", "Portal de Vendas", "Tela em que o vendedor registra a contratação.",
+              515, 570, 240, 120, tecnologia="Aplicação web", pai="pod-portal"),
+            E("pod-api", "no", "Pod da API", "", 1000, 510, 290, 200, tecnologia="Pod do Kubernetes",
+              pai="cluster", replicas="x4"),
+            E("api", "instancia", "API de Contratação", "Recebe as propostas e coordena a venda.",
+              1025, 570, 240, 120, tecnologia="Java e Spring Boot", pai="pod-api"),
+            E("pod-worker", "no", "Pod do Worker", "", 490, 740, 290, 200, tecnologia="Pod do Kubernetes",
+              pai="cluster", replicas="x2"),
+            E("worker", "instancia", "Worker de Integrações", "Consulta o birô fora do fluxo da venda.",
+              515, 800, 240, 120, tecnologia="Java e Spring Boot", pai="pod-worker"),
+            E("rede-dados", "no", "Sub-rede de dados", "", 450, 1040, 1020, 320, tecnologia="Sub-rede privada",
+              pai="nuvem"),
+            E("vm-fila", "no", "Máquinas de mensageria", "", 470, 1100, 280, 230,
+              tecnologia="Linux com RabbitMQ em cluster", pai="rede-dados", replicas="x3"),
+            E("fila", "instancia-banco", "Fila de Pendências", "Guarda os pedidos de análise de crédito.",
+              490, 1180, 240, 125, tecnologia="RabbitMQ", pai="vm-fila"),
+            E("db-a", "no", "Banco primário", "", 780, 1100, 290, 230,
+              tecnologia="PostgreSQL gerenciado, zona A", pai="rede-dados"),
+            E("banco", "instancia-banco", "Banco de Propostas", "Primário: recebe as leituras e gravações.",
+              805, 1180, 240, 125, tecnologia="PostgreSQL", pai="db-a"),
+            E("db-b", "no", "Banco em espera", "", 1170, 1100, 280, 230,
+              tecnologia="PostgreSQL gerenciado, zona B", pai="rede-dados"),
+            E("banco-b", "instancia-banco", "Banco de Propostas", "Em espera; assume no failover automático.",
+              1190, 1180, 240, 125, tecnologia="PostgreSQL", pai="db-b"),
+            E("vpn-nuvem", "infra", "Gateway de VPN", "Ponta da VPN na nuvem.",
+              1200, 1400, 240, 100, tecnologia="VPN gerenciada do provedor", pai="nuvem"),
+            E("dc", "no", "Datacenter da operadora", "", 1560, 900, 360, 640, tecnologia="Datacenter próprio"),
+            E("vpn-dc", "infra", "Gateway de VPN", "Ponta da VPN no datacenter.",
+              1620, 1400, 240, 100, tecnologia="VPN IPsec", pai="dc"),
+            E("inventario", "externo", "Inventário de Rede", "Cobertura e portas livres. Outra equipe.",
+              1620, 990, 240, 130, pai="dc"),
+            E("biro", "externo", "Birô de Crédito", "Empresa contratada, na internet.", 1620, 560, 240, 130),
+        ],
+        relacoes=[
+            Relacao("loja", "waf", "envia as propostas para", tecnologia="JSON/HTTPS"),
+            Relacao("waf", "balanceador", "repassa as requisições filtradas para", tecnologia="HTTPS"),
+            Relacao("balanceador", "portal", "encaminha o acesso dos vendedores para", tecnologia="HTTPS",
+                    posicao=0.3),
+            Relacao("balanceador", "api", "reparte as propostas entre as réplicas da", tecnologia="JSON/HTTPS",
+                    posicao=0.3),
+            Relacao("portal", "api", "envia as propostas para", tecnologia="JSON/HTTPS"),
+            Relacao("api", "fila", "publica os pedidos de análise de crédito em", tecnologia="AMQP"),
+            Relacao("worker", "fila", "consome os pedidos de análise de crédito de", tecnologia="AMQP", posicao=0.3),
+            Relacao("api", "banco", "lê e grava propostas em", tecnologia="SQL"),
+            Relacao("worker", "banco", "atualiza a situação da proposta em", tecnologia="SQL", posicao=0.4),
+            Relacao("banco", "banco-b", "copia cada gravação para", tecnologia="replicação síncrona"),
+            Relacao("api", "inventario", "consulta a cobertura em", tecnologia="JSON/HTTPS, pela VPN"),
+            Relacao("vpn-nuvem", "vpn-dc", "liga a nuvem ao datacenter por", tecnologia="VPN IPsec"),
+            Relacao("worker", "biro", "consulta a pontuação de crédito em", tecnologia="JSON/HTTPS"),
+        ],
+        legenda_y=1590,
+    )
+
+
 DIAGRAMAS = (
     (modelo_nivel_1, reclame_aqui, reclamacoes_exercicio_1, ativacao_rede, contratacao_banda_larga)
     + (modelo_nivel_2, modelo_nivel_3, contratacao_conteineres, contratacao_componentes)
     + (reclame_aqui_conteineres, ativacao_conteineres, ativacao_componentes)
+    + (modelo_implantacao, reclame_aqui_implantacao, ativacao_implantacao_producao, ativacao_implantacao_homologacao)
+    + (contratacao_implantacao_homologacao, contratacao_implantacao_producao)
+    + tuple((lambda n=n: passo(reclame_aqui_implantacao, PASSOS_RECLAME_AQUI_IMPLANTACAO, "reclame-aqui-implantacao", n))
+            for n in range(1, len(PASSOS_RECLAME_AQUI_IMPLANTACAO) + 1))
+    + tuple((lambda n=n: passo(ativacao_implantacao_producao, PASSOS_ATIVACAO_IMPLANTACAO, "ativacao-rede-implantacao", n))
+            for n in range(1, len(PASSOS_ATIVACAO_IMPLANTACAO) + 1))
     + tuple((lambda n=n: passo(reclame_aqui_conteineres, PASSOS_RECLAME_AQUI_CONTEINERES, "reclame-aqui-conteineres", n))
             for n in range(1, len(PASSOS_RECLAME_AQUI_CONTEINERES) + 1))
     + tuple((lambda n=n: passo(ativacao_componentes, PASSOS_ATIVACAO_COMPONENTES, "ativacao-rede-componentes", n))

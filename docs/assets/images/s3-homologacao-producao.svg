@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660" role="img" aria-labelledby="title desc">
+  <title id="title">Um diagrama por ambiente: homologação e produção</title>
+  <desc id="desc">Duas zonas lado a lado com as mesmas instâncias: Painel, Orquestrador e Banco. Em homologação, o orquestrador roda num servidor x1, o banco num servidor x1, sem réplica e sem balanceador, e o orquestrador chama o Simulador da Gerência de Rede. Em produção, o painel chama um balanceador, que reparte as chamadas entre os orquestradores de um servidor x2; o banco primário tem uma réplica na nuvem; e o orquestrador chama a Gerência de Rede real através de um firewall. Na base, quatro cartões do que muda entre ambientes: instâncias, infraestrutura, sistemas externos e dados. O que não muda: os contêineres e as tecnologias.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="660" fill="#FFFFFF"/>
+  <rect x="30" y="24" width="500" height="430" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">HOMOLOGAÇÃO</text>
+  <text x="52" y="76" class="sub">o mínimo para testar</text>
+  <rect x="80" y="100" width="160" height="50" rx="12" fill="#23A2D9"/>
+  <text x="160.0" y="131.0" class="w" text-anchor="middle">Painel</text>
+  <rect x="60" y="170" width="220" height="110" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="72" y="192" style="fill:#333333;font:700 14px Arial, sans-serif">Servidor</text>
+  <text x="72" y="210" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <text x="268" y="194" text-anchor="end" style="fill:#333333;font:700 16px Arial, sans-serif">x1</text>
+  <rect x="80" y="216" width="180" height="50" rx="12" fill="#23A2D9"/>
+  <text x="170.0" y="247.0" class="w" text-anchor="middle">Orquestrador</text>
+  <rect x="300" y="170" width="210" height="110" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="312" y="192" style="fill:#333333;font:700 14px Arial, sans-serif">Servidor de banco</text>
+  <text x="312" y="210" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <text x="498" y="194" text-anchor="end" style="fill:#333333;font:700 16px Arial, sans-serif">x1</text>
+  <path d="M330.0 224 V260 A75.0 10 0 0 0 480.0 260 V224" fill="#23A2D9"/>
+  <ellipse cx="405" cy="224" rx="75.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="405" y="252.0" class="wd" text-anchor="middle">Banco</text>
+  <line x1="228" y1="150" x2="228" y2="214" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="262" y1="241" x2="328" y2="241" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="170" y1="268" x2="170" y2="328" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="60" y="330" width="220" height="64" rx="12" fill="#8C8496"/>
+  <text x="170.0" y="360" class="w" text-anchor="middle">Simulador da</text>
+  <text x="170.0" y="380" class="w" text-anchor="middle">Gerência de Rede</text>
+  <text x="310" y="350" class="d">sem réplica</text>
+  <text x="310" y="370" class="d">sem balanceador</text>
+  <rect x="570" y="24" width="500" height="430" rx="16" class="bound"/>
+  <text x="592" y="54" class="zone">PRODUÇÃO</text>
+  <text x="592" y="76" class="sub">o necessário para os cenários de qualidade</text>
+  <rect x="600" y="100" width="100" height="50" rx="12" fill="#23A2D9"/>
+  <text x="650.0" y="131.0" class="w" text-anchor="middle">Painel</text>
+  <line x1="700" y1="125" x2="718" y2="125" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="720" y="100" width="130" height="50" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="785.0" y="130.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Balanceador</text>
+  <rect x="600" y="170" width="220" height="110" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="612" y="192" style="fill:#333333;font:700 14px Arial, sans-serif">Servidor</text>
+  <text x="612" y="210" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <text x="808" y="194" text-anchor="end" style="fill:#333333;font:700 16px Arial, sans-serif">x2</text>
+  <rect x="620" y="216" width="180" height="50" rx="12" fill="#23A2D9"/>
+  <text x="710.0" y="247.0" class="w" text-anchor="middle">Orquestrador</text>
+  <line x1="770" y1="150" x2="770" y2="214" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="840" y="170" width="210" height="110" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="852" y="192" style="fill:#333333;font:700 14px Arial, sans-serif">Servidor de banco</text>
+  <text x="852" y="210" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <path d="M870.0 224 V260 A75.0 10 0 0 0 1020.0 260 V224" fill="#23A2D9"/>
+  <ellipse cx="945" cy="224" rx="75.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="945" y="252.0" class="wd" text-anchor="middle">Primário</text>
+  <line x1="802" y1="241" x2="868" y2="241" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="840" y="300" width="210" height="120" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="852" y="322" style="fill:#333333;font:700 14px Arial, sans-serif">Nuvem</text>
+  <text x="852" y="340" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <path d="M870.0 362 V398 A75.0 10 0 0 0 1020.0 398 V362" fill="#23A2D9"/>
+  <ellipse cx="945" cy="362" rx="75.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="945" y="390.0" class="wd" text-anchor="middle">Réplica</text>
+  <line x1="1008" y1="270" x2="1008" y2="354" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="710" y1="268" x2="710" y2="298" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="640" y="300" width="140" height="40" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="710.0" y="325.0" text-anchor="middle" style="fill:#263238;font:700 14px Arial, sans-serif">Firewall</text>
+  <line x1="710" y1="340" x2="710" y2="368" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="600" y="370" width="220" height="56" rx="12" fill="#8C8496"/>
+  <text x="710.0" y="404.0" class="w" text-anchor="middle">Gerência de Rede</text>
+  <text x="30" y="490" class="zone">O QUE MUDA ENTRE AMBIENTES</text>
+  <rect x="30" y="506" width="250" height="96" rx="12" class="card"/>
+  <rect x="30" y="506" width="10" height="96" rx="4" fill="#2E7D32"/>
+  <text x="56" y="540" class="t">Instâncias</text>
+  <text x="56" y="564" class="d">x1 em homologação,</text>
+  <text x="56" y="584" class="d">x2 em produção</text>
+  <rect x="290" y="506" width="250" height="96" rx="12" class="card"/>
+  <rect x="290" y="506" width="10" height="96" rx="4" fill="#2E7D32"/>
+  <text x="316" y="540" class="t">Infraestrutura</text>
+  <text x="316" y="564" class="d">balanceador, firewall</text>
+  <text x="316" y="584" class="d">e VPN só na produção</text>
+  <rect x="550" y="506" width="250" height="96" rx="12" class="card"/>
+  <rect x="550" y="506" width="10" height="96" rx="4" fill="#2E7D32"/>
+  <text x="576" y="540" class="t">Sistemas externos</text>
+  <text x="576" y="564" class="d">simulador × sistema</text>
+  <text x="576" y="584" class="d">real</text>
+  <rect x="810" y="506" width="250" height="96" rx="12" class="card"/>
+  <rect x="810" y="506" width="10" height="96" rx="4" fill="#2E7D32"/>
+  <text x="836" y="540" class="t">Dados</text>
+  <text x="836" y="564" class="d">dados de teste ×</text>
+  <text x="836" y="584" class="d">dados reais</text>
+  <text x="30" y="636" class="lk">O que não muda: os contêineres e as tecnologias.</text>
+</svg>

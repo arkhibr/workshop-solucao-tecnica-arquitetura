@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+  <title id="title">Do diagrama de contêineres ao diagrama de implantação</title>
+  <desc id="desc">Duas zonas. À esquerda, o nível 2, modelo estático desenhado uma vez: a fronteira do sistema em escopo com o contêiner API e o banco de dados ligados por uma seta. À direita, o diagrama de implantação de um ambiente: o nó Nuvem contém o nó Pod, marcado com x3, com a instância da API dentro, e o nó Servidor de banco, com a instância do banco dentro. Setas verdes tracejadas levam cada contêiner à sua instância, com o rótulo vira instância. Ao lado, as notas: x3 no canto indica três cópias da mesma instância, e a instância repete o nome e a tecnologia do nível 2. Na base, a frase: o contêiner é desenhado uma vez; cada ambiente mostra onde e quantas cópias dele rodam.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="520" fill="#FFFFFF"/>
+  <rect x="30" y="24" width="400" height="420" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">NÍVEL 2 · CONTÊINERES</text>
+  <text x="52" y="76" class="sub">modelo estático, desenhado uma vez</text>
+  <rect x="60" y="100" width="340" height="320" rx="12" fill="none" stroke="#1061B0" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="74" y="408" class="lk">Sistema em escopo</text>
+  <rect x="130" y="140" width="200" height="64" rx="12" fill="#23A2D9"/>
+  <text x="230.0" y="178.0" class="w" text-anchor="middle">API</text>
+  <line x1="230" y1="206" x2="230" y2="254" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M150.0 268 V328 A80.0 10 0 0 0 310.0 328 V268" fill="#23A2D9"/>
+  <ellipse cx="230" cy="268" rx="80.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="230" y="308.0" class="wd" text-anchor="middle">Banco</text>
+  <rect x="500" y="24" width="570" height="420" rx="16" class="bound"/>
+  <text x="522" y="54" class="zone">IMPLANTAÇÃO · UM AMBIENTE</text>
+  <text x="522" y="76" class="sub">onde e quantas cópias rodam</text>
+  <rect x="530" y="90" width="510" height="340" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="542" y="112" style="fill:#333333;font:700 14px Arial, sans-serif">Nuvem</text>
+  <text x="542" y="130" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <rect x="560" y="150" width="260" height="120" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="572" y="172" style="fill:#333333;font:700 14px Arial, sans-serif">Pod</text>
+  <text x="572" y="190" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <text x="808" y="174" text-anchor="end" style="fill:#333333;font:700 16px Arial, sans-serif">x3</text>
+  <rect x="580" y="206" width="220" height="52" rx="12" fill="#23A2D9"/>
+  <text x="690.0" y="238.0" class="w" text-anchor="middle">API</text>
+  <rect x="560" y="290" width="260" height="126" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2"/>
+  <text x="572" y="312" style="fill:#333333;font:700 14px Arial, sans-serif">Servidor de banco</text>
+  <text x="572" y="330" style="fill:#425466;font:400 14px Arial, sans-serif">[Nó de implantação]</text>
+  <path d="M600.0 354 V398 A90.0 10 0 0 0 780.0 398 V354" fill="#23A2D9"/>
+  <ellipse cx="690" cy="354" rx="90.0" ry="10" fill="#23A2D9" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="690" y="386.0" class="wd" text-anchor="middle">Banco</text>
+  <line x1="332" y1="172" x2="576" y2="232" stroke="#2E7D32" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#g)"/>
+  <text x="465" y="168" class="lk" text-anchor="middle">vira</text>
+  <text x="465" y="186" class="lk" text-anchor="middle">instância</text>
+  <line x1="312" y1="300" x2="598" y2="372" stroke="#2E7D32" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#g)"/>
+  <text x="465" y="296" class="lk" text-anchor="middle">vira</text>
+  <text x="465" y="314" class="lk" text-anchor="middle">instância</text>
+  <text x="850" y="200" class="d">x3 no canto:</text>
+  <text x="850" y="220" class="d">três cópias da</text>
+  <text x="850" y="240" class="d">mesma instância</text>
+  <text x="850" y="340" class="d">mesmo nome e</text>
+  <text x="850" y="360" class="d">tecnologia do</text>
+  <text x="850" y="380" class="d">nível 2</text>
+  <text x="550" y="490" class="d" text-anchor="middle">O contêiner é desenhado uma vez; cada ambiente mostra onde e quantas cópias dele rodam.</text>
+</svg>

@@ -81,7 +81,7 @@ Atalhos usados neste experimento:
 
 O bloco comporta a entrega mínima, e os outros dois fluxos ficam para depois da aula. Nos minutos finais do bloco, pare onde estiver e confira se o diagrama já tem a entrega mínima, que é o primeiro fluxo completo, do contêiner que chama até o banco, com a fronteira da API e os rótulos das setas. Com isso pronto, passe ao experimento C e salve e exporte o que a dupla tiver.
 
-Os outros dois fluxos ficam para depois da aula, no mesmo arquivo `contratacao-componentes.drawio`. Termine o exercício 2 antes de desenhar os componentes do contêiner principal da sua solução no exercício 4.
+Os outros dois fluxos ficam para depois da aula, no mesmo arquivo `contratacao-componentes.drawio`. Termine o exercício 2 antes de desenhar os componentes do contêiner principal da sua solução no exercício 4 da S3.
 
 !!! tip "Aplique agora"
     Para cada componente do diagrama, diga em uma frase que pergunta de quem lê o diagrama ele ajuda a responder. Componente sem pergunta pode sair do desenho.
