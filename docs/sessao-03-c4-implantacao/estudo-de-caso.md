@@ -25,37 +25,49 @@ A equipe da ativação tomou quatro decisões de infraestrutura para a produçã
 
 O cenário do site de contingência é novo nesta sessão. Fonte: falha de energia. Estímulo: o datacenter principal para. Artefato: o Sistema de Ativação de Rede. Ambiente: operação normal. Resposta: as ativações passam a ser feitas na nuvem. Medida: em até 1 hora, com perda de no máximo 5 minutos de gravações.
 
-## Construção do diagrama de produção em quatro passos
+## Construção do diagrama de produção em seis passos
 
-Em cada figura, os elementos novos aparecem em cor plena e os elementos dos passos anteriores aparecem esmaecidos, nas mesmas posições do diagrama final.
+O diagrama começa pela estação do NOC e ganha uma parte a cada passo, com cada nó junto da instância que roda nele. Os elementos novos aparecem em cor plena, e os dos passos anteriores aparecem esmaecidos, nas mesmas posições do diagrama final.
 
-### 1. Os locais e as zonas de rede
+### 1. A estação do NOC
 
-![A estação do NOC com o navegador, o datacenter da operadora com a rede de aplicações e a rede de gerência, e a nuvem pública à direita.](../assets/images/ativacao-rede-implantacao-passo-1.svg)
+![A estação do NOC, com o navegador dentro dela e, dentro do navegador, a instância do Painel de Ativação.](../assets/images/ativacao-rede-implantacao-passo-1.svg)
 
-O desenho começa pelos dois locais da produção, o datacenter da operadora e a nuvem pública, e pela estação do NOC, onde roda o painel. Dentro do datacenter ficam duas zonas: a rede de aplicações e a rede de gerência, isolada.
+O desenho começa pela estação do analista do NOC, que contém o navegador onde roda o Painel de Ativação, com o mesmo nome e a mesma tecnologia do diagrama de contêineres.
 
-### 2. As instâncias, as réplicas e o balanceador
+### 2. O datacenter e o orquestrador
 
-![O Painel de Ativação entra no navegador, o Orquestrador de Ativação entra num servidor de aplicação marcado com x2, o Banco de Ativações entra no servidor de banco primário e o balanceador interno entra acima deles, na rede de aplicações.](../assets/images/ativacao-rede-implantacao-passo-2.svg)
+![O datacenter da operadora entra à direita, com a rede de aplicações e o servidor de aplicação marcado com x2, que contém a instância do Orquestrador de Ativação.](../assets/images/ativacao-rede-implantacao-passo-2.svg)
 
-O orquestrador roda em dois servidores de aplicação iguais, e o nó traz `x2` no canto. O balanceador interno recebe as chamadas do painel e as reparte entre as duas réplicas. O banco primário fica num servidor próprio, na mesma zona.
+O datacenter da operadora é o site principal. Dentro dele, a rede de aplicações é uma zona de rede, e nela fica o servidor de aplicação. O `x2` no canto diz que o orquestrador roda em dois servidores iguais.
 
-### 3. O firewall e os sistemas de outras equipes
+### 3. O balanceador e o banco primário
 
-![Os sistemas corporativos entram abaixo da rede de aplicações, o firewall interno entra ao lado deles e a Gerência de Rede entra dentro da rede de gerência.](../assets/images/ativacao-rede-implantacao-passo-3.svg)
+![O balanceador interno entra no alto da rede de aplicações, ligado ao painel e ao orquestrador, e o servidor de banco primário entra à esquerda, com o Banco de Ativações.](../assets/images/ativacao-rede-implantacao-passo-3.svg)
 
-Os cinco sistemas corporativos que o orquestrador chama, Gestão de Pedidos, Inventário de Rede, Despacho de Campo, Autenticação de Assinantes e Faturamento, ficam na rede interna do datacenter e aparecem numa única caixa, porque o caminho de rede até eles é o mesmo. A Gerência de Rede fica na rede de gerência, e a seta do orquestrador passa pelo firewall interno, que só deixa passar a API do fornecedor.
+O balanceador interno recebe as chamadas do painel e as reparte entre as duas réplicas do orquestrador. O Banco de Ativações roda num servidor próprio, na mesma zona, e recebe todas as gravações.
 
-### 4. A ligação com a nuvem e a contingência
+### 4. O firewall e os sistemas de outras equipes
 
-![Os dois gateways de VPN entram no datacenter e na nuvem, ligados por uma seta, e a nuvem recebe o servidor de contingência com o orquestrador em espera e o servidor de banco réplica com a réplica do Banco de Ativações.](../assets/images/ativacao-rede-implantacao-passo-4.svg)
+![Os sistemas corporativos e o firewall interno entram abaixo da rede de aplicações, e a rede de gerência entra com a Gerência de Rede dentro dela.](../assets/images/ativacao-rede-implantacao-passo-4.svg)
 
-O último passo mostra o site de contingência. Um gateway de VPN em cada ponta liga o datacenter à nuvem. O banco primário copia cada gravação para a réplica na nuvem pela VPN, sem esperar a confirmação da réplica, e por isso a medida do cenário admite perder alguns minutos de dados. O orquestrador de contingência fica em espera. A seta do painel para ele contorna o datacenter e só vale no failover: se o datacenter parar, o balanceador interno e o gateway de VPN param junto, e o painel passa a chamar a nuvem diretamente.
+Os cinco sistemas corporativos que o orquestrador chama, Gestão de Pedidos, Inventário de Rede, Despacho de Campo, Autenticação de Assinantes e Faturamento, ficam na rede interna do datacenter e aparecem numa única caixa, porque o caminho de rede até eles é o mesmo. A Gerência de Rede fica na rede de gerência, isolada, e a seta do orquestrador passa pelo firewall interno, que só deixa passar a API do fornecedor.
+
+### 5. A ligação com a nuvem
+
+![O gateway de VPN do datacenter entra no canto do datacenter, e a nuvem pública entra abaixo dele, com o gateway de VPN da nuvem, ligado ao do datacenter por uma seta.](../assets/images/ativacao-rede-implantacao-passo-5.svg)
+
+A nuvem pública é o site de contingência. Um gateway de VPN em cada ponta liga o datacenter à nuvem por um túnel IPsec.
+
+### 6. A contingência na nuvem
+
+![O servidor de contingência com o orquestrador em espera e o servidor de banco réplica com a réplica do Banco de Ativações entram na nuvem, com a seta de replicação vinda do banco primário e a seta do painel que vale no failover.](../assets/images/ativacao-rede-implantacao-passo-6.svg)
+
+O banco primário copia cada gravação para a réplica na nuvem pela VPN, sem esperar a confirmação da réplica, e por isso a medida do cenário admite perder alguns minutos de dados. O orquestrador de contingência fica em espera. A seta do painel para ele só vale no failover: se o datacenter parar, o balanceador interno e o gateway de VPN param junto, e o painel passa a chamar a nuvem diretamente.
 
 ## O diagrama completo
 
-![Diagrama de implantação C4 do Sistema de Ativação de Rede em produção, com a estação do NOC, o datacenter com a rede de aplicações, o balanceador, o orquestrador x2, o banco primário, os sistemas corporativos, o firewall e a rede de gerência, e a nuvem com os gateways de VPN, o orquestrador em espera e a réplica do banco, com legenda](../assets/images/ativacao-rede-implantacao-producao.svg)
+![Diagrama de implantação C4 do Sistema de Ativação de Rede em produção, com a estação do NOC à esquerda, o datacenter à direita com a rede de aplicações, o balanceador, o orquestrador x2, o banco primário, os sistemas corporativos, o firewall e a rede de gerência, e a nuvem pública abaixo, com os gateways de VPN, o orquestrador em espera e a réplica do banco, com legenda](../assets/images/ativacao-rede-implantacao-producao.svg)
 
 O arquivo editável está em [ativacao-rede-implantacao-producao.drawio](../assets/diagramas/ativacao-rede-implantacao-producao.drawio). A tabela abaixo traz as setas do diagrama em texto, para quem acompanha a aula com leitor de tela.
 

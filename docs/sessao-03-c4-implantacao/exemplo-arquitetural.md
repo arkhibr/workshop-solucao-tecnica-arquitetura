@@ -1,6 +1,6 @@
 # Exemplo arquitetural: a produção do tratamento de reclamações
 
-Esta página mostra onde rodam, em produção, os cinco contêineres do Sistema de Coordenação de Reclamações desenhados no [exemplo arquitetural da S2](../sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md). A operadora do exemplo usa infraestrutura híbrida: o sistema roda numa nuvem pública, e o CRM e os sistemas de tratativa continuam no datacenter próprio. O ambiente é fictício e serve para mostrar a notação, e o diagrama é montado em quatro passos, como nas sessões anteriores.
+Esta página mostra onde rodam, em produção, os cinco contêineres do Sistema de Coordenação de Reclamações desenhados no [exemplo arquitetural da S2](../sessao-02-c4-conteineres-e-componentes/exemplo-arquitetural.md). A operadora do exemplo usa infraestrutura híbrida: o sistema roda numa nuvem pública, e o CRM e os sistemas de tratativa continuam no datacenter próprio. O ambiente é fictício e serve para mostrar a notação, e o diagrama é montado em seis passos, como nas sessões anteriores.
 
 ## O ponto de partida
 
@@ -16,37 +16,49 @@ O diagrama de contêineres da S2 traz cinco contêineres. A tabela abaixo repete
 
 O Integrador do Portal tem uma única instância porque é um processo agendado: duas cópias buscariam as mesmas reclamações no portal ao mesmo tempo. A API de Casos tem três, atrás de um balanceador, para atender o volume de chamadas dos analistas.
 
-## Construção do diagrama em quatro passos
+## Construção do diagrama em seis passos
 
-Em cada figura, os elementos novos aparecem em cor plena e os elementos dos passos anteriores aparecem esmaecidos, nas mesmas posições do diagrama final.
+O diagrama começa por uma única cadeia de nós e ganha uma parte a cada passo. Cada nó entra junto com a instância que roda nele. Os elementos novos aparecem em cor plena, e os dos passos anteriores aparecem esmaecidos, nas mesmas posições do diagrama final.
 
-### 1. Os nós de implantação
+### 1. O computador do analista
 
-![O computador do analista com o navegador dentro, a nuvem pública com o cluster Kubernetes, os dois pods, a máquina virtual de mensageria e o banco gerenciado, e o datacenter da operadora à direita.](../assets/images/reclame-aqui-implantacao-passo-1.svg)
+![O computador do analista, com o navegador dentro dele e, dentro do navegador, a instância da Aplicação de Atendimento.](../assets/images/reclame-aqui-implantacao-passo-1.svg)
 
-O desenho começa pelos lugares onde algo roda. Na nuvem pública ficam o cluster Kubernetes, com o pod do Integrador e o pod da API, a máquina virtual de mensageria e o banco gerenciado. O computador do analista contém o navegador. O datacenter da operadora aparece à direita, porque é lá que estão os sistemas de outras equipes. O pod da API traz `x3` no canto, e o pod do Integrador traz `x1`.
+O desenho começa por onde o analista trabalha. O computador do analista contém o navegador, que é outro nó de implantação, e dentro do navegador roda a Aplicação de Atendimento, com o mesmo nome e a mesma tecnologia do diagrama de contêineres.
 
-### 2. As instâncias de contêiner
+### 2. A nuvem e a API de Casos
 
-![As cinco instâncias de contêiner entram dentro dos seus nós: a Aplicação de Atendimento no navegador, o Integrador e a API nos pods, a Fila de Respostas na máquina virtual e o Banco de Casos no banco gerenciado.](../assets/images/reclame-aqui-implantacao-passo-2.svg)
+![A nuvem pública entra à direita, com o cluster Kubernetes, o pod da API marcado com x3 e a instância da API de Casos dentro dele. O computador do analista aparece esmaecido.](../assets/images/reclame-aqui-implantacao-passo-2.svg)
 
-Cada contêiner do nível 2 entra dentro do nó em que roda, com o mesmo nome e a mesma tecnologia do diagrama de contêineres. As setas entre as instâncias são as mesmas da S2: o Integrador registra as reclamações na API, a API publica as respostas na fila e grava no banco.
+A nuvem pública recebe o cluster Kubernetes, e dentro dele fica o pod da API. O `x3` no canto do pod diz que rodam três cópias iguais da API de Casos.
 
-### 3. O nó de infraestrutura
+### 3. O Integrador do Portal
 
-![O balanceador de carga entra no alto da nuvem, entre o navegador e o pod da API.](../assets/images/reclame-aqui-implantacao-passo-3.svg)
+![O pod do Integrador, marcado com x1, entra no cluster ao lado do pod da API, com a instância do Integrador do Portal e a seta que registra as reclamações na API.](../assets/images/reclame-aqui-implantacao-passo-3.svg)
+
+O Integrador do Portal roda num pod próprio, com uma única cópia, porque é um processo agendado e duas cópias buscariam as mesmas reclamações no portal. A seta para a API é a mesma do diagrama de contêineres.
+
+### 4. A fila e o banco
+
+![O servidor de mensageria com a Fila de Respostas entra no alto da nuvem, e o banco gerenciado com o Banco de Casos entra abaixo do cluster, com as setas da API e do Integrador.](../assets/images/reclame-aqui-implantacao-passo-4.svg)
+
+A Fila de Respostas roda num servidor de mensageria com Linux e RabbitMQ, e o Banco de Casos roda num PostgreSQL gerenciado pelo provedor. Entram também as setas que publicam e consomem as respostas e a que grava os casos no banco.
+
+### 5. O balanceador de carga
+
+![O balanceador de carga entra no alto da nuvem, ligado à Aplicação de Atendimento e ao pod da API.](../assets/images/reclame-aqui-implantacao-passo-5.svg)
 
 O balanceador de carga recebe as chamadas da Aplicação de Atendimento e as reparte entre as três réplicas da API. Ele é um nó de infraestrutura, gerenciado pelo provedor de nuvem, e por isso não aparecia no diagrama de contêineres.
 
-### 4. Os sistemas externos
+### 6. O datacenter e os sistemas externos
 
-![O CRM e os sistemas de tratativa entram em cinza dentro do datacenter, e o portal Reclame Aqui e a plataforma de mensagens entram fora de todos os nós, na internet.](../assets/images/reclame-aqui-implantacao-passo-4.svg)
+![O datacenter da operadora entra à esquerda, com o CRM e os sistemas de tratativa, e a plataforma de mensagens e o portal Reclame Aqui entram fora de todos os nós, na internet.](../assets/images/reclame-aqui-implantacao-passo-6.svg)
 
-O CRM e os sistemas de tratativa ficam dentro do datacenter, e as setas que saem da API para eles levam `[JSON/HTTPS, pela VPN]`, porque a chamada sai da nuvem e entra na rede da operadora. O portal Reclame Aqui e a plataforma de mensagens ficam fora de todos os nós, porque estão na internet e são mantidos por outras empresas.
+O CRM e os sistemas de tratativa ficam no datacenter da operadora, e as setas que saem da API para eles levam `[JSON/HTTPS, pela VPN]`, porque a chamada sai da nuvem e entra na rede da operadora. A plataforma de mensagens e o portal Reclame Aqui ficam fora de todos os nós, porque estão na internet e são mantidos por outras empresas.
 
 ## O diagrama completo
 
-![Diagrama de implantação C4 do Sistema de Coordenação de Reclamações em produção, com o navegador do analista, a nuvem pública com balanceador, cluster Kubernetes, máquina virtual de mensageria e banco gerenciado, o datacenter da operadora com CRM e sistemas de tratativa, e o portal e a plataforma de mensagens na internet, com legenda](../assets/images/reclame-aqui-implantacao.svg)
+![Diagrama de implantação C4 do Sistema de Coordenação de Reclamações em produção, com o computador do analista e o datacenter da operadora à esquerda, a nuvem pública à direita com o balanceador, o servidor de mensageria, o cluster Kubernetes e o banco gerenciado, e a plataforma de mensagens e o portal Reclame Aqui na internet, com legenda](../assets/images/reclame-aqui-implantacao.svg)
 
 O arquivo editável está em [reclame-aqui-implantacao.drawio](../assets/diagramas/reclame-aqui-implantacao.drawio). A tabela abaixo traz as setas do diagrama em texto, para quem acompanha a aula com leitor de tela.
 
