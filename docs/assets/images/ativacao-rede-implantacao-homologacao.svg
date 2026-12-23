@@ -1,159 +1,172 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1510" viewBox="0 0 780 1510" role="img">
   <title>Sistema de Ativação de Rede: diagrama de implantação, ambiente de homologação. Operadora Horizonte, mesmos contêineres da produção, sem réplicas nem contingência</title>
-  <desc>Diagrama de implantação do modelo C4, com um único ambiente. Nós de implantação: Estação do NOC [Windows]; Navegador [Chrome ou Edge], dentro de Estação do NOC; Datacenter da operadora [Datacenter próprio]; Rede de homologação [Sub-rede interna], dentro de Datacenter da operadora; Servidor de aplicação [Máquina virtual Linux], dentro de Rede de homologação; Servidor de banco [Máquina virtual Linux com PostgreSQL], dentro de Rede de homologação. Instâncias de contêiner: Painel de Ativação [Aplicação de página única no navegador], dentro de Navegador (Tela do analista do NOC e do gestor de ativação); Orquestrador de Ativação [Java e Spring Boot], dentro de Servidor de aplicação (Conduz cada ativação pelas etapas); Banco de Ativações [PostgreSQL], dentro de Servidor de banco (Dados de teste, sem réplica). Sistemas externos: Sistemas corporativos de homologação, dentro de Rede de homologação (Ambientes de teste das outras equipes); Simulador da Gerência de Rede, dentro de Rede de homologação (Responde como a gerência, sem configurar equipamento). Relações: Painel de Ativação consulta as ativações e pede reenvios por Orquestrador de Ativação (JSON/HTTPS); Orquestrador de Ativação lê e grava em Banco de Ativações (SQL); Orquestrador de Ativação integra pedidos, visitas, credenciais e cobrança com Sistemas corporativos de homologação (JSON/HTTPS); Orquestrador de Ativação envia a configuração da porta e do modem para Simulador da Gerência de Rede (API do fornecedor). Legenda: nó de implantação em caixa branca de borda cinza, com o número de instâncias no canto; nó de infraestrutura em cinza-azulado; instância de contêiner em azul-claro, com cilindro para banco ou fila; sistema externo em cinza; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
+  <desc>Diagrama de implantação do modelo C4, com um único ambiente. Nós de implantação: Estação do NOC [Windows]; Navegador [Chrome ou Edge], dentro de Estação do NOC; Datacenter da operadora [Datacenter próprio]; Rede de homologação [Sub-rede interna], dentro de Datacenter da operadora; Servidor de aplicação [Máquina virtual Linux], dentro de Rede de homologação; Servidor de banco [Máquina virtual com PostgreSQL], dentro de Rede de homologação. Instâncias de contêiner: Painel de Ativação [Aplicação de página única no navegador], dentro de Navegador (Tela do analista do NOC e do gestor de ativação); Orquestrador de Ativação [Java e Spring Boot], dentro de Servidor de aplicação (Conduz cada ativação pelas etapas); Banco de Ativações [PostgreSQL], dentro de Servidor de banco (Dados de teste, sem réplica). Sistemas externos: Sistemas corporativos de homologação, dentro de Rede de homologação (Ambientes de teste das outras equipes); Simulador da Gerência de Rede, dentro de Rede de homologação (Responde como a gerência, sem configurar equipamento). Relações: Painel de Ativação consulta as ativações e pede reenvios por Orquestrador de Ativação (JSON/HTTPS); Orquestrador de Ativação lê e grava em Banco de Ativações (SQL); Orquestrador de Ativação integra pedidos, visitas, credenciais e cobrança com Sistemas corporativos de homologação (JSON/HTTPS); Orquestrador de Ativação envia a configuração da porta e do modem para Simulador da Gerência de Rede (API do fornecedor). Legenda: nó de implantação em caixa branca de borda cinza, com o número de instâncias no canto; nó de infraestrutura em cinza-azulado; instância de contêiner em azul-claro, com cilindro para banco ou fila; sistema externo em cinza; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#828282" />
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
     </marker>
   </defs>
-  <rect width="100%" height="100%" fill="#ffffff" />
-  <rect x="0" y="0" width="1400" height="1000" fill="#ffffff" />
-  <text x="40.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
-    <tspan x="40.0" font-size="20" font-weight="bold">Sistema de Ativação de Rede: diagrama de implantação, ambiente de homologação</tspan>
-    <tspan x="40.0" font-size="13" dy="16.9">Operadora Horizonte, mesmos contêineres da produção, sem réplicas nem contingência</tspan>
+  <rect x="0" y="0" width="780" height="1510" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Sistema de Ativação de Rede: diagrama de</tspan>
+    <tspan x="30.0" font-size="24" dy="31.2" font-weight="bold">implantação, ambiente de homologação</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Operadora Horizonte, mesmos contêineres da produção, sem réplicas nem contingência</tspan>
   </text>
   <g opacity="0.35" />
   <g>
-    <rect x="420" y="110" width="940" height="680" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
-    <rect x="450" y="170" width="880" height="590" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
-    <rect x="40" y="150" width="330" height="310" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
-    <rect x="480" y="230" width="320" height="220" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
-    <rect x="980" y="230" width="320" height="220" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
-    <rect x="60" y="210" width="290" height="230" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="20" y="540" width="740" height="660" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="32" y="605" width="716" height="580" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="20" y="160" width="330" height="300" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="44" y="670" width="290" height="255" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="444" y="670" width="290" height="255" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="32" y="242" width="306" height="206" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <line x1="185.0" y1="438.0" x2="189.0" y2="781.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="319.0" y1="847.0" x2="459.0" y2="848.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="189.0" y1="913.0" x2="189.0" y2="1040.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="293.0" y1="913.0" x2="531.0" y2="1040.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="546" width="322" height="49" fill="#ffffff" />
+    <rect x="40" y="611" width="306" height="49" fill="#ffffff" />
+    <rect x="28" y="166" width="235" height="49" fill="#ffffff" />
+    <rect x="52" y="676" width="227" height="92" fill="#ffffff" />
+    <rect x="452" y="676" width="227" height="68" fill="#ffffff" />
+    <rect x="40" y="248" width="290" height="49" fill="#ffffff" />
+    <rect x="99.5" y="467.9" width="179.0" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="343.2" y="814.9" width="91.5" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="95.5" y="936.5" width="186.9" height="83.0" fill="#ffffff" rx="3" />
+    <rect x="344.5" y="936.5" width="171.0" height="83.0" fill="#ffffff" rx="3" />
+    <rect x="20" y="540" width="740" height="660" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="32" y="605" width="716" height="580" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="20" y="160" width="330" height="300" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="44" y="670" width="290" height="255" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="444" y="670" width="290" height="255" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="32" y="242" width="306" height="206" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <text x="34.0" y="566.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Datacenter da operadora</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Nó de implantação: Datacenter próprio]</tspan>
+    </text>
+    <text x="46.0" y="631.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="46.0" font-size="18" font-weight="bold">Rede de homologação</tspan>
+      <tspan x="46.0" font-size="15" dy="19.5">[Nó de implantação: Sub-rede interna]</tspan>
+    </text>
+    <text x="34.0" y="186.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Estação do NOC</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Nó de implantação: Windows]</tspan>
+    </text>
+    <text x="58.0" y="696.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="58.0" font-size="18" font-weight="bold">Servidor de</tspan>
+      <tspan x="58.0" font-size="18" dy="23.4" font-weight="bold">aplicação</tspan>
+      <tspan x="58.0" font-size="15" dy="19.5">[Nó de implantação: Máquina</tspan>
+      <tspan x="58.0" font-size="15" dy="19.5">virtual Linux]</tspan>
+    </text>
+    <text x="322.0" y="698.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="end">
+      <tspan x="322.0" font-size="20" font-weight="bold">x1</tspan>
+    </text>
+    <text x="458.0" y="696.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="458.0" font-size="18" font-weight="bold">Servidor de banco</tspan>
+      <tspan x="458.0" font-size="15" dy="19.5">[Nó de implantação: Máquina</tspan>
+      <tspan x="458.0" font-size="15" dy="19.5">virtual com PostgreSQL]</tspan>
+    </text>
+    <text x="46.0" y="268.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="46.0" font-size="18" font-weight="bold">Navegador</tspan>
+      <tspan x="46.0" font-size="15" dy="19.5">[Nó de implantação: Chrome ou Edge]</tspan>
+    </text>
+    <line x1="188.9" y1="770.0" x2="189.0" y2="781.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="448.0" y1="847.9" x2="459.0" y2="848.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="189.0" y1="1029.0" x2="189.0" y2="1040.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="521.3" y1="1034.8" x2="531.0" y2="1040.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="189.0" y="486.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="189.0" font-size="15">consulta as ativações</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">e pede reenvios por</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="389.0" y="833.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="389.0" font-size="15">lê e grava</tspan>
+      <tspan x="389.0" font-size="15" dy="19.5">em</tspan>
+      <tspan x="389.0" font-size="15" dy="19.5">[SQL]</tspan>
+    </text>
+    <text x="189.0" y="955.5" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="189.0" font-size="15">integra pedidos,</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">visitas, credenciais e</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">cobrança com</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="430.0" y="955.5" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="430.0" font-size="15">envia a configuração</tspan>
+      <tspan x="430.0" font-size="15" dy="19.5">da porta e do modem</tspan>
+      <tspan x="430.0" font-size="15" dy="19.5">para</tspan>
+      <tspan x="430.0" font-size="15" dy="19.5">[API do fornecedor]</tspan>
+    </text>
+    <rect x="40" y="322" width="290" height="116" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="185.0" y="346.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Painel de Ativação</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Instância de contêiner: Aplicação</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">de página única no navegador]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Tela do analista do NOC e do</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">gestor de ativação.</tspan>
+    </text>
+    <rect x="59" y="781" width="260" height="132" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="189.0" y="801.7" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="189.0" font-size="18" font-weight="bold">Orquestrador de</tspan>
+      <tspan x="189.0" font-size="18" dy="23.4" font-weight="bold">Ativação</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">[Instância de contêiner: Java</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">e Spring Boot]</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">Conduz cada ativação pelas</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">etapas.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 459 793 L 459 903 A 130.0 12 0 0 0 719 903 L 719 793 A 130.0 12 0 0 0 459 793 Z" />
+    <ellipse cx="589.0" cy="793" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="589.0" y="836.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="589.0" font-size="18" font-weight="bold">Banco de Ativações</tspan>
+      <tspan x="589.0" font-size="15" dy="19.5">[Instância de contêiner:</tspan>
+      <tspan x="589.0" font-size="15" dy="19.5">PostgreSQL]</tspan>
+      <tspan x="589.0" font-size="15" dy="19.5">Dados de teste, sem réplica.</tspan>
+    </text>
+    <rect x="44" y="1040" width="290" height="124" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="189.0" y="1066.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="189.0" font-size="18" font-weight="bold">Sistemas corporativos de</tspan>
+      <tspan x="189.0" font-size="18" dy="23.4" font-weight="bold">homologação</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">Ambientes de teste das outras</tspan>
+      <tspan x="189.0" font-size="15" dy="19.5">equipes.</tspan>
+    </text>
+    <rect x="444" y="1040" width="290" height="124" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="589.0" y="1066.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="589.0" font-size="18" font-weight="bold">Simulador da Gerência de</tspan>
+      <tspan x="589.0" font-size="18" dy="23.4" font-weight="bold">Rede</tspan>
+      <tspan x="589.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="589.0" font-size="15" dy="19.5">Responde como a gerência, sem</tspan>
+      <tspan x="589.0" font-size="15" dy="19.5">configurar equipamento.</tspan>
+    </text>
   </g>
-  <g opacity="0.35" />
-  <g>
-    <line x1="325.0" y1="354.1" x2="520.0" y2="360.9" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
-    <line x1="760.0" y1="365.0" x2="1020.0" y2="365.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
-    <line x1="640.0" y1="425.0" x2="640.0" y2="560.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
-    <line x1="753.2" y1="425.0" x2="1007.9" y2="560.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
-    <rect x="428" y="116" width="238" height="34" fill="#ffffff" />
-    <rect x="458" y="176" width="226" height="34" fill="#ffffff" />
-    <rect x="48" y="156" width="173" height="34" fill="#ffffff" />
-    <rect x="488" y="236" width="256" height="34" fill="#ffffff" />
-    <rect x="988" y="236" width="304" height="34" fill="#ffffff" />
-    <rect x="68" y="216" width="214" height="34" fill="#ffffff" />
-    <rect x="353.1" y="335.0" width="138.8" height="45.0" fill="#ffffff" />
-    <rect x="848.6" y="349.0" width="82.8" height="32.0" fill="#ffffff" />
-    <rect x="562.2" y="470.0" width="155.6" height="45.0" fill="#ffffff" />
-    <rect x="811.2" y="470.0" width="138.8" height="45.0" fill="#ffffff" />
-    <rect x="420" y="110" width="940" height="680" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
-    <rect x="450" y="170" width="880" height="590" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
-    <rect x="40" y="150" width="330" height="310" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
-    <rect x="480" y="230" width="320" height="220" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
-    <rect x="980" y="230" width="320" height="220" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
-    <rect x="60" y="210" width="290" height="230" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
-    <text x="432.0" y="132.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
-      <tspan x="432.0" font-size="14" font-weight="bold">Datacenter da operadora</tspan>
-      <tspan x="432.0" font-size="11" dy="14.3">[Nó de implantação: Datacenter próprio]</tspan>
-    </text>
-    <text x="462.0" y="192.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
-      <tspan x="462.0" font-size="14" font-weight="bold">Rede de homologação</tspan>
-      <tspan x="462.0" font-size="11" dy="14.3">[Nó de implantação: Sub-rede interna]</tspan>
-    </text>
-    <text x="52.0" y="172.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
-      <tspan x="52.0" font-size="14" font-weight="bold">Estação do NOC</tspan>
-      <tspan x="52.0" font-size="11" dy="14.3">[Nó de implantação: Windows]</tspan>
-    </text>
-    <text x="492.0" y="252.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
-      <tspan x="492.0" font-size="14" font-weight="bold">Servidor de aplicação</tspan>
-      <tspan x="492.0" font-size="11" dy="14.3">[Nó de implantação: Máquina virtual Linux]</tspan>
-    </text>
-    <text x="788.0" y="254.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="end">
-      <tspan x="788.0" font-size="16" font-weight="bold">x1</tspan>
-    </text>
-    <text x="992.0" y="252.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
-      <tspan x="992.0" font-size="14" font-weight="bold">Servidor de banco</tspan>
-      <tspan x="992.0" font-size="11" dy="14.3">[Nó de implantação: Máquina virtual Linux com PostgreSQL]</tspan>
-    </text>
-    <text x="72.0" y="232.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
-      <tspan x="72.0" font-size="14" font-weight="bold">Navegador</tspan>
-      <tspan x="72.0" font-size="11" dy="14.3">[Nó de implantação: Chrome ou Edge]</tspan>
-    </text>
-    <text x="422.5" y="348.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="422.5" font-size="10">consulta as ativações e</tspan>
-      <tspan x="422.5" font-size="10" dy="13.0">pede reenvios por</tspan>
-      <tspan x="422.5" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
-    </text>
-    <text x="890.0" y="362.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="890.0" font-size="10">lê e grava em</tspan>
-      <tspan x="890.0" font-size="10" dy="13.0">[SQL]</tspan>
-    </text>
-    <text x="640.0" y="483.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="640.0" font-size="10">integra pedidos, visitas,</tspan>
-      <tspan x="640.0" font-size="10" dy="13.0">credenciais e cobrança com</tspan>
-      <tspan x="640.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>
-    </text>
-    <text x="880.6" y="483.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="880.6" font-size="10">envia a configuração da</tspan>
-      <tspan x="880.6" font-size="10" dy="13.0">porta e do modem para</tspan>
-      <tspan x="880.6" font-size="10" dy="13.0">[API do fornecedor]</tspan>
-    </text>
-    <rect x="85" y="285" width="240" height="130" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
-    <text x="205.0" y="326.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="205.0" font-size="14" font-weight="bold">Painel de Ativação</tspan>
-      <tspan x="205.0" font-size="11" dy="14.3">[Instância de contêiner: Aplicação de</tspan>
-      <tspan x="205.0" font-size="11" dy="14.3">página única no navegador]</tspan>
-      <tspan x="205.0" font-size="11" dy="14.3">Tela do analista do NOC e do gestor de</tspan>
-      <tspan x="205.0" font-size="11" dy="14.3">ativação.</tspan>
-    </text>
-    <rect x="520" y="305" width="240" height="120" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
-    <text x="640.0" y="348.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="640.0" font-size="14" font-weight="bold">Orquestrador de Ativação</tspan>
-      <tspan x="640.0" font-size="11" dy="14.3">[Instância de contêiner: Java e Spring</tspan>
-      <tspan x="640.0" font-size="11" dy="14.3">Boot]</tspan>
-      <tspan x="640.0" font-size="11" dy="14.3">Conduz cada ativação pelas etapas.</tspan>
-    </text>
-    <path fill="#23A2D9" stroke="#0E7DAD" d="M 1020 317 L 1020 413 A 120.0 12 0 0 0 1260 413 L 1260 317 A 120.0 12 0 0 0 1020 317 Z" />
-    <ellipse cx="1140.0" cy="317" rx="120.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
-    <text x="1140.0" y="367.6" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="1140.0" font-size="14" font-weight="bold">Banco de Ativações</tspan>
-      <tspan x="1140.0" font-size="11" dy="14.3">[Instância de contêiner: PostgreSQL]</tspan>
-      <tspan x="1140.0" font-size="11" dy="14.3">Dados de teste, sem réplica.</tspan>
-    </text>
-    <rect x="500" y="560" width="280" height="140" rx="12" fill="#8C8496" stroke="#736782" />
-    <text x="640.0" y="620.6" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="640.0" font-size="14" font-weight="bold">Sistemas corporativos de homologação</tspan>
-      <tspan x="640.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
-      <tspan x="640.0" font-size="11" dy="14.3">Ambientes de teste das outras equipes.</tspan>
-    </text>
-    <rect x="1000" y="560" width="280" height="140" rx="12" fill="#8C8496" stroke="#736782" />
-    <text x="1140.0" y="613.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="1140.0" font-size="14" font-weight="bold">Simulador da Gerência de Rede</tspan>
-      <tspan x="1140.0" font-size="11" dy="14.3">[Sistema externo]</tspan>
-      <tspan x="1140.0" font-size="11" dy="14.3">Responde como a gerência, sem configurar</tspan>
-      <tspan x="1140.0" font-size="11" dy="14.3">equipamento.</tspan>
-    </text>
-  </g>
-  <text x="40.0" y="848.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
-    <tspan x="40.0" font-size="13" font-weight="bold">Legenda</tspan>
+  <text x="30.0" y="1236.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="18" font-weight="bold">Legenda</tspan>
   </text>
-  <rect x="40" y="880" width="200" height="80" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.5" />
-  <text x="52.0" y="902.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
-    <tspan x="52.0" font-size="12" font-weight="bold">Nó de implantação</tspan>
-    <tspan x="52.0" font-size="11" dy="14.3">Onde a instância roda</tspan>
+  <rect x="40" y="1260" width="200" height="90" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+  <text x="52.0" y="1284.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="52.0" font-size="16" font-weight="bold">Nó de implantação</tspan>
+    <tspan x="52.0" font-size="15" dy="19.5">Onde a instância roda</tspan>
   </text>
-  <rect x="270" y="880" width="200" height="80" rx="12" fill="#23A2D9" stroke="#0E7DAD" />
-  <text x="370.0" y="917.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-    <tspan x="370.0" font-size="12" font-weight="bold">Instância de contêiner</tspan>
-    <tspan x="370.0" font-size="11" dy="14.3">Contêiner em execução</tspan>
+  <rect x="254" y="1260" width="200" height="90" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+  <text x="354.0" y="1289.7" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="354.0" font-size="16" font-weight="bold">Instância de</tspan>
+    <tspan x="354.0" font-size="16" dy="20.8" font-weight="bold">contêiner</tspan>
+    <tspan x="354.0" font-size="15" dy="19.5">Contêiner em execução</tspan>
   </text>
-  <path fill="#23A2D9" stroke="#0E7DAD" d="M 500 892 L 500 948 A 100.0 12 0 0 0 700 948 L 700 892 A 100.0 12 0 0 0 500 892 Z" />
-  <ellipse cx="600.0" cy="892" rx="100.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
-  <text x="600.0" y="929.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-    <tspan x="600.0" font-size="12" font-weight="bold">Instância de banco</tspan>
-    <tspan x="600.0" font-size="11" dy="14.3">Banco ou fila em execução</tspan>
+  <path fill="#23A2D9" stroke="#0E7DAD" d="M 468 1272 L 468 1338 A 100.0 12 0 0 0 668 1338 L 668 1272 A 100.0 12 0 0 0 468 1272 Z" />
+  <ellipse cx="568.0" cy="1272" rx="100.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+  <text x="568.0" y="1302.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="568.0" font-size="16" font-weight="bold">Instância de banco</tspan>
+    <tspan x="568.0" font-size="15" dy="19.5">Banco ou fila em</tspan>
+    <tspan x="568.0" font-size="15" dy="19.5">execução</tspan>
   </text>
-  <rect x="730" y="880" width="200" height="80" rx="12" fill="#8C8496" stroke="#736782" />
-  <text x="830.0" y="917.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-    <tspan x="830.0" font-size="12" font-weight="bold">Sistema externo</tspan>
-    <tspan x="830.0" font-size="11" dy="14.3">Outra equipe ou empresa</tspan>
+  <rect x="40" y="1364" width="200" height="90" rx="10" fill="#8C8496" stroke="#736782" />
+  <text x="140.0" y="1404.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="140.0" font-size="16" font-weight="bold">Sistema externo</tspan>
+    <tspan x="140.0" font-size="15" dy="19.5">Outra equipe ou empresa</tspan>
   </text>
-  <line x1="960.0" y1="915.0" x2="1070.0" y2="915.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
-  <text x="1015.0" y="940.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-    <tspan x="1015.0" font-size="10">verbo + o que</tspan>
-    <tspan x="1015.0" font-size="10" dy="13.0">é feito ou trafega</tspan>
-    <tspan x="1015.0" font-size="10" dy="13.0">[tecnologia]</tspan>
+  <line x1="30" y1="1484" x2="150" y2="1484" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+  <text x="165.0" y="1489.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="165.0" font-size="15">seta: verbo e o que trafega, com a [tecnologia] entre colchetes</tspan>
   </text>
 </svg>

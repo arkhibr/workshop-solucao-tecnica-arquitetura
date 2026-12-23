@@ -201,6 +201,6 @@ O exercício 3 (objetivo 4) e o exercício 4 (objetivo 5) ficam para depois da a
 
 - **Contêiner do C4 confundido com contêiner Docker.** A teoria 1 separa os dois sentidos numa página própria, e a figura mostra onde cada termo entra no diagrama.
 - **Quatro temas em dois blocos de teoria.** Cada tema entra pelo que muda no desenho. Dúvidas de configuração de Kubernetes, redes ou nuvem ficam registradas e não ocupam o bloco.
-- **Diagrama de produção carregado.** O estudo de caso e o exercício 2 têm muitos nós. O estudo de caso é montado em quatro passos, e a oficina da prática 2 pede uma entrega mínima com sub-redes, balanceador, réplicas da API e o banco em espera.
+- **Diagrama de produção carregado.** O estudo de caso e o exercício 2 têm muitos nós. O exemplo e o estudo de caso são montados em seis passos, com no máximo três nós novos por passo, e a oficina da prática 2 pede uma entrega mínima com sub-redes, balanceador, réplicas da API e o banco em espera.
 - **Exercício 4 grande.** Ele reúne os três encontros e fica para depois da aula. O facilitador combina na prática 3 da sessão 2 e confirma na prática 2 desta sessão qual solução cada participante vai usar.
 - **Material do participante exposto.** Os diagramas do exercício 4 não são publicados. Nomes de servidores, endereços e regras de firewall reais ficam fora do material.

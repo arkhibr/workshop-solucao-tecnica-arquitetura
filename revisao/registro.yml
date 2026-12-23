@@ -161,14 +161,14 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 075926ff9d9e0cafb1fb502de5c2e325acda553a7d1976bd4e553971417e309e
-  curadoria: ok
+  sha256: 1ace174caaa26ef05cd2c686e81b1e562044e4303f2eaea63e8a2baea91b0262
+  curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/exemplo-arquitetural.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: e3e0f2fae4d8f154e41b9550fab14c294282425aa41ab6dd4dd8e60a1ef14fce
-  curadoria: ok
+  sha256: 7ff49cd04024c11698673562f67e531195a63691aa6415377f9c817923258286
+  curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/exercicios.md
   autor: autora-de-workshops
   humanizer: ok
