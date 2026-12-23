@@ -59,7 +59,22 @@ O G6 confere o build dos diagramas e as imagens exportadas. Ele não reproduz o 
 
 ### Histórico
 
-- Rodada 1: falhas 1 a 5 devolvidas à autora de workshops pelo comentário na issue. Ainda não há rodada 2.
+- Rodada 1: falhas 1 a 5 devolvidas à autora de workshops pelo comentário na issue.
+- Rodada 2 (commit `e35964a`): revalidei só as falhas 1 a 5 e o que elas tocam. As falhas 1, 2, 4 e 5 e a parte da falha 3 que trata da atribuição a Bass estão resolvidas. Resta uma falha residual: a ideia 5 da síntese cita o c4model.com para réplicas, número de cópias e seta de replicação, e o site não define isso. Veredito final: **falhas**, rodada 2 de 2, esgotada. Histórico para a autora levar ao solicitante.
+
+### Rodada 2 — checagem dos itens devolvidos (`e35964a`)
+
+| Item | Resultado | Evidência |
+|---|---|---|
+| 1. Exportação | ✅ | `Arquivo > Exportar...`, PNG, "Incluir uma cópia…" e "Exportar PNG" nas oficinas da S1 (1), S2 (3) e S3 (2). Conferido linha a linha |
+| 2. Exercício 2 | ✅ | Enunciado de duas frases, dados em tabela. Respostas de referência e `Cópias` batem com `contratacao-implantacao-producao.drawio` |
+| 3. Bass | ⚠️ parcial | Atribuição tirada de `disponibilidade-e-ambientes.md` e da bibliografia. Na ideia 5 da síntese, a citação ao c4model.com cobre também réplicas e seta de replicação, que o site não define |
+| 4. Contrastes | ✅ | As duas frases foram reescritas como afirmações |
+| 5. `*failover*` | ✅ | Itálico com glosa em `index.md:15` e em `plano-pedagogico.md:166`. Os objetivos de 1 a 5 continuam iguais |
+
+Portões na rodada 2: G1 ✅ (130 testes), G2 ✅, G3 ✅, G7 ✅. G5: uma falha transitória, 404 em `csrc.nist.gov/pubs/sp/800/77/r1/final` na primeira execução. Duas execuções seguintes deram 0 falhas, e o link responde 200 em requisições diretas. O link não mudou. G6 não foi reexecutado: o commit não altera `.drawio` nem SVG.
+
+G4 passou de 7 para 8 ocorrências. A nova é `REMATE-SEM-DADO` em `exercicios.md`, "Decida o tipo de cada elemento e quais linhas não entram no diagrama." É instrução de procedimento, como as outras justificadas no parecer.
 
 ## Sessão 2 — estágio 11 (ARKH-23)
 

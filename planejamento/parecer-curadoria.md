@@ -6,7 +6,7 @@ Curadoria do workshop, feita pelo `wksp-curador`. A primeira parte trata da sess
 
 Conferida sobre o commit `4d73e16` do ramo `wksp/ARKH-168`, PR #5 em rascunho, com o relatório de execução da mesma rodada.
 
-**Veredito: devoluções.** O workshop não está pronto para revisão humana. Há cinco falhas, todas devolvidas à autora de workshops pelo comentário na issue. Os portões estão verdes (G1 a G3, G5, G7 e o G6 da CI), e a parte que sobra é a editorial e a de exportação.
+**Veredito final da sessão 3: falhas** (rodada 2 de 2, esgotada). O workshop não está pronto para revisão humana. Na rodada 1 foram cinco falhas. Na rodada 2, quatro foram resolvidas e uma continua, descrita abaixo. Os portões estão verdes (G1 a G3, G5, G7 e o G6 da CI), e a parte que sobra é a editorial e a de exportação.
 
 ### Portões
 
@@ -67,6 +67,7 @@ As 7 ocorrências do relatório de tom foram lidas no contexto. Nenhuma é cacoe
 | `exemplo-arquitetural.md` | `STACCATO-MEDIA` 12,5, "O arquivo editável está em…" | Igual à linha de referência acima |
 | `oficina-de-ferramentas.md` | `STACCATO-MEDIA` 13,0, "Os demais nós, instâncias e sistemas externos ficam para depois da aula…" | Instrução de procedimento |
 | `oficina-de-producao.md` | `REMATE-SEM-DADO`, "Com isso pronto, passe ao experimento C." | Instrução de procedimento |
+| `exercicios.md` (rodada 2) | `REMATE-SEM-DADO`, "Decida o tipo de cada elemento e quais linhas não entram no diagrama." | Instrução de procedimento do enunciado |
 
 ### Itens não executados ou não conferidos
 
@@ -95,7 +96,9 @@ As 7 ocorrências do relatório de tom foram lidas no contexto. Nenhuma é cacoe
 
 ### Histórico
 
-- Rodada 1 (ARKH-168): falhas 1 a 5 devolvidas à autora de workshops. Não há rodada 2 ainda.
+- Rodada 1 (ARKH-168, commit `4d73e16`): cinco falhas devolvidas à autora de workshops: exportação das oficinas, enunciado do exercício 2, atribuição a Bass não conferida, dois contrastes no texto e `*failover*` sem itálico.
+- Rodada 2 (ARKH-168, commit `e35964a`): as falhas 1, 2, 4 e 5 estão resolvidas, e a parte da falha 3 que trata da atribuição a Bass também. Falha residual: a ideia 5 de `sintese-e-referencias.md` cita o c4model.com para réplicas, número de cópias no canto e seta de replicação. O site define instâncias de software num ambiente, e não isso. A citação precisa sair dessa parte da frase ou ser trocada por uma fonte que sustente a afirmação.
+- **Veredito final: falhas.** As duas rodadas se esgotaram. O histórico vai para a autora levar ao solicitante, com a falha residual indicada.
 
 ## Sessão 2 (estágio 12)
 
