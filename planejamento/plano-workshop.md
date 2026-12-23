@@ -96,4 +96,8 @@ Limite de 2 rodadas de devolução da Larissa; depois disso a issue vai para `bl
 
 | Item | Arquivo | Origem | Devoluções | Situação |
 |---|---|---|---|---|
-| Nenhuma até agora | | | 0 | |
+| R1-1 caminho de exportação do draw.io | oficinas da S1, S2 e S3 | Larissa (rodada 1) | 1 | corrigido nas três sessões |
+| R1-2 enunciado do exercício 2 em parágrafo longo | `docs/sessao-03-*/exercicios.md`, `oficina-de-producao.md` | Larissa (rodada 1) | 1 | corrigido: tabela de elementos sem o tipo |
+| R1-3 atribuição a Bass sem conferência | `disponibilidade-e-ambientes.md`, `sintese-e-referencias.md`, bibliografia | Larissa (rodada 1) | 1 | corrigido: atribuição retirada |
+| R1-4 padrões de contraste | `docker-e-kubernetes-no-c4.md`, `zonas-de-rede-e-nuvem-hibrida.md` | Larissa (rodada 1) | 1 | corrigido |
+| R1-5 *failover* sem itálico | `docs/sessao-03-*/index.md`, plano pedagógico | Larissa (rodada 1) | 1 | corrigido |

@@ -163,7 +163,7 @@ Ao final desta sessão, o participante deve ser capaz de:
 
 1. **Distinguir** nó de implantação, nó de infraestrutura e instância de contêiner, e situar contêiner Docker, pod e cluster do Kubernetes como nós de implantação.
 2. **Aplicar** a notação do diagrama de implantação no draw.io, partindo do diagrama de contêineres da S2, para um ambiente de homologação.
-3. **Analisar** a descrição de um ambiente de produção híbrido para decidir zonas de rede, réplicas, balanceador e failover, e comparar o resultado com a homologação.
+3. **Analisar** a descrição de um ambiente de produção híbrido para decidir zonas de rede, réplicas, balanceador e *failover* (troca para a cópia de reserva), e comparar o resultado com a homologação.
 4. **Relacionar** cenários de qualidade de disponibilidade, desempenho e segurança aos elementos do diagrama de implantação que os atendem.
 5. **Criar** os diagramas de contexto, de contêineres, de componentes e de implantação de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que compare duas alternativas.
 
@@ -193,7 +193,7 @@ O exercício 3 (objetivo 4) e o exercício 4 (objetivo 5) ficam para depois da a
 | Degrau | Exercício | Parte de | Chega a |
 |---|---|---|---|
 | Primeiro contato | 1. Ambiente de homologação do Sistema de Contratação | Diagrama de contêineres do exercício 1 da sessão 2 | Nós, instâncias, infraestrutura e setas já classificados; a dupla só desenha |
-| Fronteira | 2. Ambiente de produção do Sistema de Contratação | Diagrama do exercício 1 | Texto corrido com nós, infraestrutura, réplicas e rotinas que não entram no diagrama, e a tabela que compara os ambientes |
+| Fronteira | 2. Ambiente de produção do Sistema de Contratação | Diagrama do exercício 1 | Tabela de elementos sem o tipo, com nós, infraestrutura, réplicas e rotinas que não entram no diagrama, e a tabela que compara os ambientes |
 | Requisitos de qualidade | 3. Cenários de qualidade no diagrama de implantação | Pedidos vagos do patrocinador | Cenários em seis partes, categoria do FURPS+ e o elemento do diagrama de produção que atende cada um |
 | Sistema do participante | 4. Uma solução do seu trabalho nos quatro diagramas | Todo o percurso dos três encontros | Problema, quatro diagramas, três cenários com mecanismo e elemento do diagrama, e uma decisão arquitetural |
 

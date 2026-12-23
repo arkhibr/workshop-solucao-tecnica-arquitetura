@@ -33,7 +33,7 @@ No diagrama de implantação, os quatro aparecem como nós de implantação, um 
 
 Mostrar todos os níveis do Kubernetes costuma poluir o desenho sem ajudar quem lê. Os diagramas deste workshop desenham só `Cluster Kubernetes > Pod > instância`, porque a pergunta que interessa à arquitetura é quantas cópias de cada contêiner rodam e em que cluster. O nó do cluster e o contêiner Docker entram quando a resposta depende deles, por exemplo quando a equipe precisa mostrar que as réplicas ficam em máquinas diferentes.
 
-O mesmo vale para o resto da infraestrutura. Um diagrama de implantação não substitui o arquivo de configuração do cluster nem o inventário de servidores: ele mostra as decisões que alguém de outra equipe precisa entender.
+O mesmo vale para o resto da infraestrutura. O diagrama de implantação mostra as decisões que alguém de outra equipe precisa entender, e os detalhes de configuração continuam no arquivo do cluster e no inventário de servidores.
 
 !!! question "Antes de continuar"
     Um pod com a API de Casos e um segundo contêiner que coleta os registros dessa API vira dois contêineres no diagrama de contêineres? Pense antes de seguir. Provavelmente não: o coletor é infraestrutura de operação, e não uma aplicação da solução. No diagrama de implantação ele pode aparecer como detalhe do pod, se a equipe precisar dele para explicar a observabilidade.

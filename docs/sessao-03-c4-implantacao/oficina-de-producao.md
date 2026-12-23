@@ -20,15 +20,15 @@ Tempo estimado: o bloco da prática 2 no roteiro comporta a entrega mínima desc
 
 **Decisão em foco:** o que a produção acrescenta. Os contêineres são os mesmos da homologação, e só a infraestrutura em volta deles muda. Cada zona de rede vira um nó de implantação, cada firewall ou gateway vira um nó de infraestrutura, e as réplicas aparecem como número no canto do nó, como mostram as páginas de [zonas de rede](zonas-de-rede-e-nuvem-hibrida.md) e de [disponibilidade e ambientes](disponibilidade-e-ambientes.md).
 
-## Experimento A: separar os elementos do texto
+## Experimento A: classificar os elementos da tabela
 
-Uma pessoa da dupla lê o texto do [exercício 2](exercicios.md#2-ambiente-de-producao-do-sistema-de-contratacao), e a outra anota numa lista.
+Uma pessoa da dupla lê a tabela de elementos do [exercício 2](exercicios.md#2-ambiente-de-producao-do-sistema-de-contratacao), e a outra anota o tipo de cada linha.
 
-1. Sublinhe no texto cada lugar onde algo roda: nuvem, sub-redes, cluster, pods, máquinas virtuais, banco gerenciado e datacenter. Esses são os nós de implantação.
-2. Circule os recursos que apoiam a implantação sem ser aplicação do sistema: firewall de aplicação web, balanceador e gateways de VPN. Esses são os nós de infraestrutura.
-3. Marque as frases que não descrevem onde algo roda, como as rotinas de cópia de segurança e de revisão de regras. Elas ficam fora do diagrama.
+1. Marque como nó de implantação cada lugar onde algo roda: nuvem, sub-redes, cluster, pods, máquinas virtuais, bancos gerenciados e datacenter.
+2. Marque como nó de infraestrutura os recursos que apoiam a implantação sem ser aplicação do sistema: firewall de aplicação web, balanceador e gateways de VPN.
+3. Marque como fora do diagrama as linhas que não descrevem onde algo roda, como as rotinas de cópia de segurança e de revisão de regras.
 
-**Saída esperada:** uma lista com os nós de implantação, de fora para dentro, os nós de infraestrutura, o número de réplicas de cada pod e as duas frases que ficam fora do diagrama.
+**Saída esperada:** uma lista com os nós de implantação, de fora para dentro, os nós de infraestrutura, o número de réplicas de cada pod e as duas linhas que ficam fora do diagrama.
 
 ## Experimento B: desenhar a produção
 
@@ -37,7 +37,7 @@ Abra o diagrama de homologação, salve uma cópia com o nome `contratacao-produ
 1. Troque o título para `ambiente de produção`.
 2. Dentro da nuvem, desenhe as três sub-redes como nós de implantação: a sub-rede pública (DMZ), a de aplicações e a de dados. Arraste o cluster para a sub-rede de aplicações.
 3. Coloque o firewall de aplicação web e o balanceador na DMZ e ligue a Loja On-line ao firewall, e o firewall ao balanceador.
-4. Troque o `x1` de cada pod pelo número de réplicas do texto.
+4. Troque o `x1` de cada pod pelo número da coluna Cópias.
 5. Substitua a máquina virtual de dados pelos nós da sub-rede de dados: as máquinas de mensageria com `x3`, o banco primário e o banco em espera, cada um com a sua instância. Ligue o primário ao banco em espera com a seta de replicação.
 6. Acrescente os dois gateways de VPN, um na nuvem e outro no datacenter, ligados por uma seta.
 
@@ -77,7 +77,7 @@ O exercício 2 pede, além do diagrama, uma tabela que compara a homologação e
 1. Abra os dois diagramas lado a lado.
 2. Preencha a tabela do exercício 2 com o que muda em cada aspecto: instâncias, zonas de rede, banco de dados e ligação com o datacenter.
 3. Na última coluna, escreva se a diferença é aceitável para os testes e, quando não for, o que a equipe precisa testar em outro lugar.
-4. Exporte o diagrama em PNG pelo menu **Arquivo > Exportar como > PNG**, com **Incluir uma cópia do meu diagrama** marcada.
+4. Exporte o diagrama pelo menu **Arquivo > Exportar...**, escolha **PNG**, deixe **Incluir uma cópia do meu diagrama** marcada e clique em **Exportar PNG**.
 
 **Saída esperada:** `contratacao-producao.drawio`, `contratacao-producao.png` e a tabela com as quatro linhas preenchidas.
 

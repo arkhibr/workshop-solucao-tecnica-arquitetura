@@ -65,14 +65,47 @@ Desenhe no draw.io o diagrama de implantação do ambiente de homologação do S
 
 ### 2. Ambiente de produção do Sistema de Contratação
 
-Desenhe no draw.io o diagrama de implantação do ambiente de produção descrito abaixo e preencha a tabela que o compara com a homologação do exercício 1. Decida o que é nó de implantação, o que é nó de infraestrutura e o que não entra no diagrama.
+Desenhe no draw.io o diagrama de implantação do ambiente de produção com os elementos da tabela abaixo e preencha a tabela que o compara com a homologação do exercício 1. Decida o tipo de cada elemento e quais linhas não entram no diagrama.
 
-!!! note "Produção do Sistema de Contratação"
-    Em produção, o sistema roda na região principal de uma nuvem pública, numa rede virtual dividida em três sub-redes. A sub-rede pública funciona como DMZ: um firewall de aplicação web recebe as requisições da internet, barra as maliciosas e repassa as demais ao balanceador de carga, que encaminha o acesso dos vendedores ao Portal de Vendas e reparte as propostas da Loja On-line entre as réplicas da API de Contratação.
+| Elemento | Dentro de | Tecnologia ou detalhe | Cópias |
+|---|---|---|---|
+| Computador do cliente | | Computador ou celular | |
+| Navegador | Computador do cliente | Qualquer navegador atual | |
+| Loja On-line | Navegador | Aplicação de página única no navegador | |
+| Nuvem pública | | Região principal do provedor | |
+| Sub-rede pública (DMZ) | Nuvem pública | Sub-rede | |
+| Firewall de aplicação web | Sub-rede pública (DMZ) | Firewall gerenciado, barra requisições maliciosas | |
+| Balanceador de carga | Sub-rede pública (DMZ) | Balanceador gerenciado | |
+| Sub-rede de aplicações | Nuvem pública | Sub-rede privada | |
+| Cluster Kubernetes de produção | Sub-rede de aplicações | Kubernetes gerenciado, nós em duas zonas de disponibilidade | |
+| Pod do Portal | Cluster Kubernetes de produção | Pod do Kubernetes | 2 |
+| Portal de Vendas | Pod do Portal | Aplicação web | |
+| Pod da API | Cluster Kubernetes de produção | Pod do Kubernetes | 4 |
+| API de Contratação | Pod da API | Java e Spring Boot | |
+| Pod do Worker | Cluster Kubernetes de produção | Pod do Kubernetes | 2 |
+| Worker de Integrações | Pod do Worker | Java e Spring Boot | |
+| Sub-rede de dados | Nuvem pública | Sub-rede privada | |
+| Máquinas de mensageria | Sub-rede de dados | Linux com RabbitMQ em cluster | 3 |
+| Fila de Pendências | Máquinas de mensageria | RabbitMQ | |
+| Banco primário | Sub-rede de dados | PostgreSQL gerenciado, zona A | |
+| Banco de Propostas | Banco primário | PostgreSQL | |
+| Banco em espera | Sub-rede de dados | PostgreSQL gerenciado, zona B, assume se o primário cair | |
+| Banco de Propostas, cópia em espera | Banco em espera | PostgreSQL | |
+| Gateway de VPN da nuvem | Nuvem pública | VPN gerenciada do provedor | |
+| Datacenter da operadora | | Datacenter próprio | |
+| Gateway de VPN do datacenter | Datacenter da operadora | VPN IPsec | |
+| Inventário de Rede | Datacenter da operadora | Sistema de outra equipe | |
+| Birô de Crédito | | Empresa contratada, na internet | |
+| Cópia de segurança diária do banco | | Rotina do provedor | |
+| Revisão trimestral das regras do firewall | | Rotina da equipe de segurança | |
 
-    Na sub-rede de aplicações fica o cluster Kubernetes de produção, com nós em duas zonas de disponibilidade. Ele roda dois pods do Portal de Vendas, quatro da API de Contratação e dois do Worker de Integrações. Na sub-rede de dados ficam três máquinas virtuais com o RabbitMQ em cluster, onde roda a Fila de Pendências, e o Banco de Propostas, num PostgreSQL gerenciado com o primário na zona A e uma cópia em espera na zona B, que recebe cada gravação de forma síncrona e assume se o primário cair.
+As setas são as dez do exercício 1, com duas mudanças: a Loja On-line passa a se ligar ao firewall de aplicação web, e a seta do balanceador para a API passa a dizer "reparte as propostas entre as réplicas da". Entram ainda as três setas abaixo.
 
-    A API consulta o Inventário de Rede, que fica no datacenter da operadora, por uma VPN IPsec entre um gateway gerenciado na nuvem e um gateway no datacenter. O Worker consulta o Birô de Crédito pela internet, e a Loja On-line continua rodando no navegador do cliente. O provedor faz uma cópia de segurança diária do banco, e a equipe de segurança revisa as regras do firewall a cada trimestre.
+| Origem | Destino | Rótulo da seta | Tecnologia |
+|---|---|---|---|
+| Firewall de aplicação web | Balanceador de carga | repassa as requisições filtradas para | HTTPS |
+| Banco de Propostas (primário) | Banco de Propostas (em espera) | copia cada gravação para | replicação síncrona |
+| Gateway de VPN da nuvem | Gateway de VPN do datacenter | liga a nuvem ao datacenter por | VPN IPsec |
 
 | Aspecto | Homologação | Produção | A diferença é aceitável para os testes? |
 |---|---|---|---|
@@ -82,7 +115,7 @@ Desenhe no draw.io o diagrama de implantação do ambiente de produção descrit
 | Ligação com o datacenter | | | |
 
 ??? success "Ver resposta"
-    | Elemento do texto | Decisão |
+    | Elemento da tabela | Decisão |
     |---|---|
     | Nuvem pública, sub-rede pública (DMZ), sub-rede de aplicações, sub-rede de dados, cluster, pods, máquinas de mensageria, banco primário, banco em espera e datacenter | Nós de implantação, aninhados nessa ordem: sub-redes dentro da nuvem, cluster dentro da sub-rede de aplicações, pods dentro do cluster |
     | Firewall de aplicação web, balanceador de carga e os dois gateways de VPN | Nós de infraestrutura: o firewall e o balanceador na DMZ, um gateway na nuvem e outro no datacenter |

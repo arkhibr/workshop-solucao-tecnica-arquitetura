@@ -91,7 +91,7 @@ Os sistemas externos e as setas que faltarem ficam para depois da aula, no mesmo
 O exercício 1 pede o arquivo editável e uma imagem PNG.
 
 1. Salve o diagrama com o nome `reclamacoes-contexto.drawio` pelo menu **Arquivo > Salvar como**.
-2. Exporte a imagem pelo menu **Arquivo > Exportar como > PNG**. Na janela de exportação, mantenha **Incluir uma cópia do meu diagrama** marcada, para que a imagem também possa ser aberta e editada no draw.io, e clique em **Exportar**.
+2. Exporte a imagem pelo menu **Arquivo > Exportar...** e escolha **PNG**. Na janela de exportação, mantenha **Incluir uma cópia do meu diagrama** marcada, para que a imagem também possa ser aberta e editada no draw.io, e clique em **Exportar PNG**.
 
 === "macOS"
 

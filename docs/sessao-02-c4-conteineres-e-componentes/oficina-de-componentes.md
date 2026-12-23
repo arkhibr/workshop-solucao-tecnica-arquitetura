@@ -91,7 +91,7 @@ Os outros dois fluxos ficam para depois da aula, no mesmo arquivo `contratacao-c
 O exercício 2 pede o arquivo editável e uma imagem PNG.
 
 1. Salve o diagrama com o nome `contratacao-componentes.drawio` pelo menu **Arquivo > Salvar como**.
-2. Exporte a imagem pelo menu **Arquivo > Exportar como > PNG**, com **Incluir uma cópia do meu diagrama** marcada, e clique em **Exportar**.
+2. Exporte a imagem pelo menu **Arquivo > Exportar...**, escolha **PNG**, deixe **Incluir uma cópia do meu diagrama** marcada e clique em **Exportar PNG**.
 
 === "macOS"
 

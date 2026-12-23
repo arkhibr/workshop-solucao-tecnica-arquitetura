@@ -12,7 +12,7 @@ Ao final desta sessão, o participante deve ser capaz de:
 
 1. **Distinguir** nó de implantação, nó de infraestrutura e instância de contêiner, e situar contêiner Docker, pod e cluster do Kubernetes como nós de implantação.
 2. **Aplicar** a notação do diagrama de implantação no draw.io, partindo do diagrama de contêineres da S2, para um ambiente de homologação.
-3. **Analisar** a descrição de um ambiente de produção híbrido para decidir zonas de rede, réplicas, balanceador e failover, e comparar o resultado com a homologação.
+3. **Analisar** a descrição de um ambiente de produção híbrido para decidir zonas de rede, réplicas, balanceador e *failover* (troca para a cópia de reserva), e comparar o resultado com a homologação.
 4. **Relacionar** cenários de qualidade de disponibilidade, desempenho e segurança aos elementos do diagrama de implantação que os atendem.
 5. **Criar** os diagramas de contexto, de contêineres, de componentes e de implantação de uma solução do próprio trabalho, com o registro de uma decisão arquitetural que compare duas alternativas.
 

@@ -76,7 +76,7 @@ Os cenários D, E e F que faltarem ficam para depois da aula, nos mesmos arquivo
 
 ## Experimento C: salvar e combinar o exercício final
 
-1. Salve os dois diagramas pelo menu **Arquivo > Salvar como**, com os nomes `contratacao-conteineres-mecanismos.drawio` e `contratacao-componentes-mecanismos.drawio`, e exporte cada um em PNG pelo menu **Arquivo > Exportar como > PNG**.
+1. Salve os dois diagramas pelo menu **Arquivo > Salvar como**, com os nomes `contratacao-conteineres-mecanismos.drawio` e `contratacao-componentes-mecanismos.drawio`, e exporte cada um em PNG pelo menu **Arquivo > Exportar...**, com **Incluir uma cópia do meu diagrama** marcada, clicando em **Exportar PNG**.
 2. Combine com o facilitador qual solução do seu trabalho você vai usar no [exercício 4 da S3](../sessao-03-c4-implantacao/exercicios.md#4-uma-solucao-do-seu-trabalho-nos-quatro-diagramas), e anote três cenários de qualidade dessa solução que você já conhece.
 
 === "macOS"

@@ -17,7 +17,7 @@ No diagrama de implantação, cada zona é um nó de implantação que contém o
 | Sub-rede de dados | Bancos e filas | Recebe chamadas só da sub-rede de aplicações |
 | Rede de gerência ou rede isolada | Sistemas que exigem acesso restrito, como a gerência dos equipamentos de rede | Só um firewall liga essa zona às demais |
 
-O mais útil para quem lê é ver que nenhuma seta da internet chega direto à sub-rede de dados. Se o desenho mostrar uma seta assim, ou a seta está errada ou a rede está.
+O mais útil para quem lê é ver que nenhuma seta da internet chega direto à sub-rede de dados. Uma seta assim no desenho pede uma conversa com a equipe de segurança, para corrigir o diagrama ou a regra de rede.
 
 !!! question "Antes de continuar"
     Na sua solução, a aplicação que recebe chamadas da internet fica na mesma rede que o banco de dados? Responda antes de seguir. Se fica, o diagrama de implantação vai mostrar isso com clareza, e esse é um bom assunto para levar à equipe de segurança.

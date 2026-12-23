@@ -4,7 +4,7 @@ Os cenários de qualidade da S1 pedem que a solução aguente picos e continue n
 
 ## Réplicas e balanceador
 
-Uma réplica é uma cópia igual de uma instância, no mesmo ambiente. Bass, Clements e Kazman tratam a manutenção de várias cópias como tática de desempenho, para repartir a carga, e de disponibilidade, para que uma cópia assuma quando outra falha ([Bass, Clements e Kazman, 2021](../referencia/bibliografia.md#bass-2021-saip)). O balanceador de carga é o nó de infraestrutura que recebe as chamadas e as reparte entre as réplicas.
+Uma réplica é uma cópia igual de uma instância, no mesmo ambiente. Manter várias cópias serve a dois propósitos: repartir a carga entre elas e permitir que uma cópia continue atendendo quando outra falha. O balanceador de carga é o nó de infraestrutura que recebe as chamadas e as reparte entre as réplicas.
 
 ![À esquerda, um balanceador reparte as chamadas entre as réplicas de um pod da API marcado com x3, com três cópias iguais ao lado. À direita, um banco primário na zona A copia cada gravação para um banco em espera na zona B, e uma seta tracejada indica que o banco em espera assume no failover. Selos numerados marcam réplicas, balanceador e failover.](../assets/images/s3-replicas-balanceador-failover.svg)
 
@@ -14,7 +14,7 @@ O número de réplicas também diz onde a solução não tem cópia. No [exemplo
 
 ## Failover
 
-Failover é a troca automática ou manual de uma instância que falhou por outra que estava preparada para assumir. Bass, Clements e Kazman distinguem três formas de manter essa cópia preparada ([Bass, Clements e Kazman, 2021](../referencia/bibliografia.md#bass-2021-saip)). Na redundância ativa, a cópia recebe o trabalho ao mesmo tempo que a principal. Na redundância passiva, a cópia recebe as atualizações e assume quando a principal falha. A reserva fria fica desligada e precisa ser ligada e carregada antes de assumir o trabalho da principal.
+Failover é a troca automática ou manual de uma instância que falhou por outra que estava preparada para assumir. Neste workshop, três formas de manter essa cópia preparada aparecem nos diagramas. Na redundância ativa, a cópia recebe o trabalho ao mesmo tempo que a principal. Na redundância passiva, a cópia recebe as atualizações e assume quando a principal falha. A reserva fria fica desligada e precisa ser ligada e carregada antes de assumir o trabalho da principal.
 
 | Forma | Como aparece no diagrama | Exemplo nesta sessão |
 |---|---|---|
