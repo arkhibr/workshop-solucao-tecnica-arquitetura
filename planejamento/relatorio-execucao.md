@@ -59,6 +59,8 @@ O G6 confere o build dos diagramas e as imagens exportadas. Ele não reproduz o 
 
 ### Histórico
 
+- Rodada 3 (commit `80c2e0e`, autorizada pela coordenadora): conferi a ideia 5 da síntese, as setas de replicação e de failover e as bordas dos nós nos diagramas de implantação de produção (PNG renderizado). A CI no `80c2e0e` (execução `51395425598`) passou nos dois jobs. Não conferi os demais diagramas. O veredito atual é **aprovado para a revisão humana, com ressalvas** (tempo não cronometrado, experimentos B e C não refeitos no draw.io pelo participante, NIST só nos endereços). Os itens não executados não aparecem como aprovados.
+
 - Rodada 1: falhas 1 a 5 devolvidas à autora de workshops pelo comentário na issue.
 - Rodada 2 (commit `e35964a`): revalidei só as falhas 1 a 5 e o que elas tocam. As falhas 1, 2, 4 e 5 e a parte da falha 3 que trata da atribuição a Bass estão resolvidas. Resta uma falha residual: a ideia 5 da síntese cita o c4model.com para réplicas, número de cópias e seta de replicação, e o site não define isso. Veredito final: **falhas**, rodada 2 de 2, esgotada. Histórico para a autora levar ao solicitante.
 

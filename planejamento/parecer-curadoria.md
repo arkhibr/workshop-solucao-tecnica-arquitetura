@@ -6,7 +6,7 @@ Curadoria do workshop, feita pelo `wksp-curador`. A primeira parte trata da sess
 
 Conferida sobre o commit `4d73e16` do ramo `wksp/ARKH-168`, PR #5 em rascunho, com o relatório de execução da mesma rodada.
 
-**Veredito final da sessão 3: falhas** (rodada 2 de 2, esgotada). O workshop não está pronto para revisão humana. Na rodada 1 foram cinco falhas. Na rodada 2, quatro foram resolvidas e uma continua, descrita abaixo. Os portões estão verdes (G1 a G3, G5, G7 e o G6 da CI), e a parte que sobra é a editorial e a de exportação.
+**Veredito atual da sessão 3: aprovado para a revisão humana, com ressalvas** (rodada 3, commit `80c2e0e`; ver a seção "Rodada 3" abaixo). Na rodada 1 foram cinco falhas, e na rodada 2 restou uma. As duas estão resolvidas. Os portões estão verdes (G1 a G3, G5, G7 e o G6 da CI no commit final). Os históricos das rodadas 1 e 2 seguem abaixo.
 
 ### Portões
 
@@ -98,7 +98,31 @@ As 7 ocorrências do relatório de tom foram lidas no contexto. Nenhuma é cacoe
 
 - Rodada 1 (ARKH-168, commit `4d73e16`): cinco falhas devolvidas à autora de workshops: exportação das oficinas, enunciado do exercício 2, atribuição a Bass não conferida, dois contrastes no texto e `*failover*` sem itálico.
 - Rodada 2 (ARKH-168, commit `e35964a`): as falhas 1, 2, 4 e 5 estão resolvidas, e a parte da falha 3 que trata da atribuição a Bass também. Falha residual: a ideia 5 de `sintese-e-referencias.md` cita o c4model.com para réplicas, número de cópias no canto e seta de replicação. O site define instâncias de software num ambiente, e não isso. A citação precisa sair dessa parte da frase ou ser trocada por uma fonte que sustente a afirmação.
-- **Veredito final: falhas.** As duas rodadas se esgotaram. O histórico vai para a autora levar ao solicitante, com a falha residual indicada.
+- Correção fora de rodada, autorizada pela coordenadora (Diana Lopes), commits `5b5183f` e `80c2e0e`: a ideia 5 da síntese passou a citar o c4model.com só pelo que o site sustenta, e as duas setas e as bordas dos diagramas de implantação foram corrigidas. Os links do NIST passaram para DOI, e o `verificar_links.py` ganhou conferência por GET quando o HEAD dá 404.
+- **Veredito final da sessão 3, após a conferência da rodada 3: aprovado para a revisão humana, com ressalvas** (ver a seção "Rodada 3" abaixo). A falha residual da rodada 2 está resolvida.
+
+### Rodada 3 — conferência autorizada (commit `80c2e0e`)
+
+Escopo fixado pela coordenadora: a ideia 5 da síntese, as setas e as bordas, a CI no último commit e este parecer.
+
+| Item | Resultado | Evidência |
+|---|---|---|
+| Ideia 5 da síntese | ✅ | A citação ao c4model.com cobre só as instâncias. Número de cópias e seta de replicação aparecem como convenção deste workshop, sem citação |
+| Seta de replicação em `contratacao-implantacao-producao` | ✅ | Conferida no PNG renderizado: a seta do banco primário ao banco em espera aparece com ponta, e o rótulo está acima da linha |
+| Seta do firewall para a Gerência de Rede em `ativacao-rede-implantacao-producao` | ✅ | Conferida no PNG renderizado: seta visível com ponta, e o rótulo abaixo da linha |
+| Bordas dos nós nesses dois diagramas | ✅ | As bordas do banco primário, do banco em espera e do Banco de Ativações aparecem inteiras |
+| CI no `80c2e0e` | ✅ | Execução `51395425598` com `headSha` igual ao commit, e os dois jobs com `success` |
+| Demais diagramas (homologação, modelo, outros passos) | não conferidos por mim | Fora do escopo autorizado. A autora informa ter convertido e aberto os seis diagramas e os oito passos |
+| G1, G2, G3, G5, G7 e `gerar_diagramas.py --verificar` | ✅ | G5 em duas execuções seguidas: 47 links, 0 falhas. Os DOIs do NIST respondem 200 |
+
+**Ressalvas que seguem sem execução** (a própria autora as lista para o solicitante):
+
+- o tempo das oficinas não foi cronometrado, e a entrega mínima "cabe no bloco" não está comprovada;
+- os experimentos B e C das oficinas não foram refeitos no draw.io pelo participante;
+- o conteúdo das publicações do NIST não foi conferido em profundidade, só os endereços;
+- a mudança em `scripts/verificar_links.py`, que faz GET quando o HEAD dá 404, foi feita pela autora. Ela não afrouxa o gate para link quebrado, porque o GET também reprova, mas merece revisão humana.
+
+**Veredito, em uma frase:** aprovado para a revisão humana. As falhas devolvidas estão resolvidas. Os itens das ressalvas não foram executados por mim, e por isso não aparecem como aprovados.
 
 ## Sessão 2 (estágio 12)
 

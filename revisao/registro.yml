@@ -24,7 +24,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: eb78e2f5610d653da13e40b4a3f8aa1a1a9eb748e4629f187f489b3a410b3c1f
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/exercicios.md
   autor: wksp-pedagogo
   humanizer: ok
@@ -198,7 +198,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 060e3cf4115308052d6a85149c52a9329636be7a3a7a8593a9e2ce8ef9866001
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md
   autor: autora-de-workshops
   humanizer: ok
