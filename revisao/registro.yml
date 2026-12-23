@@ -6,7 +6,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: ec8dbd3284fe44e36b888b67321f57164bbd705cbe2fcd2eba54ff48bd17f697
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-01-c4-e-requisitos/index.md
   autor: wksp-organizador
   humanizer: ok
@@ -18,7 +18,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 482f91152f7dd617b3a2b3b0a9327fc267b690c0293d398931ad87699a993232
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/referencia/bibliografia.md
   autor: autora-de-workshops
   humanizer: ok
@@ -84,7 +84,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: bcdf340206afc425dce08a4de9422527e9c9d9b53b9b27d4e36823f6a7287d17
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md
   autor: wksp-conteudista
   humanizer: ok
@@ -96,7 +96,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 1dfcdfd1f327f655ced1447601372c6a757fd32c0d9c2cbe44bf587e56d72da7
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/diagrama-de-componentes.md
   autor: wksp-conteudista
   humanizer: ok
@@ -120,7 +120,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: a2993f858a1aca18eb49c44f037bc335ded951bb024d5276c5081aded4cd87b3
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md
   autor: autora-de-workshops
   humanizer: ok
@@ -144,7 +144,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: cf0f620fc9f064800c16cb80f6a82c2cec3a67c08914f4049873c00fd87d9425
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-03-c4-implantacao/disponibilidade-e-ambientes.md
   autor: autora-de-workshops
   humanizer: ok
@@ -162,13 +162,13 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 075926ff9d9e0cafb1fb502de5c2e325acda553a7d1976bd4e553971417e309e
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-03-c4-implantacao/exemplo-arquitetural.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
   sha256: e3e0f2fae4d8f154e41b9550fab14c294282425aa41ab6dd4dd8e60a1ef14fce
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-03-c4-implantacao/exercicios.md
   autor: autora-de-workshops
   humanizer: ok
