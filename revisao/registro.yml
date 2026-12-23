@@ -197,7 +197,7 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: d895129428a243aa5c800e262b185a1dcfd0e5362191d670a02e02e131ada6f9
+  sha256: b75e5b8418ff59a16ff0c0b0d02790c27a3243fb9fec62226b2c43e2b85f9b28
   curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md
   autor: autora-de-workshops
