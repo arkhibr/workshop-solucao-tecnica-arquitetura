@@ -31,9 +31,9 @@ Esta página reúne as ideias da sessão 3, uma lista para conferir antes de enc
 
 ## Referências
 
-- [Barker et al. (2020), NIST SP 800-77 Rev. 1, *Guide to IPsec VPNs*](../referencia/bibliografia.md#barker-2020-ipsec-vpn). VPN entre redes. <https://csrc.nist.gov/pubs/sp/800/77/r1/final>
+- [Barker et al. (2020), NIST SP 800-77 Rev. 1, *Guide to IPsec VPNs*](../referencia/bibliografia.md#barker-2020-ipsec-vpn). VPN entre redes. <https://doi.org/10.6028/NIST.SP.800-77r1>
 - [Brown, *The C4 model for visualising software architecture*](../referencia/bibliografia.md#brown-c4-model). Site oficial, com as páginas do diagrama de implantação e de contêiner. <https://c4model.com/>
 - [Docker, *What is a container?*](../referencia/bibliografia.md#docker-container). Contêiner Docker. <https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/>
 - [Kubernetes, documentação oficial](../referencia/bibliografia.md#kubernetes-docs). Pod, nó e cluster. <https://kubernetes.io/docs/concepts/workloads/pods/>
-- [Scarfone e Hoffman (2009), NIST SP 800-41 Rev. 1, *Guidelines on Firewalls and Firewall Policy*](../referencia/bibliografia.md#scarfone-hoffman-2009-firewalls). Firewall e DMZ. <https://csrc.nist.gov/pubs/sp/800/41/r1/final>
+- [Scarfone e Hoffman (2009), NIST SP 800-41 Rev. 1, *Guidelines on Firewalls and Firewall Policy*](../referencia/bibliografia.md#scarfone-hoffman-2009-firewalls). Firewall e DMZ. <https://doi.org/10.6028/NIST.SP.800-41r1>
 - [Wiggins, *The Twelve-Factor App*](../referencia/bibliografia.md#wiggins-12factor). Paridade entre ambientes. <https://12factor.net/dev-prod-parity>

@@ -23,8 +23,8 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 759ffe4fa03d9022c178d044bc3288e954403a7754fc62c14aa039c8228d2e78
-  curadoria: ok
+  sha256: eb78e2f5610d653da13e40b4a3f8aa1a1a9eb748e4629f187f489b3a410b3c1f
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/exercicios.md
   autor: wksp-pedagogo
   humanizer: ok
@@ -197,7 +197,7 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: b75e5b8418ff59a16ff0c0b0d02790c27a3243fb9fec62226b2c43e2b85f9b28
+  sha256: 060e3cf4115308052d6a85149c52a9329636be7a3a7a8593a9e2ce8ef9866001
   curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md
   autor: autora-de-workshops

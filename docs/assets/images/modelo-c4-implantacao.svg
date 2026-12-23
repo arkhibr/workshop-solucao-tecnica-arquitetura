@@ -25,11 +25,18 @@
     <line x1="380.0" y1="495.0" x2="660.0" y2="495.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
     <line x1="380.0" y1="456.0" x2="1240.0" y2="230.0" stroke="#828282" stroke-width="1.2" marker-end="url(#seta)" />
     <rect x="68" y="126" width="262" height="34" fill="#ffffff" />
+    <rect x="108" y="346" width="294" height="34" fill="#ffffff" />
+    <rect x="628" y="346" width="203" height="34" fill="#ffffff" />
+    <rect x="201.4" y="309.0" width="77.2" height="32.0" fill="#ffffff" />
+    <rect x="487.0" y="479.0" width="66.0" height="32.0" fill="#ffffff" />
+    <rect x="947.2" y="270.5" width="155.6" height="32.0" fill="#ffffff" />
+    <rect x="60" y="120" width="1000" height="540" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="100" y="340" width="320" height="260" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
+    <rect x="620" y="340" width="320" height="260" rx="6" fill="none" stroke="#7A7A7A" stroke-width="1.5" />
     <text x="72.0" y="142.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
       <tspan x="72.0" font-size="14" font-weight="bold">[Datacenter ou nuvem]</tspan>
       <tspan x="72.0" font-size="11" dy="14.3">[Nó de implantação: [tecnologia ou região]]</tspan>
     </text>
-    <rect x="108" y="346" width="294" height="34" fill="#ffffff" />
     <text x="112.0" y="362.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
       <tspan x="112.0" font-size="14" font-weight="bold">[Servidor, máquina virtual ou pod]</tspan>
       <tspan x="112.0" font-size="11" dy="14.3">[Nó de implantação: [tecnologia]]</tspan>
@@ -37,22 +44,18 @@
     <text x="408.0" y="364.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="end">
       <tspan x="408.0" font-size="16" font-weight="bold">x[n]</tspan>
     </text>
-    <rect x="628" y="346" width="203" height="34" fill="#ffffff" />
     <text x="632.0" y="362.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
       <tspan x="632.0" font-size="14" font-weight="bold">[Servidor de banco]</tspan>
       <tspan x="632.0" font-size="11" dy="14.3">[Nó de implantação: [tecnologia]]</tspan>
     </text>
-    <rect x="201.4" y="309.0" width="77.2" height="32.0" fill="#ffffff" />
     <text x="240.0" y="322.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
       <tspan x="240.0" font-size="10">[Verbo] para</tspan>
       <tspan x="240.0" font-size="10" dy="13.0">[HTTPS]</tspan>
     </text>
-    <rect x="487.0" y="479.0" width="66.0" height="32.0" fill="#ffffff" />
     <text x="520.0" y="492.0" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
       <tspan x="520.0" font-size="10">[Verbo] em</tspan>
       <tspan x="520.0" font-size="10" dy="13.0">[SQL]</tspan>
     </text>
-    <rect x="947.2" y="270.5" width="155.6" height="32.0" fill="#ffffff" />
     <text x="1025.0" y="283.5" fill="#404040" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
       <tspan x="1025.0" font-size="10">[Verbo + o que trafega] em</tspan>
       <tspan x="1025.0" font-size="10" dy="13.0">[JSON/HTTPS]</tspan>

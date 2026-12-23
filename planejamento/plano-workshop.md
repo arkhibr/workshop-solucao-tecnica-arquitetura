@@ -101,3 +101,5 @@ Limite de 2 rodadas de devolução da Larissa; depois disso a issue vai para `bl
 | R1-3 atribuição a Bass sem conferência | `disponibilidade-e-ambientes.md`, `sintese-e-referencias.md`, bibliografia | Larissa (rodada 1) | 2 | rodada 2: citação residual na ideia 5 da síntese, corrigida em seguida (convenção do workshop sem citação); rodadas esgotadas, decisão com a coordenação |
 | R1-4 padrões de contraste | `docker-e-kubernetes-no-c4.md`, `zonas-de-rede-e-nuvem-hibrida.md` | Larissa (rodada 1) | 1 | corrigido |
 | R1-5 *failover* sem itálico | `docs/sessao-03-*/index.md`, plano pedagógico | Larissa (rodada 1) | 1 | corrigido |
+| C1 setas cobertas pelo rótulo e bordas apagadas pelo fundo dos textos | `scripts/gerar_diagramas.py` e diagramas de implantação | Diana (correção final autorizada) | 1 | corrigido: rótulos deslocados, caixas afastadas, bordas redesenhadas sobre os fundos |
+| C2 G5 intermitente nos links do NIST | bibliografia, síntese da S3, `scripts/verificar_links.py` | Diana (correção final autorizada) | 1 | corrigido: DOI das SP 800-77 e 800-41, e 404 no HEAD conferido com GET |

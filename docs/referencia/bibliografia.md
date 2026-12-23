@@ -51,7 +51,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 
 - **Autores:** Elaine Barker, Quynh Dang, Sheila Frankel, Karen Scarfone e Paul Wouters.
 - **Publicação:** National Institute of Standards and Technology (NIST), Special Publication 800-77, revisão 1, junho de 2020.
-- **Link oficial:** <https://csrc.nist.gov/pubs/sp/800/77/r1/final>
+- **Link oficial:** <https://doi.org/10.6028/NIST.SP.800-77r1>
 - **Uso no workshop:** guia do NIST sobre redes privadas virtuais com IPsec, usado para descrever a ligação entre o datacenter próprio e a nuvem, com um gateway em cada ponta.
 - **Páginas que citam:** S3: [Zonas de rede e nuvem híbrida](../sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md).
 
@@ -323,7 +323,7 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 
 - **Autores:** Karen Scarfone e Paul Hoffman.
 - **Publicação:** National Institute of Standards and Technology (NIST), Special Publication 800-41, revisão 1, setembro de 2009.
-- **Link oficial:** <https://csrc.nist.gov/pubs/sp/800/41/r1/final>
+- **Link oficial:** <https://doi.org/10.6028/NIST.SP.800-41r1>
 - **Uso no workshop:** guia do NIST sobre firewalls, que controlam o tráfego entre redes com posturas de segurança diferentes. A seção 3 descreve arranjos de rede com firewall, entre eles a DMZ para os servidores voltados para a internet (figura 3-2).
 - **Páginas que citam:** S3: [Zonas de rede e nuvem híbrida](../sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md), [Síntese e referências](../sessao-03-c4-implantacao/sintese-e-referencias.md).
 

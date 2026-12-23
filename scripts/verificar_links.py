@@ -82,7 +82,11 @@ def coletar(docs: Path = DOCS) -> dict[str, list[str]]:
 
 
 def consultar(url: str) -> tuple[bool, str]:
-    """Tenta HEAD e, se o servidor recusar o método, GET."""
+    """Tenta HEAD e, se o servidor recusar o método, GET.
+
+    Alguns servidores, como os do NIST, às vezes respondem 404 ao HEAD de uma
+    página que existe. Por isso o 404 no HEAD também é conferido com GET: um
+    link de fato quebrado continua reprovando, porque o GET também falha."""
     ultimo = ""
     for metodo in ("HEAD", "GET"):
         pedido = urllib.request.Request(url, method=metodo, headers={"User-Agent": USER_AGENT})
@@ -91,7 +95,7 @@ def consultar(url: str) -> tuple[bool, str]:
                 return 200 <= resposta.status < 400, str(resposta.status)
         except urllib.error.HTTPError as erro:
             ultimo = f"HTTP {erro.code}"
-            if erro.code in (403, 405, 501) and metodo == "HEAD":
+            if erro.code in (403, 404, 405, 501) and metodo == "HEAD":
                 continue
             return False, ultimo
         except (urllib.error.URLError, TimeoutError, OSError) as erro:

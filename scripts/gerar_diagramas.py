@@ -175,6 +175,9 @@ class Relacao:
     # Pontos intermediários da seta, para contornar os nós. Com pontos, o
     # rótulo fica no trecho mais longo, na fração `posicao` desse trecho.
     pontos: tuple[tuple[int, int], ...] = ()
+    # Deslocamento do rótulo em relação à seta, em px. Serve para tirar o
+    # rótulo de cima de uma seta curta, que ele cobriria por inteiro.
+    deslocamento: tuple[int, int] = (0, 0)
 
     def estilo(self) -> str:
         extra = ""
@@ -330,6 +333,8 @@ def gerar_drawio(d: Diagrama) -> str:
         )
         extra = {"x": f"{(r.posicao - 0.5) * 2:g}"} if r.posicao != 0.5 else {}
         geo = ET.SubElement(c, "mxGeometry", relative="1", **extra, **{"as": "geometry"})
+        if r.deslocamento != (0, 0):
+            ET.SubElement(geo, "mxPoint", x=str(r.deslocamento[0]), y=str(r.deslocamento[1]), **{"as": "offset"})
         if r.pontos:
             lista = ET.SubElement(geo, "Array", **{"as": "points"})
             for px, py in r.pontos:
@@ -427,10 +432,16 @@ def forma_svg(svg: ET.Element, e: Elemento, nome: str, descricao: str, tipo_rotu
                           fill=fundo, stroke=borda, **{"stroke-width": "1.5"})
         if parte == "caixa":
             return
-        if parte == "rotulo":
-            largura = max(len(nome) * 8.4, len(tipo_rotulo or descricao) * 5.9) + 8
+        if parte == "contorno":
+            # Borda redesenhada por cima dos fundos brancos dos rótulos.
+            ET.SubElement(svg, "rect", x=str(e.x), y=str(e.y), width=str(e.w), height=str(e.h), rx="6",
+                          fill="none", stroke=borda, **{"stroke-width": "1.5"})
+            return
+        if parte == "fundo_rotulo":
+            largura = min(max(len(nome) * 8.4, len(tipo_rotulo or descricao) * 5.9) + 8, e.w - 16)
             ET.SubElement(svg, "rect", x=str(e.x + 8), y=str(e.y + 6), width=f"{largura:.0f}", height="34",
                           fill="#ffffff")
+            return
         texto_svg(svg, e.x + 12, e.y + 22, [(nome, 14 if tipo_rotulo else 12, True), (tipo_rotulo or descricao, 11, False)],
                   cor_texto, ancora="start")
         if e.replicas:
@@ -472,20 +483,24 @@ def forma_svg(svg: ET.Element, e: Elemento, nome: str, descricao: str, tipo_rotu
 
 
 def seta_svg(svg: ET.Element, a: tuple[float, float], b: tuple[float, float], rotulo, parte: str = "tudo",
-             posicao: float = 0.5) -> None:
-    """`parte` separa a linha ("linha") do rótulo ("rotulo"), para o rótulo ficar acima dos nomes dos nós."""
-    if parte != "rotulo":
+             posicao: float = 0.5, deslocamento: tuple[int, int] = (0, 0)) -> None:
+    """`parte` separa a linha ("linha") do rótulo ("rotulo"), para o rótulo ficar acima dos nomes dos nós.
+    "fundo" e "texto" desenham só o fundo branco ou só o texto do rótulo."""
+    if parte in ("tudo", "linha"):
         ET.SubElement(svg, "line", x1=f"{a[0]:.1f}", y1=f"{a[1]:.1f}", x2=f"{b[0]:.1f}", y2=f"{b[1]:.1f}",
                       stroke="#828282", **{"stroke-width": "1.2", "marker-end": "url(#seta)"})
     if not rotulo or parte == "linha":
         return
     partes = rotulo if isinstance(rotulo, list) else linhas(rotulo, LARGURA_ROTULO)
-    mx, my = a[0] + (b[0] - a[0]) * posicao, a[1] + (b[1] - a[1]) * posicao
+    mx = a[0] + (b[0] - a[0]) * posicao + deslocamento[0]
+    my = a[1] + (b[1] - a[1]) * posicao + deslocamento[1]
     largura = max(len(p) for p in partes) * 5.6 + 10
     altura = len(partes) * 13 + 6
-    ET.SubElement(svg, "rect", x=f"{mx - largura / 2:.1f}", y=f"{my - altura / 2:.1f}", width=f"{largura:.1f}",
-                  height=f"{altura:.1f}", fill="#ffffff")
-    texto_svg(svg, mx, my - altura / 2 + 13, [(p, 10, False) for p in partes], "#404040")
+    if parte != "texto":
+        ET.SubElement(svg, "rect", x=f"{mx - largura / 2:.1f}", y=f"{my - altura / 2:.1f}", width=f"{largura:.1f}",
+                      height=f"{altura:.1f}", fill="#ffffff")
+    if parte != "fundo":
+        texto_svg(svg, mx, my - altura / 2 + 13, [(p, 10, False) for p in partes], "#404040")
 
 
 def _sem_ponto(texto: str) -> str:
@@ -653,24 +668,32 @@ def gerar_svg(d: Diagrama) -> str:
                 caminho = [inicio, *r.pontos, fim]
                 for k, (a, b) in enumerate(zip(caminho, caminho[1:])):
                     ultimo = k == len(caminho) - 2
-                    if parte != "rotulo":
+                    if parte in ("tudo", "linha"):
                         ET.SubElement(camada(r.origem, r.destino), "line", x1=f"{a[0]:.1f}", y1=f"{a[1]:.1f}",
                                       x2=f"{b[0]:.1f}", y2=f"{b[1]:.1f}", stroke="#828282",
                                       **{"stroke-width": "1.2", **({"marker-end": "url(#seta)"} if ultimo else {})})
                 if parte != "linha":
                     # O rótulo fica no trecho mais longo da seta.
                     a, b = max(zip(caminho, caminho[1:]), key=lambda t: abs(t[1][0] - t[0][0]) + abs(t[1][1] - t[0][1]))
-                    seta_svg(camada(r.origem, r.destino), a, b, rotulo, "rotulo", r.posicao)
+                    seta_svg(camada(r.origem, r.destino), a, b, rotulo, parte if parte != "tudo" else "rotulo",
+                             r.posicao, r.deslocamento)
                 continue
-            seta_svg(camada(r.origem, r.destino), inicio, fim, rotulo, parte, r.posicao)
+            seta_svg(camada(r.origem, r.destino), inicio, fim, rotulo, parte, r.posicao, r.deslocamento)
 
     # No diagrama de implantação, as setas cruzam os nós: a linha fica abaixo
     # do nome de cada nó, e o rótulo da seta fica acima dele.
+    # Ordem: linhas, fundos brancos dos rótulos, bordas dos nós de novo (para
+    # o fundo não apagá-las) e, por cima, os textos.
     setas("linha" if nos else "tudo")
-    for e in nos:
-        forma_svg(camada(e.id), e, e.nome, e.descricao, rotulo_tipo(e), 14, parte="rotulo")
     if nos:
-        setas("rotulo")
+        for e in nos:
+            forma_svg(camada(e.id), e, e.nome, e.descricao, rotulo_tipo(e), 14, parte="fundo_rotulo")
+        setas("fundo")
+        for e in nos:
+            forma_svg(camada(e.id), e, e.nome, e.descricao, rotulo_tipo(e), 14, parte="contorno")
+        for e in nos:
+            forma_svg(camada(e.id), e, e.nome, e.descricao, rotulo_tipo(e), 14, parte="rotulo")
+        setas("texto")
     for e in d.elementos:
         if e.tipo in ("limite", "no"):
             continue
@@ -1455,10 +1478,10 @@ def ativacao_implantacao_producao() -> Diagrama:
             E("corp", "externo", "Sistemas corporativos",
               "Pedidos, inventário, despacho, autenticação e faturamento. Outras equipes.", 500, 730, 260, 140, pai="dc"),
             E("firewall", "infra", "Firewall interno", "Só deixa passar a API do fornecedor.",
-              800, 760, 180, 110, tecnologia="Firewall", pai="dc"),
+              790, 760, 170, 110, tecnologia="Firewall", pai="dc"),
             E("rede-ger", "no", "Rede de gerência", "", 1080, 710, 320, 310, tecnologia="Sub-rede isolada", pai="dc"),
             E("gerencia", "externo", "Gerência de Rede", "Configura OLTs e modens. Software do fornecedor.",
-              1130, 800, 240, 130, pai="rede-ger"),
+              1140, 830, 240, 130, pai="rede-ger"),
             E("nuvem", "no", "Nuvem pública", "", 1480, 110, 430, 940, tecnologia="Site de contingência"),
             E("vpn-nuvem", "infra", "Gateway de VPN", "Ponta da VPN na nuvem.",
               1575, 160, 240, 110, tecnologia="VPN gerenciada do provedor", pai="nuvem"),
@@ -1480,7 +1503,8 @@ def ativacao_implantacao_producao() -> Diagrama:
                     (0.5, 1), (0.5, 0), tecnologia="JSON/HTTPS"),
             Relacao("orquestrador", "firewall", "envia a configuração da porta e do modem por",
                     (0.95, 1), (0.5, 0), tecnologia="API do fornecedor"),
-            Relacao("firewall", "gerencia", "repassa o tráfego liberado para", tecnologia="API do fornecedor"),
+            Relacao("firewall", "gerencia", "repassa o tráfego liberado para", (1, 0.5), (0, 0.3),
+                    tecnologia="API do fornecedor", deslocamento=(0, 55)),
             Relacao("vpn-dc", "vpn-nuvem", "liga o datacenter à nuvem por", tecnologia="VPN IPsec"),
             Relacao("banco", "banco-rep", "copia cada gravação, sem esperar a réplica, para",
                     (0.5, 1), (0, 0.5), tecnologia="replicação do PostgreSQL, pela VPN", posicao=0.35),
@@ -1644,14 +1668,14 @@ def contratacao_implantacao_producao() -> Diagrama:
               tecnologia="Linux com RabbitMQ em cluster", pai="rede-dados", replicas="x3"),
             E("fila", "instancia-banco", "Fila de Pendências", "Guarda os pedidos de análise de crédito.",
               490, 1180, 240, 125, tecnologia="RabbitMQ", pai="vm-fila"),
-            E("db-a", "no", "Banco primário", "", 780, 1100, 290, 230,
+            E("db-a", "no", "Banco primário", "", 780, 1100, 270, 230,
               tecnologia="PostgreSQL gerenciado, zona A", pai="rede-dados"),
             E("banco", "instancia-banco", "Banco de Propostas", "Primário: recebe as leituras e gravações.",
-              805, 1180, 240, 125, tecnologia="PostgreSQL", pai="db-a"),
-            E("db-b", "no", "Banco em espera", "", 1170, 1100, 280, 230,
+              795, 1180, 240, 125, tecnologia="PostgreSQL", pai="db-a"),
+            E("db-b", "no", "Banco em espera", "", 1190, 1100, 270, 230,
               tecnologia="PostgreSQL gerenciado, zona B", pai="rede-dados"),
             E("banco-b", "instancia-banco", "Banco de Propostas", "Em espera; assume no failover automático.",
-              1190, 1180, 240, 125, tecnologia="PostgreSQL", pai="db-b"),
+              1205, 1180, 240, 125, tecnologia="PostgreSQL", pai="db-b"),
             E("vpn-nuvem", "infra", "Gateway de VPN", "Ponta da VPN na nuvem.",
               1200, 1400, 240, 100, tecnologia="VPN gerenciada do provedor", pai="nuvem"),
             E("dc", "no", "Datacenter da operadora", "", 1560, 900, 360, 640, tecnologia="Datacenter próprio"),
@@ -1673,7 +1697,7 @@ def contratacao_implantacao_producao() -> Diagrama:
             Relacao("worker", "fila", "consome os pedidos de análise de crédito de", tecnologia="AMQP", posicao=0.3),
             Relacao("api", "banco", "lê e grava propostas em", tecnologia="SQL"),
             Relacao("worker", "banco", "atualiza a situação da proposta em", tecnologia="SQL", posicao=0.4),
-            Relacao("banco", "banco-b", "copia cada gravação para", tecnologia="replicação síncrona"),
+            Relacao("banco", "banco-b", "copia cada gravação para", tecnologia="replicação síncrona", deslocamento=(0, -70)),
             Relacao("api", "inventario", "consulta a cobertura em", tecnologia="JSON/HTTPS, pela VPN"),
             Relacao("vpn-nuvem", "vpn-dc", "liga a nuvem ao datacenter por", tecnologia="VPN IPsec"),
             Relacao("worker", "biro", "consulta a pontuação de crédito em", tecnologia="JSON/HTTPS"),
