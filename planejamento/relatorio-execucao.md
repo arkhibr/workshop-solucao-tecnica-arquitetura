@@ -2,6 +2,22 @@
 
 Este relatório registra a execução das duas sessões como participante, feita por `wksp-executor`. A seção **Sessão 3** (ARKH-168) é a execução mais recente e vem primeiro, seguida da **Sessão 2** (estágio 11, ARKH-23). A seção **Sessão 1** traz a reexecução da F7, sobre o commit `f438409`, e a primeira execução (F5, commit `e4e40e3`) fica resumida no fim, com a situação de cada item.
 
+## Sessão 4 — ARKH-176 (rodada de validação do PR #8, `wksp/ARKH-176-oficinas`, commit `47b87fc`)
+
+Modelos abertos pelo endereço do ramo `wksp/ARKH-176-oficinas`. Portões locais: G1 (139 testes), G2, G5 (61 links, 0 falhas), G7 e anonimização passaram.
+
+- **Item 1, passo Salvar como:** confere. Depois de **Exportar PNG**, o draw.io abre **Salvar como** com o nome sugerido `modelo-c4-dinamico.drawio.png`, e a oficina de ferramentas (linha 115) manda trocar para `.png`, escolher **Dispositivo** ou **Baixar**. O download não chegou ao navegador automatizado, então o PNG não foi gerado.
+- **Item 2, renomear:** parcialmente confere. Editar linha a linha na própria caixa funciona para a Loja On-line, a Fila de Pendências e as linhas de tecnologia, sem apagar a linha de tecnologia. Não funciona para a API de Contratação e para o Inventário de Rede:
+  - API de Contratação: a caixa original tem o nome quebrado em duas linhas visuais. Home e Shift+End selecionaram só a parte visual, e o resultado foi `API de [Contêiner: Java e Spring Boot]`, sem "Contratação", com a linha de tecnologia duplicada.
+  - Inventário de Rede: depois de trocar a primeira linha e a terceira, a caixa mostrou quatro linhas (`Inventário de Rede`, `[Sistema externo]`, `Outra equipe.`, `[Quem mantém]`), e não três.
+  - Resultado: o passo 3 e o passo 4 da oficina não se executam como escritos quando o texto da caixa quebra em duas linhas visuais. A oficina precisa de instrução para caixas com nome longo, ou o modelo precisa de nomes que não quebrem.
+- **Item 3, modelo dinâmico:** confere. Os rótulos das setas 1 a 4 ficaram na posição esperada, a seta 2 ficou dentro da página, e a seta 4 já vem no modelo, como a oficina diz no passo 5. Os rótulos escritos foram os da segunda tabela do exercício 1.
+- **Experimento B, passos 6 e 7:** não executados nesta rodada.
+- **Experimento C e oficina de carga e acesso:** não executados nesta rodada.
+- **Experimento D:** o diálogo confere, o download não.
+
+Resultado: a S4 segue sem aprovação geral. Falham o passo 3 e o passo 4 do experimento B, quando a caixa tem nome longo, e continuam sem execução o C, o D completo e a oficina de carga.
+
 ## Sessão 4 — ARKH-176 (execução complementar no draw.io, pedida pela coordenação)
 
 Feita no navegador automatizado, com o modelo aberto por URL do ramo `wksp/ARKH-176`, sem o "Dispositivo...":
