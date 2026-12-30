@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1560" viewBox="0 0 1120 1560" role="img">
   <title>[Nome do sistema]: diagrama dinâmico de [cenário]. [Organização ou caso]. Duplique as formas (Ctrl+D ou Cmd+D) e troque os textos entre colchetes</title>
-  <desc>Diagrama dinâmico do modelo C4: as setas são numeradas na ordem em que as chamadas acontecem. Uma fronteira tracejada, [Nome do sistema] [Sistema de software], envolve os elementos de dentro. Contêineres: [Contêiner que inicia], [tecnologia] ([O que ele faz]); [Contêiner que chama a dependência], [tecnologia] ([O que ele faz]). Bancos e filas: [Fila], [tecnologia] ([O que guarda]). Sistemas externos: [Sistema externo que falha] ([Quem mantém]). Táticas, marcadas por convenção do workshop: Tática: [nome da tática] ([O que ela faz, com o número que a define]). Relações: [Contêiner que inicia] 1. [verbo] para [Contêiner que chama a dependência] (tecnologia); [Contêiner que chama a dependência] 2. [chamada que falha] em [Sistema externo que falha] (tecnologia); [Contêiner que chama a dependência] 3. [verbo] em [Fila] (tecnologia); [Contêiner que chama a dependência] 4. [verbo] para [Contêiner que inicia] (tecnologia). Antes de entregar, confira:: 1. O título diz o sistema e o cenário, como a falha de uma dependência; 2. Os elementos são os mesmos dos diagramas de contêineres ou de componentes, com o mesmo nome; 3. Cada seta tem o número da ordem, o verbo e a tecnologia entre colchetes; 4. A chamada que falha fica em vermelho tracejado, que é convenção do workshop; 5. A etiqueta verde marca a tática no elemento que a executa, e também é convenção do workshop. Chamadas que falham, em vermelho tracejado: [Contêiner que chama a dependência] 2. [chamada que falha] em [Sistema externo que falha]. Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro, componente em azul mais claro, sistema externo em cinza e tática em etiqueta verde tracejada, que é convenção do workshop; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
+  <desc>Diagrama dinâmico do modelo C4: as setas são numeradas na ordem em que as chamadas acontecem. Uma fronteira tracejada, [Nome do sistema] [Sistema de software], envolve os elementos de dentro. Contêineres: [Contêiner A], [tecnologia] ([O que ele faz]); [Contêiner B], [tecnologia] ([O que ele faz]). Bancos e filas: [Fila], [tecnologia] ([O que guarda]). Sistemas externos: [Sistema que falha] ([Quem mantém]). Táticas, marcadas por convenção do workshop: Tática: [nome da tática] ([o número que a define]). Relações: [Contêiner A] 1. [verbo] para [Contêiner B] (tecnologia); [Contêiner B] 2. [chamada que falha] em [Sistema que falha] (tecnologia); [Contêiner B] 3. [verbo] em [Fila] (tecnologia); [Contêiner B] 4. [verbo] para [Contêiner A] (tecnologia). Antes de entregar, confira:: 1. O título diz o sistema e o cenário, como a falha de uma dependência; 2. Os elementos são os mesmos dos diagramas de contêineres ou de componentes, com o mesmo nome; 3. Cada seta tem o número da ordem, o verbo e a tecnologia entre colchetes; 4. A chamada que falha fica em vermelho tracejado, que é convenção do workshop; 5. A etiqueta verde marca a tática no elemento que a executa, e também é convenção do workshop. Chamadas que falham, em vermelho tracejado: [Contêiner B] 2. [chamada que falha] em [Sistema que falha]. Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro, componente em azul mais claro, sistema externo em cinza e tática em etiqueta verde tracejada, que é convenção do workshop; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
@@ -54,14 +54,13 @@
     </text>
     <rect x="60" y="210" width="260" height="150" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
     <text x="190.0" y="270.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="190.0" font-size="18" font-weight="bold">[Contêiner que inicia]</tspan>
+      <tspan x="190.0" font-size="18" font-weight="bold">[Contêiner A]</tspan>
       <tspan x="190.0" font-size="15" dy="19.5">[Contêiner: [tecnologia]]</tspan>
       <tspan x="190.0" font-size="15" dy="19.5">[O que ele faz]</tspan>
     </text>
     <rect x="60" y="520" width="260" height="150" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
-    <text x="190.0" y="569.2" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="190.0" font-size="18" font-weight="bold">[Contêiner que chama a</tspan>
-      <tspan x="190.0" font-size="18" dy="23.4" font-weight="bold">dependência]</tspan>
+    <text x="190.0" y="580.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">[Contêiner B]</tspan>
       <tspan x="190.0" font-size="15" dy="19.5">[Contêiner: [tecnologia]]</tspan>
       <tspan x="190.0" font-size="15" dy="19.5">[O que ele faz]</tspan>
     </text>
@@ -73,17 +72,15 @@
       <tspan x="190.0" font-size="15" dy="19.5">[O que guarda]</tspan>
     </text>
     <rect x="840" y="520" width="260" height="140" rx="10" fill="#8C8496" stroke="#736782" />
-    <text x="970.0" y="564.2" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="970.0" font-size="18" font-weight="bold">[Sistema externo que</tspan>
-      <tspan x="970.0" font-size="18" dy="23.4" font-weight="bold">falha]</tspan>
+    <text x="970.0" y="575.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="18" font-weight="bold">[Sistema que falha]</tspan>
       <tspan x="970.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
       <tspan x="970.0" font-size="15" dy="19.5">[Quem mantém]</tspan>
     </text>
-    <rect x="440" y="590" width="320" height="80" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
-    <text x="600.0" y="615.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <rect x="440" y="590" width="320" height="60" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="600.0" y="614.8" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
       <tspan x="600.0" font-size="15" font-weight="bold">Tática: [nome da tática]</tspan>
-      <tspan x="600.0" font-size="15" dy="19.5">[O que ela faz, com o número que a</tspan>
-      <tspan x="600.0" font-size="15" dy="19.5">define]</tspan>
+      <tspan x="600.0" font-size="15" dy="19.5">[o número que a define]</tspan>
     </text>
   </g>
   <rect x="20" y="1010" width="1080" height="210" fill="#F5F5F5" stroke="#BDBDBD" />

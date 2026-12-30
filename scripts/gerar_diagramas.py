@@ -363,7 +363,12 @@ def gerar_drawio(d: Diagrama) -> str:
             # Sessão 4: o nome da fronteira fica no alto, como no SVG.
             estilo = estilo.replace("verticalAlign=bottom;", "verticalAlign=top;").replace(
                 "spacingBottom=6;", "spacingTop=4;")
-        celula(raiz, e.id, valor_html(e), estilo, (e.x - px, e.y - py, e.w, e.h),
+        valor = valor_html(e)
+        if d.grande:
+            # Sessão 4: sem a linha em branco entre o tipo e a descrição, para o
+            # participante trocar uma linha de cada vez sem escrever numa linha vazia.
+            valor = valor.replace("</div><br><div>", "</div><div>")
+        celula(raiz, e.id, valor, estilo, (e.x - px, e.y - py, e.w, e.h),
                pai.id if pai else "1", vertex="1")
         if e.replicas:
             celula(raiz, f"{e.id}-replicas", f'<font style="font-size: 16px"><b>{e.replicas}</b></font>',
@@ -3069,14 +3074,14 @@ def modelo_dinamico() -> Diagrama:
         largura=1120, altura=1560, nivel=DINAMICO, grande=True,
         elementos=[
             E("fronteira", "limite", "[Nome do sistema]", "", 20, 130, 760, 840),
-            E("a", "conteiner", "[Contêiner que inicia]", "[O que ele faz]", 60, 210, 260, 150,
+            E("a", "conteiner", "[Contêiner A]", "[O que ele faz]", 60, 210, 260, 150,
               tecnologia="[tecnologia]", pai="fronteira"),
-            E("b", "conteiner", "[Contêiner que chama a dependência]", "[O que ele faz]", 60, 520, 260, 150,
+            E("b", "conteiner", "[Contêiner B]", "[O que ele faz]", 60, 520, 260, 150,
               tecnologia="[tecnologia]", pai="fronteira"),
             E("fila", "banco", "[Fila]", "[O que guarda]", 60, 780, 260, 150, tecnologia="[tecnologia]",
               pai="fronteira"),
-            E("externo", "externo", "[Sistema externo que falha]", "[Quem mantém]", 840, 520, 260, 140),
-            etiqueta("tatica", "[nome da tática]", "[O que ela faz, com o número que a define]", 440, 590, 320),
+            E("externo", "externo", "[Sistema que falha]", "[Quem mantém]", 840, 520, 260, 140),
+            etiqueta("tatica", "[nome da tática]", "[o número que a define]", 440, 590, 320),
         ],
         relacoes=[
             a_direita(R("a", "b", "1. [verbo] para", (0.3, 1), (0.3, 0), tecnologia="tecnologia", quebra=24),
@@ -3111,11 +3116,11 @@ def modelo_taticas() -> Diagrama:
         elementos=[
             E("componente", "componente", "[Nome do componente]", "[O que ele faz]", 60, 140, 260, 140,
               tecnologia="[tecnologia]"),
-            etiqueta("tatica-p", "[tática de desempenho]", "[o número que a define]", 380, 150, 300),
-            etiqueta("tatica-f", "[tática de segurança]", "[o número que a define]", 740, 150, 300),
+            etiqueta("tatica-p", "[desempenho]", "[o número que a define]", 380, 150, 300),
+            etiqueta("tatica-f", "[segurança]", "[o número que a define]", 740, 150, 300),
             E("conteiner", "conteiner", "[Nome do contêiner]", "[O que ele faz]", 60, 360, 260, 150,
               tecnologia="[tecnologia]"),
-            etiqueta("tatica-r", "[tática de confiabilidade]", "[o número que a define]", 380, 380, 300),
+            etiqueta("tatica-r", "[confiabilidade]", "[o número que a define]", 380, 380, 300),
             E("banco", "banco", "[Trilha de Auditoria]", "[Só aceita inclusão]", 740, 360, 300, 150,
               tecnologia="[tecnologia]"),
         ],
