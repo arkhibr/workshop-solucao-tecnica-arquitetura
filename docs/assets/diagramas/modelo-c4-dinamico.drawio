@@ -28,19 +28,19 @@
         <mxCell id="regras" value="&lt;b&gt;Antes de entregar, confira:&lt;/b&gt;&lt;br&gt;1. O título diz o sistema e o cenário, como a falha de uma dependência.&lt;br&gt;2. Os elementos são os mesmos dos diagramas de contêineres ou de componentes, com o mesmo nome.&lt;br&gt;3. Cada seta tem o número da ordem, o verbo e a tecnologia entre colchetes.&lt;br&gt;4. A chamada que falha fica em vermelho tracejado, que é convenção do workshop.&lt;br&gt;5. A etiqueta verde marca a tática no elemento onde ela fica, e também é convenção do workshop." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BDBDBD;fontColor=#333333;align=left;verticalAlign=top;spacing=10;fontSize=14;" parent="1" vertex="1">
           <mxGeometry x="20" y="760" width="1080" height="230" as="geometry" />
         </mxCell>
-        <mxCell id="rel-1" value="1. [verbo] para&lt;br&gt;[[tecnologia]]" style="endArrow=blockThin;html=1;fontSize=14;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="a" target="b" edge="1">
+        <mxCell id="rel-1" value="1. [verbo] para&lt;br&gt;[tecnologia]" style="endArrow=blockThin;html=1;fontSize=14;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="a" target="b" edge="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="0" y="-47" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel-2" value="2. [chamada que falha]&lt;br&gt;[[tecnologia]]" style="endArrow=blockThin;html=1;fontSize=14;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#B3261E;fontColor=#B3261E;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="b" target="externo" edge="1">
+        <mxCell id="rel-2" value="2. [chamada que falha]&lt;br&gt;[tecnologia]" style="endArrow=blockThin;html=1;fontSize=14;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#B3261E;fontColor=#B3261E;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="b" target="externo" edge="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="190" y="122" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel-3" value="3. [verbo] em&lt;br&gt;[[tecnologia]]" style="endArrow=blockThin;html=1;fontSize=14;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="b" target="fila" edge="1">
+        <mxCell id="rel-3" value="3. [verbo] em&lt;br&gt;[tecnologia]" style="endArrow=blockThin;html=1;fontSize=14;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="b" target="fila" edge="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="-76" y="0" as="offset" />
+            <mxPoint x="-72" y="0" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="leg-titulo" value="&lt;b&gt;Legenda&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" parent="1" vertex="1">

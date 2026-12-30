@@ -204,3 +204,54 @@ O exercício 3 (objetivo 4) e o exercício 4 (objetivo 5) ficam para depois da a
 - **Diagrama de produção carregado.** O estudo de caso e o exercício 2 têm muitos nós. O exemplo e o estudo de caso são montados em seis passos, com no máximo três nós novos por passo, e a oficina da prática 2 pede uma entrega mínima com sub-redes, balanceador, réplicas da API e o banco em espera.
 - **Exercício 4 grande.** Ele reúne os três encontros e fica para depois da aula. O facilitador combina na prática 3 da sessão 2 e confirma na prática 2 desta sessão qual solução cada participante vai usar.
 - **Material do participante exposto.** Os diagramas do exercício 4 não são publicados. Nomes de servidores, endereços e regras de firewall reais ficam fora do material.
+
+> **Atualização da S4 (ARKH-176):** o exercício 4 da S3 passou a fechar a S4 e ganhou as táticas e o diagrama dinâmico. A S3 ficou com três exercícios e quatro objetivos.
+
+## Sessão 4: táticas nos diagramas do C4 (ARKH-176)
+
+### Público e pré-conhecimento
+
+O mesmo público das sessões anteriores. O participante chega sabendo escrever cenários de qualidade (S1), registrar mecanismos nos diagramas de contêineres e de componentes (S2) e desenhar o diagrama de implantação de um ambiente (S3). O diagrama dinâmico é notação nova.
+
+### Objetivos (Bloom)
+
+1. **Distinguir** tática e mecanismo e indicar em que diagrama do C4 cada uma das 13 táticas aparece.
+2. **Aplicar** a notação do diagrama dinâmico no draw.io para mostrar, com as chamadas numeradas, a falha de uma dependência.
+3. **Analisar** pedidos de pico de carga e de controle de acesso para escolher táticas de desempenho e de segurança e marcá-las nos diagramas de componentes e de implantação.
+4. **Avaliar** o conflito entre duas táticas e registrar o efeito colateral de cada escolha.
+5. **Criar** os diagramas de uma solução do próprio trabalho, com diagrama dinâmico, três táticas e uma decisão arquitetural.
+
+### Progressão em quatro blocos
+
+| # | Bloco | Conteúdo | Objetivo | Exercício |
+|---|---|---|---|---|
+| 1 | Teoria 1 | Do cenário ao diagrama, diagrama dinâmico, fichas de confiabilidade e exemplo Reclame Aqui | 1 e 2 | |
+| 2 | Prática 1 | Falha do Inventário de Rede na Contratação | 2 | 1 |
+| 3 | Teoria 2 | Fichas de desempenho e de segurança, estudo de caso da Ativação de Rede e conflitos | 3 e 4 | |
+| 4 | Prática 2 | Pico de carga e controle de acesso na Contratação | 3 | 2 |
+
+O exercício 3 (objetivos 3 e 4) e o exercício 4 (objetivo 5) ficam para depois da aula. A sessão não tem folga.
+
+### Onde cada grupo de táticas aparece
+
+| Grupo | Fichas | Exemplo, estudo de caso ou exercício |
+|---|---|---|
+| Confiabilidade (R) | Tempo limite, repetição, disjuntor, fila e failover | Exemplo arquitetural, exercício 1 e pedido A do exercício 3 |
+| Desempenho (P) | Cache, réplicas, processamento assíncrono e limite de requisições | Estudo de caso, exercício 2 e pedido B do exercício 3 |
+| Segurança (F) | Autenticação, autorização por perfil, gateway de API e trilha de auditoria | Estudo de caso, exercício 2 e pedidos C e D do exercício 3 |
+
+### Exercícios em degraus
+
+| Degrau | Exercício | Parte de | Chega a |
+|---|---|---|---|
+| Primeiro contato | 1. Falha do Inventário de Rede na Contratação | Diagrama de contêineres do exercício 1 da S2 | Elementos, táticas e chamadas numeradas já dados em tabela. A dupla só desenha |
+| Fronteira | 2. Pico de carga e controle de acesso na Contratação | Diagramas de componentes da S2 e de produção da S3 | Sete pedidos sem a tática, um deles fora da arquitetura. A dupla decide a tática, o grupo e o diagrama |
+| Requisitos de qualidade | 3. Pedidos do patrocinador em táticas | Pedidos vagos do patrocinador | Cenários em seis partes, categoria do FURPS+, tática e diagrama |
+| Sistema do participante | 4. Uma solução do seu trabalho com táticas | Todo o percurso dos quatro encontros | Cinco diagramas, três cenários com tática e uma decisão com o efeito colateral |
+
+### Riscos pedagógicos
+
+- **Notação nova no meio da sessão.** O diagrama dinâmico tem página curta e figura própria, e o exemplo usa as mesmas caixas do diagrama de componentes.
+- **Treze fichas em dois blocos de teoria.** A aula apresenta sete fichas, e as demais ficam para consulta depois da aula.
+- **Etiqueta tomada como notação do C4.** As páginas e as legendas dizem que a etiqueta verde e a seta vermelha tracejada são convenções do workshop.
+- **Fonte das táticas.** O texto do livro de Bass, Clements e Kazman não foi conferido. A definição de tática e as táticas de disponibilidade vêm do relatório aberto de Scott e Kazman, e as demais táticas vêm de catálogos abertos registrados na bibliografia.

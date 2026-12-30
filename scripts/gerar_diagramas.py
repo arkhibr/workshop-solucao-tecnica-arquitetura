@@ -2436,7 +2436,7 @@ def ficha_replicas(depois: bool) -> Diagrama:
               replicas="x2"),
             E("orquestrador", "instancia", "Orquestrador de Ativação", "", 60, 810, 260, 120,
               tecnologia="Java e Spring Boot", pai="servidor"),
-            etiqueta("tatica-replicas", "réplicas", "Duas cópias iguais atrás do balanceador; a campanha pede mais.",
+            etiqueta("tatica-replicas", "réplicas", "Duas cópias iguais atrás do balanceador. A campanha pede mais.",
                      COLUNA_ETIQUETA, 760),
         ]
         relacoes = [
@@ -2484,7 +2484,7 @@ def ficha_assincrono(depois: bool) -> Diagrama:
           tecnologia="RabbitMQ"),
         E("gerencia", "externo", "Gerência de Rede", "Configura OLTs e modens. Fornecedor.", 60, 840, 250, 130),
         etiqueta("tatica-assincrono", "processamento assíncrono",
-                 "O coordenador publica e segue; a gerência é chamada no ritmo dela.", 540, 740),
+                 "O coordenador publica e segue. A gerência é chamada no ritmo dela.", 540, 740),
     ]
     relacoes = [
         Relacao("coordenador", "fila", "publica cada configuração em", (1, 0.5), (0.5, 0), tecnologia="AMQP",
@@ -2518,7 +2518,7 @@ def ficha_limite(depois: bool) -> Diagrama:
     ]
     if depois:
         elementos.append(etiqueta("tatica-limite", "limite de requisições",
-                                  "Até 60 configurações por minuto, somando todas as réplicas; o resto espera na fila.",
+                                  "Até 60 configurações por minuto, somando todas as réplicas. O resto espera na fila.",
                                   COLUNA_ETIQUETA, 430))
     return ficha(
         f"s4-ficha-limite-de-requisicoes-{'depois' if depois else 'antes'}",
@@ -2549,7 +2549,7 @@ def ficha_autenticacao(depois: bool) -> Diagrama:
         elementos += [
             E("idp", "externo", "Provedor de Identidade", "Contas da empresa. Equipe de segurança.", 520, 140, 250, 140),
             etiqueta("tatica-autenticacao", "autenticação",
-                     "Feita pelo provedor corporativo; o sistema só confere o token.", 520, 770),
+                     "Feita pelo provedor corporativo. O sistema só confere o token.", 520, 770),
         ]
         relacoes += [
             Relacao("noc", "idp", "prova quem é em", (1, 0.6), (0, 0.6), tecnologia="OpenID Connect",
@@ -2587,7 +2587,7 @@ def ficha_autorizacao(depois: bool) -> Diagrama:
             E("acesso", "componente", "Controle de Acesso", "Confere o perfil antes de cada ação.", 470, 430, 250, 130,
               tecnologia="Spring Security", pai="fronteira"),
             etiqueta("tatica-autorizacao", "autorização por perfil",
-                     "Só o perfil NOC pede reenvio; o que não está liberado é negado.", 470, 660),
+                     "Só o perfil NOC pede reenvio. O que não está liberado é negado.", 470, 660),
         ]
         relacoes.append(Relacao("api-painel", "acesso", "confere o perfil com", (1, 0.5), (0, 0.5), quebra=12,
                                 rotulo_em=(390, 455)))
@@ -2748,7 +2748,7 @@ def reclame_aqui_falha_crm() -> Diagrama:
     elementos = [e for e in base.elementos if e.tipo != "tatica"]
     por_id = {e.id: e for e in elementos}
     por_id["fronteira"].w = 760
-    por_id["crm"].descricao = "Fora do ar há 20 minutos."
+    por_id["crm"].descricao = "Acabou de sair do ar."
     return Diagrama(
         nome="reclame-aqui-falha-crm-dinamico",
         pagina="Dinâmico",
@@ -2777,9 +2777,9 @@ def ativacao_rede_taticas_conteineres() -> Diagrama:
     E, R = Elemento, Relacao
     p, f = empilhar([
         etiqueta("tatica-desempenho", "réplicas e limite de requisições",
-                 "Duas cópias do orquestrador; juntas, enviam até 60 configurações por minuto.", 840, 0),
+                 "Duas cópias do orquestrador. Juntas, enviam até 60 configurações por minuto.", 840, 0),
         etiqueta("tatica-seguranca", "autenticação e autorização por perfil",
-                 "Token do provedor corporativo; só o perfil NOC pede reenvio.", 840, 0),
+                 "Token do provedor corporativo. Só o perfil NOC pede reenvio.", 840, 0),
     ], 450)
     return Diagrama(
         nome="ativacao-rede-taticas-conteineres",
@@ -2803,7 +2803,7 @@ def ativacao_rede_taticas_conteineres() -> Diagrama:
             E("gerencia", "externo", "Gerência de Rede", "Aceita até 60 configurações por minuto. Fornecedor.",
               840, 800, 260, 140),
             p, f,
-            etiqueta("tatica-fila", "processamento assíncrono", "A ativação segue; a configuração espera a gerência.",
+            etiqueta("tatica-fila", "processamento assíncrono", "A ativação segue. A configuração espera a gerência.",
                      460, 980, 260),
             etiqueta("tatica-trilha", "trilha de auditoria", "Autor, ação e horário de cada reenvio.", 60, 980, 260),
         ],
@@ -2941,7 +2941,7 @@ def contratacao_taticas_componentes() -> Diagrama:
             E("trilha", "banco", "Trilha de Auditoria", "Só aceita inclusão. Guarda por 5 anos.", 60, 1340, 260, 150,
               tecnologia="PostgreSQL"),
             etiqueta("tatica-seguranca", "autenticação e autorização por perfil",
-                     "Token do provedor; só o supervisor aplica desconto.", 840, 460, 260),
+                     "Token do provedor. Só o supervisor aplica desconto.", 840, 460, 260),
             etiqueta("tatica-cache", "cache", "Guarda a tabela de preços do dia na memória.", 840, 740, 260),
             etiqueta("tatica-auditoria", "trilha de auditoria", "Cada desconto fica registrado por 5 anos.",
                      460, 1000, 260),
@@ -3044,11 +3044,11 @@ def modelo_dinamico() -> Diagrama:
             etiqueta("tatica", "[nome da tática]", "[O que ela faz, com o número do cenário]", 60, 500, 260),
         ],
         relacoes=[
-            R("a", "b", "1. [verbo] para", (1, 0.5), (0, 0.5), tecnologia="[tecnologia]", quebra=12,
+            R("a", "b", "1. [verbo] para", (1, 0.5), (0, 0.5), tecnologia="tecnologia", quebra=12,
               rotulo_em=(390, 238)),
-            R("b", "externo", "2. [chamada que falha]", (1, 0.5), (0, 0.5), tecnologia="[tecnologia]", quebra=14,
+            R("b", "externo", "2. [chamada que falha]", (1, 0.5), (0, 0.5), tecnologia="tecnologia", quebra=14,
               falha=True, rotulo_em=(970, 410)),
-            a_esquerda(R("b", "fila", "3. [verbo] em", (0.5, 1), (0.5, 0), tecnologia="[tecnologia]"), 590, 430),
+            a_esquerda(R("b", "fila", "3. [verbo] em", (0.5, 1), (0.5, 0), tecnologia="tecnologia"), 590, 430),
         ],
         notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 20, 760, 1080, 230)],
         legenda_y=1080,
@@ -3059,7 +3059,7 @@ def modelo_taticas() -> Diagrama:
     E = Elemento
     regras = (
         "1. A etiqueta verde tracejada marca a tática e é convenção do workshop: o C4 não tem notação para tática."
-        "<br>2. A etiqueta fica ao lado do elemento onde a tática mora: componente, contêiner, nó ou seta."
+        "<br>2. A etiqueta fica ao lado do elemento onde a tática fica: componente, contêiner, nó ou seta."
         "<br>3. O texto diz a tática e o número que a define, como 2 s, 3 tentativas ou 60 por minuto."
         "<br>4. Tática que cria um elemento novo, como fila, gateway ou trilha de auditoria, entra também na tabela de elementos."
         "<br>5. Réplicas aparecem no canto do nó, como x4 a x12."

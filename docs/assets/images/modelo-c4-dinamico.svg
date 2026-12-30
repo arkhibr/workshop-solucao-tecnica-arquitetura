@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1540" viewBox="0 0 1120 1540" role="img">
   <title>[Nome do sistema]: diagrama dinâmico de [cenário]. [Organização ou caso]. Duplique as formas (Ctrl+D ou Cmd+D) e troque os textos entre colchetes</title>
-  <desc>Diagrama dinâmico do modelo C4: as setas são numeradas na ordem em que as chamadas acontecem. Uma fronteira tracejada, [Nome do sistema] [Sistema de software], envolve os elementos de dentro. Contêineres: [Contêiner que inicia], [tecnologia] ([O que ele faz]); [Contêiner que chama a dependência], [tecnologia] ([O que ele faz]). Bancos e filas: [Fila], [tecnologia] ([O que guarda]). Sistemas externos: [Sistema externo que falha] ([Quem mantém]). Táticas, marcadas por convenção do workshop: Tática: [nome da tática] ([O que ela faz, com o número do cenário]). Relações: [Contêiner que inicia] 1. [verbo] para [Contêiner que chama a dependência] ([tecnologia]); [Contêiner que chama a dependência] 2. [chamada que falha] [Sistema externo que falha] ([tecnologia]); [Contêiner que chama a dependência] 3. [verbo] em [Fila] ([tecnologia]). Antes de entregar, confira:: 1. O título diz o sistema e o cenário, como a falha de uma dependência; 2. Os elementos são os mesmos dos diagramas de contêineres ou de componentes, com o mesmo nome; 3. Cada seta tem o número da ordem, o verbo e a tecnologia entre colchetes; 4. A chamada que falha fica em vermelho tracejado, que é convenção do workshop; 5. A etiqueta verde marca a tática no elemento onde ela fica, e também é convenção do workshop. Chamadas que falham, em vermelho tracejado: [Contêiner que chama a dependência] 2. [chamada que falha] [Sistema externo que falha]. Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro, componente em azul mais claro, sistema externo em cinza e tática em etiqueta verde tracejada, que é convenção do workshop; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
+  <desc>Diagrama dinâmico do modelo C4: as setas são numeradas na ordem em que as chamadas acontecem. Uma fronteira tracejada, [Nome do sistema] [Sistema de software], envolve os elementos de dentro. Contêineres: [Contêiner que inicia], [tecnologia] ([O que ele faz]); [Contêiner que chama a dependência], [tecnologia] ([O que ele faz]). Bancos e filas: [Fila], [tecnologia] ([O que guarda]). Sistemas externos: [Sistema externo que falha] ([Quem mantém]). Táticas, marcadas por convenção do workshop: Tática: [nome da tática] ([O que ela faz, com o número do cenário]). Relações: [Contêiner que inicia] 1. [verbo] para [Contêiner que chama a dependência] (tecnologia); [Contêiner que chama a dependência] 2. [chamada que falha] [Sistema externo que falha] (tecnologia); [Contêiner que chama a dependência] 3. [verbo] em [Fila] (tecnologia). Antes de entregar, confira:: 1. O título diz o sistema e o cenário, como a falha de uma dependência; 2. Os elementos são os mesmos dos diagramas de contêineres ou de componentes, com o mesmo nome; 3. Cada seta tem o número da ordem, o verbo e a tecnologia entre colchetes; 4. A chamada que falha fica em vermelho tracejado, que é convenção do workshop; 5. A etiqueta verde marca a tática no elemento onde ela fica, e também é convenção do workshop. Chamadas que falham, em vermelho tracejado: [Contêiner que chama a dependência] 2. [chamada que falha] [Sistema externo que falha]. Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro, componente em azul mais claro, sistema externo em cinza e tática em etiqueta verde tracejada, que é convenção do workshop; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
@@ -22,9 +22,9 @@
     <line x1="720.0" y1="285.0" x2="840.0" y2="290.0" stroke="#B3261E" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#seta-falha)" />
     <line x1="590.0" y1="360.0" x2="590.0" y2="500.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
     <rect x="28" y="136" width="196" height="49" fill="#ffffff" />
-    <rect x="336.3" y="196.5" width="107.4" height="83.0" fill="#ffffff" rx="3" />
-    <rect x="908.4" y="377.9" width="123.3" height="64.2" fill="#ffffff" rx="3" />
-    <rect x="452.4" y="407.2" width="123.3" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="336.3" y="205.9" width="107.4" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="916.3" y="377.9" width="107.4" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="460.3" y="407.2" width="115.4" height="45.5" fill="#ffffff" rx="3" />
     <rect x="20" y="130" width="760" height="560" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
     <text x="34.0" y="156.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
       <tspan x="34.0" font-size="18" font-weight="bold">[Nome do sistema]</tspan>
@@ -33,20 +33,19 @@
     <line x1="449.0" y1="285.0" x2="460.0" y2="285.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
     <line x1="829.0" y1="289.5" x2="840.0" y2="290.0" stroke="#B3261E" stroke-width="2" marker-end="url(#seta-falha)" />
     <line x1="590.0" y1="489.0" x2="590.0" y2="500.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
-    <text x="390.0" y="215.5" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="390.0" y="224.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
       <tspan x="390.0" font-size="15">1. [verbo]</tspan>
       <tspan x="390.0" font-size="15" dy="19.5">para</tspan>
-      <tspan x="390.0" font-size="15" dy="19.5">[[tecnologia</tspan>
-      <tspan x="390.0" font-size="15" dy="19.5">]]</tspan>
+      <tspan x="390.0" font-size="15" dy="19.5">[tecnologia]</tspan>
     </text>
     <text x="970.0" y="396.9" fill="#B3261E" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
       <tspan x="970.0" font-size="15">2. [chamada</tspan>
       <tspan x="970.0" font-size="15" dy="19.5">que falha]</tspan>
-      <tspan x="970.0" font-size="15" dy="19.5">[[tecnologia]]</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">[tecnologia]</tspan>
     </text>
-    <text x="514.0" y="426.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-      <tspan x="514.0" font-size="15">3. [verbo] em</tspan>
-      <tspan x="514.0" font-size="15" dy="19.5">[[tecnologia]]</tspan>
+    <text x="518.0" y="426.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="518.0" font-size="15">3. [verbo] em</tspan>
+      <tspan x="518.0" font-size="15" dy="19.5">[tecnologia]</tspan>
     </text>
     <rect x="60" y="210" width="260" height="150" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
     <text x="190.0" y="270.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">

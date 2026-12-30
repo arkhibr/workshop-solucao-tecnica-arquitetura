@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+  <title id="title">Do cenário de qualidade à tática e ao diagrama</title>
+  <desc id="desc">Quatro cartões numerados, da esquerda para a direita, ligados por setas: 1 Cenário de qualidade, com fonte, estímulo e medida, escrito na S1. 2 Tática, a decisão de projeto que controla a resposta, como tempo limite ou cache. 3 Mecanismo, a forma concreta da tática, como uma biblioteca, uma fila ou um gateway, assunto da S2. 4 Diagrama, onde a tática aparece, com etiqueta, seta, nó ou ordem numerada. Abaixo, uma faixa verde com os quatro diagramas da S4 e o que cada um mostra: contêineres, o elemento novo. Componentes, a descrição e a etiqueta. Implantação, os nós e as réplicas. Dinâmico, o que acontece durante a falha ou o pico.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="470" fill="#FFFFFF"/>
+  <rect x="30" y="40" width="240" height="130" rx="12" class="card"/>
+  <rect x="30" y="40" width="10" height="130" rx="4" fill="#16243A"/>
+  <circle cx="68" cy="68" r="14" fill="#16243A"/>
+  <text x="68" y="73" class="n" text-anchor="middle">1</text>
+  <text x="90" y="74" class="t">Cenário</text>
+  <text x="56" y="98" class="d">fonte, estímulo e</text>
+  <text x="56" y="118" class="d">medida (S1)</text>
+  <line x1="272" y1="105" x2="298" y2="105" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="300" y="40" width="240" height="130" rx="12" class="card"/>
+  <rect x="300" y="40" width="10" height="130" rx="4" fill="#16243A"/>
+  <circle cx="338" cy="68" r="14" fill="#16243A"/>
+  <text x="338" y="73" class="n" text-anchor="middle">2</text>
+  <text x="360" y="74" class="t">Tática</text>
+  <text x="326" y="98" class="d">a decisão de projeto</text>
+  <text x="326" y="118" class="d">que controla a resposta</text>
+  <line x1="542" y1="105" x2="568" y2="105" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="570" y="40" width="240" height="130" rx="12" class="card"/>
+  <rect x="570" y="40" width="10" height="130" rx="4" fill="#16243A"/>
+  <circle cx="608" cy="68" r="14" fill="#16243A"/>
+  <text x="608" y="73" class="n" text-anchor="middle">3</text>
+  <text x="630" y="74" class="t">Mecanismo</text>
+  <text x="596" y="98" class="d">a forma concreta:</text>
+  <text x="596" y="118" class="d">biblioteca, fila (S2)</text>
+  <line x1="812" y1="105" x2="838" y2="105" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="840" y="40" width="240" height="130" rx="12" class="card"/>
+  <rect x="840" y="40" width="10" height="130" rx="4" fill="#2E7D32"/>
+  <circle cx="878" cy="68" r="14" fill="#16243A"/>
+  <text x="878" y="73" class="n" text-anchor="middle">4</text>
+  <text x="900" y="74" class="t">Diagrama</text>
+  <text x="866" y="98" class="d">onde a tática</text>
+  <text x="866" y="118" class="d">aparece (S4)</text>
+  <rect x="30" y="210" width="1040" height="230" rx="16" class="bound"/>
+  <text x="52" y="240" class="zone">EM QUE DIAGRAMA A TÁTICA APARECE</text>
+  <text x="52" y="262" class="sub">um recorte com os elementos que a tática toca</text>
+  <rect x="56" y="290" width="236" height="120" rx="12" class="card"/>
+  <rect x="56" y="290" width="10" height="120" rx="4" fill="#23A2D9"/>
+  <text x="82" y="324" class="t">Contêineres</text>
+  <text x="82" y="348" class="d">o elemento novo:</text>
+  <text x="82" y="368" class="d">fila, gateway, trilha</text>
+  <rect x="310" y="290" width="236" height="120" rx="12" class="card"/>
+  <rect x="310" y="290" width="10" height="120" rx="4" fill="#23A2D9"/>
+  <text x="336" y="324" class="t">Componentes</text>
+  <text x="336" y="348" class="d">a descrição e a</text>
+  <text x="336" y="368" class="d">etiqueta do componente</text>
+  <rect x="564" y="290" width="236" height="120" rx="12" class="card"/>
+  <rect x="564" y="290" width="10" height="120" rx="4" fill="#23A2D9"/>
+  <text x="590" y="324" class="t">Implantação</text>
+  <text x="590" y="348" class="d">os nós, as réplicas</text>
+  <text x="590" y="368" class="d">e a cópia em espera</text>
+  <rect x="818" y="290" width="236" height="120" rx="12" class="card"/>
+  <rect x="818" y="290" width="10" height="120" rx="4" fill="#23A2D9"/>
+  <text x="844" y="324" class="t">Dinâmico</text>
+  <text x="844" y="348" class="d">a ordem das chamadas</text>
+  <text x="844" y="368" class="d">na falha ou no pico</text>
+</svg>

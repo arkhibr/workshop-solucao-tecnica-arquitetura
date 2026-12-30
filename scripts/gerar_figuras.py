@@ -790,4 +790,136 @@ for i, (nome, desc) in enumerate(muda):
 f.text(30, 636, "O que não muda: os contêineres e as tecnologias.", "lk")
 f.save("s3-homologacao-producao.svg")
 
+# ===================================================================== sessão 4
+TATICA_FUNDO, TATICA_BORDA, TATICA_TEXTO = "#E8F5E9", "#2E7D32", "#1B5E20"
+
+
+def etiqueta_fig(f, x, y, w, h, texto):
+    """Etiqueta de tática: verde-claro, borda verde tracejada (convenção do workshop)."""
+    f.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{TATICA_FUNDO}" stroke="{TATICA_BORDA}" '
+          f'stroke-width="2" stroke-dasharray="6 3"/>')
+    linhas_ = texto if isinstance(texto, (list, tuple)) else [texto]
+    y0 = y + h / 2 + 5 - (len(linhas_) - 1) * 9
+    for i, s in enumerate(linhas_):
+        f.add(f'<text x="{x + w / 2}" y="{y0 + i * 18}" text-anchor="middle" '
+              f'style="fill:{TATICA_TEXTO};font:700 14px Arial, sans-serif">{escape(s)}</text>')
+
+
+# 19. Do cenário ao diagrama ------------------------------------------------------
+f = Fig(1100, 470, "Do cenário de qualidade à tática e ao diagrama",
+        "Quatro cartões numerados, da esquerda para a direita, ligados por setas: 1 Cenário de qualidade, com fonte, "
+        "estímulo e medida, escrito na S1. 2 Tática, a decisão de projeto que controla a resposta, como tempo limite "
+        "ou cache. 3 Mecanismo, a forma concreta da tática, como uma biblioteca, uma fila ou um gateway, assunto da S2. "
+        "4 Diagrama, onde a tática aparece, com etiqueta, seta, nó ou ordem numerada. Abaixo, uma faixa verde com os "
+        "quatro diagramas da S4 e o que cada um mostra: contêineres, o elemento novo. Componentes, a descrição e a "
+        "etiqueta. Implantação, os nós e as réplicas. Dinâmico, o que acontece durante a falha ou o pico.")
+cartoes = [("Cenário", ["fonte, estímulo e", "medida (S1)"]),
+           ("Tática", ["a decisão de projeto", "que controla a resposta"]),
+           ("Mecanismo", ["a forma concreta:", "biblioteca, fila (S2)"]),
+           ("Diagrama", ["onde a tática", "aparece (S4)"])]
+for i, (nome, desc) in enumerate(cartoes):
+    x = 30 + i * 270
+    f.card(x, 40, 240, 130, nome, desc, VERDE if i == 3 else ESCURO, badge=i + 1)
+    if i < 3:
+        f.arrow(x + 242, 105, x + 268, 105)
+f.bound(30, 210, 1040, 230, "EM QUE DIAGRAMA A TÁTICA APARECE", "um recorte com os elementos que a tática toca")
+onde = [("Contêineres", ["o elemento novo:", "fila, gateway, trilha"]),
+        ("Componentes", ["a descrição e a", "etiqueta do componente"]),
+        ("Implantação", ["os nós, as réplicas", "e a cópia em espera"]),
+        ("Dinâmico", ["a ordem das chamadas", "na falha ou no pico"])]
+for i, (nome, desc) in enumerate(onde):
+    x = 56 + i * 254
+    f.card(x, 290, 236, 120, nome, desc, CONTEINER)
+f.save("s4-cenario-tatica-diagrama.svg")
+
+# 20. Estático e dinâmico ---------------------------------------------------------
+f = Fig(1100, 540, "Diagrama estático e diagrama dinâmico do C4",
+        "Duas zonas lado a lado com os mesmos três elementos: Serviço, Adaptador e Sistema externo. À esquerda, o "
+        "diagrama estático de contêineres ou de componentes, com setas sem número que dizem quem chama quem. À direita, "
+        "o diagrama dinâmico de um cenário, a falha do sistema externo: a seta 1 vai do Serviço ao Adaptador, a seta 2 "
+        "vai do Adaptador ao Sistema externo em vermelho tracejado, porque falha, e a seta 3 volta do Adaptador ao "
+        "Serviço com o erro. Abaixo das zonas, três notas: os mesmos elementos e nomes do modelo estático. O número da "
+        "seta diz a ordem. Um diagrama para cada cenário que vale explicar.")
+f.add('<defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" '
+      'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B3261E"/></marker></defs>')
+f.bound(30, 24, 500, 400, "ESTÁTICO · CONTÊINERES OU COMPONENTES", "quem chama quem, sempre")
+f.bound(570, 24, 500, 400, "DINÂMICO · UM CENÁRIO", "a falha do sistema externo, em ordem")
+for x0, dinamico in ((60, False), (600, True)):
+    comp(f, x0, 110, 190, 64, "Serviço")
+    comp(f, x0, 260, 190, 64, "Adaptador")
+    f.solid(x0 + 250, 260, 190, 64, EXTERNO, "Sistema externo")
+    if dinamico:
+        f.arrow(x0 + 70, 176, x0 + 70, 256, "1", lx=x0 + 52, ly=222)
+        f.add(f'<line x1="{x0 + 192}" y1="292" x2="{x0 + 246}" y2="292" stroke="#B3261E" stroke-width="2.5" '
+              f'stroke-dasharray="7 5" marker-end="url(#r)"/>')
+        f.add(f'<text x="{x0 + 219}" y="282" text-anchor="middle" style="fill:#B3261E;font:700 14px Arial, '
+              f'sans-serif">2</text>')
+        f.arrow(x0 + 130, 258, x0 + 130, 178, "3", lx=x0 + 148, ly=222)
+        f.lines(x0 + 30, 370, ["1 pede · 2 chama e falha · 3 devolve o erro"], "d")
+    else:
+        f.arrow(x0 + 95, 176, x0 + 95, 256)
+        f.arrow(x0 + 192, 292, x0 + 246, 292)
+        f.lines(x0 + 30, 370, ["setas sem número, válidas em", "qualquer cenário"], "d")
+notas = [("Mesmos elementos", "e nomes do modelo estático"), ("Número na seta", "diz a ordem das chamadas"),
+         ("Um por cenário", "só o que vale explicar")]
+for i, (titulo_, desc_) in enumerate(notas):
+    f.card(30 + i * 350, 440, 330, 80, titulo_, [desc_], VERDE)
+f.save("s4-estatico-e-dinamico.svg")
+
+
+def mapa_taticas(nome_arquivo, titulo, desc, grupo, colunas):
+    f = Fig(1100, 470, titulo, desc)
+    f.bound(30, 24, 1040, 420, grupo, "em que diagrama cada tática aparece")
+    n = 0
+    for i, (diagrama, taticas) in enumerate(colunas):
+        x = 56 + i * 254
+        f.text(x, 110, diagrama.upper(), "zone")
+        for j, (tatica, onde, *numerada) in enumerate(taticas):
+            y = 130 + j * 100
+            if diagrama == "Dinâmico" or numerada == [False]:
+                f.card(x, y, 236, 86, tatica, [onde], CONTEINER)
+                continue
+            n += 1
+            f.card(x, y, 236, 86, tatica, [onde], VERDE, badge=n)
+    f.save(nome_arquivo)
+
+
+mapa_taticas(
+    "s4-taticas-confiabilidade.svg", "Táticas de confiabilidade nos diagramas do C4",
+    "Uma zona com quatro colunas, uma por diagrama. Componentes: 1 tempo limite, na descrição do adaptador e na seta. "
+    "2 repetição, na descrição do adaptador. 3 disjuntor, na descrição do adaptador. Contêineres: 4 fila, como "
+    "contêiner novo. Implantação: 5 failover, como nó em espera em outra zona. Dinâmico: a ordem das tentativas e o "
+    "disjuntor que abre, mostrados no exemplo arquitetural.",
+    "CONFIABILIDADE (R)",
+    [("Componentes", [("Tempo limite", "descrição e seta"), ("Repetição", "descrição do adaptador"),
+                      ("Disjuntor", "descrição do adaptador")]),
+     ("Contêineres", [("Fila", "contêiner novo")]),
+     ("Implantação", [("Failover", "nó em espera")]),
+     ("Dinâmico", [("Falha em ordem", "tentativas e disjuntor")])],
+)
+mapa_taticas(
+    "s4-taticas-desempenho.svg", "Táticas de desempenho nos diagramas do C4",
+    "Uma zona com quatro colunas, uma por diagrama. Componentes: 1 cache, na descrição do componente que lê. 2 limite de "
+    "requisições, na descrição do adaptador e na seta. Contêineres: 3 processamento assíncrono, com a fila como "
+    "contêiner novo. Implantação: 4 réplicas, com o número de cópias no canto do nó e o balanceador. Dinâmico: o pico "
+    "de carga em ordem, quando a fila acumula.",
+    "DESEMPENHO (P)",
+    [("Componentes", [("Cache", "descrição de quem lê"), ("Limite", "descrição e seta")]),
+     ("Contêineres", [("Assíncrono", "fila como contêiner")]),
+     ("Implantação", [("Réplicas", "x2 no canto do nó")]),
+     ("Dinâmico", [("Pico em ordem", "a fila acumula")])],
+)
+mapa_taticas(
+    "s4-taticas-seguranca.svg", "Táticas de segurança nos diagramas do C4",
+    "Uma zona com quatro colunas, uma por diagrama. Contêineres: 1 autenticação, com o provedor de identidade como "
+    "sistema externo. 2 gateway de API, como contêiner ou nó de infraestrutura. Componentes: 3 autorização por perfil, "
+    "num componente de controle de acesso. 4 trilha de auditoria, com o registrador e o banco só de inclusão. "
+    "Implantação: o gateway na DMZ e o banco de auditoria na sub-rede de dados. Dinâmico: a tentativa negada em ordem.",
+    "SEGURANÇA (F)",
+    [("Contêineres", [("Autenticação", "provedor externo"), ("Gateway de API", "entrada única")]),
+     ("Componentes", [("Autorização", "controle de acesso"), ("Auditoria", "registrador e banco")]),
+     ("Implantação", [("Gateway e auditoria", "DMZ e sub-rede de dados", False)]),
+     ("Dinâmico", [("Negação em ordem", "tentativa registrada")])],
+)
+
 print("figuras gravadas em", OUT)

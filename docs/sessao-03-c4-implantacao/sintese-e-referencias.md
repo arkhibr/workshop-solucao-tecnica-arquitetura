@@ -1,6 +1,6 @@
 # Síntese e referências
 
-Esta página reúne as ideias da sessão 3, uma lista para conferir antes de encerrar o encontro e as referências usadas. O [exercício 4](exercicios.md#4-uma-solucao-do-seu-trabalho-nos-quatro-diagramas) aplica o percurso das três sessões a uma solução do seu trabalho e fecha o workshop.
+Esta página reúne as ideias da sessão 3, uma lista para conferir antes de encerrar o encontro e as referências usadas. A [sessão 4](../sessao-04-c4-taticas/index.md) acrescenta as táticas e o diagrama dinâmico, e o [exercício 4 da S4](../sessao-04-c4-taticas/exercicios.md#4-uma-solucao-do-seu-trabalho-com-taticas) aplica o percurso do workshop a uma solução do seu trabalho.
 
 ## 6 ideias essenciais
 
@@ -19,7 +19,7 @@ Esta página reúne as ideias da sessão 3, uma lista para conferir antes de enc
 - [ ] Os nós que se repetem trazem o número de cópias no canto.
 - [ ] Cada seta tem direção, verbo e tecnologia, e as que atravessam a VPN dizem isso.
 - [ ] Sei dizer o que muda entre a homologação e a produção da minha solução.
-- [ ] Sei qual solução do meu trabalho vou usar no exercício 4.
+- [ ] Sei qual solução do meu trabalho vou usar no exercício 4 da S4.
 
 ## Autoavaliação
 

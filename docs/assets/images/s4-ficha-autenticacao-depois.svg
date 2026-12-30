@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="900" viewBox="0 0 820 900" role="img">
   <title>Depois: o provedor corporativo autentica. Autenticação, nível 2 (contêineres do Sistema de Ativação de Rede)</title>
-  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Ativação de Rede [Sistema de software], envolve os elementos de dentro. Pessoas: Analista do NOC (Trata as ativações com falha). Contêineres: Painel de Ativação, Aplicação de página única (Tela do NOC); Orquestrador de Ativação, Java e Spring Boot (Confere o token de cada chamada). Sistemas externos: Provedor de Identidade (Contas da empresa. Equipe de segurança). Táticas, marcadas por convenção do workshop: Tática: autenticação (Feita pelo provedor corporativo; o sistema só confere o token). Relações: Analista do NOC entra com a conta corporativa em Painel de Ativação (HTTPS); Painel de Ativação envia o token de acesso para Orquestrador de Ativação (JSON/HTTPS); Analista do NOC prova quem é em Provedor de Identidade (OpenID Connect); Orquestrador de Ativação busca as chaves que conferem o token em Provedor de Identidade (JSON/HTTPS).</desc>
+  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Ativação de Rede [Sistema de software], envolve os elementos de dentro. Pessoas: Analista do NOC (Trata as ativações com falha). Contêineres: Painel de Ativação, Aplicação de página única (Tela do NOC); Orquestrador de Ativação, Java e Spring Boot (Confere o token de cada chamada). Sistemas externos: Provedor de Identidade (Contas da empresa. Equipe de segurança). Táticas, marcadas por convenção do workshop: Tática: autenticação (Feita pelo provedor corporativo. O sistema só confere o token). Relações: Analista do NOC entra com a conta corporativa em Painel de Ativação (HTTPS); Painel de Ativação envia o token de acesso para Orquestrador de Ativação (JSON/HTTPS); Analista do NOC prova quem é em Provedor de Identidade (OpenID Connect); Orquestrador de Ativação busca as chaves que conferem o token em Provedor de Identidade (JSON/HTTPS).</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
@@ -88,7 +88,7 @@
     <text x="645.0" y="795.2" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
       <tspan x="645.0" font-size="15" font-weight="bold">Tática: autenticação</tspan>
       <tspan x="645.0" font-size="15" dy="19.5">Feita pelo provedor</tspan>
-      <tspan x="645.0" font-size="15" dy="19.5">corporativo; o sistema só</tspan>
+      <tspan x="645.0" font-size="15" dy="19.5">corporativo. O sistema só</tspan>
       <tspan x="645.0" font-size="15" dy="19.5">confere o token.</tspan>
     </text>
   </g>

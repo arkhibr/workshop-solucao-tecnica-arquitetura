@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="870" viewBox="0 0 760 870" role="img">
   <title>Depois: no máximo 60 por minuto. Limite de requisições, nível 3 (componentes do Orquestrador de Ativação)</title>
-  <desc>Diagrama de componentes do modelo C4 (nível 3). Uma fronteira tracejada, Orquestrador de Ativação [Contêiner: Java e Spring Boot], envolve os elementos de dentro. Bancos e filas: Fila de Configurações, RabbitMQ (Configurações a enviar). Componentes: Adaptador da Gerência, Spring AMQP (Lê da fila e envia a configuração). Sistemas externos: Gerência de Rede (Aceita até 60 configurações por minuto). Táticas, marcadas por convenção do workshop: Tática: limite de requisições (Até 60 configurações por minuto, somando todas as réplicas; o resto espera na fila). Relações: Adaptador da Gerência consome as configurações de Fila de Configurações (AMQP); Adaptador da Gerência envia a configuração para Gerência de Rede (API do fornecedor, até 60 por minuto).</desc>
+  <desc>Diagrama de componentes do modelo C4 (nível 3). Uma fronteira tracejada, Orquestrador de Ativação [Contêiner: Java e Spring Boot], envolve os elementos de dentro. Bancos e filas: Fila de Configurações, RabbitMQ (Configurações a enviar). Componentes: Adaptador da Gerência, Spring AMQP (Lê da fila e envia a configuração). Sistemas externos: Gerência de Rede (Aceita até 60 configurações por minuto). Táticas, marcadas por convenção do workshop: Tática: limite de requisições (Até 60 configurações por minuto, somando todas as réplicas. O resto espera na fila). Relações: Adaptador da Gerência consome as configurações de Fila de Configurações (AMQP); Adaptador da Gerência envia a configuração para Gerência de Rede (API do fornecedor, até 60 por minuto).</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
@@ -64,7 +64,7 @@
       <tspan x="605.0" font-size="15" dy="19.5" font-weight="bold">requisições</tspan>
       <tspan x="605.0" font-size="15" dy="19.5">Até 60 configurações por</tspan>
       <tspan x="605.0" font-size="15" dy="19.5">minuto, somando todas as</tspan>
-      <tspan x="605.0" font-size="15" dy="19.5">réplicas; o resto espera na</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">réplicas. O resto espera na</tspan>
       <tspan x="605.0" font-size="15" dy="19.5">fila.</tspan>
     </text>
   </g>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="1020" viewBox="0 0 760 1020" role="img">
   <title>Depois: duas cópias atrás de um balanceador. Réplicas, diagrama de implantação (produção da ativação de rede)</title>
-  <desc>Diagrama de implantação do modelo C4, com um único ambiente. Nós de implantação: Estação do NOC [Computador da operadora]; Datacenter da operadora [Datacenter próprio]; Servidor de aplicação [Linux], 2 instâncias, dentro de Datacenter da operadora. Nós de infraestrutura: Balanceador interno [Balanceador de carga], dentro de Datacenter da operadora. Instâncias de contêiner: Painel de Ativação [Aplicação de página única], dentro de Estação do NOC; Orquestrador de Ativação [Java e Spring Boot], dentro de Servidor de aplicação. Táticas, marcadas por convenção do workshop: Tática: réplicas (Duas cópias iguais atrás do balanceador; a campanha pede mais). Relações: Painel de Ativação pede os reenvios por Balanceador interno (JSON/HTTPS); Balanceador interno reparte as chamadas entre as réplicas do Orquestrador de Ativação (HTTPS).</desc>
+  <desc>Diagrama de implantação do modelo C4, com um único ambiente. Nós de implantação: Estação do NOC [Computador da operadora]; Datacenter da operadora [Datacenter próprio]; Servidor de aplicação [Linux], 2 instâncias, dentro de Datacenter da operadora. Nós de infraestrutura: Balanceador interno [Balanceador de carga], dentro de Datacenter da operadora. Instâncias de contêiner: Painel de Ativação [Aplicação de página única], dentro de Estação do NOC; Orquestrador de Ativação [Java e Spring Boot], dentro de Servidor de aplicação. Táticas, marcadas por convenção do workshop: Tática: réplicas (Duas cópias iguais atrás do balanceador. A campanha pede mais). Relações: Painel de Ativação pede os reenvios por Balanceador interno (JSON/HTTPS); Balanceador interno reparte as chamadas entre as réplicas do Orquestrador de Ativação (HTTPS).</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
@@ -79,7 +79,7 @@
     <text x="605.0" y="785.2" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
       <tspan x="605.0" font-size="15" font-weight="bold">Tática: réplicas</tspan>
       <tspan x="605.0" font-size="15" dy="19.5">Duas cópias iguais atrás do</tspan>
-      <tspan x="605.0" font-size="15" dy="19.5">balanceador; a campanha pede</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">balanceador. A campanha pede</tspan>
       <tspan x="605.0" font-size="15" dy="19.5">mais.</tspan>
     </text>
   </g>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama estático e diagrama dinâmico do C4</title>
+  <desc id="desc">Duas zonas lado a lado com os mesmos três elementos: Serviço, Adaptador e Sistema externo. À esquerda, o diagrama estático de contêineres ou de componentes, com setas sem número que dizem quem chama quem. À direita, o diagrama dinâmico de um cenário, a falha do sistema externo: a seta 1 vai do Serviço ao Adaptador, a seta 2 vai do Adaptador ao Sistema externo em vermelho tracejado, porque falha, e a seta 3 volta do Adaptador ao Serviço com o erro. Abaixo das zonas, três notas: os mesmos elementos e nomes do modelo estático. O número da seta diz a ordem. Um diagrama para cada cenário que vale explicar.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="540" fill="#FFFFFF"/>
+  <defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B3261E"/></marker></defs>
+  <rect x="30" y="24" width="500" height="400" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">ESTÁTICO · CONTÊINERES OU COMPONENTES</text>
+  <text x="52" y="76" class="sub">quem chama quem, sempre</text>
+  <rect x="570" y="24" width="500" height="400" rx="16" class="bound"/>
+  <text x="592" y="54" class="zone">DINÂMICO · UM CENÁRIO</text>
+  <text x="592" y="76" class="sub">a falha do sistema externo, em ordem</text>
+  <rect x="60" y="110" width="190" height="64" rx="10" fill="#63BEF2"/>
+  <text x="155.0" y="148.0" text-anchor="middle" style="fill:#0B2A44;font:700 15px Arial, sans-serif">Serviço</text>
+  <rect x="60" y="260" width="190" height="64" rx="10" fill="#63BEF2"/>
+  <text x="155.0" y="298.0" text-anchor="middle" style="fill:#0B2A44;font:700 15px Arial, sans-serif">Adaptador</text>
+  <rect x="310" y="260" width="190" height="64" rx="12" fill="#8C8496"/>
+  <text x="405.0" y="298.0" class="w" text-anchor="middle">Sistema externo</text>
+  <line x1="155" y1="176" x2="155" y2="256" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="252" y1="292" x2="306" y2="292" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="90" y="370" class="d">setas sem número, válidas em</text>
+  <text x="90" y="390" class="d">qualquer cenário</text>
+  <rect x="600" y="110" width="190" height="64" rx="10" fill="#63BEF2"/>
+  <text x="695.0" y="148.0" text-anchor="middle" style="fill:#0B2A44;font:700 15px Arial, sans-serif">Serviço</text>
+  <rect x="600" y="260" width="190" height="64" rx="10" fill="#63BEF2"/>
+  <text x="695.0" y="298.0" text-anchor="middle" style="fill:#0B2A44;font:700 15px Arial, sans-serif">Adaptador</text>
+  <rect x="850" y="260" width="190" height="64" rx="12" fill="#8C8496"/>
+  <text x="945.0" y="298.0" class="w" text-anchor="middle">Sistema externo</text>
+  <line x1="670" y1="176" x2="670" y2="256" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="652" y="222" class="lk" text-anchor="middle">1</text>
+  <line x1="792" y1="292" x2="846" y2="292" stroke="#B3261E" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#r)"/>
+  <text x="819" y="282" text-anchor="middle" style="fill:#B3261E;font:700 14px Arial, sans-serif">2</text>
+  <line x1="730" y1="258" x2="730" y2="178" stroke="#16243A" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="748" y="222" class="lk" text-anchor="middle">3</text>
+  <text x="630" y="370" class="d">1 pede · 2 chama e falha · 3 devolve o erro</text>
+  <rect x="30" y="440" width="330" height="80" rx="12" class="card"/>
+  <rect x="30" y="440" width="10" height="80" rx="4" fill="#2E7D32"/>
+  <text x="56" y="474" class="t">Mesmos elementos</text>
+  <text x="56" y="498" class="d">e nomes do modelo estático</text>
+  <rect x="380" y="440" width="330" height="80" rx="12" class="card"/>
+  <rect x="380" y="440" width="10" height="80" rx="4" fill="#2E7D32"/>
+  <text x="406" y="474" class="t">Número na seta</text>
+  <text x="406" y="498" class="d">diz a ordem das chamadas</text>
+  <rect x="730" y="440" width="330" height="80" rx="12" class="card"/>
+  <rect x="730" y="440" width="10" height="80" rx="4" fill="#2E7D32"/>
+  <text x="756" y="474" class="t">Um por cenário</text>
+  <text x="756" y="498" class="d">só o que vale explicar</text>
+</svg>

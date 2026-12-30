@@ -1,6 +1,6 @@
 # Síntese e referências
 
-Esta página reúne as ideias da sessão 2, uma lista para conferir antes de encerrar o encontro e as referências usadas. A [sessão 3](../sessao-03-c4-implantacao/index.md) acrescenta o diagrama de implantação, e o exercício 4 dela aplica o percurso do workshop a uma solução do seu trabalho.
+Esta página reúne as ideias da sessão 2, uma lista para conferir antes de encerrar o encontro e as referências usadas. A [sessão 3](../sessao-03-c4-implantacao/index.md) acrescenta o diagrama de implantação, a [sessão 4](../sessao-04-c4-taticas/index.md) acrescenta as táticas e o diagrama dinâmico, e o exercício 4 da S4 aplica o percurso do workshop a uma solução do seu trabalho.
 
 ## 6 ideias essenciais
 
@@ -19,7 +19,7 @@ Esta página reúne as ideias da sessão 2, uma lista para conferir antes de enc
 - [ ] Nenhuma pessoa se liga direto a uma API que tem tela ou aplicativo na frente.
 - [ ] Desenhei o diagrama de componentes de um único contêiner, com a fronteira desse contêiner.
 - [ ] Cada cenário de qualidade tem um mecanismo e o contêiner ou componente onde ele aparece.
-- [ ] Sei qual solução do meu trabalho vou usar no exercício 4 da S3.
+- [ ] Sei qual solução do meu trabalho vou usar no exercício 4 da S4.
 
 ## Autoavaliação
 

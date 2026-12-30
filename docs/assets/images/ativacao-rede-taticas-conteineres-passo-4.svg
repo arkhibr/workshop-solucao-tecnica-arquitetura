@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1092" viewBox="0 38 1120 1092" role="img">
   <title>Passo 4 de 5: segurança: quem entra e quem pode reenviar. Sistema de Ativação de Rede, construção gradual do diagrama de contêineres</title>
-  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Ativação de Rede [Sistema de software], envolve os elementos de dentro. Entram neste passo, em cor plena: Provedor de Identidade, Tática: autenticação e autorização por perfil. Aparecem esmaecidos, porque vieram de passos anteriores: Analista do NOC, Gestão de Pedidos, Sistema de Ativação de Rede, Painel de Ativação, Orquestrador de Ativação, Fila de Configurações, Gerência de Rede, Tática: réplicas e limite de requisições, Tática: processamento assíncrono. Pessoas: Analista do NOC (Trata as ativações com falha). Contêineres: Painel de Ativação, Aplicação de página única (Tela do NOC e do gestor); Orquestrador de Ativação, Java e Spring Boot (Conduz cada ativação pelas etapas). Bancos e filas: Fila de Configurações, RabbitMQ (Configurações a enviar à gerência). Sistemas externos: Provedor de Identidade (Contas da empresa. Equipe de segurança); Gestão de Pedidos (Envia os pedidos vendidos. Outra equipe); Gerência de Rede (Aceita até 60 configurações por minuto. Fornecedor). Táticas, marcadas por convenção do workshop: Tática: réplicas e limite de requisições (Duas cópias do orquestrador; juntas, enviam até 60 configurações por minuto); Tática: autenticação e autorização por perfil (Token do provedor corporativo; só o perfil NOC pede reenvio); Tática: processamento assíncrono (A ativação segue; a configuração espera a gerência). Relações: Analista do NOC trata as ativações com falha em Painel de Ativação (HTTPS); Analista do NOC prova quem é em Provedor de Identidade (OpenID Connect); Painel de Ativação pede os reenvios ao Orquestrador de Ativação (JSON/HTTPS); Orquestrador de Ativação busca as chaves que conferem o token em Provedor de Identidade (JSON/HTTPS); Gestão de Pedidos envia os pedidos vendidos para Orquestrador de Ativação (JSON/HTTPS); Orquestrador de Ativação publica e consome as configurações em Fila de Configurações (AMQP); Orquestrador de Ativação envia as configurações para Gerência de Rede (API do fornecedor).</desc>
+  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Ativação de Rede [Sistema de software], envolve os elementos de dentro. Entram neste passo, em cor plena: Provedor de Identidade, Tática: autenticação e autorização por perfil. Aparecem esmaecidos, porque vieram de passos anteriores: Analista do NOC, Gestão de Pedidos, Sistema de Ativação de Rede, Painel de Ativação, Orquestrador de Ativação, Fila de Configurações, Gerência de Rede, Tática: réplicas e limite de requisições, Tática: processamento assíncrono. Pessoas: Analista do NOC (Trata as ativações com falha). Contêineres: Painel de Ativação, Aplicação de página única (Tela do NOC e do gestor); Orquestrador de Ativação, Java e Spring Boot (Conduz cada ativação pelas etapas). Bancos e filas: Fila de Configurações, RabbitMQ (Configurações a enviar à gerência). Sistemas externos: Provedor de Identidade (Contas da empresa. Equipe de segurança); Gestão de Pedidos (Envia os pedidos vendidos. Outra equipe); Gerência de Rede (Aceita até 60 configurações por minuto. Fornecedor). Táticas, marcadas por convenção do workshop: Tática: réplicas e limite de requisições (Duas cópias do orquestrador. Juntas, enviam até 60 configurações por minuto); Tática: autenticação e autorização por perfil (Token do provedor corporativo. Só o perfil NOC pede reenvio); Tática: processamento assíncrono (A ativação segue. A configuração espera a gerência). Relações: Analista do NOC trata as ativações com falha em Painel de Ativação (HTTPS); Analista do NOC prova quem é em Provedor de Identidade (OpenID Connect); Painel de Ativação pede os reenvios ao Orquestrador de Ativação (JSON/HTTPS); Orquestrador de Ativação busca as chaves que conferem o token em Provedor de Identidade (JSON/HTTPS); Gestão de Pedidos envia os pedidos vendidos para Orquestrador de Ativação (JSON/HTTPS); Orquestrador de Ativação publica e consome as configurações em Fila de Configurações (AMQP); Orquestrador de Ativação envia as configurações para Gerência de Rede (API do fornecedor).</desc>
   <defs>
     <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
@@ -109,15 +109,15 @@
     <text x="965.0" y="475.5" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
       <tspan x="965.0" font-size="15" font-weight="bold">Tática: réplicas e limite</tspan>
       <tspan x="965.0" font-size="15" dy="19.5" font-weight="bold">de requisições</tspan>
-      <tspan x="965.0" font-size="15" dy="19.5">Duas cópias do orquestrador;</tspan>
-      <tspan x="965.0" font-size="15" dy="19.5">juntas, enviam até 60</tspan>
+      <tspan x="965.0" font-size="15" dy="19.5">Duas cópias do orquestrador.</tspan>
+      <tspan x="965.0" font-size="15" dy="19.5">Juntas, enviam até 60</tspan>
       <tspan x="965.0" font-size="15" dy="19.5">configurações por minuto.</tspan>
     </text>
     <rect x="460" y="980" width="260" height="120" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
     <text x="590.0" y="1005.5" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
       <tspan x="590.0" font-size="15" font-weight="bold">Tática: processamento</tspan>
       <tspan x="590.0" font-size="15" dy="19.5" font-weight="bold">assíncrono</tspan>
-      <tspan x="590.0" font-size="15" dy="19.5">A ativação segue; a</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">A ativação segue. A</tspan>
       <tspan x="590.0" font-size="15" dy="19.5">configuração espera a</tspan>
       <tspan x="590.0" font-size="15" dy="19.5">gerência.</tspan>
     </text>
@@ -150,7 +150,7 @@
       <tspan x="965.0" font-size="15" font-weight="bold">Tática: autenticação e</tspan>
       <tspan x="965.0" font-size="15" dy="19.5" font-weight="bold">autorização por perfil</tspan>
       <tspan x="965.0" font-size="15" dy="19.5">Token do provedor</tspan>
-      <tspan x="965.0" font-size="15" dy="19.5">corporativo; só o perfil NOC</tspan>
+      <tspan x="965.0" font-size="15" dy="19.5">corporativo. Só o perfil NOC</tspan>
       <tspan x="965.0" font-size="15" dy="19.5">pede reenvio.</tspan>
     </text>
   </g>

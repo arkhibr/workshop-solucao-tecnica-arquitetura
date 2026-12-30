@@ -34,7 +34,7 @@
         <mxCell id="trilha" value="&lt;font style=&quot;font-size: 17px&quot;&gt;&lt;b&gt;Trilha de Auditoria&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Contêiner: PostgreSQL]&lt;/div&gt;&lt;br&gt;&lt;div&gt;Só aceita inclusão. Guarda por 5 anos.&lt;/div&gt;" style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=14;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;" parent="1" vertex="1">
           <mxGeometry x="60" y="1340" width="260" height="150" as="geometry" />
         </mxCell>
-        <mxCell id="tatica-seguranca" value="&lt;b&gt;Tática: autenticação e autorização por perfil&lt;/b&gt;&lt;br&gt;Token do provedor; só o supervisor aplica desconto." style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;dashed=1;dashPattern=6 3;fontColor=#1B5E20;fontSize=14;align=center;metaEdit=1;" parent="1" vertex="1">
+        <mxCell id="tatica-seguranca" value="&lt;b&gt;Tática: autenticação e autorização por perfil&lt;/b&gt;&lt;br&gt;Token do provedor. Só o supervisor aplica desconto." style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;dashed=1;dashPattern=6 3;fontColor=#1B5E20;fontSize=14;align=center;metaEdit=1;" parent="1" vertex="1">
           <mxGeometry x="840" y="460" width="260" height="100" as="geometry" />
         </mxCell>
         <mxCell id="tatica-cache" value="&lt;b&gt;Tática: cache&lt;/b&gt;&lt;br&gt;Guarda a tabela de preços do dia na memória." style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;dashed=1;dashPattern=6 3;fontColor=#1B5E20;fontSize=14;align=center;metaEdit=1;" parent="1" vertex="1">

@@ -1,6 +1,6 @@
 # Exercícios da sessão 2
 
-Os três exercícios desta página abrem a caixa do Sistema de Contratação de Banda Larga da Operadora Horizonte, o mesmo sistema do exercício 2 da sessão 1. Os três são feitos em dupla, nos blocos de prática, e trazem a resposta num bloco recolhido. O exercício que aplica o percurso do workshop a uma solução do seu trabalho fica no fim da sessão 3, como [exercício 4](../sessao-03-c4-implantacao/exercicios.md#4-uma-solucao-do-seu-trabalho-nos-quatro-diagramas), e inclui o diagrama de implantação.
+Os três exercícios desta página abrem a caixa do Sistema de Contratação de Banda Larga da Operadora Horizonte, o mesmo sistema do exercício 2 da sessão 1. Os três são feitos em dupla, nos blocos de prática, e trazem a resposta num bloco recolhido. O exercício que aplica o percurso do workshop a uma solução do seu trabalho fica no fim da sessão 4, como [exercício 4](../sessao-04-c4-taticas/exercicios.md#4-uma-solucao-do-seu-trabalho-com-taticas), e inclui o diagrama de implantação, as táticas e um diagrama dinâmico.
 
 | Exercício | Produto | Quando |
 |---|---|---|
