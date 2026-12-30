@@ -53,18 +53,20 @@ Abra as duas tabelas do [exercício 1](exercicios.md#1-falha-do-inventario-de-re
 
 1. Troque o título por `Sistema de Contratação de Banda Larga: diagrama dinâmico da falha do Inventário de Rede`.
 2. Troque o nome da fronteira por `Sistema de Contratação de Banda Larga`. Troque só a primeira linha e mantenha a segunda, `[Sistema de software]`.
-3. Renomeie os dois contêineres como Loja On-line e API de Contratação, e a fila como Fila de Pendências, com a tecnologia da primeira tabela. O texto de cada caixa tem três linhas: o nome, o tipo com a tecnologia e a descrição. Troque uma linha de cada vez, como mostra o quadro abaixo, e escreva a segunda linha inteira com os colchetes, como `[Contêiner: Java e Spring Boot]`. Não use o atalho que seleciona tudo, porque ele apaga a linha da tecnologia.
-4. Renomeie o sistema externo como Inventário de Rede, trocando só a primeira linha. Mantenha a segunda, `[Sistema externo]`, e troque a terceira por `Outra equipe.`
+3. Renomeie os dois contêineres como Loja On-line e API de Contratação, e a fila como Fila de Pendências, com a tecnologia da primeira tabela. O texto de cada caixa tem três linhas: o nome, o tipo com a tecnologia e a descrição, em que você escreve em poucas palavras o que o contêiner faz, como `Recebe as propostas e coordena a venda.` Troque as linhas de baixo para cima, como explica o quadro abaixo, e escreva a linha do tipo inteira, com os colchetes, como `[Contêiner: Java e Spring Boot]`. Não use o atalho que seleciona tudo, porque ele apaga a linha da tecnologia.
+4. Renomeie o sistema externo como Inventário de Rede. Troque primeiro a terceira linha por `Outra equipe.`, mantenha a segunda, `[Sistema externo]`, e troque por último a primeira.
 5. Escreva nas setas os rótulos das chamadas 1 a 4 da segunda tabela. A seta 4, que volta da API para a loja, já está no modelo, ao lado da seta 1.
 6. Escreva na etiqueta verde as táticas da API: tempo limite, repetição e disjuntor, com os números da primeira tabela, e leve a etiqueta para perto da API.
 7. Se sobrar tempo no bloco, acrescente o Worker de Integrações e as chamadas 5 e 6.
 
-Para trocar uma linha da caixa sem apagar as outras, selecione a caixa e pressione Enter. Leve o cursor até a linha com as setas do teclado, vá ao começo dela, selecione até o fim e digite o texto novo, repetindo para cada linha que muda, e clique fora da caixa para terminar a edição.
+Para trocar as linhas de uma caixa sem apagar as outras, selecione a caixa e pressione Enter. Comece pela última linha que muda e suba até o nome. Para chegar a uma linha, vá ao começo do texto e desça com a seta ↓ até ela. Vá ao começo da linha, selecione até o fim e digite o texto novo. Trocar de baixo para cima mantém a posição das linhas que faltam, mesmo quando o texto novo ocupa duas linhas na caixa, e um clique fora da caixa termina a edição.
 
 === "macOS"
 
     ```text
     Enter ou F2    edita o texto da forma ou da seta selecionada
+    Cmd+↑    vai ao começo do texto
+    ↓    desce uma linha
     Cmd+←    vai ao começo da linha
     Cmd+Shift+→    seleciona até o fim da linha
     Shift+Enter    quebra a linha dentro do texto
@@ -76,6 +78,8 @@ Para trocar uma linha da caixa sem apagar as outras, selecione a caixa e pressio
 
     ```text
     Enter ou F2    edita o texto da forma ou da seta selecionada
+    Ctrl+Home    vai ao começo do texto
+    ↓    desce uma linha
     Home    vai ao começo da linha
     Shift+End    seleciona até o fim da linha
     Shift+Enter    quebra a linha dentro do texto

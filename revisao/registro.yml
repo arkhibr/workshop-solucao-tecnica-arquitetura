@@ -245,13 +245,13 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 4e007091237e3091a1955e8adb8b6d1510cd9631daa9ee7349778dee0b1e2dcf
+  sha256: 9285da3003aa0e36f348bec3f0b4deb5fe63fad8e7dcbf3965ef28665688b52e
   curadoria: pendente
 - caminho: docs/sessao-04-c4-taticas/oficina-de-ferramentas.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: db46687583086c10b8bae68d3a2cec06a403011c573f342f8bf3329c39e3c9da
+  sha256: e07ce0e75627f72126e9fb6f009d199b261c6d617207963483c0e787be77c45d
   curadoria: pendente
 - caminho: docs/sessao-04-c4-taticas/sintese-e-referencias.md
   autor: autora-de-workshops

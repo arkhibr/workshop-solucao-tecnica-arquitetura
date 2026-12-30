@@ -12,7 +12,7 @@ Arquivos usados na oficina:
 
 | Arquivo | Para que serve |
 |---|---|
-| [modelo-c4-taticas.drawio](../assets/diagramas/modelo-c4-taticas.drawio) | Etiquetas de tática prontas para copiar e a lista de conferência |
+| [modelo-c4-taticas.drawio](../assets/diagramas/modelo-c4-taticas.drawio) | Etiquetas de tática e caixas de cada tipo prontas para copiar, com a lista de conferência |
 | `contratacao-componentes.drawio`, do exercício 2 da S2 | Diagrama de componentes da API de Contratação, que recebe as etiquetas |
 | `contratacao-producao.drawio`, do exercício 2 da S3 | Diagrama de implantação de produção, que recebe o gateway e as réplicas |
 | [contratacao-api-componentes.drawio](../assets/diagramas/contratacao-api-componentes.drawio) e [contratacao-implantacao-producao.drawio](../assets/diagramas/contratacao-implantacao-producao.drawio) | Respostas publicadas das sessões 2 e 3, para a dupla que não tem os próprios arquivos |
@@ -21,7 +21,7 @@ Tempo estimado: o bloco da prática 2 no roteiro comporta o experimento A e a en
 
 **Decisão em foco:** qual tática atende a cada pedido e em que diagrama ela aparece. As fichas de [desempenho](taticas-de-desempenho.md) e de [segurança](taticas-de-seguranca.md) trazem o nível do C4 de cada tática. Um dos sete pedidos do exercício 2 não pede tática, e a dupla decide qual é e por quê.
 
-![Modelo das etiquetas de tática: um componente e um contêiner de exemplo, três etiquetas verdes tracejadas, uma para cada grupo de táticas, um banco de trilha de auditoria e a lista de conferência.](../assets/images/modelo-c4-taticas.svg)
+![Modelo das etiquetas de tática e das caixas: três etiquetas verdes tracejadas, uma para cada grupo de táticas, e caixas prontas de componente, contêiner, banco, sistema externo, nó de infraestrutura e nó de implantação com uma instância de banco, todas com nomes provisórios entre colchetes, além da lista de conferência.](../assets/images/modelo-c4-taticas.svg)
 
 ## Experimento A: decidir as táticas
 
@@ -40,12 +40,12 @@ Abra o diagrama de componentes do exercício 2 da S2 e salve uma cópia com o no
 
 1. Copie uma etiqueta do modelo e cole ao lado do Motor de Preços, com a tática de cache e a validade da tabela de preços.
 2. Cole outra etiqueta ao lado do componente Segurança, com autenticação e autorização por perfil.
-3. Acrescente o Provedor de Identidade como sistema externo e ligue o componente Segurança a ele, com a seta da tabela do exercício.
-4. Acrescente o componente Registrador de Auditoria e o contêiner Trilha de Auditoria, com as setas da tabela, e cole a etiqueta da trilha de auditoria.
+3. Copie do modelo a caixa de sistema externo, renomeie como Provedor de Identidade e ligue o componente Segurança a ela, com a seta da tabela do exercício.
+4. Copie do modelo o componente e o banco, renomeie como Registrador de Auditoria e Trilha de Auditoria, com as setas da tabela, e cole a etiqueta da trilha de auditoria.
 
-Para criar o Provedor de Identidade e o Registrador de Auditoria, duplique uma caixa do mesmo tipo e troque uma linha de cada vez, como na [oficina da prática 1](oficina-de-ferramentas.md#experimento-b-desenhar-a-falha-em-ordem): selecione a caixa, pressione Enter, vá ao começo da linha, selecione até o fim e digite o texto novo. Escreva a segunda linha inteira com os colchetes, como `[Componente: Spring Bean]`, e não use o atalho que seleciona tudo, porque ele apaga a linha da tecnologia.
+Cada caixa do modelo tem nomes provisórios curtos, que cabem numa linha. Troque as linhas de baixo para cima, como na [oficina da prática 1](oficina-de-ferramentas.md#experimento-b-desenhar-a-falha-em-ordem): selecione a caixa, pressione Enter, vá ao começo do texto, desça até a última linha que muda, vá ao começo dela, selecione até o fim e digite o texto novo. Depois suba para a linha de cima e repita até o nome. Escreva a linha do tipo inteira, com os colchetes, como `[Componente: Spring Bean]`, e não use o atalho que seleciona tudo, porque ele apaga a linha da tecnologia.
 
-Se Enter abrir a janela **Editar dados** em vez de editar o texto na caixa, a caixa veio de uma versão anterior dos modelos do workshop. Nessa janela, o campo **label** mostra o texto com marcas entre `<` e `>`. Troque só as palavras que ficam entre as marcas, sem apagar `<b>`, `</b>`, `<div>` e `</div>`, e clique em **Aplicar**.
+Se Enter abrir a janela **Editar dados** numa caixa do seu arquivo da S2 ou da S3, a caixa veio de uma versão anterior dos modelos do workshop. Nessa janela, o campo **label** mostra o texto com marcas entre `<` e `>`. Troque só as palavras que ficam entre as marcas, sem apagar `<b>`, `</b>`, `<div>` e `</div>`, e clique em **Aplicar**.
 
 Atalhos usados neste experimento:
 
@@ -56,6 +56,8 @@ Atalhos usados neste experimento:
     Cmd+V    cola a etiqueta no diagrama aberto
     Cmd+D    duplica a forma selecionada
     Enter    edita o texto da forma selecionada
+    Cmd+↑    vai ao começo do texto
+    ↓    desce uma linha
     Cmd+←    vai ao começo da linha
     Cmd+Shift+→    seleciona até o fim da linha
     Cmd+Shift+S    salvar como
@@ -68,6 +70,8 @@ Atalhos usados neste experimento:
     Ctrl+V    cola a etiqueta no diagrama aberto
     Ctrl+D    duplica a forma selecionada
     Enter    edita o texto da forma selecionada
+    Ctrl+Home    vai ao começo do texto
+    ↓    desce uma linha
     Home    vai ao começo da linha
     Shift+End    seleciona até o fim da linha
     Ctrl+Shift+S    salvar como
@@ -77,12 +81,12 @@ Atalhos usados neste experimento:
 
 ## Experimento C: as táticas na implantação
 
-Abra o diagrama de produção do exercício 2 da S3 e salve uma cópia com o nome `contratacao-producao-taticas.drawio`.
+Abra o diagrama de produção do exercício 2 da S3 e salve uma cópia com o nome `contratacao-producao-taticas.drawio`. Mantenha o [modelo de etiquetas](../assets/diagramas/modelo-c4-taticas.drawio) aberto na outra aba, para copiar as caixas.
 
-1. Na sub-rede pública (DMZ), acrescente o Gateway de API como nó de infraestrutura, entre a entrada e o balanceador, e cole a etiqueta de gateway e limite de requisições com a cota do parceiro.
-2. Acrescente o Parceiro de vendas como sistema externo, na internet, ligado ao gateway.
+1. Na sub-rede pública (DMZ), cole o nó de infraestrutura do modelo, renomeie como Gateway de API, entre a entrada e o balanceador, e cole a etiqueta de gateway e limite de requisições com a cota do parceiro.
+2. Cole a caixa de sistema externo do modelo, renomeie como Parceiro de vendas, deixe-a fora da nuvem, na internet, e ligue-a ao gateway.
 3. Troque o `x4` do Pod da API por `x4 a x12` e cole a etiqueta de réplicas.
-4. Na sub-rede de dados, acrescente o nó Banco de auditoria com a instância da Trilha de Auditoria e a seta da API até ela.
+4. Na sub-rede de dados, cole o nó com banco do modelo, renomeie o nó como Banco de auditoria e a instância como Trilha de Auditoria e ligue a API a ela com a seta da tabela.
 
 **Saída esperada:** o gateway na DMZ, o parceiro fora da nuvem, o pod da API com `x4 a x12`, o banco de auditoria na sub-rede de dados e três etiquetas verdes.
 
