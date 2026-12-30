@@ -2,6 +2,21 @@
 
 Este relatório registra a execução das duas sessões como participante, feita por `wksp-executor`. A seção **Sessão 3** (ARKH-168) é a execução mais recente e vem primeiro, seguida da **Sessão 2** (estágio 11, ARKH-23). A seção **Sessão 1** traz a reexecução da F7, sobre o commit `f438409`, e a primeira execução (F5, commit `e4e40e3`) fica resumida no fim, com a situação de cada item.
 
+## Sessão 4 — ARKH-176 (oficina de carga e acesso, experimento C, passos obrigatórios, commit `b8e8adc`)
+
+Feito no `contratacao-implantacao-producao.drawio` (diagrama de implantação de produção do exercício 2 da S3), aberto pelo endereço do ramo `wksp/ARKH-176-oficinas`, com o `modelo-c4-taticas.drawio` na outra aba. Copiar e colar entre abas funcionou.
+
+- **Passo 1 (Gateway de API na DMZ, entre a entrada e o balanceador, com a etiqueta de gateway e limite):** executado, com duas observações.
+  - Copiei o nó de infraestrutura do modelo e renomeei a primeira linha para "Gateway de API". A caixa ficou na sub-rede pública (DMZ), entre o firewall de aplicação web e o balanceador.
+  - A caixa do gateway encosta na borda superior do balanceador, com uma sobreposição pequena. A etiqueta "Tática: gateway e limite", com a linha "[limite de 100 propostas por minuto]", ficou ao lado do gateway e passa um pouco da borda da DMZ.
+- **Passo 3 (x4 a x12 no Pod da API e etiqueta de réplicas):** executado. O `x4` virou `x4 a x12`, e a quebra em duas linhas é só visual. A etiqueta "Tática: réplicas" com "[réplicas de 4 a 12 cópias]" foi colada ao lado do pod e cruza uma seta com o rótulo "envia as propostas para".
+- **Passo 2 (Parceiro de vendas, fora da nuvem):** não executado (desejável).
+- **Passo 4 (Banco de auditoria na sub-rede de dados):** não executado (desejável).
+- **Experimentos B (passos 3 e 4), C (passos 2 e 4) e D:** não executados (desejáveis ou pendentes).
+- **Primeira oficina, experimento C:** não executado (desejável).
+
+Captura anexada ao comentário da issue, com o pod em `x4 a x12` e a etiqueta de réplicas. Ela não é arquivo do repositório.
+
 ## Sessão 4 — ARKH-176 (oficina de carga e acesso, experimento B, no commit `7e72041`)
 
 Feito no draw.io com o `contratacao-api-componentes.drawio` (diagrama de componentes do exercício 2 da S2) aberto numa aba e o `modelo-c4-taticas.drawio` em outra. Copiar e colar entre as abas funciona (Ctrl+C na aba do modelo, Ctrl+V na aba do componente).
