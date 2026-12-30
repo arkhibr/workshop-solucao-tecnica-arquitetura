@@ -81,7 +81,7 @@ No último dia da campanha, 3 mil configurações se acumulam na fila. A sequên
 
 ## Conflitos entre táticas
 
-Cada tática melhora um atributo e cobra um preço em outro, como lembram Scott e Kazman ao tratar dos efeitos colaterais de toda decisão de projeto ([Scott e Kazman, 2009](../referencia/bibliografia.md#scott-kazman-2009-disponibilidade)). Neste caso, a equipe encontrou quatro conflitos e registrou a decisão de cada um.
+Cada tática melhora um atributo e cobra um preço em outro, como lembram Scott e Kazman ao tratar dos efeitos colaterais de toda decisão de projeto ([Scott e Kazman, 2009, seção 1, p. 2](../referencia/bibliografia.md#scott-kazman-2009-disponibilidade)). Neste caso, a equipe encontrou quatro conflitos e registrou a decisão de cada um.
 
 | Conflito | O que acontece | Decisão da equipe |
 |---|---|---|

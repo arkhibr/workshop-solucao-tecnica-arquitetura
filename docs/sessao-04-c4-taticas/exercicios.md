@@ -13,7 +13,7 @@ Os quatro exercícios desta página aplicam as táticas ao Sistema de Contrataç
 
 ### 1. Falha do Inventário de Rede na Contratação
 
-Desenhe no draw.io o diagrama dinâmico da falha do Inventário de Rede com os elementos e as chamadas das duas primeiras tabelas e, depois da aula, marque as táticas no diagrama de contêineres do exercício 1 da S2 com as setas da terceira tabela.
+Desenhe no draw.io o diagrama dinâmico da falha do Inventário de Rede com os elementos e as chamadas das duas primeiras tabelas, com a chamada 2 em vermelho tracejado, e, depois da aula, marque as táticas no diagrama de contêineres do exercício 1 da S2 com as setas da terceira tabela.
 
 | Elemento | Tipo | Tecnologia | Tática |
 |---|---|---|---|
@@ -26,7 +26,7 @@ Desenhe no draw.io o diagrama dinâmico da falha do Inventário de Rede com os e
 | Nº | Origem | Destino | Rótulo da seta | Tecnologia |
 |---|---|---|---|---|
 | 1 | Loja On-line | API de Contratação | envia a proposta com o endereço para | JSON/HTTPS |
-| 2 | API de Contratação | Inventário de Rede | consulta a cobertura, sem resposta em 2 s, em (chamada que falha) | JSON/HTTPS |
+| 2 | API de Contratação | Inventário de Rede | consulta a cobertura, sem resposta em 2 s, em | JSON/HTTPS |
 | 3 | API de Contratação | Fila de Pendências | abre o disjuntor e publica a consulta pendente em | AMQP |
 | 4 | API de Contratação | Loja On-line | responde "cobertura a confirmar" para | JSON/HTTPS |
 | 5 | Worker de Integrações | Fila de Pendências | lê a consulta pendente de | AMQP |

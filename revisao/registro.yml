@@ -23,7 +23,7 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: d68cfdc2c2e2407e8257cba52126174105f364a329fc58dfb60f85997696180a
+  sha256: d01ff98c16b56f817ddd948db98db1c8bb02b880c6a4443f7d9a2ea9bee1ab7b
   curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/exercicios.md
   autor: wksp-pedagogo
@@ -215,13 +215,13 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: f25bb59b419ebd33e6b89cf550ea5ce432287bad8c82ade5ecd3846e45f67306
+  sha256: 4e48e61913fcbd83d3c6591cc3d9dddc44529acf03b77ab86b350f9917b313bf
   curadoria: pendente
 - caminho: docs/sessao-04-c4-taticas/estudo-de-caso.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 31965ffa6ce7cd2f1aab815666042e99089cf95516bf5badf6a936f6cee72bfd
+  sha256: 7020d48a96acc03265f86b44fb9ad3f33a2a2e328dcc6c965dd50fc47be33bdb
   curadoria: pendente
 - caminho: docs/sessao-04-c4-taticas/exemplo-arquitetural.md
   autor: autora-de-workshops
@@ -233,7 +233,7 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: c6b32bf33fe54c90afa569ac51e7d35d23fee414a2d4e13d1680eab80b3f1449
+  sha256: 540a6d50aff565652bc24431b7f2acbd98abeb57a16663ba1a04762101682a8b
   curadoria: pendente
 - caminho: docs/sessao-04-c4-taticas/index.md
   autor: autora-de-workshops
@@ -251,19 +251,19 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 5bdf2589f39b1d17bbb80c5b3acb9a47f9e8ab71462d643e6ed5f6e81875591b
+  sha256: d2ebfa949bfeea43297b48a7820b68ab3a65f0c701ca8dd68f2068fd1bfdbdeb
   curadoria: pendente
 - caminho: docs/sessao-04-c4-taticas/sintese-e-referencias.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 233af1f0b317d362a1e1ee8085b3f9ca8d3cc2ae722e8042090ec09483d1ce60
+  sha256: 182e9abece1324d773e92ec927dbd7921eb282e6c369ada8a79da25089121e23
   curadoria: pendente
 - caminho: docs/sessao-04-c4-taticas/taticas-de-confiabilidade.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 1b3a1e3505e39606d95ec5345e7339bb1795e449a060dcf23c73bf42946b33c3
+  sha256: bf94e5f9b1615f2ee2daf47926ff0a02d6824396ddeef37370d8947dda3ea34d
   curadoria: pendente
 - caminho: docs/sessao-04-c4-taticas/taticas-de-desempenho.md
   autor: autora-de-workshops

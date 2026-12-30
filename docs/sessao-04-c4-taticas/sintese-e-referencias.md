@@ -4,7 +4,7 @@ Esta página reúne as ideias da sessão 4, uma lista para conferir antes de enc
 
 ## 6 ideias essenciais
 
-1. **Tática é a decisão de projeto que controla a resposta a um atributo de qualidade, e mecanismo é a forma concreta dela.** Toda tática tem efeito colateral, e a mesma fila pode servir a uma tática de confiabilidade e a outra de desempenho ([Scott e Kazman, 2009](../referencia/bibliografia.md#scott-kazman-2009-disponibilidade)).
+1. **Tática é a decisão de projeto que controla a resposta a um atributo de qualidade, e mecanismo é a forma concreta dela.** Toda tática tem efeito colateral, e a mesma fila pode servir a uma tática de confiabilidade e a outra de desempenho ([Scott e Kazman, 2009, seção 1, p. 2](../referencia/bibliografia.md#scott-kazman-2009-disponibilidade)).
 2. **Cada tática aparece no diagrama que mostra o elemento que ela muda.** A fila e o gateway entram no diagrama de contêineres, o tempo limite e o cache na descrição dos componentes, as réplicas e o failover no diagrama de implantação, e a ordem das chamadas no diagrama dinâmico.
 3. **O diagrama dinâmico mostra como os elementos do modelo estático colaboram num cenário, com as interações numeradas em ordem.** O c4model.com recomenda usá-lo com parcimônia, para cenários com interações complicadas ([Brown, c4model.com](../referencia/bibliografia.md#brown-c4-model-dinamico)).
 4. **Tempo limite, repetição, disjuntor e fila agem juntos na falha de uma dependência.** A repetição atende falhas passageiras, e o disjuntor evita insistir numa dependência fora do ar ([Microsoft, *Retry pattern*](../referencia/bibliografia.md#microsoft-retry) e [Microsoft, *Circuit Breaker pattern*](../referencia/bibliografia.md#microsoft-circuit-breaker)).
@@ -50,4 +50,4 @@ Esta página reúne as ideias da sessão 4, uma lista para conferir antes de enc
 - [OWASP, *Authorization Cheat Sheet*](../referencia/bibliografia.md#owasp-authorization). Autorização. <https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html>
 - [OWASP, *Logging Cheat Sheet*](../referencia/bibliografia.md#owasp-logging). Trilha de auditoria. <https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html>
 - [Sakimura et al. (2014), *OpenID Connect Core 1.0*](../referencia/bibliografia.md#sakimura-2014-oidc). Login no provedor de identidade. <https://openid.net/specs/openid-connect-core-1_0.html>
-- [Scott e Kazman (2009), *Realizing and Refining Architectural Tactics: Availability*](../referencia/bibliografia.md#scott-kazman-2009-disponibilidade). Tática, efeito colateral e redundância. <https://doi.org/10.1184/R1/6582884.v1>
+- [Scott e Kazman (2009), *Realizing and Refining Architectural Tactics: Availability*](../referencia/bibliografia.md#scott-kazman-2009-disponibilidade). Tática, efeito colateral e redundância. <https://www.sei.cmu.edu/library/realizing-and-refining-architectural-tactics-availability/>

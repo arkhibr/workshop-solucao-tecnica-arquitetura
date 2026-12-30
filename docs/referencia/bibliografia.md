@@ -477,8 +477,8 @@ Esta página reúne as fontes que o workshop pode citar. Cada entrada traz autor
 
 - **Autores:** James Scott e Rick Kazman.
 - **Publicação:** relatório técnico CMU/SEI-2009-TR-006, Software Engineering Institute, Carnegie Mellon University, agosto de 2009.
-- **Link oficial:** <https://doi.org/10.1184/R1/6582884.v1>
-- **Uso no workshop:** define tática como decisão de projeto que influencia o controle da resposta de um único atributo de qualidade, lembra que toda decisão de projeto tem efeitos colaterais e atualiza o catálogo de táticas de disponibilidade de Bass, Clements e Kazman, com redundância ativa, redundância passiva e reserva. É a fonte aberta que o workshop usa para táticas, porque o texto do livro não foi conferido.
+- **Link oficial:** <https://www.sei.cmu.edu/library/realizing-and-refining-architectural-tactics-availability/> (página do relatório no SEI, com o DOI 10.1184/R1/6582884.v1). Texto integral em PDF: <https://www.sei.cmu.edu/documents/810/2009_005_001_15101.pdf>
+- **Uso no workshop:** define tática como decisão de projeto que influencia o controle da resposta de um único atributo de qualidade, lembra que toda decisão de projeto tem efeitos colaterais e atualiza o catálogo de táticas de disponibilidade de Bass, Clements e Kazman, com redundância ativa, redundância passiva e reserva. A definição de tática e os efeitos colaterais estão na seção 1, página 2 do PDF numerado. As três formas de cópia pronta estão na seção 2.3, páginas 10 e 11. É a fonte aberta que o workshop usa para táticas, porque o texto do livro não foi conferido.
 - **Páginas que citam:** S4: [Do cenário ao diagrama](../sessao-04-c4-taticas/do-cenario-ao-diagrama.md), [Táticas de confiabilidade](../sessao-04-c4-taticas/taticas-de-confiabilidade.md), [Estudo de caso](../sessao-04-c4-taticas/estudo-de-caso.md), [Síntese e referências](../sessao-04-c4-taticas/sintese-e-referencias.md).
 
 <a id="wiggins-12factor"></a>

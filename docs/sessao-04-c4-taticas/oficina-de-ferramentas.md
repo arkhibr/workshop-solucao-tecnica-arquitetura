@@ -96,7 +96,7 @@ Este experimento é feito depois da aula, no diagrama de contêineres do exercí
 
 1. Copie a etiqueta verde do diagrama dinâmico e cole ao lado da API de Contratação.
 2. Troque a tecnologia da seta da API para o Inventário de Rede por `[JSON/HTTPS, limite de 2 s]`.
-3. Troque o rótulo da seta da API para a fila pelo da segunda tabela do exercício e faça o mesmo com a seta do Worker para a fila.
+3. Troque o rótulo da seta da API para a fila pelo da terceira tabela do exercício e faça o mesmo com a seta do Worker para a fila.
 4. Acrescente a seta do Worker de Integrações para o Inventário de Rede, com o rótulo da terceira tabela do exercício.
 5. Cole uma segunda etiqueta ao lado da Fila de Pendências, com a tática "fila".
 

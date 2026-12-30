@@ -4,7 +4,7 @@ A S2 ligou cada cenário de qualidade a um mecanismo técnico e registrou esse m
 
 ## Tática e mecanismo
 
-Scott e Kazman definem tática como uma decisão de projeto que influencia o controle da resposta de um único atributo de qualidade, e lembram que toda decisão de projeto tem efeitos colaterais, como custo e impacto no desempenho ([Scott e Kazman, 2009](../referencia/bibliografia.md#scott-kazman-2009-disponibilidade)). Neste workshop, como na [página de mecanismos da S2](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), o mecanismo é a forma concreta que a tática assume na solução, como uma biblioteca de resiliência, uma fila de mensagens ou um gateway de API.
+Scott e Kazman definem tática como uma decisão de projeto que influencia o controle da resposta de um único atributo de qualidade, e lembram que toda decisão de projeto tem efeitos colaterais, como custo e impacto no desempenho ([Scott e Kazman, 2009, seção 1, p. 2](../referencia/bibliografia.md#scott-kazman-2009-disponibilidade)). Neste workshop, como na [página de mecanismos da S2](../sessao-02-c4-conteineres-e-componentes/mecanismos-tecnicos.md), o mecanismo é a forma concreta que a tática assume na solução, como uma biblioteca de resiliência, uma fila de mensagens ou um gateway de API.
 
 ![Quatro cartões numerados ligados por setas: cenário de qualidade da S1, tática como decisão de projeto, mecanismo como forma concreta da S2 e diagrama onde a tática aparece, na S4. Abaixo, uma faixa com os quatro diagramas da sessão e o que cada um mostra: contêineres, componentes, implantação e dinâmico.](../assets/images/s4-cenario-tatica-diagrama.svg)
 

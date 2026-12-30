@@ -101,7 +101,7 @@ Uma fila entre a tarefa e o serviço que ela chama absorve as variações de car
 | Efeito colateral | O custo do banco dobra. A replicação síncrona aumenta o tempo de cada gravação, e a assíncrona pode perder as últimas gravações |
 | Quando não usar | Quando o tempo de recuperação aceito no cenário permite restaurar o banco a partir da cópia de segurança |
 
-Scott e Kazman descrevem três formas de manter uma cópia pronta para assumir: redundância ativa, redundância passiva e reserva ([Scott e Kazman, 2009](../referencia/bibliografia.md#scott-kazman-2009-disponibilidade)). A página [Disponibilidade e ambientes](../sessao-03-c4-implantacao/disponibilidade-e-ambientes.md#failover) da S3 mostra como cada forma aparece no diagrama de implantação.
+Scott e Kazman descrevem três formas de manter uma cópia pronta para assumir: redundância ativa, redundância passiva e reserva ([Scott e Kazman, 2009, seção 2.3, p. 10 e 11](../referencia/bibliografia.md#scott-kazman-2009-disponibilidade)). A página [Disponibilidade e ambientes](../sessao-03-c4-implantacao/disponibilidade-e-ambientes.md#failover) da S3 mostra como cada forma aparece no diagrama de implantação.
 
 **Antes**
 
