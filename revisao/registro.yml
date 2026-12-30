@@ -210,7 +210,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 3be4e5ad3a95f11fc5ca03c9856c1afc37795af1878ac76a0730c0a25db4e17e
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-04-c4-taticas/do-cenario-ao-diagrama.md
   autor: autora-de-workshops
   humanizer: ok
@@ -228,7 +228,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: d943db4bcb99fc59166c58927d6ad46548445aba2dbf18a07ba0be4e012d0a06
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-04-c4-taticas/exercicios.md
   autor: autora-de-workshops
   humanizer: ok
@@ -240,7 +240,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: f75f17939b77efadccb62ee81f712f0b40f6ea769f7a7d7dfcdc329dd6745006
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-04-c4-taticas/oficina-de-carga-e-acesso.md
   autor: autora-de-workshops
   humanizer: ok
@@ -270,10 +270,10 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: c5e5b103cf74736cb15eecc6b4c924c343fd29d2ff1f938fc2e8e899a83bc52b
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-04-c4-taticas/taticas-de-seguranca.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
   sha256: 074265cfe56bf529833e89af402c976c5216b251ea82f4e7efe6c92928bedec2
-  curadoria: pendente
+  curadoria: ok
