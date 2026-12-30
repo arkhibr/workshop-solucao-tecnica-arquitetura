@@ -150,3 +150,7 @@ Limite de 2 rodadas de devolução da Larissa; depois disso a issue vai para `bl
 
 | Item | Arquivo | Origem | Devoluções | Situação |
 |---|---|---|---|---|
+| R1-1 seta do diagrama de contêineres citava a segunda tabela | `oficina-de-ferramentas.md` | Larissa (rodada 1) | 1 | corrigido: terceira tabela |
+| R1-2 nota "(chamada que falha)" dentro do rótulo da chamada 2 | `exercicios.md` | Larissa (rodada 1) | 1 | corrigido: nota tirada do rótulo e levada ao enunciado |
+| R1-3 Scott e Kazman sem cópia verificável (DOI com 403 à automação) | `do-cenario-ao-diagrama.md`, `taticas-de-confiabilidade.md`, `estudo-de-caso.md`, `sintese-e-referencias.md`, bibliografia | Larissa (rodada 1) | 1 | corrigido: seção e página citadas e link para a página e o PDF do relatório no site do SEI |
+| R1-4 experimentos B, C e D das oficinas sem execução no draw.io | oficinas da S4 | Larissa (rodada 1) | 0 | sem devolução à autora: falta executor com draw.io acessível ou pessoa |
