@@ -78,6 +78,7 @@ O exercício 2 pede, além do diagrama, uma tabela que compara a homologação e
 2. Preencha a tabela do exercício 2 com o que muda em cada aspecto: instâncias, zonas de rede, banco de dados e ligação com o datacenter.
 3. Na última coluna, escreva se a diferença é aceitável para os testes e, quando não for, o que a equipe precisa testar em outro lugar.
 4. Exporte o diagrama pelo menu **Arquivo > Exportar...**, escolha **PNG**, deixe **Incluir uma cópia do meu diagrama** marcada e clique em **Exportar PNG**.
+5. Na janela **Salvar como**, que o draw.io abre depois de **Exportar PNG**, troque o nome sugerido, `contratacao-producao.drawio.png`, por `contratacao-producao.png`. Em **Onde**, escolha **Dispositivo** e clique em **Salvar**. Se o navegador não abrir a escolha de pasta, escolha **Baixar**, e a imagem vai para a pasta de downloads.
 
 **Saída esperada:** `contratacao-producao.drawio`, `contratacao-producao.png` e a tabela com as quatro linhas preenchidas.
 

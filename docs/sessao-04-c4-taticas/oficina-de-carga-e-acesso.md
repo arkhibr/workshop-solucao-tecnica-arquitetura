@@ -43,6 +43,10 @@ Abra o diagrama de componentes do exercício 2 da S2 e salve uma cópia com o no
 3. Acrescente o Provedor de Identidade como sistema externo e ligue o componente Segurança a ele, com a seta da tabela do exercício.
 4. Acrescente o componente Registrador de Auditoria e o contêiner Trilha de Auditoria, com as setas da tabela, e cole a etiqueta da trilha de auditoria.
 
+Para criar o Provedor de Identidade e o Registrador de Auditoria, duplique uma caixa do mesmo tipo e troque uma linha de cada vez, como na [oficina da prática 1](oficina-de-ferramentas.md#experimento-b-desenhar-a-falha-em-ordem): selecione a caixa, pressione Enter, vá ao começo da linha, selecione até o fim e digite o texto novo. Escreva a segunda linha inteira com os colchetes, como `[Componente: Spring Bean]`, e não use o atalho que seleciona tudo, porque ele apaga a linha da tecnologia.
+
+Se Enter abrir a janela **Editar dados** em vez de editar o texto na caixa, a caixa veio de uma versão anterior dos modelos do workshop. Nessa janela, o campo **label** mostra o texto com marcas entre `<` e `>`. Troque só as palavras que ficam entre as marcas, sem apagar `<b>`, `</b>`, `<div>` e `</div>`, e clique em **Aplicar**.
+
 Atalhos usados neste experimento:
 
 === "macOS"
@@ -51,6 +55,9 @@ Atalhos usados neste experimento:
     Cmd+C    copia a etiqueta selecionada
     Cmd+V    cola a etiqueta no diagrama aberto
     Cmd+D    duplica a forma selecionada
+    Enter    edita o texto da forma selecionada
+    Cmd+←    vai ao começo da linha
+    Cmd+Shift+→    seleciona até o fim da linha
     Cmd+Shift+S    salvar como
     ```
 
@@ -60,6 +67,9 @@ Atalhos usados neste experimento:
     Ctrl+C    copia a etiqueta selecionada
     Ctrl+V    cola a etiqueta no diagrama aberto
     Ctrl+D    duplica a forma selecionada
+    Enter    edita o texto da forma selecionada
+    Home    vai ao começo da linha
+    Shift+End    seleciona até o fim da linha
     Ctrl+Shift+S    salvar como
     ```
 
@@ -87,8 +97,9 @@ O bloco comporta a entrega mínima, e os diagramas completos ficam para depois d
 
 1. Salve os dois arquivos pelo menu **Arquivo > Salvar**.
 2. Exporte cada um pelo menu **Arquivo > Exportar...**, escolha **PNG**, deixe **Incluir uma cópia do meu diagrama** marcada e clique em **Exportar PNG**.
+3. Na janela **Salvar como**, que o draw.io abre depois de **Exportar PNG**, troque o nome sugerido, que termina em `.drawio.png`, pelo nome do diagrama terminado em `.png`, como `contratacao-componentes-taticas.png`. Em **Onde**, escolha **Dispositivo** e clique em **Salvar**. Se o navegador não abrir a escolha de pasta, escolha **Baixar**, e a imagem vai para a pasta de downloads.
 
-**Saída esperada:** `contratacao-componentes-taticas.drawio`, `contratacao-producao-taticas.drawio`, as duas imagens PNG e a tabela de decisões.
+**Saída esperada:** `contratacao-componentes-taticas.drawio`, `contratacao-producao-taticas.drawio`, `contratacao-componentes-taticas.png`, `contratacao-producao-taticas.png` e a tabela de decisões.
 
 !!! question "Antes de continuar"
     O gateway limita o parceiro a 100 propostas por minuto, e as réplicas da API crescem até 12 cópias. Qual das duas táticas protege o Birô de Crédito, que o Worker chama a cada proposta? Guarde a resposta para o [exercício 3](exercicios.md#3-pedidos-do-patrocinador-em-taticas).

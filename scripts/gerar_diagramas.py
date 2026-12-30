@@ -90,20 +90,22 @@ def rotulo_tipo(e) -> str:
 def rotulo_relacao(r) -> list[str]:
     partes = linhas(r.rotulo, LARGURA_ROTULO)
     return partes + [f"[{r.tecnologia}]"] if r.tecnologia else partes
+# Sem metaEdit: com ele, Enter, F2 e o duplo clique abrem a janela "Editar
+# dados" do draw.io com o HTML do rótulo, e o participante apaga a tecnologia.
 ESTILO = {
     "pessoa": (
         "html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;"
-        "fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;"
+        "fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;"
         "points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];"
         "resizable=0;"
     ),
     "sistema": (
         "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;"
-        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;fontSize=11;"
+        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;fontSize=11;"
     ),
     "externo": (
         "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;"
-        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;fontSize=11;"
+        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;fontSize=11;"
     ),
     "nota": (
         "rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BDBDBD;fontColor=#333333;"
@@ -111,32 +113,32 @@ ESTILO = {
     ),
     "conteiner": (
         "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#23A2D9;"
-        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;fontSize=11;"
+        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;fontSize=11;"
     ),
     "banco": (
         "shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;"
-        "fillColor=#23A2D9;fontSize=11;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;"
+        "fillColor=#23A2D9;fontSize=11;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;"
     ),
     "componente": (
         "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#63BEF2;"
-        "fontColor=#0B2A44;align=center;arcSize=6;strokeColor=#2086C9;metaEdit=1;fontSize=11;"
+        "fontColor=#0B2A44;align=center;arcSize=6;strokeColor=#2086C9;fontSize=11;"
     ),
     "limite": (
         "rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;arcSize=4;fillColor=none;"
         "strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;"
-        "spacingLeft=12;spacingBottom=6;metaEdit=1;connectable=0;"
+        "spacingLeft=12;spacingBottom=6;connectable=0;"
     ),
     "no": (
         "rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7A7A7A;fontColor=#333333;"
-        "fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;metaEdit=1;container=1;"
+        "fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;container=1;"
     ),
     "infra": (
         "rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ECEFF1;strokeColor=#546E7A;fontColor=#263238;"
-        "fontSize=11;align=center;metaEdit=1;"
+        "fontSize=11;align=center;"
     ),
     "tatica": (
         "rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;"
-        "dashed=1;dashPattern=6 3;fontColor=#1B5E20;fontSize=11;align=center;metaEdit=1;"
+        "dashed=1;dashPattern=6 3;fontColor=#1B5E20;fontSize=11;align=center;"
     ),
     "texto": "text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;",
     "relacao": (
@@ -357,10 +359,6 @@ def gerar_drawio(d: Diagrama) -> str:
             pai = None  # na fronteira tracejada (sessão 4), o elemento fica solto no draw.io
         px, py = (pai.x, pai.y) if pai else (0, 0)
         estilo = ESTILO[e.tipo]
-        if d.grande:
-            # Sessão 4: sem metaEdit, Enter, F2 e o duplo clique editam o texto na
-            # própria caixa, e não abrem a janela "Editar dados" com o HTML.
-            estilo = estilo.replace("metaEdit=1;", "")
         if d.grande and e.tipo == "limite":
             # Sessão 4: o nome da fronteira fica no alto, como no SVG.
             estilo = estilo.replace("verticalAlign=bottom;", "verticalAlign=top;").replace(
@@ -401,8 +399,6 @@ def gerar_drawio(d: Diagrama) -> str:
     celula(raiz, "leg-titulo", "<b>Legenda</b>", ESTILO["texto"], (40, d.legenda_y - 30, 200, 24), vertex="1")
     for e in legenda(d):
         estilo = ESTILO[e.tipo].replace("resizable=0;", "")
-        if d.grande:
-            estilo = estilo.replace("metaEdit=1;", "")
         valor = f"<b>{e.nome}</b><br>{e.descricao}"
         celula(raiz, e.id, valor, estilo, (e.x, e.y, e.w, e.h), vertex="1")
     sx, sy = ((30, max(e.y + e.h for e in legenda(d)) + 30) if d.nivel == IMPLANTACAO or d.grande

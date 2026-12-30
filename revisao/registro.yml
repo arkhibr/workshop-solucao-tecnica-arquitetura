@@ -77,8 +77,8 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: d899783a92556148669d589413d0a539a7df2414a08b4c5aa625730f8024d1e7
-  curadoria: ok
+  sha256: 1f583a68639e209f58c2fbfa51243ebbb29b3b4aef7862cdb3fc7d575be1d61d
+  curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/exercicios.md
   autor: autora-de-workshops
   humanizer: ok
@@ -125,19 +125,19 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: e30a34a8c09dd74388eb2d0aa1276549ef3a1e7ed6666e6f560c4a59a67fe204
+  sha256: 0998e84e6c7a3f94b02136ebb9237c1eb82123cc390f516d540f908477c829af
   curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: ba7c0681945fb02443f2b27bd94bc895492e6adb1c27722f1e4df3ba72de4ef7
+  sha256: 1ce9771017e7b7848228e700b0476365c3793830f3ae812cb81642d5290cb78e
   curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 6804c81dadf1233929a88dc72560e65b45177f252bcbbc2e327f3eb544a951b9
+  sha256: 59c76cabd37424a4add20ebe474a70b00d6971635d8a03cb6149284d4e4a12d5
   curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/diagrama-de-implantacao.md
   autor: autora-de-workshops
@@ -185,13 +185,13 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: d6cfb68229bcb6b31178f217effdeb3ffdec22d7dd7fa69a2fe7340d48029b2e
-  curadoria: ok
+  sha256: f998dc17dd3709906a21c0775e014ced8d88bd89cf5243c349c64a8bd48f7aaa
+  curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/oficina-de-producao.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: e10f389be7ed439dd9fd1b7c0977ecd8ff727089e4c71943c2fc73717944b6c4
+  sha256: d64ade6b3573e9b48ab549198fad45f074604c430a3235016f5bd211ecdd03fd
   curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/sintese-e-referencias.md
   autor: autora-de-workshops
@@ -245,13 +245,13 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 36bdc59182ecc79529adf368e9d98d29d8e542f491a93b21b3ae79f053483d7e
+  sha256: 4e007091237e3091a1955e8adb8b6d1510cd9631daa9ee7349778dee0b1e2dcf
   curadoria: pendente
 - caminho: docs/sessao-04-c4-taticas/oficina-de-ferramentas.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: d2ebfa949bfeea43297b48a7820b68ab3a65f0c701ca8dd68f2068fd1bfdbdeb
+  sha256: db46687583086c10b8bae68d3a2cec06a403011c573f342f8bf3329c39e3c9da
   curadoria: pendente
 - caminho: docs/sessao-04-c4-taticas/sintese-e-referencias.md
   autor: autora-de-workshops

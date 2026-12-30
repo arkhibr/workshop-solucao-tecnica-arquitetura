@@ -95,6 +95,7 @@ O exercício 1 pede o arquivo editável e uma imagem PNG.
 
 1. Salve o diagrama com o nome `contratacao-homologacao.drawio` pelo menu **Arquivo > Salvar como**.
 2. Exporte a imagem pelo menu **Arquivo > Exportar...**, escolha **PNG**, deixe **Incluir uma cópia do meu diagrama** marcada e clique em **Exportar PNG**.
+3. Na janela **Salvar como**, que o draw.io abre depois de **Exportar PNG**, troque o nome sugerido, `contratacao-homologacao.drawio.png`, por `contratacao-homologacao.png`. Em **Onde**, escolha **Dispositivo** e clique em **Salvar**. Se o navegador não abrir a escolha de pasta, escolha **Baixar**, e a imagem vai para a pasta de downloads.
 
 === "macOS"
 

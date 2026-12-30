@@ -154,3 +154,14 @@ Limite de 2 rodadas de devolução da Larissa; depois disso a issue vai para `bl
 | R1-2 nota "(chamada que falha)" dentro do rótulo da chamada 2 | `exercicios.md` | Larissa (rodada 1) | 1 | corrigido: nota tirada do rótulo e levada ao enunciado |
 | R1-3 Scott e Kazman sem cópia verificável (DOI com 403 à automação) | `do-cenario-ao-diagrama.md`, `taticas-de-confiabilidade.md`, `estudo-de-caso.md`, `sintese-e-referencias.md`, bibliografia | Larissa (rodada 1) | 1 | corrigido: seção e página citadas e link para a página e o PDF do relatório no site do SEI |
 | R1-4 experimentos B, C e D das oficinas sem execução no draw.io | oficinas da S4 | Larissa (rodada 1) | 0 | sem devolução à autora: falta executor com draw.io acessível ou pessoa |
+
+### Ajustes das oficinas depois do merge (ramo `wksp/ARKH-176-oficinas`)
+
+Pedido da coordenação depois da execução da Larissa no draw.io, com o modelo aberto pelo endereço do ramo.
+
+| Item | Arquivo | Correção |
+|---|---|---|
+| A1 janela "Salvar como" depois de "Exportar PNG" | as oito oficinas da S1 à S4 | Passo novo: trocar o nome sugerido, terminado em `.drawio.png`, pelo nome terminado em `.png`, escolher Dispositivo (ou Baixar) e clicar em Salvar. Conferido no draw.io |
+| A2 renomear sem perder a tecnologia | `oficina-de-ferramentas.md` e `oficina-de-carga-e-acesso.md` da S4, gerador | Causa: `metaEdit=1` no estilo das caixas fazia Enter, F2 e o duplo clique abrirem "Editar dados" com o HTML. O estilo saiu de todos os `.drawio` gerados, sem mudança de texto. As oficinas da S4 ensinam a trocar uma linha de cada vez, e a de carga e acesso explica o que fazer quando a caixa antiga abre "Editar dados" |
+| A3 rótulos do modelo dinâmico fora da página ou sobre borda | `scripts/gerar_diagramas.py`, `modelo-c4-dinamico.drawio` | O modelo usa as posições da resposta do exercício 1, com a seta 4 pronta. Nos `.drawio` da S4, o deslocamento do rótulo parte do meio da seta real, como o draw.io calcula, e o texto da legenda das setas fica à direita da seta. Dois testes novos conferem o modelo com os rótulos definitivos e a posição dos rótulos no `.drawio`. `modelo-c4-taticas.drawio` não tem setas, só a da legenda, corrigida |
+| A4 letra das figuras do exemplo arquitetural | `exemplo-arquitetural.md` da S4 | Sem correção. Do passo 3 em diante, a figura tem 1120 px e aparece com 688 px em telas de 1280 a 1440 px (escala 0,614), o que dá 11,1 px no nome e 9,2 px na descrição, a mesma escala da S3. Os passos 1 e 2 têm 810 px e aparecem com 15,3 px e 12,7 px. Em tela de 1920 px, a figura aparece com 757 px |
