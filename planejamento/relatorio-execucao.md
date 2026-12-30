@@ -2,6 +2,23 @@
 
 Este relatório registra a execução das duas sessões como participante, feita por `wksp-executor`. A seção **Sessão 3** (ARKH-168) é a execução mais recente e vem primeiro, seguida da **Sessão 2** (estágio 11, ARKH-23). A seção **Sessão 1** traz a reexecução da F7, sobre o commit `f438409`, e a primeira execução (F5, commit `e4e40e3`) fica resumida no fim, com a situação de cada item.
 
+## Sessão 4 — ARKH-176 (rodada 2 do PR #8, commit `75f703b`)
+
+Modelo `modelo-c4-dinamico.drawio` aberto pelo endereço do ramo, com o estado do navegador limpo antes (o draw.io guardava a sessão anterior no armazenamento local, e por isso a primeira abertura mostrou o texto antigo).
+
+- **Experimento B, passo 1 (título):** executado. A linha do título foi trocada e a de subtítulo ficou como está.
+- **Experimento B, passo 2 (fronteira):** executado. Só a primeira linha trocada, `[Sistema de software]` mantido.
+- **Experimento B, passo 3 (contêineres):** executado. Loja On-line, API de Contratação e Fila de Pendências ficaram com as três linhas e a tecnologia da tabela, trocando de baixo para cima. Nenhuma caixa perdeu linha. Antes da troca, a caixa da Loja On-line tinha o nome provisório, e ele foi substituído.
+- **Experimento B, passo 4 (sistema externo):** executado. Inventário de Rede, `[Sistema externo]` mantido e `Outra equipe.` na terceira linha. Três linhas, como a oficina pede.
+- **Experimento B, passo 5 (rótulos das setas 1 a 4):** executado. As quatro setas têm os rótulos da segunda tabela. A seta 4 já vinha no modelo.
+- **Experimento B, passo 6 (etiqueta de táticas):** executado. Título da etiqueta "Tática: tempo limite, repetição e disjuntor", com a segunda linha "2 s, 1 nova tentativa, disjuntor com 5 falhas".
+- **Experimento B, passo 7:** não executado (opcional).
+- **Experimento C (táticas no diagrama de contêineres da S2):** não executado nesta rodada.
+- **Experimento D (salvar e exportar):** parcial. **Exportar PNG** abre **Salvar como** com o nome `modelo-c4-dinamico.drawio.png`, como a oficina descreve. O download não chegou ao navegador automatizado, então o PNG não foi gerado.
+- **Oficina de carga e acesso (B, C, D):** não executada nesta rodada.
+
+Resultado: o item 2 da rodada anterior está resolvido no B. A S4 segue sem aprovação geral, pelos experimentos C e D completo e pela oficina de carga e acesso.
+
 ## Sessão 4 — ARKH-176 (rodada de validação do PR #8, `wksp/ARKH-176-oficinas`, commit `47b87fc`)
 
 Modelos abertos pelo endereço do ramo `wksp/ARKH-176-oficinas`. Portões locais: G1 (139 testes), G2, G5 (61 links, 0 falhas), G7 e anonimização passaram.
