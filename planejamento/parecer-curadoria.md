@@ -2,6 +2,22 @@
 
 Curadoria do workshop, feita pelo `wksp-curador`. A primeira parte trata da sessão 3 (ARKH-168, rodada 1 de 2), conferida sobre o commit `4d73e16` do ramo `wksp/ARKH-168`. Em seguida vem a sessão 2 (estágio 12, ARKH-24), conferida sobre o commit `0fc1c6a` do ramo `wksp/ARKH-6`. A partir de "Veredito da sessão 1" ficam os registros da sessão 1, na ordem em que foram feitos.
 
+## Sessão 4 (ARKH-176): execução complementar no draw.io, sem nova rodada
+
+Pedida pela coordenação, em resposta ao bloqueio do draw.io. Detalhe no relatório de execução.
+
+- Experimento A da oficina de ferramentas: executado, confere com a saída esperada.
+- Experimento B: parcial. Título, fronteira, contêineres, sistema externo, setas 1 a 3 e etiqueta de tática feitos. Seta 4 não feita.
+- Experimento D: parcial. O diálogo de exportação confere com o texto, mas o passo seguinte (**Salvar como**: Dispositivo ou Baixar) não está na oficina, e o PNG não foi gerado no navegador automatizado.
+- Experimento C e oficina de carga e acesso: não executados.
+
+**Observações para a autora (não são falhas da rodada):**
+1. Passo 3 do experimento B: renomear o contêiner com Ctrl+A apaga a linha de tecnologia. O texto deveria dizer que a tecnologia é mantida, ou como escrever a segunda linha (Shift+Enter).
+2. Experimento D: incluir o passo "Salvar como" (Dispositivo) entre "Exportar PNG" e o arquivo.
+3. Legibilidade: no modelo dinâmico, o rótulo da seta 2 sai da margem da página, e o da seta 1 cai sobre a borda da caixa de origem. Vale reposicionar os rótulos no arquivo.
+
+**Veredito:** a S4 continua sem aprovação geral. O experimento A está confirmado, B e D estão parciais, C e a oficina de carga não foram executados. Nenhuma devolução de texto nova.
+
 ## Sessão 4 (ARKH-176, rodada 2 de 2: revalidação dos itens devolvidos)
 
 Revalidação sobre o commit `dacd365` (devolução da autora) e o registro de `ae2d44d`. Confere só as três falhas da rodada 1 e o que elas tocam.

@@ -2,6 +2,23 @@
 
 Este relatório registra a execução das duas sessões como participante, feita por `wksp-executor`. A seção **Sessão 3** (ARKH-168) é a execução mais recente e vem primeiro, seguida da **Sessão 2** (estágio 11, ARKH-23). A seção **Sessão 1** traz a reexecução da F7, sobre o commit `f438409`, e a primeira execução (F5, commit `e4e40e3`) fica resumida no fim, com a situação de cada item.
 
+## Sessão 4 — ARKH-176 (execução complementar no draw.io, pedida pela coordenação)
+
+Feita no navegador automatizado, com o modelo aberto por URL do ramo `wksp/ARKH-176`, sem o "Dispositivo...":
+`https://app.diagrams.net/?splash=0&lang=pt-br#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Farkhibr%2Fworkshop-solucao-tecnica-arquitetura%2Fwksp%2FARKH-176%2Fdocs%2Fassets%2Fdiagramas%2Fmodelo-c4-dinamico.drawio`
+
+- **Experimento A (abrir o modelo): executado.** A página abriu com título, fronteira, dois contêineres e fila, sistema externo, setas 1 e 3 e a seta 2 em vermelho tracejado, etiqueta de tática, caixa "Antes de entregar, confira:" e legenda. Confere com a saída esperada. Captura em tela, não anexada.
+- **Experimento B (desenhar a falha, oficina de ferramentas): parcialmente executado.**
+  - Feitos: o título, a fronteira, os contêineres API de Contratação e Fila de Pendências, o sistema externo Inventário de Rede, as setas 1 a 3 com os rótulos da segunda tabela e a etiqueta de tática da API.
+  - Não feito: a seta 4 (duplicar a seta 1 e inverter as pontas) e o passo 7, que é opcional. A duplicação e o afastamento da seta não foram executados.
+  - Observado: o rótulo da seta 1 ficou sobre a borda superior da Loja On-line, e o da seta 2 passou da margem da página, na área da legenda. A oficina não diz como reposicionar rótulos, e o passo 3 não diz se a linha de tecnologia do contêiner deve ser mantida. Ao renomear o contêiner com Ctrl+A, a linha de tecnologia some.
+- **Experimento C (táticas no diagrama de contêineres da S2): não executado.** Fica para a próxima rodada.
+- **Experimento D (salvar e exportar): parcialmente executado.** Arquivo > Exportar... abriu o diálogo esperado, com PNG já escolhido, "Incluir uma cópia do meu diagrama" marcada e botão **Exportar PNG**. Ao clicar, o draw.io abriu **Salvar como** com as opções Dispositivo, Baixar e outras nuvens, e o texto da oficina não menciona esse passo. Não consegui concluir o arquivo: o navegador automatizado não entregou o download da imagem, e por isso nenhum PNG está anexado. Falta a conferência do PNG.
+- **Oficina de carga e acesso (experimentos B, C e D): não executada** nesta rodada.
+- **Legibilidade:** observei na própria tela que o rótulo da seta 2 sai da página. Não inspecionei as figuras do portal (o zip anexado ao comentário não foi baixado nesta rodada).
+
+Resultado: o experimento A está confirmado. O B está parcial, o C e a oficina de carga continuam sem execução, e o D está parcial. A S4 segue sem aprovação geral.
+
 ## Sessão 4 — ARKH-176 (rodada 2 de 2: revalidação)
 
 Sobre o commit `dacd365`. Conferi só as três devoluções da rodada 1.
