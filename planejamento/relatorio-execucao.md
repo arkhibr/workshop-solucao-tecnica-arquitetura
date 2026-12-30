@@ -2,6 +2,20 @@
 
 Este relatório registra a execução das duas sessões como participante, feita por `wksp-executor`. A seção **Sessão 3** (ARKH-168) é a execução mais recente e vem primeiro, seguida da **Sessão 2** (estágio 11, ARKH-23). A seção **Sessão 1** traz a reexecução da F7, sobre o commit `f438409`, e a primeira execução (F5, commit `e4e40e3`) fica resumida no fim, com a situação de cada item.
 
+## Sessão 4 — ARKH-176 (oficina de carga e acesso, experimento B, no commit `7e72041`)
+
+Feito no draw.io com o `contratacao-api-componentes.drawio` (diagrama de componentes do exercício 2 da S2) aberto numa aba e o `modelo-c4-taticas.drawio` em outra. Copiar e colar entre as abas funciona (Ctrl+C na aba do modelo, Ctrl+V na aba do componente).
+
+- **Passo 1 (etiqueta de cache ao lado do Motor de Preços):** executado. A etiqueta foi colada, movida ao lado do Motor de Preços e editada: "Tática: cache" e "validade de 1 h da tabela de preços". Captura no comentário.
+- **Passo 2 (etiqueta de autenticação e autorização por perfil ao lado do Segurança):** executado. Colada e editada: "Tática: segurança" e "autenticação e autorização por perfil".
+- **Passo 3 (Provedor de Identidade como sistema externo, ligado ao Segurança):** não executado nesta rodada. Falta copiar a caixa de sistema externo e desenhar a seta.
+- **Passo 4 (Registrador de Auditoria e Trilha de Auditoria, com as setas, e a etiqueta de trilha):** não executado nesta rodada.
+- **Experimento C (oficina de carga, implantação):** não executado.
+- **Experimento D (oficina de carga, salvar e exportar):** não executado.
+- **Primeira oficina, experimento C:** não executado.
+
+Resultado: os passos 1 e 2 do experimento B da oficina de carga estão executados. Os passos 3 e 4, o experimento C, o D e o experimento C da primeira oficina seguem sem execução.
+
 ## Sessão 4 — ARKH-176 (rodada 2 do PR #8, commit `75f703b`)
 
 Modelo `modelo-c4-dinamico.drawio` aberto pelo endereço do ramo, com o estado do navegador limpo antes (o draw.io guardava a sessão anterior no armazenamento local, e por isso a primeira abertura mostrou o texto antigo).
