@@ -357,6 +357,10 @@ def gerar_drawio(d: Diagrama) -> str:
             pai = None  # na fronteira tracejada (sessão 4), o elemento fica solto no draw.io
         px, py = (pai.x, pai.y) if pai else (0, 0)
         estilo = ESTILO[e.tipo]
+        if d.grande:
+            # Sessão 4: sem metaEdit, Enter, F2 e o duplo clique editam o texto na
+            # própria caixa, e não abrem a janela "Editar dados" com o HTML.
+            estilo = estilo.replace("metaEdit=1;", "")
         if d.grande and e.tipo == "limite":
             # Sessão 4: o nome da fronteira fica no alto, como no SVG.
             estilo = estilo.replace("verticalAlign=bottom;", "verticalAlign=top;").replace(
@@ -397,6 +401,8 @@ def gerar_drawio(d: Diagrama) -> str:
     celula(raiz, "leg-titulo", "<b>Legenda</b>", ESTILO["texto"], (40, d.legenda_y - 30, 200, 24), vertex="1")
     for e in legenda(d):
         estilo = ESTILO[e.tipo].replace("resizable=0;", "")
+        if d.grande:
+            estilo = estilo.replace("metaEdit=1;", "")
         valor = f"<b>{e.nome}</b><br>{e.descricao}"
         celula(raiz, e.id, valor, estilo, (e.x, e.y, e.w, e.h), vertex="1")
     sx, sy = ((30, max(e.y + e.h for e in legenda(d)) + 30) if d.nivel == IMPLANTACAO or d.grande
