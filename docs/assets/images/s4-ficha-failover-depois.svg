@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1050" viewBox="0 0 800 1050" role="img">
+  <title>Depois: uma cópia em espera em outra zona. Failover, diagrama de implantação (produção do tratamento de reclamações)</title>
+  <desc>Diagrama de implantação do modelo C4, com um único ambiente. Nós de implantação: Nuvem pública [Região do provedor]; Pod da API [Pod do Kubernetes], 3 instâncias, dentro de Nuvem pública; Banco gerenciado [PostgreSQL gerenciado, zona A], dentro de Nuvem pública; Banco em espera [PostgreSQL gerenciado, zona B], dentro de Nuvem pública. Instâncias de contêiner: API de Casos [Java e Spring Boot], dentro de Pod da API; Banco de Casos [PostgreSQL], dentro de Banco gerenciado; Banco de Casos [PostgreSQL], dentro de Banco em espera. Táticas, marcadas por convenção do workshop: Tática: failover (A cópia da zona B assume se a zona A cair). Relações: API de Casos lê e grava casos em Banco de Casos (SQL); Banco de Casos copia cada gravação para Banco de Casos (replicação síncrona).</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="1050" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Depois: uma cópia em espera em outra zona</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Failover, diagrama de implantação (produção do tratamento de reclamações)</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="130" width="470" height="880" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="40" y="200" width="430" height="210" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="40" y="490" width="430" height="210" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="40" y="780" width="430" height="210" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <line x1="190.0" y1="395.0" x2="190.0" y2="575.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="190.0" y1="695.0" x2="190.0" y2="865.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="136" width="322" height="49" fill="#ffffff" />
+    <rect x="48" y="206" width="314" height="49" fill="#ffffff" />
+    <rect x="48" y="496" width="410" height="49" fill="#ffffff" />
+    <rect x="48" y="786" width="410" height="49" fill="#ffffff" />
+    <rect x="204.5" y="427.2" width="163.1" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="203.6" y="717.2" width="202.8" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="20" y="130" width="470" height="880" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="40" y="200" width="430" height="210" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="40" y="490" width="430" height="210" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="40" y="780" width="430" height="210" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <text x="34.0" y="156.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Nuvem pública</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Nó de implantação: Região do provedor]</tspan>
+    </text>
+    <text x="54.0" y="226.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="54.0" font-size="18" font-weight="bold">Pod da API</tspan>
+      <tspan x="54.0" font-size="15" dy="19.5">[Nó de implantação: Pod do Kubernetes]</tspan>
+    </text>
+    <text x="458.0" y="228.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="end">
+      <tspan x="458.0" font-size="20" font-weight="bold">x3</tspan>
+    </text>
+    <text x="54.0" y="516.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="54.0" font-size="18" font-weight="bold">Banco gerenciado</tspan>
+      <tspan x="54.0" font-size="15" dy="19.5">[Nó de implantação: PostgreSQL gerenciado, zona A]</tspan>
+    </text>
+    <text x="54.0" y="806.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="54.0" font-size="18" font-weight="bold">Banco em espera</tspan>
+      <tspan x="54.0" font-size="15" dy="19.5">[Nó de implantação: PostgreSQL gerenciado, zona B]</tspan>
+    </text>
+    <line x1="190.0" y1="564.0" x2="190.0" y2="575.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="190.0" y1="854.0" x2="190.0" y2="865.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="286.0" y="446.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="286.0" font-size="15">lê e grava casos em</tspan>
+      <tspan x="286.0" font-size="15" dy="19.5">[SQL]</tspan>
+    </text>
+    <text x="305.0" y="736.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="305.0" font-size="15">copia cada gravação para</tspan>
+      <tspan x="305.0" font-size="15" dy="19.5">[replicação síncrona]</tspan>
+    </text>
+    <rect x="60" y="275" width="260" height="120" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="190.0" y="311.2" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">API de Casos</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Instância de contêiner: Java</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">e Spring Boot]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5"> </tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 60 587 L 60 683 A 130.0 12 0 0 0 320 683 L 320 587 A 130.0 12 0 0 0 60 587 Z" />
+    <ellipse cx="190.0" cy="587" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="190.0" y="623.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Banco de Casos</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Instância de contêiner:</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">PostgreSQL]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5"> </tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 60 877 L 60 973 A 130.0 12 0 0 0 320 973 L 320 877 A 130.0 12 0 0 0 60 877 Z" />
+    <ellipse cx="190.0" cy="877" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="190.0" y="913.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Banco de Casos</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Instância de contêiner:</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">PostgreSQL]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5"> </tspan>
+    </text>
+    <rect x="510" y="820" width="250" height="80" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="635.0" y="845.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="635.0" font-size="15" font-weight="bold">Tática: failover</tspan>
+      <tspan x="635.0" font-size="15" dy="19.5">A cópia da zona B assume se a</tspan>
+      <tspan x="635.0" font-size="15" dy="19.5">zona A cair.</tspan>
+    </text>
+  </g>
+</svg>

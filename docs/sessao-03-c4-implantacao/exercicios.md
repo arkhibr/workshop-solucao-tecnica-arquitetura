@@ -1,13 +1,12 @@
 # Exercícios da sessão 3
 
-Os quatro exercícios desta página levam o Sistema de Contratação de Banda Larga da Operadora Horizonte, o mesmo dos exercícios da S2, para dois ambientes fictícios de infraestrutura híbrida. Os dois primeiros são feitos em dupla, nos blocos de prática, e trazem a resposta num bloco recolhido. O terceiro liga pedidos do patrocinador ao diagrama de implantação. O último aplica o percurso das três sessões a uma solução do seu trabalho e fecha o workshop.
+Os três exercícios desta página levam o Sistema de Contratação de Banda Larga da Operadora Horizonte, o mesmo dos exercícios da S2, para dois ambientes fictícios de infraestrutura híbrida. Os dois primeiros são feitos em dupla, nos blocos de prática, e trazem a resposta num bloco recolhido. O terceiro liga pedidos do patrocinador ao diagrama de implantação. O exercício que aplica o percurso do workshop a uma solução do seu trabalho fica no fim da sessão 4, como [exercício 4 da S4](../sessao-04-c4-taticas/exercicios.md#4-uma-solucao-do-seu-trabalho-com-taticas), e inclui o diagrama de implantação.
 
 | Exercício | Produto | Quando |
 |---|---|---|
 | 1 | Diagrama de implantação do ambiente de homologação | Na prática 1 |
 | 2 | Diagrama de implantação do ambiente de produção e tabela comparativa | Na prática 2 |
 | 3 | Cenários de qualidade ligados ao diagrama de implantação | Depois da aula |
-| 4 | Contexto, contêineres, componentes, implantação e uma decisão de uma solução do seu trabalho | Depois da aula |
 
 ## Exercícios aplicados
 
@@ -161,19 +160,3 @@ Reescreva cada pedido do patrocinador como um cenário de qualidade em seis part
     | D | Equipe de testes | Homologa uma versão nova | Ambiente de homologação | Antes de cada implantação em produção | Usa os mesmos serviços de apoio da produção | 100% dos bancos e filas no mesmo produto e na mesma versão da produção | S | Comparação dos diagramas de homologação e de produção |
 
     O pedido B repete o cenário A do exercício 3 da S2: o mecanismo de escala horizontal já estava na descrição da API, e o diagrama de implantação mostra onde ficam as réplicas. O pedido D é de suportabilidade porque trata da capacidade de testar a solução, e a resposta não está num elemento só, mas na comparação entre os dois diagramas.
-
-### 4. Uma solução do seu trabalho nos quatro diagramas
-
-Escolha uma solução que você mantém e produza no draw.io os diagramas de contexto, de contêineres, de componentes do contêiner principal e de implantação do ambiente de produção, junto com os produtos da tabela abaixo.
-
-| Produto | Conteúdo |
-|---|---|
-| Problema | Até cinco linhas, sem tecnologia |
-| Diagrama de contexto | Pessoas, sistema em escopo e sistemas externos, com setas rotuladas |
-| Diagrama de contêineres | Contêineres com tecnologia e a fronteira do sistema |
-| Diagrama de componentes | Os componentes de um único contêiner, com a fronteira desse contêiner |
-| Diagrama de implantação | O ambiente de produção, com os nós, as instâncias de todos os contêineres, os nós de infraestrutura e o número de réplicas |
-| Cenários de qualidade | Três cenários no formato do QAW, em três categorias do FURPS+, cada um com o mecanismo escolhido e o elemento do diagrama onde ele aparece |
-| Decisão arquitetural | A decisão mais importante, duas alternativas consideradas, a escolhida e a consequência dela |
-
-Os diagramas são seus e não são publicados. Se for mostrar o material a outra equipe, troque os nomes dos sistemas internos por nomes genéricos como "CRM" e retire nomes de servidores, endereços e regras de firewall reais.

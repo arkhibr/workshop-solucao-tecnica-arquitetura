@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1340" viewBox="0 0 1120 1340" role="img">
+  <title>Etiquetas de tática: modelo para copiar. Copie a etiqueta (Ctrl+C ou Cmd+C) e cole no seu diagrama de componentes ou de implantação</title>
+  <desc>Diagrama de componentes do modelo C4 (nível 3). Contêineres: [Nome do contêiner], [tecnologia] ([O que ele faz]). Bancos e filas: [Trilha de Auditoria], [tecnologia] ([Só aceita inclusão]). Componentes: [Nome do componente], [tecnologia] ([O que ele faz]). Táticas, marcadas por convenção do workshop: Tática: [tática de desempenho] ([o número que a define]); Tática: [tática de segurança] ([o número que a define]); Tática: [tática de confiabilidade] ([o número que a define]). Antes de entregar, confira:: 1. A etiqueta verde tracejada marca a tática e é convenção do workshop: o C4 não tem notação para tática; 2. A etiqueta fica ao lado do elemento onde a tática fica: componente, contêiner, nó ou seta; 3. O texto diz a tática e o número que a define, como 2 s, 3 tentativas ou 60 por minuto; 4. Tática que cria um elemento novo, como fila, gateway ou trilha de auditoria, entra também na tabela de elementos; 5. Réplicas aparecem no canto do nó, como x4 a x12. Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro, componente em azul mais claro, sistema externo em cinza e tática em etiqueta verde tracejada, que é convenção do workshop; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="1340" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Etiquetas de tática: modelo para copiar</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Copie a etiqueta (Ctrl+C ou Cmd+C) e cole no seu diagrama de componentes ou de implantação</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="60" y="140" width="260" height="140" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="190.0" y="195.9" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">[Nome do componente]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Componente: [tecnologia]]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[O que ele faz]</tspan>
+    </text>
+    <rect x="380" y="150" width="300" height="60" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="530.0" y="174.8" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="530.0" font-size="15" font-weight="bold">Tática: [tática de desempenho]</tspan>
+      <tspan x="530.0" font-size="15" dy="19.5">[o número que a define]</tspan>
+    </text>
+    <rect x="740" y="150" width="300" height="60" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="890.0" y="174.8" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="890.0" font-size="15" font-weight="bold">Tática: [tática de segurança]</tspan>
+      <tspan x="890.0" font-size="15" dy="19.5">[o número que a define]</tspan>
+    </text>
+    <rect x="60" y="360" width="260" height="150" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="190.0" y="420.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">[Nome do contêiner]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Contêiner: [tecnologia]]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[O que ele faz]</tspan>
+    </text>
+    <rect x="380" y="380" width="300" height="80" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="530.0" y="405.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="530.0" font-size="15" font-weight="bold">Tática: [tática de</tspan>
+      <tspan x="530.0" font-size="15" dy="19.5" font-weight="bold">confiabilidade]</tspan>
+      <tspan x="530.0" font-size="15" dy="19.5">[o número que a define]</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 740 372 L 740 498 A 150.0 12 0 0 0 1040 498 L 1040 372 A 150.0 12 0 0 0 740 372 Z" />
+    <ellipse cx="890.0" cy="372" rx="150.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="890.0" y="432.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="890.0" font-size="18" font-weight="bold">[Trilha de Auditoria]</tspan>
+      <tspan x="890.0" font-size="15" dy="19.5">[Contêiner: [tecnologia]]</tspan>
+      <tspan x="890.0" font-size="15" dy="19.5">[Só aceita inclusão]</tspan>
+    </text>
+  </g>
+  <rect x="20" y="590" width="1080" height="250" fill="#F5F5F5" stroke="#BDBDBD" />
+  <text x="34.0" y="620.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="34.0" font-size="18" font-weight="bold">Antes de entregar, confira:</tspan>
+    <tspan x="34.0" font-size="15" dy="19.5">1. A etiqueta verde tracejada marca a tática e é convenção do workshop: o C4 não tem notação para tática.</tspan>
+    <tspan x="34.0" font-size="15" dy="19.5">2. A etiqueta fica ao lado do elemento onde a tática fica: componente, contêiner, nó ou seta.</tspan>
+    <tspan x="34.0" font-size="15" dy="19.5">3. O texto diz a tática e o número que a define, como 2 s, 3 tentativas ou 60 por minuto.</tspan>
+    <tspan x="34.0" font-size="15" dy="19.5">4. Tática que cria um elemento novo, como fila, gateway ou trilha de auditoria, entra também na tabela de elementos.</tspan>
+    <tspan x="34.0" font-size="15" dy="19.5">5. Réplicas aparecem no canto do nó, como x4 a x12.</tspan>
+  </text>
+  <text x="30.0" y="906.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="18" font-weight="bold">Legenda</tspan>
+  </text>
+  <rect x="40" y="930" width="200" height="90" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+  <text x="140.0" y="960.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="140.0" font-size="16" font-weight="bold">Contêiner</tspan>
+    <tspan x="140.0" font-size="15" dy="19.5">Aplicação que roda à</tspan>
+    <tspan x="140.0" font-size="15" dy="19.5">parte</tspan>
+  </text>
+  <path fill="#23A2D9" stroke="#0E7DAD" d="M 254 942 L 254 1008 A 100.0 12 0 0 0 454 1008 L 454 942 A 100.0 12 0 0 0 254 942 Z" />
+  <ellipse cx="354.0" cy="942" rx="100.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+  <text x="354.0" y="972.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="354.0" font-size="16" font-weight="bold">Banco ou fila</tspan>
+    <tspan x="354.0" font-size="15" dy="19.5">Guarda dados ou</tspan>
+    <tspan x="354.0" font-size="15" dy="19.5">mensagens</tspan>
+  </text>
+  <rect x="468" y="930" width="200" height="90" rx="10" fill="#63BEF2" stroke="#2086C9" />
+  <text x="568.0" y="970.1" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="568.0" font-size="16" font-weight="bold">Componente</tspan>
+    <tspan x="568.0" font-size="15" dy="19.5">Parte de um contêiner</tspan>
+  </text>
+  <rect x="682" y="930" width="200" height="90" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+  <text x="782.0" y="970.1" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="782.0" font-size="16" font-weight="bold">Tática</tspan>
+    <tspan x="782.0" font-size="15" dy="19.5">Convenção do workshop</tspan>
+  </text>
+  <line x1="30" y1="1050" x2="150" y2="1050" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+  <text x="165.0" y="1055.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="165.0" font-size="15">seta: verbo e o que trafega, com a [tecnologia] entre colchetes</tspan>
+  </text>
+</svg>

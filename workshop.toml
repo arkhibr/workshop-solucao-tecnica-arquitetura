@@ -1,7 +1,8 @@
 # Parâmetros do workshop, lidos pelos portões (scripts/ e tests/).
 # [workshop] e [[sessoes]] são do organizador; [portoes] é do técnico.
-# As três sessões estão completas. A S3 (ARKH-168) trata do diagrama de
-# implantação, em quatro blocos de 30 min.
+# As quatro sessões estão completas. A S3 (ARKH-168) trata do diagrama de
+# implantação, e a S4 (ARKH-176), das táticas de confiabilidade, desempenho e
+# segurança nos diagramas do C4, as duas em quatro blocos de 30 min.
 
 [workshop]
 titulo = "Solução técnica e arquitetura: representação de soluções com o modelo C4"
@@ -77,6 +78,63 @@ imagens = [
   "contratacao-implantacao-producao.svg",
 ]
 
+[[sessoes]]
+slug = "sessao-04-c4-taticas"
+titulo = "Táticas de confiabilidade, desempenho e segurança nos diagramas do C4"
+duracao_min = 120
+completa = true
+imagens = [
+  "s4-estatico-e-dinamico.svg",
+  "s4-cenario-tatica-diagrama.svg",
+  "ativacao-rede-taticas-conteineres-passo-1.svg",
+  "ativacao-rede-taticas-conteineres-passo-2.svg",
+  "ativacao-rede-taticas-conteineres-passo-3.svg",
+  "ativacao-rede-taticas-conteineres-passo-4.svg",
+  "ativacao-rede-taticas-conteineres-passo-5.svg",
+  "ativacao-rede-taticas-conteineres.svg",
+  "reclame-aqui-taticas-componentes-passo-1.svg",
+  "reclame-aqui-taticas-componentes-passo-2.svg",
+  "reclame-aqui-taticas-componentes-passo-3.svg",
+  "reclame-aqui-taticas-componentes-passo-4.svg",
+  "reclame-aqui-taticas-componentes.svg",
+  "reclame-aqui-falha-crm-dinamico.svg",
+  "contratacao-falha-inventario-dinamico.svg",
+  "contratacao-taticas-conteineres.svg",
+  "contratacao-taticas-componentes.svg",
+  "contratacao-taticas-implantacao.svg",
+  "modelo-c4-taticas.svg",
+  "modelo-c4-dinamico.svg",
+  "s4-taticas-confiabilidade.svg",
+  "s4-ficha-tempo-limite-antes.svg",
+  "s4-ficha-tempo-limite-depois.svg",
+  "s4-ficha-repeticao-antes.svg",
+  "s4-ficha-repeticao-depois.svg",
+  "s4-ficha-disjuntor-antes.svg",
+  "s4-ficha-disjuntor-depois.svg",
+  "s4-ficha-fila-antes.svg",
+  "s4-ficha-fila-depois.svg",
+  "s4-ficha-failover-antes.svg",
+  "s4-ficha-failover-depois.svg",
+  "s4-taticas-desempenho.svg",
+  "s4-ficha-cache-antes.svg",
+  "s4-ficha-cache-depois.svg",
+  "s4-ficha-replicas-antes.svg",
+  "s4-ficha-replicas-depois.svg",
+  "s4-ficha-processamento-assincrono-antes.svg",
+  "s4-ficha-processamento-assincrono-depois.svg",
+  "s4-ficha-limite-de-requisicoes-antes.svg",
+  "s4-ficha-limite-de-requisicoes-depois.svg",
+  "s4-taticas-seguranca.svg",
+  "s4-ficha-autenticacao-antes.svg",
+  "s4-ficha-autenticacao-depois.svg",
+  "s4-ficha-autorizacao-por-perfil-antes.svg",
+  "s4-ficha-autorizacao-por-perfil-depois.svg",
+  "s4-ficha-gateway-de-api-antes.svg",
+  "s4-ficha-gateway-de-api-depois.svg",
+  "s4-ficha-trilha-de-auditoria-antes.svg",
+  "s4-ficha-trilha-de-auditoria-depois.svg",
+]
+
 [portoes]
 # G5: novas tentativas por link externo antes de reprovar.
 links_externos_tentativas = 3
@@ -86,10 +144,12 @@ links_ignorados = []
 # sem folga por decisão do solicitante na revisão humana (F7, 01/12/2026).
 # A S2 tem seis blocos de 20 min sem folga, por decisão do solicitante (S2).
 # A S3 tem quatro blocos de 30 min sem folga, por decisão do solicitante (ARKH-168).
+# A S4 repete a forma da S3, por decisão do solicitante (ARKH-176).
 sessoes_sem_intervalo = [
   "sessao-01-c4-e-requisitos",
   "sessao-02-c4-conteineres-e-componentes",
   "sessao-03-c4-implantacao",
+  "sessao-04-c4-taticas",
 ]
 # Sessões completas cujas páginas ainda estão sendo escritas: os portões não
 # exigem páginas de papel fixo, roteiro, transição nem página no nav, mas validam tudo o que
@@ -105,6 +165,12 @@ tipos = { "Teoria" = 3, "Prática" = 3 }
 
 # A S3 tem quatro blocos de 30 min: 2 de teoria alternados com 2 de prática.
 [portoes.roteiros.sessao-03-c4-implantacao]
+blocos = 4
+minutos_por_bloco = 30
+tipos = { "Teoria" = 2, "Prática" = 2 }
+
+# A S4 tem quatro blocos de 30 min: 2 de teoria alternados com 2 de prática.
+[portoes.roteiros.sessao-04-c4-taticas]
 blocos = 4
 minutos_por_bloco = 30
 tipos = { "Teoria" = 2, "Prática" = 2 }
@@ -135,6 +201,13 @@ marcador = "[Componente"
 [[portoes.diagramas.niveis]]
 sufixo = "implantacao"
 marcador = "[Nó de implantação"
+
+# Diagrama dinâmico (S4): um .drawio cujo nome contém o sufixo precisa ter, em
+# cada página, setas numeradas em sequência a partir de 1 ("1. ...", "2. ..."),
+# no mínimo duas, porque a ordem das chamadas é o que o diagrama mostra.
+[portoes.diagramas.dinamico]
+sufixo = "dinamico"
+minimo_de_setas_numeradas = 2
 
 # Anonimização pedida pelo solicitante: o nome da organização real não aparece
 # no repositório público. O termo fica só como hash; para incluir outro, use

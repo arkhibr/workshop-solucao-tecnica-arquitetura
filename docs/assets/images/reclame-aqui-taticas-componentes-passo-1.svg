@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="810" height="576" viewBox="0 278 810 576" role="img">
+  <title>Passo 1 de 4: a fronteira e a chamada ao CRM. API de Casos, construção gradual do diagrama de componentes</title>
+  <desc>Diagrama de componentes do modelo C4 (nível 3). Uma fronteira tracejada, API de Casos [Contêiner: Java e Spring Boot], envolve os elementos de dentro. Entram neste passo, em cor plena: API de Casos, Serviço de Casos, Adaptador do CRM. Componentes: Serviço de Casos, Spring Bean (Registra os casos e controla os prazos); Adaptador do CRM, Spring Bean (Chama o CRM e guarda os pedidos pendentes). Relações: Serviço de Casos pede o protocolo ao Adaptador do CRM.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="278" width="810" height="576" fill="#ffffff" />
+  <text x="30.0" y="322.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Passo 1 de 4: a fronteira e a chamada ao CRM</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">API de Casos, construção gradual do diagrama de componentes</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="370" width="760" height="454" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <line x1="590.0" y1="590.0" x2="590.0" y2="670.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="376" width="258" height="49" fill="#ffffff" />
+    <rect x="412.5" y="616.6" width="163.1" height="26.8" fill="#ffffff" rx="3" />
+    <rect x="20" y="370" width="760" height="454" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <text x="34.0" y="396.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">API de Casos</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Contêiner: Java e Spring Boot]</tspan>
+    </text>
+    <line x1="590.0" y1="659.0" x2="590.0" y2="670.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="494.0" y="635.6" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="494.0" font-size="15">pede o protocolo ao</tspan>
+    </text>
+    <rect x="460" y="450" width="260" height="140" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="590.0" y="496.2" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="590.0" font-size="18" font-weight="bold">Serviço de Casos</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">[Componente: Spring Bean]</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">Registra os casos e controla</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">os prazos.</tspan>
+    </text>
+    <rect x="460" y="670" width="260" height="140" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="590.0" y="716.1" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="590.0" font-size="18" font-weight="bold">Adaptador do CRM</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">[Componente: Spring Bean]</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">Chama o CRM e guarda os</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">pedidos pendentes.</tspan>
+    </text>
+  </g>
+</svg>

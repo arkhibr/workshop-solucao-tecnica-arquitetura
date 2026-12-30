@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+  <title id="title">Táticas de confiabilidade nos diagramas do C4</title>
+  <desc id="desc">Uma zona com quatro colunas, uma por diagrama. Componentes: 1 tempo limite, na descrição do adaptador e na seta. 2 repetição, na descrição do adaptador. 3 disjuntor, na descrição do adaptador. Contêineres: 4 fila, como contêiner novo. Implantação: 5 failover, como nó em espera em outra zona. Dinâmico: a ordem das tentativas e o disjuntor que abre, mostrados no exemplo arquitetural.</desc>
+  <defs>
+    <style>
+      .zone { fill: #2E7D32; font: 700 14px Arial, sans-serif; letter-spacing: 0.8px; }
+      .sub { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .t { fill: #16243A; font: 700 16px Arial, sans-serif; }
+      .d { fill: #425466; font: 400 14px Arial, sans-serif; }
+      .w { fill: #FFFFFF; font: 700 16px Arial, sans-serif; }
+      .wd { fill: #FFFFFF; font: 400 14px Arial, sans-serif; }
+      .ws { fill: #DCE8F5; font: 400 13px Arial, sans-serif; }
+      .lk { fill: #16243A; font: 700 14px Arial, sans-serif; }
+      .n { fill: #FFFFFF; font: 700 14px Arial, sans-serif; }
+      .big { fill: #FFFFFF; font: 700 30px Arial, sans-serif; }
+      .x { fill: #B3261E; font: 700 14px Arial, sans-serif; }
+      .card { fill: #FFFFFF; stroke: #16243A; stroke-width: 2; }
+      .bound { fill: #F5FAF5; stroke: #81C784; stroke-width: 2.5; stroke-dasharray: 10 6; }
+      .pill { fill: #FFFFFF; stroke: #425466; stroke-width: 2; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16243A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E7D32"/></marker>
+  </defs>
+  <rect width="1100" height="470" fill="#FFFFFF"/>
+  <rect x="30" y="24" width="1040" height="420" rx="16" class="bound"/>
+  <text x="52" y="54" class="zone">CONFIABILIDADE (R)</text>
+  <text x="52" y="76" class="sub">em que diagrama cada tática aparece</text>
+  <text x="56" y="110" class="zone">COMPONENTES</text>
+  <rect x="56" y="130" width="236" height="86" rx="12" class="card"/>
+  <rect x="56" y="130" width="10" height="86" rx="4" fill="#2E7D32"/>
+  <circle cx="94" cy="158" r="14" fill="#16243A"/>
+  <text x="94" y="163" class="n" text-anchor="middle">1</text>
+  <text x="116" y="164" class="t">Tempo limite</text>
+  <text x="82" y="188" class="d">descrição e seta</text>
+  <rect x="56" y="230" width="236" height="86" rx="12" class="card"/>
+  <rect x="56" y="230" width="10" height="86" rx="4" fill="#2E7D32"/>
+  <circle cx="94" cy="258" r="14" fill="#16243A"/>
+  <text x="94" y="263" class="n" text-anchor="middle">2</text>
+  <text x="116" y="264" class="t">Repetição</text>
+  <text x="82" y="288" class="d">descrição do adaptador</text>
+  <rect x="56" y="330" width="236" height="86" rx="12" class="card"/>
+  <rect x="56" y="330" width="10" height="86" rx="4" fill="#2E7D32"/>
+  <circle cx="94" cy="358" r="14" fill="#16243A"/>
+  <text x="94" y="363" class="n" text-anchor="middle">3</text>
+  <text x="116" y="364" class="t">Disjuntor</text>
+  <text x="82" y="388" class="d">descrição do adaptador</text>
+  <text x="310" y="110" class="zone">CONTÊINERES</text>
+  <rect x="310" y="130" width="236" height="86" rx="12" class="card"/>
+  <rect x="310" y="130" width="10" height="86" rx="4" fill="#2E7D32"/>
+  <circle cx="348" cy="158" r="14" fill="#16243A"/>
+  <text x="348" y="163" class="n" text-anchor="middle">4</text>
+  <text x="370" y="164" class="t">Fila</text>
+  <text x="336" y="188" class="d">contêiner novo</text>
+  <text x="564" y="110" class="zone">IMPLANTAÇÃO</text>
+  <rect x="564" y="130" width="236" height="86" rx="12" class="card"/>
+  <rect x="564" y="130" width="10" height="86" rx="4" fill="#2E7D32"/>
+  <circle cx="602" cy="158" r="14" fill="#16243A"/>
+  <text x="602" y="163" class="n" text-anchor="middle">5</text>
+  <text x="624" y="164" class="t">Failover</text>
+  <text x="590" y="188" class="d">nó em espera</text>
+  <text x="818" y="110" class="zone">DINÂMICO</text>
+  <rect x="818" y="130" width="236" height="86" rx="12" class="card"/>
+  <rect x="818" y="130" width="10" height="86" rx="4" fill="#23A2D9"/>
+  <text x="844" y="164" class="t">Falha em ordem</text>
+  <text x="844" y="188" class="d">tentativas e disjuntor</text>
+</svg>

@@ -1,6 +1,6 @@
 # Oficina: o ambiente de produção
 
-Nesta oficina você parte, em dupla, do diagrama de homologação da prática 1 e desenha o ambiente de produção do Sistema de Contratação de Banda Larga, com zonas de rede, réplicas, failover e a ligação com o datacenter. Depois compara os dois ambientes numa tabela. O resultado é a entrega do [exercício 2](exercicios.md#2-ambiente-de-producao-do-sistema-de-contratacao), e os minutos finais servem para combinar o [exercício 4](exercicios.md#4-uma-solucao-do-seu-trabalho-nos-quatro-diagramas).
+Nesta oficina você parte, em dupla, do diagrama de homologação da prática 1 e desenha o ambiente de produção do Sistema de Contratação de Banda Larga, com zonas de rede, réplicas, failover e a ligação com o datacenter. Depois compara os dois ambientes numa tabela. O resultado é a entrega do [exercício 2](exercicios.md#2-ambiente-de-producao-do-sistema-de-contratacao), e os minutos finais servem para combinar o [exercício 4 da S4](../sessao-04-c4-taticas/exercicios.md#4-uma-solucao-do-seu-trabalho-com-taticas).
 
 **Objetivo Bloom:** **Analisar** a descrição de um ambiente de produção para decidir zonas, réplicas, balanceador e failover, e registrar no diagrama de implantação o que difere da homologação.
 
@@ -84,6 +84,6 @@ O exercício 2 pede, além do diagrama, uma tabela que compara a homologação e
 !!! question "Antes de continuar"
     Que diferença entre homologação e produção a sua dupla considerou aceitável e qual não? Guarde a resposta para o [exercício 3](exercicios.md#3-cenarios-de-qualidade-no-diagrama-de-implantacao), que liga pedidos do patrocinador ao diagrama.
 
-Nos minutos finais do bloco, combine com quem conduz qual solução do seu trabalho você vai usar no exercício 4, que pede os quatro diagramas de uma solução sua.
+Nos minutos finais do bloco, combine com quem conduz qual solução do seu trabalho você vai usar no exercício 4 da S4, que pede os diagramas de uma solução sua, com as táticas.
 
 **Próxima página:** [Exercícios](exercicios.md)

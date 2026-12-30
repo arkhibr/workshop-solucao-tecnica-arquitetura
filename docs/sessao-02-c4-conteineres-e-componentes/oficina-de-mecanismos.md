@@ -1,6 +1,6 @@
 # Oficina: mecanismos nos diagramas
 
-Nesta oficina você liga, em dupla, os seis cenários de qualidade da sessão 1 aos diagramas de contêineres e de componentes do Sistema de Contratação de Banda Larga. Para cada cenário, a dupla escolhe um mecanismo técnico da [página de mecanismos](mecanismos-tecnicos.md) e registra no draw.io onde ele aparece. O resultado é a entrega do [exercício 3](exercicios.md#3-mecanismos-tecnicos-para-os-cenarios-de-qualidade), e os minutos finais servem para combinar o [exercício 4 da S3](../sessao-03-c4-implantacao/exercicios.md#4-uma-solucao-do-seu-trabalho-nos-quatro-diagramas).
+Nesta oficina você liga, em dupla, os seis cenários de qualidade da sessão 1 aos diagramas de contêineres e de componentes do Sistema de Contratação de Banda Larga. Para cada cenário, a dupla escolhe um mecanismo técnico da [página de mecanismos](mecanismos-tecnicos.md) e registra no draw.io onde ele aparece. O resultado é a entrega do [exercício 3](exercicios.md#3-mecanismos-tecnicos-para-os-cenarios-de-qualidade), e os minutos finais servem para combinar o [exercício 4 da S4](../sessao-04-c4-taticas/exercicios.md#4-uma-solucao-do-seu-trabalho-com-taticas).
 
 **Objetivo Bloom:** **Aplicar** mecanismos técnicos de arquitetura a cenários de qualidade e registrar no diagrama de contêineres e no de componentes o lugar de cada um.
 
@@ -67,9 +67,9 @@ Atalhos usados neste experimento:
 
 ### Entrega mínima no tempo da aula
 
-O tempo do bloco cobre os três experimentos para a dupla que escolhe o mecanismo de cada cenário sem voltar à teoria, e quem precisar reler a página de mecanismos pode precisar de mais. Nos minutos finais do bloco, pare onde estiver e confira se já tem a entrega mínima, que são os cenários A, B e C com mecanismo, caixa e mudança registrados na tabela e nos diagramas. Com isso pronto, passe ao experimento C, que inclui a combinação do exercício 4 da S3.
+O tempo do bloco cobre os três experimentos para a dupla que escolhe o mecanismo de cada cenário sem voltar à teoria, e quem precisar reler a página de mecanismos pode precisar de mais. Nos minutos finais do bloco, pare onde estiver e confira se já tem a entrega mínima, que são os cenários A, B e C com mecanismo, caixa e mudança registrados na tabela e nos diagramas. Com isso pronto, passe ao experimento C, que inclui a combinação do exercício 4 da S4.
 
-Os cenários D, E e F que faltarem ficam para depois da aula, nos mesmos arquivos, e devem estar prontos antes de começar o exercício 4 da S3.
+Os cenários D, E e F que faltarem ficam para depois da aula, nos mesmos arquivos, e devem estar prontos antes de começar o exercício 4 da S4.
 
 !!! tip "Aplique agora"
     Escolha um cenário e peça à outra pessoa da dupla que encontre no diagrama, sem olhar a tabela, onde o mecanismo dele está registrado. Se ela não encontrar em poucos segundos, o registro precisa ficar mais visível.
@@ -77,7 +77,7 @@ Os cenários D, E e F que faltarem ficam para depois da aula, nos mesmos arquivo
 ## Experimento C: salvar e combinar o exercício final
 
 1. Salve os dois diagramas pelo menu **Arquivo > Salvar como**, com os nomes `contratacao-conteineres-mecanismos.drawio` e `contratacao-componentes-mecanismos.drawio`, e exporte cada um em PNG pelo menu **Arquivo > Exportar...**, com **Incluir uma cópia do meu diagrama** marcada, clicando em **Exportar PNG**.
-2. Combine com o facilitador qual solução do seu trabalho você vai usar no [exercício 4 da S3](../sessao-03-c4-implantacao/exercicios.md#4-uma-solucao-do-seu-trabalho-nos-quatro-diagramas), e anote três cenários de qualidade dessa solução que você já conhece.
+2. Combine com o facilitador qual solução do seu trabalho você vai usar no [exercício 4 da S4](../sessao-04-c4-taticas/exercicios.md#4-uma-solucao-do-seu-trabalho-com-taticas), e anote três cenários de qualidade dessa solução que você já conhece.
 
 === "macOS"
 
@@ -91,7 +91,7 @@ Os cenários D, E e F que faltarem ficam para depois da aula, nos mesmos arquivo
     Ctrl+Shift+S    salvar como
     ```
 
-**Saída esperada:** quatro arquivos na pasta escolhida, os dois `.drawio` com os mecanismos e os dois PNG, e a anotação da solução escolhida para o exercício 4 da S3 com três cenários de qualidade.
+**Saída esperada:** quatro arquivos na pasta escolhida, os dois `.drawio` com os mecanismos e os dois PNG, e a anotação da solução escolhida para o exercício 4 da S4 com três cenários de qualidade.
 
 !!! question "Antes de continuar"
     Que cenário da tabela não mudou nenhuma caixa do diagrama? Explique à outra pessoa da dupla como quem lê o diagrama encontra a resposta a esse cenário.

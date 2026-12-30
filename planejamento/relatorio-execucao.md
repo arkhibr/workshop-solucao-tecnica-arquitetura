@@ -2,6 +2,104 @@
 
 Este relatório registra a execução das duas sessões como participante, feita por `wksp-executor`. A seção **Sessão 3** (ARKH-168) é a execução mais recente e vem primeiro, seguida da **Sessão 2** (estágio 11, ARKH-23). A seção **Sessão 1** traz a reexecução da F7, sobre o commit `f438409`, e a primeira execução (F5, commit `e4e40e3`) fica resumida no fim, com a situação de cada item.
 
+## Sessão 4 — ARKH-176 (execução complementar no draw.io, pedida pela coordenação)
+
+Feita no navegador automatizado, com o modelo aberto por URL do ramo `wksp/ARKH-176`, sem o "Dispositivo...":
+`https://app.diagrams.net/?splash=0&lang=pt-br#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Farkhibr%2Fworkshop-solucao-tecnica-arquitetura%2Fwksp%2FARKH-176%2Fdocs%2Fassets%2Fdiagramas%2Fmodelo-c4-dinamico.drawio`
+
+- **Experimento A (abrir o modelo): executado.** A página abriu com título, fronteira, dois contêineres e fila, sistema externo, setas 1 e 3 e a seta 2 em vermelho tracejado, etiqueta de tática, caixa "Antes de entregar, confira:" e legenda. Confere com a saída esperada. Captura em tela, não anexada.
+- **Experimento B (desenhar a falha, oficina de ferramentas): parcialmente executado.**
+  - Feitos: o título, a fronteira, os contêineres API de Contratação e Fila de Pendências, o sistema externo Inventário de Rede, as setas 1 a 3 com os rótulos da segunda tabela e a etiqueta de tática da API.
+  - Não feito: a seta 4 (duplicar a seta 1 e inverter as pontas) e o passo 7, que é opcional. A duplicação e o afastamento da seta não foram executados.
+  - Observado: o rótulo da seta 1 ficou sobre a borda superior da Loja On-line, e o da seta 2 passou da margem da página, na área da legenda. A oficina não diz como reposicionar rótulos, e o passo 3 não diz se a linha de tecnologia do contêiner deve ser mantida. Ao renomear o contêiner com Ctrl+A, a linha de tecnologia some.
+- **Experimento C (táticas no diagrama de contêineres da S2): não executado.** Fica para a próxima rodada.
+- **Experimento D (salvar e exportar): parcialmente executado.** Arquivo > Exportar... abriu o diálogo esperado, com PNG já escolhido, "Incluir uma cópia do meu diagrama" marcada e botão **Exportar PNG**. Ao clicar, o draw.io abriu **Salvar como** com as opções Dispositivo, Baixar e outras nuvens, e o texto da oficina não menciona esse passo. Não consegui concluir o arquivo: o navegador automatizado não entregou o download da imagem, e por isso nenhum PNG está anexado. Falta a conferência do PNG.
+- **Oficina de carga e acesso (experimentos B, C e D): não executada** nesta rodada.
+- **Legibilidade:** observei na própria tela que o rótulo da seta 2 sai da página. Não inspecionei as figuras do portal (o zip anexado ao comentário não foi baixado nesta rodada).
+
+Resultado: o experimento A está confirmado. O B está parcial, o C e a oficina de carga continuam sem execução, e o D está parcial. A S4 segue sem aprovação geral.
+
+## Sessão 4 — ARKH-176 (rodada 2 de 2: revalidação)
+
+Sobre o commit `dacd365`. Conferi só as três devoluções da rodada 1.
+
+- Falha 1 (passo 3 do experimento C da oficina de ferramentas): corrigida, "terceira tabela".
+- Falha 2 (rótulo da chamada 2 no exercício 1): corrigida, sem a nota "(chamada que falha)". O enunciado agora pede a chamada 2 em vermelho tracejado.
+- Falha 3 (Scott e Kazman): corrigida. Conferi as citações no PDF do SEI (extração de texto local): a definição e os efeitos colaterais estão na seção 1, página 2; as três formas de redundância estão na seção 2.3, páginas 10 e 11.
+
+Portões locais na revalidação: G1, G2, G3, G5 (61 links, 0 falhas), G7 e ocorrências de tom na S4, todos sem falha.
+
+Continua sem execução no draw.io: experimentos B, C e D das duas oficinas. O navegador automatizado não abre arquivo local por "Dispositivo...". Ver o parecer, rodada 2.
+
+## Sessão 4 — ARKH-176 (rodada 1 de 2)
+
+Execução sobre o commit `3932e73` do ramo `wksp/ARKH-176`, PR #7 em rascunho, feita como participante a partir dos arquivos do repositório e do draw.io no navegador.
+
+**Veredito:** falhas. Falham dois textos (experimento C da oficina de ferramentas e a tabela do exercício 1) e a conferência de uma atribuição a Scott e Kazman. Também não há aprovação dos experimentos B, C e D das duas oficinas, porque não foram executados nesta rodada (ver "Oficinas, como participante"). O G5 da CI falhou por um link de arquivo web que estourou o tempo na CI, embora passe localmente. Detalhes no parecer de curadoria.
+
+### Ambiente
+
+- Linux, Python 3.11.2, venv com `pip install -r requirements.txt` (zensical 0.1.8 e PyYAML). O runtime não tem Docker.
+- draw.io em <https://app.diagrams.net/?lang=pt-br>, pelo navegador automatizado. Abrir um arquivo local por **Arquivo > Abrir de > Dispositivo...** não foi possível: o seletor de arquivo do navegador não responde à automação. Não desenhei as oficinas.
+- `zensical serve` não foi usado. O site foi gerado com `zensical build --strict`, e a página não pôde ser aberta para inspeção visual, porque o navegador bloqueia o protocolo `file:`.
+
+### Portões
+
+| Portão | Comando | Resultado | Evidência |
+|---|---|---|---|
+| G1 | `python -m unittest discover -s tests` | ok | 137 testes, OK |
+| Anonimização | `python scripts/verificar_anonimizacao.py` | ok | 1 termo vetado conferido |
+| G2 | `python scripts/validate_content.py --all` | ok | 44 páginas, 117 imagens, 13 exercícios, sem erros |
+| G3 | `zensical build --strict` | ok | build sem avisos |
+| G4 | `python scripts/revisar_tom.py` | ok na S4 | nenhuma ocorrência nas páginas da S4. As 8 da S3 são pré-existentes e estão no parecer da S3 |
+| G5 | `python scripts/verificar_links.py` | ok local | 60 links, 0 falhas. Na CI, 1 falha: `web.archive.org` (IBM developerWorks) com `erro de rede: timed out`, link já presente na `main` em `docs/referencia/bibliografia.md` e em `sessao-01-c4-e-requisitos/sintese-e-referencias.md` |
+| G6 | CI, `validar.yml`, run `52771732362` por `workflow_dispatch` no ramo `wksp/ARKH-176` | ok no job G6 | 27 diagramas verificados, sem erros. O job de portões da mesma run falhou no G5 pelo link acima |
+| G7 | `python -m unittest tests.registro_revisao` | ok | hashes conferidos; cinco páginas da S4 marcadas `curadoria: ok` |
+
+O G6 confere o build dos diagramas e as imagens exportadas. Ele não reproduz o passo a passo do participante. Foi acompanhado com uma única chamada bloqueante, `gh run watch --exit-status`.
+
+### Oficinas, como participante
+
+**Oficina de ferramentas (prática 1)**
+
+- Experimento A, abrir o modelo: no menu **Arquivo** do draw.io em português, conferi **Abrir de**, **Salvar Ctrl+S**, **Salvar como... Ctrl+Shift+S** e **Exportar...**. Conferi também o atalho **Ajustar janela (Ctrl+Shift+H)**. O conteúdo do `modelo-c4-dinamico.drawio` foi conferido por leitura do XML: título, fronteira, dois contêineres e fila, sistema externo, seta 1 entre os contêineres, seta 2 vermelha tracejada (`#B3261E`, `dashed=1`) até o sistema externo, seta 3 até a fila, etiqueta de tática, caixa "Antes de entregar, confira:" e legenda. Abrir o arquivo no navegador não foi possível. **Não aprovado.**
+- Experimento B, desenhar a falha: não executado no draw.io. **Não aprovado.**
+- Experimento C, marcar as táticas: passo 3 usa "segunda tabela" para o rótulo das setas no diagrama de contêineres, mas o enunciado do exercício 1 pede a terceira tabela. Ver falha 1 no parecer. Não executado. **Não aprovado.**
+- Experimento D, salvar e exportar: os menus **Salvar** e **Exportar...** existem. A janela de exportação (PNG, caixa de cópia do diagrama, botão **Exportar PNG**) não foi aberta. **Não aprovado.**
+- Entrega mínima no bloco: não cronometrada. A afirmação de que ela cabe no bloco fica sem aprovação.
+
+**Oficina de carga e acesso (prática 2)**
+
+- Experimento A, decidir as táticas: a tabela de decisões foi preenchida por leitura do exercício 2. Não executada como dupla. **Não aprovado.**
+- Experimento B, táticas nos componentes, e C, táticas na implantação: não executados no draw.io. A referência do passo 3 do experimento C confere: no diagrama de produção da S3 (`contratacao-implantacao-producao.drawio`), o nó **Pod da API** traz **x4**. **Não aprovado.**
+- Experimento D, salvar e exportar: não executado. **Não aprovado.**
+- Entrega mínima no bloco: não cronometrada.
+
+**Legibilidade dos diagramas à página:** o teste `tests/test_legibilidade.py` passou no G1, mas a inspeção visual não foi feita. Ver a limitação de ambiente acima.
+
+### Exercícios
+
+- Exercício 1: o enunciado é suficiente. O rótulo da chamada 2 na segunda tabela traz a nota "(chamada que falha)", que não é texto de rótulo. Ver falha 2 no parecer. A resposta confere com `contratacao-falha-inventario-dinamico.drawio` (seis setas, chamada 2 em vermelho tracejado) e com `contratacao-taticas-conteineres.drawio`.
+- Exercício 2: a resposta confere com o enunciado e com o modelo. Não resolvi o exercício no draw.io.
+- Exercício 3: a resposta de referência foi lida e é coerente com os cenários da S1. Não resolvi o exercício às cegas.
+- Exercício 4: não executado. Depende de uma solução do participante.
+
+### Conteúdo e fontes
+
+- Diagrama dinâmico do C4 (c4model.com): conferido por texto. A página diz que o diagrama dinâmico mostra como os elementos colaboram em tempo de execução para implementar uma história, um caso de uso ou uma funcionalidade. Os estilos colaboração e sequência são equivalentes. O site recomenda usar o diagrama com parcimônia.
+- Microsoft, *Retry pattern*: conferido por texto. Repetição para falhas passageiras, não para falhas que tendem a durar, e atenção a operações que não são idempotentes.
+- Amazon, *Timeouts, retries, and backoff with jitter*: conferido por texto, na cópia em builder.aws.com, para onde o link de aws.amazon.com redireciona. A página chama a repetição de "selfish" e recomenda tempo limite em toda chamada remota.
+- Fowler, *CircuitBreaker*: conferido por texto. Estados fechado, aberto e meio-aberto, e o disjuntor abre depois de falhas até um limite.
+- **Scott e Kazman (2009): não conferido.** A página da bibliografia usa o DOI `10.1184/R1/6582884.v1`, que redireciona para o figshare, e o figshare responde 403 à automação. Não consegui chegar ao relatório. Afirmações sem conferência: a definição de tática em `do-cenario-ao-diagrama.md`, as três formas de manter cópia pronta (redundância ativa, passiva e reserva) em `taticas-de-confiabilidade.md` (ficha de failover), e a ideia 1 da síntese. Ver falha 3 no parecer.
+- Demais fontes: os links respondem (G5). O texto não foi conferido nesta rodada além dos quatro itens acima.
+- Informação frágil: nenhum dia, data, horário ou total de tempo por extenso. Os minutos aparecem só na coluna Tempo do roteiro.
+- Marcadores proibidos: nenhum.
+- Anonimização: conferida, sem termo vetado.
+
+### Histórico
+
+- Rodada 1 de 2: falhas 1 a 3 do parecer de curadoria, e os experimentos B a D das duas oficinas e o experimento A da oficina de carga sem execução no draw.io.
+
 ## Sessão 3 — ARKH-168 (rodada 1 de 2)
 
 Execução sobre o commit `4d73e16` do ramo `wksp/ARKH-168`, PR #5 em rascunho, feita como participante a partir do site e dos arquivos do repositório.

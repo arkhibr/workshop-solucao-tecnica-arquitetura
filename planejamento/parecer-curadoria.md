@@ -2,6 +2,109 @@
 
 Curadoria do workshop, feita pelo `wksp-curador`. A primeira parte trata da sessão 3 (ARKH-168, rodada 1 de 2), conferida sobre o commit `4d73e16` do ramo `wksp/ARKH-168`. Em seguida vem a sessão 2 (estágio 12, ARKH-24), conferida sobre o commit `0fc1c6a` do ramo `wksp/ARKH-6`. A partir de "Veredito da sessão 1" ficam os registros da sessão 1, na ordem em que foram feitos.
 
+## Sessão 4 (ARKH-176): execução complementar no draw.io, sem nova rodada
+
+Pedida pela coordenação, em resposta ao bloqueio do draw.io. Detalhe no relatório de execução.
+
+- Experimento A da oficina de ferramentas: executado, confere com a saída esperada.
+- Experimento B: parcial. Título, fronteira, contêineres, sistema externo, setas 1 a 3 e etiqueta de tática feitos. Seta 4 não feita.
+- Experimento D: parcial. O diálogo de exportação confere com o texto, mas o passo seguinte (**Salvar como**: Dispositivo ou Baixar) não está na oficina, e o PNG não foi gerado no navegador automatizado.
+- Experimento C e oficina de carga e acesso: não executados.
+
+**Observações para a autora (não são falhas da rodada):**
+1. Passo 3 do experimento B: renomear o contêiner com Ctrl+A apaga a linha de tecnologia. O texto deveria dizer que a tecnologia é mantida, ou como escrever a segunda linha (Shift+Enter).
+2. Experimento D: incluir o passo "Salvar como" (Dispositivo) entre "Exportar PNG" e o arquivo.
+3. Legibilidade: no modelo dinâmico, o rótulo da seta 2 sai da margem da página, e o da seta 1 cai sobre a borda da caixa de origem. Vale reposicionar os rótulos no arquivo.
+
+**Veredito:** a S4 continua sem aprovação geral. O experimento A está confirmado, B e D estão parciais, C e a oficina de carga não foram executados. Nenhuma devolução de texto nova.
+
+## Sessão 4 (ARKH-176, rodada 2 de 2: revalidação dos itens devolvidos)
+
+Revalidação sobre o commit `dacd365` (devolução da autora) e o registro de `ae2d44d`. Confere só as três falhas da rodada 1 e o que elas tocam.
+
+- **Falha 1** (`oficina-de-ferramentas.md`, passo 3 do experimento C): ✅ corrigida. Agora diz "terceira tabela".
+- **Falha 2** (`exercicios.md`, chamada 2): ✅ corrigida. O rótulo ficou "consulta a cobertura, sem resposta em 2 s, em". A cor vermelha tracejada foi para o enunciado do exercício, que agora diz "com a chamada 2 em vermelho tracejado".
+- **Falha 3** (Scott e Kazman): ✅ corrigida. A bibliografia aponta o relatório no site do SEI e o PDF integral, e os dois respondem no G5. Conferi o PDF localmente (extração de texto): a definição de tática ("A tactic is a design decision that is influential in the control of a single quality attribute response") e a frase "Every design decision has side effects" estão na seção 1, página 2, do relatório. As três formas (active redundancy, passive redundancy e spare) são nomeadas na seção 2.3, nas páginas 10 e 11, com a página 11 trazendo as três. As citações conferem.
+
+**Portões na revalidação:** G1 (137 testes), G2, G3, G5 (61 links, 0 falhas), G7 e a verificação de ocorrências de tom na S4 passaram localmente.
+
+**Registro (G7):** a autora registrou de novo as páginas corrigidas. Marquei `curadoria: ok` em `do-cenario-ao-diagrama.md`, `estudo-de-caso.md`, `sintese-e-referencias.md`, `taticas-de-confiabilidade.md` e `exercicios.md`. Continuam `pendente` `oficina-de-ferramentas.md` e `oficina-de-carga-e-acesso.md`, pelos experimentos abaixo.
+
+**Continua sem aprovação (pendência de execução, não é devolução à autora):** os experimentos B, C e D da oficina de ferramentas e os experimentos B, C e D da oficina de carga e acesso não foram refeitos no draw.io. O navegador automatizado não abre arquivo local. Sem essa execução, a S4 não tem aprovação geral. Recomendo levar isso à coordenação junto com este parecer, para que a execução manual entre na revisão do Marco.
+
+**Veredito da rodada 2:** as três devoluções estão aprovadas. A S4 segue sem aprovação geral pela pendência de execução acima. Não há mais devolução de texto a fazer nesta rodada.
+
+## Sessão 4 (ARKH-176, rodada 1 de 2)
+
+Conferida sobre o commit `3932e73` do ramo `wksp/ARKH-176`, PR #7 em rascunho, com o relatório de execução da mesma rodada. Feita por `wksp-curador` (Executora Larissa Pires).
+
+**Veredito da sessão 4: falhas.** Três falhas, todas devolvidas à Beatriz Rocha, e pendências de execução que impedem a aprovação, listadas abaixo. A S4 não foi aprovada nesta rodada.
+
+### Portões
+
+| Verificação | Resultado |
+|---|---|
+| G1 | ✅ 137 testes |
+| Anonimização | ✅ |
+| G2 | ✅ 44 páginas, 117 imagens, 13 exercícios |
+| G3 | ✅ `zensical build --strict` sem avisos |
+| G4 | ✅ nenhuma ocorrência na S4. As 8 ocorrências da S3 estão no parecer da S3 |
+| G5 | ⚠️ local, 60 links, 0 falhas. Na CI, `web.archive.org/web/20071013125253/...` (IBM developerWorks) deu `timed out`. O link é pré-existente em `main` (bibliografia e S1), não é conteúdo novo. Sugestão: reexecutar a CI ou trocar por link equivalente da bibliografia, decisão do curador da S1 e da bibliografia |
+| G6 (CI, run `52771732362`) | ✅ job G6: 27 diagramas verificados. Confere build e imagens, não o passo a passo |
+| G7 | ✅ hashes conferidos. Cinco páginas da S4 marcadas `curadoria: ok` |
+
+### Falhas
+
+**Falha 1. Rótulo das setas do diagrama de contêineres aponta para a tabela errada.**
+
+- Arquivo e linha: `docs/sessao-04-c4-taticas/oficina-de-ferramentas.md:99`.
+- Trecho: "Troque o rótulo da seta da API para a fila pelo da **segunda** tabela do exercício e faça o mesmo com a seta do Worker para a fila."
+- Obtido: o enunciado do exercício 1 (`exercicios.md:16`) diz que as táticas no diagrama de contêineres saem das setas da **terceira** tabela. A segunda tabela traz as chamadas do diagrama dinâmico, com outros rótulos, como "abre o disjuntor e publica a consulta pendente em".
+- Esperado: "pelo da **terceira** tabela do exercício", como o passo 4 da mesma oficina já diz.
+
+**Falha 2. Nota de instrução dentro da tabela do exercício 1.**
+
+- Arquivo e linha: `docs/sessao-04-c4-taticas/exercicios.md:29`.
+- Trecho: linha da segunda tabela, chamada 2: "consulta a cobertura, sem resposta em 2 s, **em (chamada que falha)**".
+- Obtido: o texto "(chamada que falha)" aparece como parte do rótulo. O participante tende a copiá-lo para a seta. A falha já é marcada em vermelho pela oficina, e o modelo usa o rótulo "consulta a cobertura, sem resposta em 2 s, em" com a tecnologia entre colchetes.
+- Esperado: rótulo "consulta a cobertura, sem resposta em 2 s, em", sem a nota.
+
+**Falha 3. Atribuição a Scott e Kazman não conferida.**
+
+- Arquivos e trechos: `docs/sessao-04-c4-taticas/do-cenario-ao-diagrama.md` (definição de tática, "Scott e Kazman definem tática como..."); `docs/sessao-04-c4-taticas/taticas-de-confiabilidade.md`, ficha de failover ("Scott e Kazman descrevem três formas de manter uma cópia pronta para assumir: redundância ativa, redundância passiva e reserva"); `docs/sessao-04-c4-taticas/sintese-e-referencias.md`, ideia 1.
+- Obtido: o DOI `10.1184/R1/6582884.v1` redireciona para o figshare, que responde 403 à automação. O relatório não foi acessível, e a definição e as três formas não puderam ser conferidas. O link responde (G5), mas isso não confirma o conteúdo.
+- Esperado: indicar a seção ou a página do relatório em que está cada afirmação, ou uma cópia legível (por exemplo, a página da biblioteca do SEI). Se não houver cópia verificável, trocar a atribuição nominal por "conceito geral" com a fonte citada só como referência de leitura, como a própria bibliografia já faz com o livro de Bass.
+- Observação: este é o mesmo tipo de pendência da falha 3 da S3 (atribuição a Bass). A bibliografia diz que a S4 não usa o livro, o que está correto.
+
+### Pendências que impedem a aprovação
+
+Estas não são falhas de texto. São itens que não executei ou não consegui conferir nesta rodada, e por isso não os aprovo.
+
+- **Experimentos B, C e D da oficina de ferramentas e experimentos B, C e D da oficina de carga e acesso** não foram refeitos no draw.io. Abrir o arquivo pelo **Arquivo > Abrir de > Dispositivo...** não funcionou no navegador automatizado. Confirmei por leitura: os menus usados (Salvar, Salvar como, Exportar...), o XML do modelo dinâmico (setas 1 a 3, seta 2 vermelha tracejada) e a presença do nó **Pod da API x4** no diagrama de produção da S3. A rodada 2 precisa de um executor com acesso ao draw.io, ou de um humano.
+- **Exercícios 2, 3 e 4:** não resolvidos por mim no draw.io. O exercício 4 depende de uma solução do participante.
+- **Tempo das entregas mínimas:** não cronometrado. A afirmação de que a entrega mínima cabe no bloco fica sem aprovação.
+- **Legibilidade dos diagramas à página:** o teste `tests/test_legibilidade.py` passa, mas não fiz inspeção visual, porque o site não pôde ser aberto no navegador.
+
+### Conferências de conteúdo
+
+- Diagrama dinâmico do C4 (c4model.com/diagrams/dynamic): definição, estilos e recomendação de parcimônia conferidos por texto. ✅
+- Microsoft, *Retry pattern*; Amazon, *Timeouts, retries, and backoff with jitter*; Fowler, *CircuitBreaker*: afirmações específicas conferidas por texto. ✅
+- Scott e Kazman (2009): não conferido (falha 3).
+- Demais fontes da S4 (Microsoft, OWASP, RFC 6749, RFC 9111, OpenID Connect, Hohpe e Woolf, Kubernetes): links responderam (G5). O texto não foi conferido nesta rodada.
+- Informação frágil: nenhum dia, data, horário ou total de tempo por extenso. ✅
+- Marcadores proibidos: nenhum. ✅
+- Tom (G4) e registro (G7): ✅ para a S4.
+
+### Registro (G7)
+
+Marcadas `curadoria: ok`: `diagrama-dinamico.md`, `exemplo-arquitetural.md`, `taticas-de-desempenho.md`, `taticas-de-seguranca.md` e `index.md`. Ficam `pendente`: `exercicios.md` (falha 2), `oficina-de-ferramentas.md` (falha 1), `oficina-de-carga-e-acesso.md` (pendências de execução), `do-cenario-ao-diagrama.md`, `taticas-de-confiabilidade.md`, `estudo-de-caso.md`, `sintese-e-referencias.md` (falha 3). O `estudo-de-caso.md` cita Scott e Kazman na tabela de conflitos, por isso também fica pendente.
+
+### Devolução
+
+Ação pedida à Beatriz Rocha: corrigir as falhas 1, 2 e 3, na própria página, e registrar de novo no G7. Na revalidação, confiro só essas páginas e o que elas afetam.
+
+Rodada 1 de 2. Se a revalidação ainda falhar, a segunda rodada é a última; o histórico vai no veredito para a Beatriz levar ao solicitante.
+
 ## Sessão 3 (ARKH-168, rodada 1 de 2)
 
 Conferida sobre o commit `4d73e16` do ramo `wksp/ARKH-168`, PR #5 em rascunho, com o relatório de execução da mesma rodada.

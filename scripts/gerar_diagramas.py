@@ -54,8 +54,12 @@ COR = {
     "infra": ("#ECEFF1", "#546E7A"),
     "instancia": ("#23A2D9", "#0E7DAD"),
     "instancia-banco": ("#23A2D9", "#0E7DAD"),
+    # Sessão 4: etiqueta de tática, convenção do workshop (o C4 não tem marca para tática).
+    "tatica": ("#E8F5E9", "#2E7D32"),
 }
-COR_TEXTO = {"nota": "#333333", "componente": "#0B2A44", "limite": "#333333", "no": "#333333", "infra": "#263238"}
+COR_TEXTO = {"nota": "#333333", "componente": "#0B2A44", "limite": "#333333", "no": "#333333", "infra": "#263238",
+             "tatica": "#1B5E20"}
+COR_FALHA = "#B3261E"  # seta da chamada que falha, convenção do workshop
 ROTULO_TIPO = {"pessoa": "[Pessoa]", "sistema": "[Sistema de software]", "externo": "[Sistema externo]"}
 ROTULO_TECNOLOGIA = {
     "conteiner": "Contêiner", "banco": "Contêiner", "componente": "Componente",
@@ -65,9 +69,10 @@ ROTULO_TECNOLOGIA = {
 TIPOS_IMPLANTACAO = frozenset({"no", "infra", "instancia", "instancia-banco"})
 TIPOS_NIVEIS_2_3 = frozenset({"conteiner", "banco", "componente", "limite"}) | TIPOS_IMPLANTACAO
 IMPLANTACAO = 0  # valor de Diagrama.nivel para o diagrama de implantação
+DINAMICO = 4  # valor de Diagrama.nivel para o diagrama dinâmico (sessão 4)
 NOME_NIVEL = {
     1: "Diagrama de contexto", 2: "Diagrama de contêineres", 3: "Diagrama de componentes",
-    IMPLANTACAO: "Diagrama de implantação",
+    IMPLANTACAO: "Diagrama de implantação", DINAMICO: "Diagrama dinâmico",
 }
 
 
@@ -77,6 +82,8 @@ def rotulo_tipo(e) -> str:
         return f"[{ROTULO_TECNOLOGIA[e.tipo]}: {e.tecnologia}]" if e.tecnologia else f"[{ROTULO_TECNOLOGIA[e.tipo]}]"
     if e.tipo == "limite":
         return f"[Contêiner: {e.tecnologia}]" if e.tecnologia else "[Sistema de software]"
+    if e.tipo == "tatica":
+        return "[Tática]"
     return ROTULO_TIPO[e.tipo]
 
 
@@ -126,6 +133,10 @@ ESTILO = {
     "infra": (
         "rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ECEFF1;strokeColor=#546E7A;fontColor=#263238;"
         "fontSize=11;align=center;metaEdit=1;"
+    ),
+    "tatica": (
+        "rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;"
+        "dashed=1;dashPattern=6 3;fontColor=#1B5E20;fontSize=11;align=center;metaEdit=1;"
     ),
     "texto": "text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;",
     "relacao": (
@@ -181,9 +192,11 @@ class Relacao:
     deslocamento: tuple[int, int] = (0, 0)
     quebra: int = 0  # caracteres por linha no rótulo do diagrama de implantação; 0 usa o padrão
     rotulo_em: tuple[int, int] | None = None  # centro do rótulo, em coordenadas do diagrama
+    # Sessão 4: chamada que falha, em vermelho tracejado (convenção do workshop).
+    falha: bool = False
 
     def estilo(self) -> str:
-        extra = ""
+        extra = f"strokeColor={COR_FALHA};fontColor={COR_FALHA};dashed=1;" if self.falha else ""
         if self.saida:
             extra += f"exitX={self.saida[0]};exitY={self.saida[1]};exitDx=0;exitDy=0;"
         if self.entrada:
@@ -215,6 +228,10 @@ class Diagrama:
     # Diagrama de implantação mostrado dentro de um bloco recolhível, mais
     # estreito que a página: nome em 19 px e texto em 16 px, em vez de 18 e 15.
     fonte_maior: bool = False
+    # Sessão 4: os diagramas de contêineres, de componentes e dinâmicos usam o
+    # desenho com letras grandes do diagrama de implantação (18 e 15 px).
+    grande: bool = False
+    sem_legenda: bool = False  # figuras pequenas das fichas da sessão 4
 
 
 def linhas(texto: str, largura: int) -> list[str]:
@@ -225,7 +242,7 @@ def linhas(texto: str, largura: int) -> list[str]:
 
 
 def valor_html(e: Elemento) -> str:
-    if e.tipo == "nota":
+    if e.tipo in ("nota", "tatica"):
         return f"<b>{e.nome}</b><br>{e.descricao}"
     if e.tipo in ("limite", "no"):
         return f"<b>{e.nome}</b><div>{rotulo_tipo(e)}</div>"
@@ -265,12 +282,20 @@ LEGENDA_IMPLANTACAO = (
 )
 
 
+LEGENDA_GRANDE = (
+    ("pessoa", "Pessoa", "Quem usa o sistema"),
+    ("conteiner", "Contêiner", "Aplicação que roda à parte"),
+    ("banco", "Banco ou fila", "Guarda dados ou mensagens"),
+    ("componente", "Componente", "Parte de um contêiner"),
+) + LEGENDA_IMPLANTACAO + (("tatica", "Tática", "Convenção do workshop"),)
+
+
 def legenda(d: Diagrama) -> list[Elemento]:
     y = d.legenda_y
-    if d.nivel == IMPLANTACAO:
+    if d.nivel == IMPLANTACAO or d.grande:
         presentes = {e.tipo for e in d.elementos}
         itens, x = [], 40
-        for tipo, nome, desc in LEGENDA_IMPLANTACAO:
+        for tipo, nome, desc in (LEGENDA_GRANDE if d.grande else LEGENDA_IMPLANTACAO):
             if tipo not in presentes:
                 continue
             if x + 200 > d.largura - 10:
@@ -328,6 +353,8 @@ def gerar_drawio(d: Diagrama) -> str:
         # no draw.io, mover o nó move tudo o que está dentro dele. A posição
         # do filho é relativa ao canto do nó.
         pai = por_id.get(e.pai)
+        if pai and pai.tipo != "no":
+            pai = None  # na fronteira tracejada (sessão 4), o elemento fica solto no draw.io
         px, py = (pai.x, pai.y) if pai else (0, 0)
         celula(raiz, e.id, valor_html(e), ESTILO[e.tipo], (e.x - px, e.y - py, e.w, e.h),
                pai.id if pai else "1", vertex="1")
@@ -361,19 +388,29 @@ def gerar_drawio(d: Diagrama) -> str:
         estilo = ESTILO[e.tipo].replace("resizable=0;", "")
         valor = f"<b>{e.nome}</b><br>{e.descricao}"
         celula(raiz, e.id, valor, estilo, (e.x, e.y, e.w, e.h), vertex="1")
-    sx, sy = ((30, max(e.y + e.h for e in legenda(d)) + 30) if d.nivel == IMPLANTACAO
+    sx, sy = ((30, max(e.y + e.h for e in legenda(d)) + 30) if d.nivel == IMPLANTACAO or d.grande
               else (seta_legenda_x(d), d.legenda_y + 55))
     celula(raiz, "leg-seta-a", "", "text;html=1;", (sx, sy, 1, 1), vertex="1")
     celula(raiz, "leg-seta-b", "", "text;html=1;", (sx + 110, sy, 1, 1), vertex="1")
     seta = ET.SubElement(
         raiz, "mxCell", id="leg-relacao",
-        value="verbo + o que<br>é feito ou trafega" + ("<br>[tecnologia]" if usa_niveis_2_3(d) else ""),
+        value=(texto_seta_legenda(d) if d.grande else
+               "verbo + o que<br>é feito ou trafega" + ("<br>[tecnologia]" if usa_niveis_2_3(d) else "")),
         style=ESTILO["relacao"],
         parent="1", source="leg-seta-a", target="leg-seta-b", edge="1",
     )
     ET.SubElement(seta, "mxGeometry", relative="1", **{"as": "geometry"})
+    if d.grande and any(r.falha for r in d.relacoes):
+        celula(raiz, "leg-falha-a", "", "text;html=1;", (sx, sy + 40, 1, 1), vertex="1")
+        celula(raiz, "leg-falha-b", "", "text;html=1;", (sx + 110, sy + 40, 1, 1), vertex="1")
+        falha = ET.SubElement(
+            raiz, "mxCell", id="leg-falha", value="chamada que falha (convenção do workshop)",
+            style=ESTILO["relacao"] + f"strokeColor={COR_FALHA};fontColor={COR_FALHA};dashed=1;",
+            parent="1", source="leg-falha-a", target="leg-falha-b", edge="1",
+        )
+        ET.SubElement(falha, "mxGeometry", relative="1", **{"as": "geometry"})
 
-    if d.nivel == IMPLANTACAO:
+    if d.nivel == IMPLANTACAO or d.grande:
         # Letras maiores, como no SVG: nome em 17 px e texto em 14 px.
         for c in raiz.iter("mxCell"):
             estilo, valor = c.get("style", ""), c.get("value", "")
@@ -546,6 +583,9 @@ def descricao_svg(d: Diagrama) -> str:
         return descricao_implantacao(d)
     nome_nivel = NOME_NIVEL[d.nivel]
     partes = [f"{nome_nivel} do modelo C4 (nível {d.nivel})."]
+    if d.nivel == DINAMICO:
+        partes = ["Diagrama dinâmico do modelo C4: as setas são numeradas na ordem em que as chamadas acontecem."]
+    grupos = grupos + (("Táticas, marcadas por convenção do workshop", "tatica"),)
     for e in d.elementos:
         if e.tipo == "limite":
             partes.append(f"Uma fronteira tracejada, {e.nome} {rotulo_tipo(e)}, envolve os elementos de dentro.")
@@ -571,7 +611,17 @@ def descricao_svg(d: Diagrama) -> str:
     for nota in d.notas:
         itens = [_sem_ponto(i) for i in nota.descricao.split("<br>")]
         partes.append(f"{_sem_ponto(nota.nome)}: {'; '.join(itens)}.")
-    if d.novos is None and not usa_niveis_2_3(d):
+    if any(r.falha for r in d.relacoes):
+        falhas = [f"{por_id[r.origem].nome} {r.rotulo} {por_id[r.destino].nome}" for r in d.relacoes if r.falha]
+        partes.append(f"Chamadas que falham, em vermelho tracejado: {'; '.join(falhas)}.")
+    if d.grande:
+        if d.novos is None and not d.sem_legenda:
+            partes.append(
+                "Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro, componente em "
+                "azul mais claro, sistema externo em cinza e tática em etiqueta verde tracejada, que é convenção do "
+                "workshop; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia."
+            )
+    elif d.novos is None and not usa_niveis_2_3(d):
         partes.append(
             "Legenda: pessoa em azul-escuro, sistema em escopo em azul, sistema externo em cinza; "
             "cada seta leva um verbo e o que é feito ou trafega."
@@ -604,6 +654,7 @@ def descricao_implantacao(d: Diagrama) -> str:
         ("Nós de infraestrutura", ("infra",)),
         ("Instâncias de contêiner", ("instancia", "instancia-banco")),
         ("Sistemas externos", ("externo",)),
+        ("Táticas, marcadas por convenção do workshop", ("tatica",)),
     )
     for rotulo, tipos in grupos:
         itens = []
@@ -625,7 +676,7 @@ def descricao_implantacao(d: Diagrama) -> str:
     for nota in d.notas:
         itens = [_sem_ponto(i) for i in nota.descricao.split("<br>")]
         partes.append(f"{_sem_ponto(nota.nome)}: {'; '.join(itens)}.")
-    if d.novos is None:
+    if d.novos is None and not d.sem_legenda:
         partes.append(
             "Legenda: nó de implantação em caixa branca de borda cinza, com o número de instâncias no canto; "
             "nó de infraestrutura em cinza-azulado; instância de contêiner em azul-claro, com cilindro para banco "
@@ -634,8 +685,14 @@ def descricao_implantacao(d: Diagrama) -> str:
     return " ".join(partes)
 
 
+def texto_seta_legenda(d: Diagrama) -> str:
+    if d.nivel == DINAMICO:
+        return "seta numerada: ordem da chamada, verbo e [tecnologia]"
+    return "seta: verbo e o que trafega, com a [tecnologia] entre colchetes"
+
+
 def gerar_svg(d: Diagrama) -> str:
-    if d.nivel == IMPLANTACAO:
+    if d.nivel == IMPLANTACAO or d.grande:
         return gerar_svg_implantacao(d)
     x0, y0, largura, altura = 0, 0, d.largura, d.altura
     if d.novos is not None:
@@ -773,6 +830,9 @@ def altura_rotulo_no(e: Elemento) -> float:
 
 def conteudo_caixa(e: Elemento) -> list[tuple[str, int, bool]]:
     largura = e.w - 18
+    if e.tipo == "tatica":
+        return ([(l, FI_TEXTO, True) for l in caber(e.nome, largura, FI_TEXTO, True)]
+                + [(l, FI_TEXTO, False) for l in caber(e.descricao, largura, FI_TEXTO)])
     tipo = ROTULO_TIPO.get(e.tipo) or rotulo_tipo(e)
     return ([(l, FI_NOME, True) for l in caber(e.nome, largura, FI_NOME, True)]
             + [(l, FI_TEXTO, False) for l in caber(tipo, largura, FI_TEXTO)]
@@ -850,6 +910,10 @@ def gerar_svg_implantacao(d: Diagrama) -> str:
     marcador = ET.SubElement(defs, "marker", id="seta", viewBox="0 0 10 10", refX="10", refY="5",
                              markerWidth="9", markerHeight="9", orient="auto-start-reverse")
     ET.SubElement(marcador, "path", d="M 0 0 L 10 5 L 0 10 z", fill="#6E6E6E")
+    if any(r.falha for r in d.relacoes):
+        marcador = ET.SubElement(defs, "marker", id="seta-falha", viewBox="0 0 10 10", refX="10", refY="5",
+                                 markerWidth="9", markerHeight="9", orient="auto-start-reverse")
+        ET.SubElement(marcador, "path", d="M 0 0 L 10 5 L 0 10 z", fill=COR_FALHA)
     ET.SubElement(svg, "rect", x=f"{x0:.0f}", y=f"{y0:.0f}", width=f"{largura:.0f}", height=f"{altura:.0f}",
                   fill="#ffffff")
     texto_svg(svg, x0 + 30, y0 + 20 + FI_TITULO, bloco_titulo(d, largura), "#222222", ancora="start")
@@ -863,20 +927,35 @@ def gerar_svg_implantacao(d: Diagrama) -> str:
             return destaque
         return esmaecido
 
-    nos = sorted((e for e in d.elementos if e.tipo == "no"), key=lambda e: -e.w * e.h)
+    # Nós de implantação e, na sessão 4, fronteiras tracejadas de sistema ou de contêiner.
+    nos = sorted((e for e in d.elementos if e.tipo in ("no", "limite")), key=lambda e: -e.w * e.h)
     caminhos = {id(r): pontos_seta(d, r) for r in d.relacoes}
+
+    def contorno(g: ET.Element, e: Elemento, fundo: str) -> None:
+        extra = {"stroke-dasharray": "8 4"} if e.tipo == "limite" else {}
+        ET.SubElement(g, "rect", x=str(e.x), y=str(e.y), width=str(e.w), height=str(e.h), rx="8",
+                      fill=fundo if e.tipo == "no" else "none", stroke=COR[e.tipo][1],
+                      **{"stroke-width": "1.6", **extra})
+
+    def estilo_linha(r: Relacao) -> dict:
+        if r.falha:
+            return {"stroke": COR_FALHA, "stroke-width": "2", "stroke-dasharray": "8 5"}
+        return {"stroke": "#6E6E6E", "stroke-width": "1.6"}
+
+    def ponta(r: Relacao) -> str:
+        return "url(#seta-falha)" if r.falha else "url(#seta)"
+
     # 1. Caixas dos nós, de fora para dentro.
     for e in nos:
-        ET.SubElement(camada(e.id), "rect", x=str(e.x), y=str(e.y), width=str(e.w), height=str(e.h), rx="8",
-                      fill="#FFFFFF", stroke=COR["no"][1], **{"stroke-width": "1.6"})
+        contorno(camada(e.id), e, "#FFFFFF")
     # 2. Linhas das setas.
     for r in d.relacoes:
         caminho = caminhos[id(r)]
         g = camada(r.origem, r.destino)
         for k, (a, b) in enumerate(zip(caminho, caminho[1:])):
-            extra = {"marker-end": "url(#seta)"} if k == len(caminho) - 2 else {}
+            extra = {"marker-end": ponta(r)} if k == len(caminho) - 2 else {}
             ET.SubElement(g, "line", x1=f"{a[0]:.1f}", y1=f"{a[1]:.1f}", x2=f"{b[0]:.1f}", y2=f"{b[1]:.1f}",
-                          stroke="#6E6E6E", **{"stroke-width": "1.6", **extra})
+                          **estilo_linha(r), **extra)
     # 3. Fundos brancos dos nomes dos nós e dos rótulos das setas.
     for e in nos:
         conteudo = rotulo_no_linhas(e)
@@ -892,8 +971,7 @@ def gerar_svg_implantacao(d: Diagrama) -> str:
                       height=f"{ch:.1f}", fill="#ffffff", rx="3")
     # 4. Bordas dos nós de novo, por cima dos fundos.
     for e in nos:
-        ET.SubElement(camada(e.id), "rect", x=str(e.x), y=str(e.y), width=str(e.w), height=str(e.h), rx="8",
-                      fill="none", stroke=COR["no"][1], **{"stroke-width": "1.6"})
+        contorno(camada(e.id), e, "none")
     # 5. Textos dos nós e das setas.
     for e in nos:
         texto_svg(camada(e.id), e.x + 14, e.y + 8 + FI_NOME, rotulo_no_linhas(e), COR_TEXTO["no"], ancora="start")
@@ -907,11 +985,11 @@ def gerar_svg_implantacao(d: Diagrama) -> str:
         k = min(1, 11 / comprimento)
         inicio = (b[0] - (b[0] - a[0]) * k, b[1] - (b[1] - a[1]) * k)
         ET.SubElement(camada(r.origem, r.destino), "line", x1=f"{inicio[0]:.1f}", y1=f"{inicio[1]:.1f}",
-                      x2=f"{b[0]:.1f}", y2=f"{b[1]:.1f}", stroke="#6E6E6E",
-                      **{"stroke-width": "1.6", "marker-end": "url(#seta)"})
+                      x2=f"{b[0]:.1f}", y2=f"{b[1]:.1f}", **{k: v for k, v in estilo_linha(r).items() if k != "stroke-dasharray"},
+                      **{"marker-end": ponta(r)})
     for r, cx, cy, cw, ch in rotulos:
         texto_svg(camada(r.origem, r.destino), cx + cw / 2, cy + 4 + FI_SETA,
-                  [(t, FI_SETA, False) for t in rotulo_seta_linhas(r)], "#333333")
+                  [(t, FI_SETA, False) for t in rotulo_seta_linhas(r)], COR_FALHA if r.falha else "#333333")
     # 6. Caixas: nós de infraestrutura, instâncias e sistemas externos.
     for e in d.elementos:
         if e.tipo in ("no", "limite"):
@@ -919,15 +997,19 @@ def gerar_svg_implantacao(d: Diagrama) -> str:
         caixa_implantacao(camada(e.id), e)
     for nota in d.notas:
         caixa_nota_implantacao(svg, nota)
-    if d.novos is None:
+    if d.novos is None and not d.sem_legenda:
         texto_svg(svg, 30, d.legenda_y - 14, [("Legenda", FI_NOME, True)], "#222222", ancora="start")
         for e in legenda(d):
             caixa_implantacao(svg, e, legenda_=True)
         sy = max(e.y + e.h for e in legenda(d)) + 30
         ET.SubElement(svg, "line", x1="30", y1=str(sy), x2="150", y2=str(sy),
                       stroke="#6E6E6E", **{"stroke-width": "1.6", "marker-end": "url(#seta)"})
-        texto_svg(svg, 165, sy + 5, [("seta: verbo e o que trafega, com a [tecnologia] entre colchetes", FI_TEXTO, False)],
-                  "#333333", ancora="start")
+        texto_svg(svg, 165, sy + 5, [(texto_seta_legenda(d), FI_TEXTO, False)], "#333333", ancora="start")
+        if d.grande and any(r.falha for r in d.relacoes):
+            ET.SubElement(svg, "line", x1="30", y1=str(sy + 32), x2="150", y2=str(sy + 32), stroke=COR_FALHA,
+                          **{"stroke-width": "2", "stroke-dasharray": "8 5", "marker-end": "url(#seta-falha)"})
+            texto_svg(svg, 165, sy + 37, [("chamada que falha (convenção do workshop)", FI_TEXTO, False)],
+                      COR_FALHA, ancora="start")
     ET.indent(svg, space="  ")
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(svg, encoding="unicode") + "\n"
 
@@ -938,7 +1020,17 @@ def caixa_implantacao(svg: ET.Element, e: Elemento, legenda_: bool = False) -> N
     if e.tipo == "no":
         ET.SubElement(svg, "rect", x=str(e.x), y=str(e.y), width=str(e.w), height=str(e.h), rx="8",
                       fill="#FFFFFF", stroke=borda, **{"stroke-width": "1.6"})
-    elif e.tipo == "instancia-banco":
+    elif e.tipo == "pessoa":
+        cabeca = min(e.w, e.h) * 0.2
+        corpo_y = e.y + cabeca * 1.6
+        ET.SubElement(svg, "circle", cx=f"{e.x + e.w / 2:.1f}", cy=f"{e.y + cabeca:.1f}", r=f"{cabeca:.1f}",
+                      fill=fundo, stroke=borda)
+        ET.SubElement(svg, "rect", x=str(e.x), y=f"{corpo_y:.1f}", width=str(e.w), height=f"{e.y + e.h - corpo_y:.1f}",
+                      rx="24", fill=fundo, stroke=borda)
+    elif e.tipo == "tatica":
+        ET.SubElement(svg, "rect", x=str(e.x), y=str(e.y), width=str(e.w), height=str(e.h), rx="14",
+                      fill=fundo, stroke=borda, **{"stroke-width": "2", "stroke-dasharray": "6 3"})
+    elif e.tipo in ("instancia-banco", "banco"):
         ry = 12
         ET.SubElement(svg, "path", fill=fundo, stroke=borda, d=(
             f"M {e.x} {e.y + ry} L {e.x} {e.y + e.h - ry} "
@@ -954,14 +1046,23 @@ def caixa_implantacao(svg: ET.Element, e: Elemento, legenda_: bool = False) -> N
                    [(l, FI_TEXTO, False) for l in caber(e.descricao, e.w - 16, FI_TEXTO)]
     else:
         conteudo = conteudo_caixa(e)
-    topo = e.y + (24 if e.tipo == "instancia-banco" else 0)
-    alt = e.h - (24 if e.tipo == "instancia-banco" else 0)
+    topo, alt = area_texto(e)
     if e.tipo == "no":
         texto_svg(svg, e.x + 12, e.y + 24, conteudo, cor, ancora="start")
         return
     total = sum(t * 1.3 for _, t, _ in conteudo)
     inicio = topo + (alt - total) / 2 + conteudo[0][1] * 0.95
     texto_svg(svg, e.x + e.w / 2, inicio, conteudo, cor)
+
+
+def area_texto(e: Elemento) -> tuple[float, float]:
+    """Topo e altura da área onde o texto da caixa fica centrado."""
+    if e.tipo in ("instancia-banco", "banco"):
+        return e.y + 24, e.h - 24
+    if e.tipo == "pessoa":
+        corpo_y = e.y + min(e.w, e.h) * 0.2 * 1.6
+        return corpo_y, e.y + e.h - corpo_y
+    return e.y, e.h
 
 
 def caixa_nota_implantacao(svg: ET.Element, nota: Elemento) -> None:
@@ -978,14 +1079,14 @@ def conferir_implantacao(d: Diagrama) -> list[str]:
     usar_fontes(d)
     problemas = []
     caixas = [e for e in d.elementos if e.tipo not in ("no", "limite")]
-    nos = [e for e in d.elementos if e.tipo == "no"]
+    nos = [e for e in d.elementos if e.tipo in ("no", "limite")]
     por_id = {e.id: e for e in d.elementos}
 
     def sobrepoe(a, b, folga=0):
         return a[0] < b[0] + b[2] - folga and b[0] < a[0] + a[2] - folga and a[1] < b[1] + b[3] - folga and b[1] < a[1] + a[3] - folga
 
     for e in caixas:
-        alt = e.h - (24 if e.tipo == "instancia-banco" else 0)
+        alt = area_texto(e)[1]
         total = sum(t * 1.3 for _, t, _ in conteudo_caixa(e))
         if total > alt - 6:
             problemas.append(f"texto não cabe em {e.id}: {total:.0f} > {alt - 6}")
@@ -1229,12 +1330,13 @@ def passo(fabrica, passos, prefixo: str, n: int) -> Diagrama:
     completo = fabrica()
     visiveis = set().union(*(ids for _, ids in passos[:n]))
     titulo, novos = passos[n - 1]
-    tipo = {1: "de contexto", 2: "de contêineres", 3: "de componentes", IMPLANTACAO: "de implantação"}[completo.nivel]
+    tipo = {1: "de contexto", 2: "de contêineres", 3: "de componentes", IMPLANTACAO: "de implantação",
+            DINAMICO: "dinâmico"}[completo.nivel]
     completo.subtitulo = f"{completo.titulo.split(':')[0]}, construção gradual do diagrama {tipo}"
     completo.nome = f"{prefixo}-passo-{n}"
     completo.titulo = f"Passo {n} de {len(passos)}: {titulo.lower()}"
     completo.elementos = [e for e in completo.elementos if e.id in visiveis]
-    if completo.nivel == IMPLANTACAO:
+    if completo.nivel == IMPLANTACAO or completo.grande:
         completo.titulo = f"Passo {n} de {len(passos)}: {titulo[0].lower()}{titulo[1:]}"
         encolher_nos(completo.elementos, [r for r in completo.relacoes if {r.origem, r.destino} <= visiveis])
     completo.relacoes = [r for r in completo.relacoes if {r.origem, r.destino} <= visiveis]
@@ -1254,7 +1356,7 @@ def encolher_nos(elementos: list[Elemento], relacoes: list[Relacao]) -> None:
         filhos = [e for e in elementos if e.pai == no.id]
         return filhos + [d for f in filhos for d in descendentes(f)]
 
-    for no in sorted((e for e in elementos if e.tipo == "no"), key=lambda e: e.w * e.h):
+    for no in sorted((e for e in elementos if e.tipo in ("no", "limite")), key=lambda e: e.w * e.h):
         dentro = descendentes(no)
         if dentro:
             ids = {d.id for d in dentro}
@@ -2108,6 +2210,896 @@ def contratacao_implantacao_producao() -> Diagrama:
     )
 
 
+# ---------------------------------------------------------------- sessão 4 (táticas)
+#
+# Os diagramas da S4 usam o desenho com letras grandes da S3 (nome em 18 px e
+# texto em 15 px), inclusive nos níveis 2 e 3 e no diagrama dinâmico. A
+# etiqueta verde tracejada marca a tática; ela é convenção do workshop, porque
+# o C4 não tem notação para tática. As fichas só têm o SVG, sem legenda: a
+# página da ficha explica a convenção.
+
+COLUNA_ETIQUETA = 480  # x da coluna das etiquetas nas fichas
+
+
+def _largura_rotulo(r: Relacao) -> float:
+    return max(len(t) for t in rotulo_seta_linhas(r)) * FI_SETA * 0.53 + 12
+
+
+def a_direita(r: Relacao, x_linha: float, y: float) -> Relacao:
+    """Rótulo ao lado direito de uma seta vertical, sem cobrir a linha."""
+    r.rotulo_em = (round(x_linha + 14 + _largura_rotulo(r) / 2), round(y))
+    return r
+
+
+def a_esquerda(r: Relacao, x_linha: float, y: float) -> Relacao:
+    r.rotulo_em = (round(x_linha - 14 - _largura_rotulo(r) / 2), round(y))
+    return r
+
+
+def etiqueta(id_: str, nome: str, descricao: str, x: int, y: int, w: int = 250, h: int = 0) -> Elemento:
+    """Etiqueta de tática. Sem `h`, a altura acompanha o texto."""
+    e = Elemento(id_, "tatica", f"Tática: {nome}", descricao, x, y, w, 80)
+    if not h:
+        texto = sum(t * 1.3 for _, t, _ in conteudo_caixa(e))
+        h = int(math.ceil((texto + 16) / 10) * 10)
+    e.h = h
+    return e
+
+
+def ficha(nome: str, titulo: str, subtitulo: str, nivel: int, elementos, relacoes, altura: int,
+          largura: int = 760) -> Diagrama:
+    return Diagrama(nome=nome, pagina="Ficha", titulo=titulo, subtitulo=subtitulo, largura=largura, altura=altura,
+                    elementos=list(elementos), relacoes=list(relacoes), legenda_y=altura, nivel=nivel, grande=True,
+                    somente_svg=True, sem_legenda=True)
+
+
+def cadeia(nome: str, titulo: str, subtitulo: str, conteiner: tuple[str, str], a, b, c, ab, bc,
+           etiquetas=(), nivel: int = 3) -> Diagrama:
+    """Ficha no nível de componentes: dois componentes dentro do contêiner e, abaixo, o que eles chamam.
+
+    `a`, `b` e `c` são (id, tipo, nome, descrição, tecnologia); `ab` e `bc` são
+    (rótulo, tecnologia, quebra); `etiquetas` são (id do alvo, nome, descrição)."""
+    E = Elemento
+    elementos = [E("fronteira", "limite", conteiner[0], "", 20, 130, 420, 440, tecnologia=conteiner[1])]
+    for (id_, tipo, nome_, desc, tec), y in ((a, 200), (b, 420), (c, 680)):
+        pai = "fronteira" if y < 600 else ""
+        elementos.append(E(id_, tipo, nome_, desc, 60, y, 250, 130, tecnologia=tec, pai=pai))
+    posicao = {a[0]: 200, b[0]: 420, c[0]: 680}
+    for alvo, nome_, desc in etiquetas:
+        elementos.append(etiqueta(f"tatica-{alvo}-{len(elementos)}", nome_, desc, COLUNA_ETIQUETA, posicao[alvo] + 25))
+    relacoes = [
+        a_direita(Relacao(a[0], b[0], ab[0], (0.5, 1), (0.5, 0), tecnologia=ab[1], quebra=ab[2]), 185, 375),
+        a_direita(Relacao(b[0], c[0], bc[0], (0.5, 1), (0.5, 0), tecnologia=bc[1], quebra=bc[2]), 185, 625),
+    ]
+    return ficha(nome, titulo, subtitulo, nivel, elementos, relacoes, 850)
+
+
+SERVICO_CASOS = ("servico", "componente", "Serviço de Casos", "Registra os casos e controla os prazos.", "Spring Bean")
+ADAPTADOR_CRM = ("adaptador", "componente", "Adaptador do CRM", "Chama o CRM.", "Spring Bean")
+CRM = ("crm", "externo", "CRM", "Clientes e protocolos. Outra equipe.", "")
+API_CASOS = ("API de Casos", "Java e Spring Boot")
+
+
+def ficha_tempo_limite(depois: bool) -> Diagrama:
+    tecnologia = "JSON/HTTPS, limite de 2 s" if depois else "JSON/HTTPS"
+    return cadeia(
+        f"s4-ficha-tempo-limite-{'depois' if depois else 'antes'}",
+        "Depois: o adaptador desiste em 2 s" if depois else "Antes: o adaptador espera o CRM sem limite",
+        "Tempo limite, nível 3 (componentes da API de Casos)",
+        API_CASOS, SERVICO_CASOS, ADAPTADOR_CRM, CRM,
+        ("pede o protocolo ao", "", 0), ("consulta o cliente em", tecnologia, 28),
+        [("adaptador", "tempo limite", "Desiste da chamada ao CRM depois de 2 s.")] if depois else (),
+    )
+
+
+def ficha_repeticao(depois: bool) -> Diagrama:
+    return cadeia(
+        f"s4-ficha-repeticao-{'depois' if depois else 'antes'}",
+        "Depois: o adaptador tenta de novo" if depois else "Antes: uma falha passageira vira erro",
+        "Repetição, nível 3 (componentes da API de Casos)",
+        API_CASOS, SERVICO_CASOS, ADAPTADOR_CRM, CRM,
+        ("pede o protocolo ao", "", 0),
+        ("registra o protocolo em", "JSON/HTTPS, até 3 tentativas" if depois else "JSON/HTTPS", 26),
+        [("adaptador", "repetição", "Até 2 novas tentativas, com espera de 1 s e depois de 2 s.")] if depois else (),
+    )
+
+
+def ficha_disjuntor(depois: bool) -> Diagrama:
+    """Diagrama dinâmico: o mesmo pedido com o CRM fora do ar, sem e com o disjuntor."""
+    E = Elemento
+    elementos = [
+        E("fronteira", "limite", "API de Casos", "", 20, 130, 440, 440, tecnologia="Java e Spring Boot"),
+        E("servico", "componente", "Serviço de Casos", "Registra os casos e controla os prazos.", 60, 200, 250, 130,
+          tecnologia="Spring Bean", pai="fronteira"),
+        E("adaptador", "componente", "Adaptador do CRM", "Chama o CRM.", 60, 420, 250, 130,
+          tecnologia="Spring Bean", pai="fronteira"),
+        E("crm", "externo", "CRM", "Fora do ar há 20 minutos.", 60, 680, 250, 130),
+    ]
+    ida = a_direita(Relacao("servico", "adaptador", "1. pede o protocolo ao", (0.3, 1), (0.3, 0), quebra=24), 235, 352)
+    if depois:
+        elementos.append(etiqueta("tatica-disjuntor", "disjuntor",
+                                  "Aberto depois de 5 falhas seguidas. Testa o CRM de novo a cada 30 s.",
+                                  COLUNA_ETIQUETA + 10, 435))
+        volta = a_direita(Relacao("adaptador", "servico", "2. devolve na hora \"CRM indisponível\" ao",
+                                  (0.7, 0), (0.7, 1), quebra=24), 235, 395)
+        ida.rotulo_em = (ida.rotulo_em[0], 345)
+        relacoes = [ida, volta]
+    else:
+        chamada = a_direita(Relacao("adaptador", "crm", "2. chama e espera 2 s, sem resposta, o", (0.5, 1), (0.5, 0),
+                                    tecnologia="JSON/HTTPS", quebra=24, falha=True), 185, 625)
+        volta = a_direita(Relacao("adaptador", "servico", "3. devolve o erro ao", (0.7, 0), (0.7, 1), quebra=24),
+                          235, 398)
+        relacoes = [ida, chamada, volta]
+    return ficha(
+        f"s4-ficha-disjuntor-{'depois' if depois else 'antes'}",
+        "Depois: o disjuntor aberto responde na hora" if depois else "Antes: cada pedido espera o CRM cair de novo",
+        "Disjuntor, diagrama dinâmico (componentes da API de Casos)",
+        DINAMICO, elementos, relacoes, 850,
+    )
+
+
+def ficha_fila(depois: bool) -> Diagrama:
+    E = Elemento
+    elementos = [
+        E("fronteira", "limite", "Sistema de Coordenação de Reclamações", "", 20, 130, 820, 280),
+        E("api", "conteiner", "API de Casos", "Registra os casos e integra com o CRM.", 60, 220, 260, 150,
+          tecnologia="Java e Spring Boot", pai="fronteira"),
+        E("crm", "externo", "CRM", "Clientes e protocolos. Outra equipe.", 60, 520, 260, 130),
+    ]
+    rotulo = "registra o protocolo, quando o CRM responde, em" if depois else "registra o protocolo em"
+    relacoes = [a_direita(Relacao("api", "crm", rotulo, (0.5, 1), (0.5, 0), tecnologia="JSON/HTTPS", quebra=24),
+                          190, 465)]
+    if depois:
+        elementos += [
+            E("fila", "banco", "Fila de Protocolos", "Guarda os pedidos de protocolo pendentes.", 560, 220, 260, 150,
+              tecnologia="RabbitMQ", pai="fronteira"),
+            etiqueta("tatica-fila", "fila", "Guarda o pedido enquanto o CRM está fora e o entrega quando ele volta.",
+                     560, 470, 260),
+        ]
+        relacoes.append(Relacao("api", "fila", "publica e consome os pedidos pendentes em", (1, 0.5), (0, 0.5),
+                                tecnologia="AMQP", quebra=22, rotulo_em=(440, 255)))
+    return ficha(
+        f"s4-ficha-fila-{'depois' if depois else 'antes'}",
+        "Depois: o pedido espera na fila" if depois else "Antes: o protocolo depende do CRM no ar",
+        "Fila, nível 2 (contêineres do Sistema de Coordenação de Reclamações)",
+        2, elementos, relacoes, 700, largura=860,
+    )
+
+
+def ficha_failover(depois: bool) -> Diagrama:
+    E = Elemento
+    elementos = [
+        E("nuvem", "no", "Nuvem pública", "", 20, 130, 470, 880 if depois else 590, tecnologia="Região do provedor"),
+        E("pod", "no", "Pod da API", "", 40, 200, 430, 210, tecnologia="Pod do Kubernetes", pai="nuvem",
+          replicas="x3"),
+        E("api", "instancia", "API de Casos", "", 60, 275, 260, 120, tecnologia="Java e Spring Boot", pai="pod"),
+        E("banco-a", "no", "Banco gerenciado", "", 40, 490, 430, 210,
+          tecnologia="PostgreSQL gerenciado, zona A" if depois else "PostgreSQL gerenciado, uma zona", pai="nuvem"),
+        E("banco", "instancia-banco", "Banco de Casos", "", 60, 575, 260, 120, tecnologia="PostgreSQL",
+          pai="banco-a"),
+    ]
+    relacoes = [a_direita(Relacao("api", "banco", "lê e grava casos em", (0.5, 1), (0.5, 0), tecnologia="SQL"),
+                          190, 450)]
+    if depois:
+        elementos += [
+            E("banco-b", "no", "Banco em espera", "", 40, 780, 430, 210, tecnologia="PostgreSQL gerenciado, zona B",
+              pai="nuvem"),
+            E("banco-copia", "instancia-banco", "Banco de Casos", "", 60, 865, 260, 120, tecnologia="PostgreSQL",
+              pai="banco-b"),
+            etiqueta("tatica-failover", "failover", "A cópia da zona B assume se a zona A cair.",
+                     COLUNA_ETIQUETA + 30, 820),
+        ]
+        relacoes.append(a_direita(Relacao("banco", "banco-copia", "copia cada gravação para", (0.5, 1), (0.5, 0),
+                                          tecnologia="replicação síncrona", quebra=24), 190, 740))
+    return ficha(
+        f"s4-ficha-failover-{'depois' if depois else 'antes'}",
+        "Depois: uma cópia em espera em outra zona" if depois else "Antes: o banco roda numa zona só",
+        "Failover, diagrama de implantação (produção do tratamento de reclamações)",
+        IMPLANTACAO, elementos, relacoes, 1050 if depois else 760, largura=800,
+    )
+
+
+# Desempenho e segurança: Sistema de Ativação de Rede.
+ATIVACAO_ORQ = ("Orquestrador de Ativação", "Java e Spring Boot")
+COORDENADOR = ("coordenador", "componente", "Coordenador de Ativação", "Conduz cada ativação pelas etapas.",
+               "Spring Bean")
+
+
+def ficha_cache(depois: bool) -> Diagrama:
+    return cadeia(
+        f"s4-ficha-cache-{'depois' if depois else 'antes'}",
+        "Depois: os perfis vêm do cache" if depois else "Antes: cada ativação consulta o inventário",
+        "Cache, nível 3 (componentes do Orquestrador de Ativação)",
+        ATIVACAO_ORQ, COORDENADOR,
+        ("adaptador", "componente", "Adaptador do Inventário", "Reserva a porta e lê o perfil da OLT.", "Spring Bean"),
+        ("inventario", "externo", "Inventário de Rede", "Portas, equipamentos e perfis. Outra equipe.", ""),
+        ("pede o perfil da OLT ao", "", 0),
+        ("lê os perfis fora do cache em" if depois else "lê o perfil da OLT em", "JSON/HTTPS", 24),
+        [("adaptador", "cache", "Guarda o perfil de cada modelo de OLT por 1 hora.")] if depois else (),
+    )
+
+
+def ficha_replicas(depois: bool) -> Diagrama:
+    E = Elemento
+    elementos = [
+        E("estacao", "no", "Estação do NOC", "", 20, 130, 440, 190, tecnologia="Computador da operadora"),
+        E("painel", "instancia", "Painel de Ativação", "", 60, 205, 260, 100,
+          tecnologia="Aplicação de página única", pai="estacao"),
+        E("dc", "no", "Datacenter da operadora", "", 20, 420, 440, 560 if depois else 330,
+          tecnologia="Datacenter próprio"),
+    ]
+    if depois:
+        elementos += [
+            E("balanceador", "infra", "Balanceador interno", "", 60, 495, 260, 100,
+              tecnologia="Balanceador de carga", pai="dc"),
+            E("servidor", "no", "Servidor de aplicação", "", 40, 720, 400, 240, tecnologia="Linux", pai="dc",
+              replicas="x2"),
+            E("orquestrador", "instancia", "Orquestrador de Ativação", "", 60, 810, 260, 120,
+              tecnologia="Java e Spring Boot", pai="servidor"),
+            etiqueta("tatica-replicas", "réplicas", "Duas cópias iguais atrás do balanceador. A campanha pede mais.",
+                     COLUNA_ETIQUETA, 760),
+        ]
+        relacoes = [
+            a_direita(Relacao("painel", "balanceador", "pede os reenvios por", (0.5, 1), (0.5, 0),
+                              tecnologia="JSON/HTTPS"), 190, 370),
+            a_direita(Relacao("balanceador", "orquestrador", "reparte as chamadas entre as réplicas do", (0.5, 1),
+                              (0.5, 0), tecnologia="HTTPS"), 190, 657),
+        ]
+    else:
+        elementos += [
+            E("servidor", "no", "Servidor de aplicação", "", 40, 500, 400, 240, tecnologia="Linux", pai="dc",
+              replicas="x1"),
+            E("orquestrador", "instancia", "Orquestrador de Ativação", "", 60, 590, 260, 120,
+              tecnologia="Java e Spring Boot", pai="servidor"),
+        ]
+        relacoes = [a_direita(Relacao("painel", "orquestrador", "pede os reenvios ao", (0.5, 1), (0.5, 0),
+                                      tecnologia="JSON/HTTPS"), 190, 370)]
+    return ficha(
+        f"s4-ficha-replicas-{'depois' if depois else 'antes'}",
+        "Depois: duas cópias atrás de um balanceador" if depois else "Antes: uma única cópia do orquestrador",
+        "Réplicas, diagrama de implantação (produção da ativação de rede)",
+        IMPLANTACAO, elementos, relacoes, 1020 if depois else 790,
+    )
+
+
+def ficha_assincrono(depois: bool) -> Diagrama:
+    E = Elemento
+    if not depois:
+        return cadeia(
+            "s4-ficha-processamento-assincrono-antes",
+            "Antes: o coordenador espera a gerência",
+            "Processamento assíncrono, nível 3 (componentes do Orquestrador de Ativação)",
+            ATIVACAO_ORQ, COORDENADOR,
+            ("adaptador", "componente", "Adaptador da Gerência", "Envia a configuração e espera a resposta.",
+             "Spring Bean"),
+            ("gerencia", "externo", "Gerência de Rede", "Configura OLTs e modens. Fornecedor.", ""),
+            ("pede a configuração e espera o", "", 24), ("envia a configuração para", "API do fornecedor", 24),
+        )
+    elementos = [
+        E("fronteira", "limite", *ATIVACAO_ORQ[:1], "", 20, 130, 420, 600, tecnologia=ATIVACAO_ORQ[1]),
+        E(*COORDENADOR[:4], 60, 200, 250, 130, tecnologia=COORDENADOR[4], pai="fronteira"),
+        E("adaptador", "componente", "Adaptador da Gerência", "Lê da fila e envia a configuração.", 60, 560, 250, 130,
+          tecnologia="Spring AMQP", pai="fronteira"),
+        E("fila", "banco", "Fila de Configurações", "Configurações a enviar.", 540, 380, 250, 140,
+          tecnologia="RabbitMQ"),
+        E("gerencia", "externo", "Gerência de Rede", "Configura OLTs e modens. Fornecedor.", 60, 840, 250, 130),
+        etiqueta("tatica-assincrono", "processamento assíncrono",
+                 "O coordenador publica e segue. A gerência é chamada no ritmo dela.", 540, 740),
+    ]
+    relacoes = [
+        Relacao("coordenador", "fila", "publica cada configuração em", (1, 0.5), (0.5, 0), tecnologia="AMQP",
+                pontos=((665, 265),), rotulo_em=(610, 215)),
+        Relacao("adaptador", "fila", "consome as configurações de", (1, 0.5), (0.5, 1), tecnologia="AMQP",
+                pontos=((665, 625),), rotulo_em=(610, 680)),
+        a_direita(Relacao("adaptador", "gerencia", "envia a configuração para", (0.5, 1), (0.5, 0),
+                          tecnologia="API do fornecedor"), 185, 785),
+    ]
+    return ficha("s4-ficha-processamento-assincrono-depois", "Depois: a configuração passa por uma fila",
+                 "Processamento assíncrono, nível 3 (componentes do Orquestrador de Ativação)",
+                 3, elementos, relacoes, 1010, largura=820)
+
+
+def ficha_limite(depois: bool) -> Diagrama:
+    E = Elemento
+    elementos = [
+        E("fila", "banco", "Fila de Configurações", "Configurações a enviar.", 60, 140, 250, 140,
+          tecnologia="RabbitMQ"),
+        E("fronteira", "limite", *ATIVACAO_ORQ[:1], "", 20, 360, 420, 230, tecnologia=ATIVACAO_ORQ[1]),
+        E("adaptador", "componente", "Adaptador da Gerência", "Lê da fila e envia a configuração.", 60, 430, 250, 130,
+          tecnologia="Spring AMQP", pai="fronteira"),
+        E("gerencia", "externo", "Gerência de Rede", "Aceita até 60 configurações por minuto.", 60, 700, 250, 130),
+    ]
+    relacoes = [
+        a_direita(Relacao("adaptador", "fila", "consome as configurações de", (0.5, 0), (0.5, 1), tecnologia="AMQP"),
+                  185, 320),
+        a_direita(Relacao("adaptador", "gerencia", "envia a configuração para", (0.5, 1), (0.5, 0),
+                          tecnologia="API do fornecedor, até 60 por minuto" if depois else "API do fornecedor",
+                          quebra=26), 185, 645),
+    ]
+    if depois:
+        elementos.append(etiqueta("tatica-limite", "limite de requisições",
+                                  "Até 60 configurações por minuto, somando todas as réplicas. O resto espera na fila.",
+                                  COLUNA_ETIQUETA, 430))
+    return ficha(
+        f"s4-ficha-limite-de-requisicoes-{'depois' if depois else 'antes'}",
+        "Depois: no máximo 60 por minuto" if depois else "Antes: o adaptador envia tudo o que lê",
+        "Limite de requisições, nível 3 (componentes do Orquestrador de Ativação)",
+        3, elementos, relacoes, 870,
+    )
+
+
+def ficha_autenticacao(depois: bool) -> Diagrama:
+    E = Elemento
+    elementos = [
+        E("noc", "pessoa", "Analista do NOC", "Trata as ativações com falha.", 60, 130, 250, 190),
+        E("fronteira", "limite", "Sistema de Ativação de Rede", "", 20, 400, 420, 460),
+        E("painel", "conteiner", "Painel de Ativação", "Tela do NOC.", 60, 470, 250, 140,
+          tecnologia="Aplicação de página única", pai="fronteira"),
+        E("orquestrador", "conteiner", "Orquestrador de Ativação",
+          "Confere o token de cada chamada." if depois else "Confere a senha no próprio banco.",
+          60, 700, 250, 140, tecnologia="Java e Spring Boot", pai="fronteira"),
+    ]
+    relacoes = [
+        a_direita(Relacao("noc", "painel", "entra com a conta corporativa em" if depois else "entra com usuário e senha em",
+                          (0.5, 1), (0.5, 0), tecnologia="HTTPS"), 185, 360),
+        a_direita(Relacao("painel", "orquestrador", "envia o token de acesso para" if depois else
+                          "envia usuário e senha para", (0.5, 1), (0.5, 0), tecnologia="JSON/HTTPS"), 185, 655),
+    ]
+    if depois:
+        elementos += [
+            E("idp", "externo", "Provedor de Identidade", "Contas da empresa. Equipe de segurança.", 520, 140, 250, 140),
+            etiqueta("tatica-autenticacao", "autenticação",
+                     "Feita pelo provedor corporativo. O sistema só confere o token.", 520, 770),
+        ]
+        relacoes += [
+            Relacao("noc", "idp", "prova quem é em", (1, 0.6), (0, 0.6), tecnologia="OpenID Connect",
+                    rotulo_em=(415, 255)),
+            a_direita(Relacao("orquestrador", "idp", "busca as chaves que conferem o token em", (1, 0.3), (0.4, 1),
+                              tecnologia="JSON/HTTPS", pontos=((620, 742),)), 620, 520),
+        ]
+    return ficha(
+        f"s4-ficha-autenticacao-{'depois' if depois else 'antes'}",
+        "Depois: o provedor corporativo autentica" if depois else "Antes: cada sistema guarda as próprias senhas",
+        "Autenticação, nível 2 (contêineres do Sistema de Ativação de Rede)",
+        2, elementos, relacoes, 900, largura=820,
+    )
+
+
+def ficha_autorizacao(depois: bool) -> Diagrama:
+    E = Elemento
+    elementos = [
+        E("painel", "conteiner", "Painel de Ativação", "Tela do NOC e do gestor.", 60, 130, 250, 140,
+          tecnologia="Aplicação de página única"),
+        E("fronteira", "limite", *ATIVACAO_ORQ[:1], "", 20, 360, 720 if depois else 420, 470,
+          tecnologia=ATIVACAO_ORQ[1]),
+        E("api-painel", "componente", "API do Painel", "Atende o painel e pede reenvios.", 60, 430, 250, 130,
+          tecnologia="Spring MVC", pai="fronteira"),
+        E("coordenador", "componente", "Coordenador de Ativação", "Reenvia a etapa que falhou.", 60, 660, 250, 130,
+          tecnologia="Spring Bean", pai="fronteira"),
+    ]
+    relacoes = [
+        a_direita(Relacao("painel", "api-painel", "pede o reenvio por", (0.5, 1), (0.5, 0), tecnologia="JSON/HTTPS"),
+                  185, 315),
+        a_direita(Relacao("api-painel", "coordenador", "pede o reenvio da etapa ao", (0.5, 1), (0.5, 0)), 185, 610),
+    ]
+    if depois:
+        elementos += [
+            E("acesso", "componente", "Controle de Acesso", "Confere o perfil antes de cada ação.", 470, 430, 250, 130,
+              tecnologia="Spring Security", pai="fronteira"),
+            etiqueta("tatica-autorizacao", "autorização por perfil",
+                     "Só o perfil NOC pede reenvio. O que não está liberado é negado.", 470, 660),
+        ]
+        relacoes.append(Relacao("api-painel", "acesso", "confere o perfil com", (1, 0.5), (0, 0.5), quebra=12,
+                                rotulo_em=(390, 455)))
+    return ficha(
+        f"s4-ficha-autorizacao-por-perfil-{'depois' if depois else 'antes'}",
+        "Depois: o perfil é conferido antes do reenvio" if depois else "Antes: quem entra pode reenviar",
+        "Autorização por perfil, nível 3 (componentes do Orquestrador de Ativação)",
+        3, elementos, relacoes, 870,
+    )
+
+
+def ficha_gateway(depois: bool) -> Diagrama:
+    E = Elemento
+    elementos = [
+        E("pedidos", "externo", "Gestão de Pedidos", "Envia os pedidos vendidos. Outra equipe.", 60, 130, 250, 140),
+        E("despacho", "externo", "Despacho de Campo", "Confirma as instalações. Outra equipe.", 470, 130, 250, 140),
+        E("fronteira", "limite", "Sistema de Ativação de Rede", "", 20, 390, 740, 490 if depois else 320),
+        E("orquestrador", "conteiner", "Orquestrador de Ativação",
+          "Recebe pedidos e confirmações." if depois else "Recebe pedidos e confere quem chama.",
+          420, 700 if depois else 450, 250, 150, tecnologia="Java e Spring Boot", pai="fronteira"),
+    ]
+    if depois:
+        elementos += [
+            E("gateway", "conteiner", "Gateway de API", "Porta de entrada das chamadas de outros sistemas.",
+              420, 450, 250, 150, tecnologia="Gateway de API", pai="fronteira"),
+            etiqueta("tatica-gateway", "gateway de API",
+                     "Autentica os sistemas, aplica o limite e termina o TLS num só lugar.", 60, 480),
+        ]
+        relacoes = [
+            Relacao("pedidos", "gateway", "envia os pedidos vendidos para", (0.5, 1), (0.2, 0),
+                    tecnologia="JSON/HTTPS", quebra=16, rotulo_em=(145, 328)),
+            Relacao("despacho", "gateway", "envia as confirmações para", (0.5, 1), (0.8, 0),
+                    tecnologia="JSON/HTTPS", quebra=16, rotulo_em=(700, 328)),
+            a_direita(Relacao("gateway", "orquestrador", "repassa as chamadas autorizadas para", (0.5, 1), (0.5, 0),
+                              tecnologia="JSON/HTTPS", quebra=22), 545, 650),
+        ]
+    else:
+        relacoes = [
+            Relacao("pedidos", "orquestrador", "envia os pedidos vendidos para", (0.5, 1), (0.2, 0),
+                    tecnologia="JSON/HTTPS", quebra=16, rotulo_em=(145, 328)),
+            Relacao("despacho", "orquestrador", "envia as confirmações para", (0.5, 1), (0.8, 0),
+                    tecnologia="JSON/HTTPS", quebra=16, rotulo_em=(700, 328)),
+        ]
+    return ficha(
+        f"s4-ficha-gateway-de-api-{'depois' if depois else 'antes'}",
+        "Depois: as chamadas entram pelo gateway" if depois else "Antes: cada chamada chega direto ao orquestrador",
+        "Gateway de API, nível 2 (contêineres do Sistema de Ativação de Rede)",
+        2, elementos, relacoes, 920 if depois else 750, largura=780,
+    )
+
+
+def ficha_auditoria(depois: bool) -> Diagrama:
+    E = Elemento
+    elementos = [
+        E("fronteira", "limite", *ATIVACAO_ORQ[:1], "", 20, 130, 420, 680 if depois else 440,
+          tecnologia=ATIVACAO_ORQ[1]),
+        E("api-painel", "componente", "API do Painel", "Atende o painel e pede reenvios.", 60, 200, 250, 130,
+          tecnologia="Spring MVC", pai="fronteira"),
+        E("coordenador", "componente", "Coordenador de Ativação",
+          "Reenvia a etapa e grava o log da aplicação." if not depois else "Reenvia a etapa que falhou.",
+          60, 420, 250, 130, tecnologia="Spring Bean", pai="fronteira"),
+    ]
+    relacoes = [a_direita(Relacao("api-painel", "coordenador", "pede o reenvio da etapa ao", (0.5, 1), (0.5, 0)),
+                          185, 375)]
+    if depois:
+        elementos += [
+            E("registrador", "componente", "Registrador de Auditoria", "Grava quem fez, o quê, quando e de onde.",
+              60, 640, 250, 130, tecnologia="Spring Bean", pai="fronteira"),
+            E("trilha", "banco", "Trilha de Auditoria", "Só aceita inclusão. Guarda por 1 ano.", 60, 900, 250, 140,
+              tecnologia="PostgreSQL"),
+            etiqueta("tatica-auditoria", "trilha de auditoria",
+                     "Cada reenvio e cada recusa ficam registrados com autor e horário.", COLUNA_ETIQUETA, 660),
+        ]
+        relacoes += [
+            a_direita(Relacao("coordenador", "registrador", "registra cada reenvio no", (0.5, 1), (0.5, 0), quebra=26), 185, 595),
+            a_direita(Relacao("registrador", "trilha", "inclui o registro em", (0.5, 1), (0.5, 0), tecnologia="SQL"),
+                      185, 855),
+        ]
+    return ficha(
+        f"s4-ficha-trilha-de-auditoria-{'depois' if depois else 'antes'}",
+        "Depois: cada reenvio deixa um registro" if depois else "Antes: só o log da aplicação, apagado em 30 dias",
+        "Trilha de auditoria, nível 3 (componentes do Orquestrador de Ativação)",
+        3, elementos, relacoes, 1080 if depois else 610,
+    )
+
+
+FICHAS_S4 = (ficha_tempo_limite, ficha_repeticao, ficha_disjuntor, ficha_fila, ficha_failover,
+             ficha_cache, ficha_replicas, ficha_assincrono, ficha_limite,
+             ficha_autenticacao, ficha_autorizacao, ficha_gateway, ficha_auditoria)
+
+
+def empilhar(etiquetas: list[Elemento], y: int, folga: int = 10) -> list[Elemento]:
+    """Põe as etiquetas uma embaixo da outra, a partir de y."""
+    for e in etiquetas:
+        e.y = y
+        y += e.h + folga
+    return etiquetas
+
+
+def reclame_aqui_taticas_componentes() -> Diagrama:
+    """Exemplo da S4: a chamada da API de Casos ao CRM com as táticas de confiabilidade."""
+    E, R = Elemento, Relacao
+    etiquetas = empilhar([
+        etiqueta("tatica-tempo", "tempo limite", "Desiste da chamada ao CRM depois de 2 s.", 810, 0, 290),
+        etiqueta("tatica-repeticao", "repetição", "Até 2 novas tentativas, com espera de 1 s e depois de 2 s.",
+                 810, 0, 290),
+        etiqueta("tatica-disjuntor", "disjuntor", "Abre depois de 5 falhas seguidas e testa o CRM a cada 30 s.",
+                 810, 0, 290),
+    ], 600)
+    return Diagrama(
+        nome="reclame-aqui-taticas-componentes",
+        pagina="Componentes",
+        titulo="API de Casos: diagrama de componentes com as táticas de confiabilidade",
+        subtitulo="Sistema de Coordenação de Reclamações, recorte da chamada ao CRM",
+        largura=1120, altura=1480, nivel=3, grande=True,
+        elementos=[
+            E("app", "conteiner", "Aplicação de Atendimento", "Tela do analista.", 60, 130, 260, 150,
+              tecnologia="Aplicação de página única no navegador"),
+            E("fronteira", "limite", "API de Casos", "", 20, 370, 760, 480, tecnologia="Java e Spring Boot"),
+            E("controlador", "componente", "Controlador de Casos", "Recebe as chamadas da tela.", 60, 450, 260, 140,
+              tecnologia="Spring MVC", pai="fronteira"),
+            E("servico", "componente", "Serviço de Casos", "Registra os casos e controla os prazos.",
+              460, 450, 260, 140, tecnologia="Spring Bean", pai="fronteira"),
+            E("adaptador", "componente", "Adaptador do CRM", "Chama o CRM e guarda os pedidos pendentes.",
+              460, 670, 260, 140, tecnologia="Spring Bean", pai="fronteira"),
+            E("crm", "externo", "CRM", "Clientes e protocolos. Outra equipe.", 460, 940, 260, 130),
+            E("fila", "banco", "Fila de Protocolos", "Pedidos de protocolo pendentes.", 60, 940, 260, 150,
+              tecnologia="RabbitMQ"),
+            *etiquetas,
+            etiqueta("tatica-fila", "fila", "Guarda o pedido enquanto o CRM está fora.", 60, 1110, 260),
+        ],
+        relacoes=[
+            a_direita(R("app", "controlador", "abre e trata os casos por", (0.9, 1), (0.9, 0),
+                        tecnologia="JSON/HTTPS"), 294, 325),
+            R("controlador", "servico", "entrega o caso ao", (1, 0.5), (0, 0.5), quebra=12, rotulo_em=(390, 488)),
+            a_esquerda(R("servico", "adaptador", "pede o protocolo ao", (0.5, 1), (0.5, 0)), 590, 630),
+            a_esquerda(R("adaptador", "crm", "registra o protocolo em", (0.5, 1), (0.5, 0),
+                         tecnologia="JSON/HTTPS, limite de 2 s", quebra=28), 590, 895),
+            R("adaptador", "fila", "publica e consome os pedidos pendentes em", (0, 0.5), (0.5, 0),
+              tecnologia="AMQP", pontos=((190, 740),), rotulo_em=(330, 700)),
+        ],
+        legenda_y=1290,
+    )
+
+
+PASSOS_RECLAME_AQUI_TATICAS = (
+    ("A fronteira e a chamada ao CRM", {"fronteira", "servico", "adaptador"}),
+    ("Quem pede e quem responde", {"app", "controlador", "crm"}),
+    ("As táticas da chamada ao CRM", {"tatica-tempo", "tatica-repeticao", "tatica-disjuntor"}),
+    ("O pedido pendente", {"fila", "tatica-fila"}),
+)
+
+
+def reclame_aqui_falha_crm() -> Diagrama:
+    """Exemplo da S4: diagrama dinâmico do caso aberto com o CRM fora do ar."""
+    R = Relacao
+    base = reclame_aqui_taticas_componentes()
+    elementos = [e for e in base.elementos if e.tipo != "tatica"]
+    por_id = {e.id: e for e in elementos}
+    por_id["fronteira"].w = 760
+    por_id["crm"].descricao = "Acabou de sair do ar."
+    return Diagrama(
+        nome="reclame-aqui-falha-crm-dinamico",
+        pagina="Dinâmico",
+        titulo="Sistema de Coordenação de Reclamações: diagrama dinâmico da falha do CRM",
+        subtitulo="Um caso aberto pelo analista enquanto o CRM está fora do ar",
+        largura=1120, altura=1320, nivel=DINAMICO, grande=True,
+        elementos=elementos,
+        relacoes=[
+            a_direita(R("app", "controlador", "1. abre o caso do consumidor em", (0.9, 1), (0.9, 0),
+                        tecnologia="JSON/HTTPS"), 294, 325),
+            R("controlador", "servico", "2. entrega o caso ao", (1, 0.5), (0, 0.5), quebra=12, rotulo_em=(390, 488)),
+            a_esquerda(R("servico", "adaptador", "3. pede o protocolo ao", (0.3, 1), (0.3, 0)), 538, 630),
+            a_esquerda(R("adaptador", "crm", "4. chama 3 vezes e espera 2 s em cada uma, sem resposta, o",
+                         (0.5, 1), (0.5, 0), tecnologia="JSON/HTTPS", quebra=30, falha=True), 590, 895),
+            R("adaptador", "fila", "5. abre o disjuntor e publica o pedido pendente em", (0, 0.5), (0.5, 0),
+              tecnologia="AMQP", pontos=((190, 740),), rotulo_em=(330, 692), quebra=22),
+            a_direita(R("adaptador", "servico", "6. devolve \"protocolo pendente\" ao", (0.7, 0), (0.7, 1), quebra=12),
+                      642, 630),
+        ],
+        legenda_y=1140,
+    )
+
+
+def ativacao_rede_taticas_conteineres() -> Diagrama:
+    """Estudo de caso da S4: as táticas de desempenho e de segurança no Sistema de Ativação de Rede."""
+    E, R = Elemento, Relacao
+    p, f = empilhar([
+        etiqueta("tatica-desempenho", "réplicas e limite de requisições",
+                 "Duas cópias do orquestrador. Juntas, enviam até 60 configurações por minuto.", 840, 0),
+        etiqueta("tatica-seguranca", "autenticação e autorização por perfil",
+                 "Token do provedor corporativo. Só o perfil NOC pede reenvio.", 840, 0),
+    ], 450)
+    return Diagrama(
+        nome="ativacao-rede-taticas-conteineres",
+        pagina="Contêineres",
+        titulo="Sistema de Ativação de Rede: diagrama de contêineres com as táticas de desempenho e de segurança",
+        subtitulo="Recorte da campanha de vendas e do reenvio de configurações",
+        largura=1120, altura=1330, nivel=2, grande=True,
+        elementos=[
+            E("noc", "pessoa", "Analista do NOC", "Trata as ativações com falha.", 60, 130, 260, 190),
+            E("idp", "externo", "Provedor de Identidade", "Contas da empresa. Equipe de segurança.", 520, 150, 260, 140),
+            E("pedidos", "externo", "Gestão de Pedidos", "Envia os pedidos vendidos. Outra equipe.", 840, 150, 260, 140),
+            E("fronteira", "limite", "Sistema de Ativação de Rede", "", 20, 400, 760, 550),
+            E("painel", "conteiner", "Painel de Ativação", "Tela do NOC e do gestor.", 60, 480, 260, 150,
+              tecnologia="Aplicação de página única", pai="fronteira"),
+            E("orquestrador", "conteiner", "Orquestrador de Ativação", "Conduz cada ativação pelas etapas.",
+              460, 480, 260, 150, tecnologia="Java e Spring Boot", pai="fronteira"),
+            E("trilha", "banco", "Trilha de Auditoria", "Só aceita inclusão. Guarda por 1 ano.", 60, 760, 260, 150,
+              tecnologia="PostgreSQL", pai="fronteira"),
+            E("fila", "banco", "Fila de Configurações", "Configurações a enviar à gerência.", 460, 760, 260, 150,
+              tecnologia="RabbitMQ", pai="fronteira"),
+            E("gerencia", "externo", "Gerência de Rede", "Aceita até 60 configurações por minuto. Fornecedor.",
+              840, 800, 260, 140),
+            p, f,
+            etiqueta("tatica-fila", "processamento assíncrono", "A ativação segue. A configuração espera a gerência.",
+                     460, 980, 260),
+            etiqueta("tatica-trilha", "trilha de auditoria", "Autor, ação e horário de cada reenvio.", 60, 980, 260),
+        ],
+        relacoes=[
+            a_direita(R("noc", "painel", "trata as ativações com falha em", (0.5, 1), (0.5, 0), tecnologia="HTTPS"),
+                      190, 360),
+            R("noc", "idp", "prova quem é em", (1, 0.6), (0, 0.67), tecnologia="OpenID Connect", quebra=16,
+              rotulo_em=(420, 244)),
+            R("painel", "orquestrador", "pede os reenvios ao", (1, 0.5), (0, 0.5), tecnologia="JSON/HTTPS", quebra=12,
+              rotulo_em=(390, 515)),
+            a_direita(R("orquestrador", "idp", "busca as chaves que conferem o token em", (0.5, 0), (0.27, 1),
+                        tecnologia="JSON/HTTPS"), 590, 345),
+            R("pedidos", "orquestrador", "envia os pedidos vendidos para", (0.3, 1), (1, 0.2), tecnologia="JSON/HTTPS",
+              quebra=16, rotulo_em=(955, 380)),
+            a_direita(R("orquestrador", "fila", "publica e consome as configurações em", (0.5, 1), (0.5, 0),
+                        tecnologia="AMQP"), 590, 695),
+            R("orquestrador", "trilha", "inclui cada reenvio e cada recusa em", (0.1, 1), (0.9, 0), tecnologia="SQL",
+              quebra=14, rotulo_em=(390, 695)),
+            R("orquestrador", "gerencia", "envia as configurações para", (1, 0.15), (0.1, 0),
+              tecnologia="API do fornecedor", quebra=20, rotulo_em=(980, 740)),
+        ],
+        legenda_y=1140,
+    )
+
+
+PASSOS_ATIVACAO_TATICAS = (
+    ("O ponto de partida da S2", {"fronteira", "painel", "orquestrador"}),
+    ("Quem usa e quem é chamado", {"noc", "pedidos", "gerencia"}),
+    ("Desempenho: a fila e o ritmo da gerência", {"fila", "tatica-fila", "tatica-desempenho"}),
+    ("Segurança: quem entra e quem pode reenviar", {"idp", "tatica-seguranca"}),
+    ("Segurança: o registro de cada reenvio", {"trilha", "tatica-trilha"}),
+)
+
+
+def contratacao_falha_inventario() -> Diagrama:
+    """Resposta do exercício 1 da S4: diagrama dinâmico da falha do Inventário de Rede."""
+    E, R = Elemento, Relacao
+    return Diagrama(
+        nome="contratacao-falha-inventario-dinamico",
+        pagina="Dinâmico",
+        titulo="Sistema de Contratação de Banda Larga: diagrama dinâmico da falha do Inventário de Rede",
+        subtitulo="Operadora Horizonte, exercício 1 da sessão 4",
+        largura=1120, altura=1280, nivel=DINAMICO, grande=True,
+        elementos=[
+            E("fronteira", "limite", "Sistema de Contratação de Banda Larga", "", 20, 130, 760, 840),
+            E("loja", "conteiner", "Loja On-line", "Página da contratação.", 60, 210, 260, 150,
+              tecnologia="Aplicação de página única no navegador", pai="fronteira"),
+            E("api", "conteiner", "API de Contratação", "Recebe as propostas e coordena a venda.", 60, 520, 260, 150,
+              tecnologia="Java e Spring Boot", pai="fronteira"),
+            E("fila", "banco", "Fila de Pendências", "Pedidos de crédito e consultas pendentes.", 60, 780, 260, 150,
+              tecnologia="RabbitMQ", pai="fronteira"),
+            E("worker", "conteiner", "Worker de Integrações", "Trabalha fora do fluxo da venda.", 500, 780, 260, 150,
+              tecnologia="Java e Spring Boot", pai="fronteira"),
+            E("inventario", "externo", "Inventário de Rede", "Fora do ar há 10 minutos. Outra equipe.",
+              840, 520, 260, 140),
+        ],
+        relacoes=[
+            a_direita(R("loja", "api", "1. envia a proposta com o endereço para", (0.3, 1), (0.3, 0),
+                        tecnologia="JSON/HTTPS", quebra=24), 242, 395),
+            R("api", "inventario", "2. consulta a cobertura, sem resposta em 2 s, em", (1, 0.3), (0, 0.32),
+              tecnologia="JSON/HTTPS", quebra=26, falha=True, rotulo_em=(560, 520)),
+            a_direita(R("api", "fila", "3. abre o disjuntor e publica a consulta pendente em", (0.5, 1), (0.5, 0),
+                        tecnologia="AMQP", quebra=22), 190, 725),
+            a_direita(R("api", "loja", "4. responde \"cobertura a confirmar\" para", (0.7, 0), (0.7, 1),
+                        tecnologia="JSON/HTTPS", quebra=24), 242, 475),
+            R("worker", "fila", "5. lê a consulta pendente de", (0, 0.5), (1, 0.5), tecnologia="AMQP", quebra=16,
+              rotulo_em=(410, 812)),
+            R("worker", "inventario", "6. refaz a consulta, com o inventário de volta, em", (1, 0.3), (0.3, 1),
+              tecnologia="JSON/HTTPS", quebra=20, pontos=((918, 825),), rotulo_em=(1000, 875)),
+        ],
+        legenda_y=1080,
+    )
+
+
+def contratacao_taticas_conteineres() -> Diagrama:
+    """Resposta do exercício 1 da S4: recorte do diagrama de contêineres depois das táticas."""
+    E, R = Elemento, Relacao
+    d = contratacao_falha_inventario()
+    elementos = [e for e in d.elementos]
+    por_id = {e.id: e for e in elementos}
+    por_id["inventario"].descricao = "Cobertura e portas livres. Outra equipe."
+    por_id["api"].descricao = "Recebe as propostas e coordena a venda."
+    elementos += [
+        etiqueta("tatica-api", "tempo limite, repetição e disjuntor",
+                 "Espera até 2 s, tenta mais uma vez e, com 5 falhas seguidas, para de chamar por 30 s.", 440, 590, 320),
+        etiqueta("tatica-fila", "fila", "Guarda as consultas de cobertura pendentes.", 60, 1000, 260),
+    ]
+    return Diagrama(
+        nome="contratacao-taticas-conteineres",
+        pagina="Contêineres",
+        titulo="Sistema de Contratação de Banda Larga: diagrama de contêineres com as táticas de confiabilidade",
+        subtitulo="Operadora Horizonte, exercício 1 da sessão 4, recorte da consulta de cobertura",
+        largura=1120, altura=1330, nivel=2, grande=True,
+        elementos=elementos,
+        relacoes=[
+            a_direita(R("loja", "api", "envia as propostas para", (0.5, 1), (0.5, 0), tecnologia="JSON/HTTPS"),
+                      190, 440),
+            R("api", "inventario", "consulta a cobertura em", (1, 0.2), (0, 0.21),
+              tecnologia="JSON/HTTPS, limite de 2 s", quebra=28, rotulo_em=(560, 520)),
+            a_direita(R("api", "fila", "publica pedidos de crédito e consultas pendentes em", (0.5, 1),
+                        (0.5, 0), tecnologia="AMQP", quebra=26), 190, 725),
+            R("worker", "fila", "consome os pedidos e as consultas de", (0, 0.5), (1, 0.5), tecnologia="AMQP",
+              quebra=16, rotulo_em=(410, 805)),
+            R("worker", "inventario", "refaz as consultas de cobertura pendentes em", (1, 0.3), (0.3, 1),
+              tecnologia="JSON/HTTPS", quebra=20, pontos=((918, 825),), rotulo_em=(1000, 875)),
+        ],
+        legenda_y=1180,
+    )
+
+
+def contratacao_taticas_componentes() -> Diagrama:
+    """Resposta do exercício 2 da S4: recorte dos componentes da API de Contratação."""
+    E, R = Elemento, Relacao
+    return Diagrama(
+        nome="contratacao-taticas-componentes",
+        pagina="Componentes",
+        titulo="API de Contratação: diagrama de componentes com as táticas de desempenho e de segurança",
+        subtitulo="Operadora Horizonte, exercício 2 da sessão 4, recorte do desconto e do preço",
+        largura=1120, altura=1700, nivel=3, grande=True,
+        elementos=[
+            E("portal", "conteiner", "Portal de Vendas", "Tela do vendedor e do supervisor.", 60, 130, 260, 150,
+              tecnologia="Aplicação web"),
+            E("idp", "externo", "Provedor de Identidade", "Contas de clientes e vendedores.", 840, 150, 260, 140),
+            E("fronteira", "limite", "API de Contratação", "", 20, 380, 760, 860, tecnologia="Java e Spring Boot"),
+            E("controlador", "componente", "Controlador de Propostas", "Recebe as chamadas da loja e do portal.",
+              60, 460, 260, 140, tecnologia="Spring MVC", pai="fronteira"),
+            E("seguranca", "componente", "Segurança", "Confere o token e o perfil do usuário.", 460, 460, 260, 140,
+              tecnologia="Spring Security", pai="fronteira"),
+            E("servico", "componente", "Serviço de Contratação", "Coordena a venda.", 60, 720, 260, 140,
+              tecnologia="Java", pai="fronteira"),
+            E("motor", "componente", "Motor de Preços", "Calcula o preço do plano.", 460, 720, 260, 140,
+              tecnologia="Java", pai="fronteira"),
+            E("registrador", "componente", "Registrador de Auditoria", "Grava autor, ação, horário e origem.",
+              60, 980, 260, 140, tecnologia="Spring Bean", pai="fronteira"),
+            E("trilha", "banco", "Trilha de Auditoria", "Só aceita inclusão. Guarda por 5 anos.", 60, 1340, 260, 150,
+              tecnologia="PostgreSQL"),
+            etiqueta("tatica-seguranca", "autenticação e autorização por perfil",
+                     "Token do provedor. Só o supervisor aplica desconto.", 840, 460, 260),
+            etiqueta("tatica-cache", "cache", "Guarda a tabela de preços do dia na memória.", 840, 740, 260),
+            etiqueta("tatica-auditoria", "trilha de auditoria", "Cada desconto fica registrado por 5 anos.",
+                     460, 1000, 260),
+        ],
+        relacoes=[
+            a_direita(R("portal", "controlador", "envia as propostas e os descontos para", (0.9, 1), (0.9, 0),
+                        tecnologia="JSON/HTTPS"), 294, 330),
+            R("controlador", "seguranca", "confere o token e o perfil com", (1, 0.5), (0, 0.5), quebra=12,
+              rotulo_em=(390, 488)),
+            a_direita(R("seguranca", "idp", "busca as chaves que conferem o token em", (0.5, 0), (0, 0.5),
+                        tecnologia="JSON/HTTPS", pontos=((590, 220),)), 590, 300),
+            a_direita(R("controlador", "servico", "entrega a proposta ao", (0.5, 1), (0.5, 0)), 190, 660),
+            R("servico", "motor", "calcula o preço com", (1, 0.5), (0, 0.5), quebra=12, rotulo_em=(390, 748)),
+            a_direita(R("servico", "registrador", "registra cada desconto no", (0.5, 1), (0.5, 0)), 190, 920),
+            a_direita(R("registrador", "trilha", "inclui o registro em", (0.5, 1), (0.5, 0), tecnologia="SQL"),
+                      190, 1290),
+        ],
+        legenda_y=1560,
+    )
+
+
+def contratacao_taticas_implantacao() -> Diagrama:
+    """Resposta do exercício 2 da S4: recorte da produção com gateway, réplicas e banco de auditoria."""
+    E, R = Elemento, Relacao
+    return Diagrama(
+        nome="contratacao-taticas-implantacao",
+        pagina="Produção",
+        titulo="Sistema de Contratação de Banda Larga: diagrama de implantação com as táticas, ambiente de produção",
+        subtitulo="Operadora Horizonte, exercício 2 da sessão 4, recorte da entrada do parceiro e da API",
+        largura=1120, altura=2130, nivel=IMPLANTACAO, grande=True,
+        elementos=[
+            E("idp", "externo", "Provedor de Identidade", "Contas de clientes e vendedores.", 40, 140, 290, 120),
+            E("parceiro", "externo", "Parceiro de vendas", "Envia propostas pela API. Outra empresa.",
+              460, 140, 290, 120),
+            E("nuvem", "no", "Nuvem pública", "", 420, 340, 680, 1380, tecnologia="Região principal do provedor"),
+            E("dmz", "no", "Sub-rede pública (DMZ)", "", 440, 410, 640, 420, tecnologia="Sub-rede", pai="nuvem"),
+            E("gateway", "infra", "Gateway de API", "Autentica o parceiro e limita as chamadas.",
+              460, 475, 290, 130, tecnologia="Gateway gerenciado", pai="dmz"),
+            E("balanceador", "infra", "Balanceador de carga", "Reparte as chamadas entre as réplicas.",
+              460, 690, 290, 120, tecnologia="Balanceador gerenciado", pai="dmz"),
+            E("rede-app", "no", "Sub-rede de aplicações", "", 440, 910, 640, 400, tecnologia="Sub-rede privada",
+              pai="nuvem"),
+            E("cluster", "no", "Cluster Kubernetes de produção", "", 450, 975, 620, 325,
+              tecnologia="Kubernetes gerenciado", pai="rede-app"),
+            E("pod-api", "no", "Pod da API", "", 470, 1050, 320, 240, tecnologia="Pod do Kubernetes",
+              pai="cluster", replicas="x4 a x12"),
+            E("api", "instancia", "API de Contratação", "Recebe as propostas e coordena a venda.",
+              485, 1140, 280, 130, tecnologia="Java e Spring Boot", pai="pod-api"),
+            E("rede-dados", "no", "Sub-rede de dados", "", 440, 1390, 640, 310, tecnologia="Sub-rede privada",
+              pai="nuvem"),
+            E("banco-aud", "no", "Banco de auditoria", "", 460, 1450, 320, 230, tecnologia="PostgreSQL gerenciado",
+              pai="rede-dados"),
+            E("trilha", "instancia-banco", "Trilha de Auditoria", "", 475, 1540, 290, 120, tecnologia="PostgreSQL",
+              pai="banco-aud"),
+            etiqueta("tatica-gateway", "gateway de API e limite de requisições",
+                     "Até 100 propostas por minuto por parceiro.", 790, 475, 280),
+            etiqueta("tatica-replicas", "réplicas", "Escala de 4 a 12 cópias conforme a carga.", 810, 1050, 250),
+            etiqueta("tatica-auditoria", "trilha de auditoria", "Banco separado, só com inclusão.", 800, 1450, 270),
+        ],
+        relacoes=[
+            a_direita(R("parceiro", "gateway", "envia as propostas para", (0.5, 1), (0.5, 0), tecnologia="JSON/HTTPS"),
+                      605, 300),
+            R("gateway", "balanceador", "repassa as chamadas autorizadas para", (0.5, 1), (0.5, 0),
+              tecnologia="HTTPS", quebra=20, rotulo_em=(900, 650)),
+            a_direita(R("balanceador", "api", "reparte as propostas entre as réplicas da", (0.5, 1), (0.5, 0),
+                        tecnologia="JSON/HTTPS", quebra=30), 605, 870),
+            a_direita(R("api", "trilha", "inclui os registros de auditoria em", (0.5, 1), (0.5, 0), tecnologia="SQL",
+                        quebra=36), 625, 1350),
+            a_direita(R("api", "idp", "busca as chaves que conferem os tokens em", (0, 0.5), (0.5, 1),
+                        tecnologia="JSON/HTTPS", quebra=20, pontos=((185, 1205),)), 185, 700),
+        ],
+        legenda_y=1800,
+    )
+
+
+def modelo_dinamico() -> Diagrama:
+    E, R = Elemento, Relacao
+    regras = (
+        "1. O título diz o sistema e o cenário, como a falha de uma dependência."
+        "<br>2. Os elementos são os mesmos dos diagramas de contêineres ou de componentes, com o mesmo nome."
+        "<br>3. Cada seta tem o número da ordem, o verbo e a tecnologia entre colchetes."
+        "<br>4. A chamada que falha fica em vermelho tracejado, que é convenção do workshop."
+        "<br>5. A etiqueta verde marca a tática no elemento onde ela fica, e também é convenção do workshop."
+    )
+    return Diagrama(
+        nome="modelo-c4-dinamico",
+        pagina="Modelo",
+        titulo="[Nome do sistema]: diagrama dinâmico de [cenário]",
+        subtitulo="[Organização ou caso]. Duplique as formas (Ctrl+D ou Cmd+D) e troque os textos entre colchetes",
+        largura=1120, altura=1540, nivel=DINAMICO, grande=True,
+        elementos=[
+            E("fronteira", "limite", "[Nome do sistema]", "", 20, 130, 760, 560),
+            E("a", "conteiner", "[Contêiner que inicia]", "[O que ele faz]", 60, 210, 260, 150,
+              tecnologia="[tecnologia]", pai="fronteira"),
+            E("b", "conteiner", "[Contêiner que chama a dependência]", "[O que ele faz]", 460, 210, 260, 150,
+              tecnologia="[tecnologia]", pai="fronteira"),
+            E("fila", "banco", "[Fila]", "[O que guarda]", 460, 500, 260, 150, tecnologia="[tecnologia]",
+              pai="fronteira"),
+            E("externo", "externo", "[Sistema externo que falha]", "[Quem mantém]", 840, 220, 260, 140),
+            etiqueta("tatica", "[nome da tática]", "[O que ela faz, com o número do cenário]", 60, 500, 260),
+        ],
+        relacoes=[
+            R("a", "b", "1. [verbo] para", (1, 0.5), (0, 0.5), tecnologia="tecnologia", quebra=12,
+              rotulo_em=(390, 238)),
+            R("b", "externo", "2. [chamada que falha]", (1, 0.5), (0, 0.5), tecnologia="tecnologia", quebra=14,
+              falha=True, rotulo_em=(970, 410)),
+            a_esquerda(R("b", "fila", "3. [verbo] em", (0.5, 1), (0.5, 0), tecnologia="tecnologia"), 590, 430),
+        ],
+        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 20, 760, 1080, 230)],
+        legenda_y=1080,
+    )
+
+
+def modelo_taticas() -> Diagrama:
+    E = Elemento
+    regras = (
+        "1. A etiqueta verde tracejada marca a tática e é convenção do workshop: o C4 não tem notação para tática."
+        "<br>2. A etiqueta fica ao lado do elemento onde a tática fica: componente, contêiner, nó ou seta."
+        "<br>3. O texto diz a tática e o número que a define, como 2 s, 3 tentativas ou 60 por minuto."
+        "<br>4. Tática que cria um elemento novo, como fila, gateway ou trilha de auditoria, entra também na tabela de elementos."
+        "<br>5. Réplicas aparecem no canto do nó, como x4 a x12."
+    )
+    return Diagrama(
+        nome="modelo-c4-taticas",
+        pagina="Modelo",
+        titulo="Etiquetas de tática: modelo para copiar",
+        subtitulo="Copie a etiqueta (Ctrl+C ou Cmd+C) e cole no seu diagrama de componentes ou de implantação",
+        largura=1120, altura=1340, nivel=3, grande=True,
+        elementos=[
+            E("componente", "componente", "[Nome do componente]", "[O que ele faz]", 60, 140, 260, 140,
+              tecnologia="[tecnologia]"),
+            etiqueta("tatica-p", "[tática de desempenho]", "[o número que a define]", 380, 150, 300),
+            etiqueta("tatica-f", "[tática de segurança]", "[o número que a define]", 740, 150, 300),
+            E("conteiner", "conteiner", "[Nome do contêiner]", "[O que ele faz]", 60, 360, 260, 150,
+              tecnologia="[tecnologia]"),
+            etiqueta("tatica-r", "[tática de confiabilidade]", "[o número que a define]", 380, 380, 300),
+            E("banco", "banco", "[Trilha de Auditoria]", "[Só aceita inclusão]", 740, 360, 300, 150,
+              tecnologia="[tecnologia]"),
+        ],
+        relacoes=[],
+        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 20, 590, 1080, 250)],
+        legenda_y=920,
+    )
+
+
+DIAGRAMAS_S4 = (
+    (reclame_aqui_taticas_componentes, reclame_aqui_falha_crm, ativacao_rede_taticas_conteineres)
+    + (contratacao_falha_inventario, contratacao_taticas_conteineres, contratacao_taticas_componentes)
+    + (contratacao_taticas_implantacao, modelo_dinamico, modelo_taticas)
+    + tuple((lambda n=n: passo(reclame_aqui_taticas_componentes, PASSOS_RECLAME_AQUI_TATICAS,
+                               "reclame-aqui-taticas-componentes", n))
+            for n in range(1, len(PASSOS_RECLAME_AQUI_TATICAS) + 1))
+    + tuple((lambda n=n: passo(ativacao_rede_taticas_conteineres, PASSOS_ATIVACAO_TATICAS,
+                               "ativacao-rede-taticas-conteineres", n))
+            for n in range(1, len(PASSOS_ATIVACAO_TATICAS) + 1))
+)
+
+
 DIAGRAMAS = (
     (modelo_nivel_1, reclame_aqui, reclamacoes_exercicio_1, ativacao_rede, contratacao_banda_larga)
     + (modelo_nivel_2, modelo_nivel_3, contratacao_conteineres, contratacao_componentes)
@@ -2126,6 +3118,8 @@ DIAGRAMAS = (
             for n in range(1, len(PASSOS_RECLAME_AQUI) + 1))
     + tuple((lambda n=n: passo(ativacao_rede, PASSOS_ATIVACAO, "ativacao-rede", n))
             for n in range(1, len(PASSOS_ATIVACAO) + 1))
+    + tuple((lambda f=f, depois=depois: f(depois)) for f in FICHAS_S4 for depois in (False, True))
+    + DIAGRAMAS_S4
 )
 
 

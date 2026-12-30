@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="790" viewBox="0 0 760 790" role="img">
+  <title>Antes: uma única cópia do orquestrador. Réplicas, diagrama de implantação (produção da ativação de rede)</title>
+  <desc>Diagrama de implantação do modelo C4, com um único ambiente. Nós de implantação: Estação do NOC [Computador da operadora]; Datacenter da operadora [Datacenter próprio]; Servidor de aplicação [Linux], dentro de Datacenter da operadora. Instâncias de contêiner: Painel de Ativação [Aplicação de página única], dentro de Estação do NOC; Orquestrador de Ativação [Java e Spring Boot], dentro de Servidor de aplicação. Relações: Painel de Ativação pede os reenvios ao Orquestrador de Ativação (JSON/HTTPS).</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="790" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Antes: uma única cópia do orquestrador</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Réplicas, diagrama de implantação (produção da ativação de rede)</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="420" width="440" height="330" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="40" y="500" width="400" height="240" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="20" y="130" width="440" height="190" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <line x1="190.0" y1="305.0" x2="190.0" y2="590.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="426" width="322" height="49" fill="#ffffff" />
+    <rect x="48" y="506" width="239" height="49" fill="#ffffff" />
+    <rect x="28" y="136" width="362" height="49" fill="#ffffff" />
+    <rect x="204.5" y="347.2" width="163.1" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="20" y="420" width="440" height="330" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="40" y="500" width="400" height="240" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="20" y="130" width="440" height="190" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <text x="34.0" y="446.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Datacenter da operadora</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Nó de implantação: Datacenter próprio]</tspan>
+    </text>
+    <text x="54.0" y="526.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="54.0" font-size="18" font-weight="bold">Servidor de aplicação</tspan>
+      <tspan x="54.0" font-size="15" dy="19.5">[Nó de implantação: Linux]</tspan>
+    </text>
+    <text x="428.0" y="528.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="end">
+      <tspan x="428.0" font-size="20" font-weight="bold">x1</tspan>
+    </text>
+    <text x="34.0" y="156.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Estação do NOC</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Nó de implantação: Computador da operadora]</tspan>
+    </text>
+    <line x1="190.0" y1="579.0" x2="190.0" y2="590.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="286.0" y="366.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="286.0" font-size="15">pede os reenvios ao</tspan>
+      <tspan x="286.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <rect x="60" y="205" width="260" height="100" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="190.0" y="231.2" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Painel de Ativação</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Instância de contêiner:</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Aplicação de página única]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5"> </tspan>
+    </text>
+    <rect x="60" y="590" width="260" height="120" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="190.0" y="614.5" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Orquestrador de</tspan>
+      <tspan x="190.0" font-size="18" dy="23.4" font-weight="bold">Ativação</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Instância de contêiner: Java</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">e Spring Boot]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5"> </tspan>
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="700" viewBox="0 0 860 700" role="img">
+  <title>Antes: o protocolo depende do CRM no ar. Fila, nível 2 (contêineres do Sistema de Coordenação de Reclamações)</title>
+  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Coordenação de Reclamações [Sistema de software], envolve os elementos de dentro. Contêineres: API de Casos, Java e Spring Boot (Registra os casos e integra com o CRM). Sistemas externos: CRM (Clientes e protocolos. Outra equipe). Relações: API de Casos registra o protocolo em CRM (JSON/HTTPS).</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="700" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Antes: o protocolo depende do CRM no ar</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Fila, nível 2 (contêineres do Sistema de Coordenação de Reclamações)</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="130" width="820" height="280" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <line x1="190.0" y1="370.0" x2="190.0" y2="520.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="136" width="412" height="49" fill="#ffffff" />
+    <rect x="203.6" y="442.2" width="194.9" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="20" y="130" width="820" height="280" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <text x="34.0" y="156.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Sistema de Coordenação de Reclamações</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Sistema de software]</tspan>
+    </text>
+    <line x1="190.0" y1="509.0" x2="190.0" y2="520.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="301.0" y="461.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="301.0" font-size="15">registra o protocolo em</tspan>
+      <tspan x="301.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <rect x="60" y="220" width="260" height="150" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="190.0" y="261.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">API de Casos</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Contêiner: Java e Spring</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Boot]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Registra os casos e integra</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">com o CRM.</tspan>
+    </text>
+    <rect x="60" y="520" width="260" height="130" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="190.0" y="561.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">CRM</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Clientes e protocolos. Outra</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">equipe.</tspan>
+    </text>
+  </g>
+</svg>

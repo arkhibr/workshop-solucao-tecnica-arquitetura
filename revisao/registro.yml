@@ -5,8 +5,8 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: ec8dbd3284fe44e36b888b67321f57164bbd705cbe2fcd2eba54ff48bd17f697
-  curadoria: ok
+  sha256: d7abd29d11abaf7a14f494b9ae5e904ef0f5275dc21918627f52222c7594bd16
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/index.md
   autor: wksp-organizador
   humanizer: ok
@@ -17,14 +17,14 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 482f91152f7dd617b3a2b3b0a9327fc267b690c0293d398931ad87699a993232
-  curadoria: ok
+  sha256: 693b0e1562cfccb864e381063ead5e07c3036543aa8f2321a7ba1a7670bb78a2
+  curadoria: pendente
 - caminho: docs/referencia/bibliografia.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: eb78e2f5610d653da13e40b4a3f8aa1a1a9eb748e4629f187f489b3a410b3c1f
-  curadoria: ok
+  sha256: d01ff98c16b56f817ddd948db98db1c8bb02b880c6a4443f7d9a2ea9bee1ab7b
+  curadoria: pendente
 - caminho: docs/sessao-01-c4-e-requisitos/exercicios.md
   autor: wksp-pedagogo
   humanizer: ok
@@ -83,8 +83,8 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: bcdf340206afc425dce08a4de9422527e9c9d9b53b9b27d4e36823f6a7287d17
-  curadoria: ok
+  sha256: 9d2fbfd481a5336c2246b58395494b2c1a72b91a958e42f0e646aed8bcfd5c2d
+  curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/diagrama-de-conteineres.md
   autor: wksp-conteudista
   humanizer: ok
@@ -119,26 +119,26 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: a2993f858a1aca18eb49c44f037bc335ded951bb024d5276c5081aded4cd87b3
-  curadoria: ok
+  sha256: f132887a3b7dbfbe3c1f1391a38b3fdf4ae09bfdd1b79ee8f574be6c01bf9b2c
+  curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-ferramentas.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 5ab557d714bf1f758721f97c58b3f163628f29dfeb4b12f278efee3b11d1e33a
-  curadoria: ok
+  sha256: e30a34a8c09dd74388eb2d0aa1276549ef3a1e7ed6666e6f560c4a59a67fe204
+  curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-componentes.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 0e493a62f0ec53a1989da9d82a99f68e526a7af3cacb73f58480562151d2d746
-  curadoria: ok
+  sha256: ba7c0681945fb02443f2b27bd94bc895492e6adb1c27722f1e4df3ba72de4ef7
+  curadoria: pendente
 - caminho: docs/sessao-02-c4-conteineres-e-componentes/oficina-de-mecanismos.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 97221463e78b4950f893e3e9df4ec47c040b33afe8141df252b07e93f9513a1c
-  curadoria: ok
+  sha256: 6804c81dadf1233929a88dc72560e65b45177f252bcbbc2e327f3eb544a951b9
+  curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/diagrama-de-implantacao.md
   autor: autora-de-workshops
   humanizer: ok
@@ -173,14 +173,14 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 9247a963c5e1504e60a43eb820a904654409196d6042ca839f93287d00c1413e
-  curadoria: ok
+  sha256: 68105c96fb22bafa45eb455e7b7e2bd7f11221053db75ac4f172654c8c50610a
+  curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/index.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 71a9ec83a8c6adca8d68f3d962e3f54ccabf5e76bfec3b651b1cbcf3ee5a5805
-  curadoria: ok
+  sha256: f1269a1920ecd8729ec91c0b1d59c05366d17134fb3caf3a20681d706400f1d9
+  curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/oficina-de-ferramentas.md
   autor: autora-de-workshops
   humanizer: ok
@@ -191,17 +191,89 @@ paginas:
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 1df4c16125ff04b2da2b9999ebc18675adeb88bb919192e11092df60fb4f0696
-  curadoria: ok
+  sha256: e10f389be7ed439dd9fd1b7c0977ecd8ff727089e4c71943c2fc73717944b6c4
+  curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/sintese-e-referencias.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
-  sha256: 060e3cf4115308052d6a85149c52a9329636be7a3a7a8593a9e2ce8ef9866001
-  curadoria: ok
+  sha256: 022b1b4b14b360b7ffbffe03fb4a895086df263cc4f4bd76b4cd5ea4d8bedcb7
+  curadoria: pendente
 - caminho: docs/sessao-03-c4-implantacao/zonas-de-rede-e-nuvem-hibrida.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
   sha256: f7152ee11f0281c8c84d49f194ebc9c180779d8e92ea8014d47a1c0a84cc86fc
+  curadoria: ok
+- caminho: docs/sessao-04-c4-taticas/diagrama-dinamico.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 3be4e5ad3a95f11fc5ca03c9856c1afc37795af1878ac76a0730c0a25db4e17e
+  curadoria: ok
+- caminho: docs/sessao-04-c4-taticas/do-cenario-ao-diagrama.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 4e48e61913fcbd83d3c6591cc3d9dddc44529acf03b77ab86b350f9917b313bf
+  curadoria: ok
+- caminho: docs/sessao-04-c4-taticas/estudo-de-caso.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 7020d48a96acc03265f86b44fb9ad3f33a2a2e328dcc6c965dd50fc47be33bdb
+  curadoria: ok
+- caminho: docs/sessao-04-c4-taticas/exemplo-arquitetural.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: d943db4bcb99fc59166c58927d6ad46548445aba2dbf18a07ba0be4e012d0a06
+  curadoria: ok
+- caminho: docs/sessao-04-c4-taticas/exercicios.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 540a6d50aff565652bc24431b7f2acbd98abeb57a16663ba1a04762101682a8b
+  curadoria: ok
+- caminho: docs/sessao-04-c4-taticas/index.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: f75f17939b77efadccb62ee81f712f0b40f6ea769f7a7d7dfcdc329dd6745006
+  curadoria: ok
+- caminho: docs/sessao-04-c4-taticas/oficina-de-carga-e-acesso.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 36bdc59182ecc79529adf368e9d98d29d8e542f491a93b21b3ae79f053483d7e
+  curadoria: pendente
+- caminho: docs/sessao-04-c4-taticas/oficina-de-ferramentas.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: d2ebfa949bfeea43297b48a7820b68ab3a65f0c701ca8dd68f2068fd1bfdbdeb
+  curadoria: pendente
+- caminho: docs/sessao-04-c4-taticas/sintese-e-referencias.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 182e9abece1324d773e92ec927dbd7921eb282e6c369ada8a79da25089121e23
+  curadoria: ok
+- caminho: docs/sessao-04-c4-taticas/taticas-de-confiabilidade.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: bf94e5f9b1615f2ee2daf47926ff0a02d6824396ddeef37370d8947dda3ea34d
+  curadoria: ok
+- caminho: docs/sessao-04-c4-taticas/taticas-de-desempenho.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: c5e5b103cf74736cb15eecc6b4c924c343fd29d2ff1f938fc2e8e899a83bc52b
+  curadoria: ok
+- caminho: docs/sessao-04-c4-taticas/taticas-de-seguranca.md
+  autor: autora-de-workshops
+  humanizer: ok
+  tom: ok
+  sha256: 074265cfe56bf529833e89af402c976c5216b251ea82f4e7efe6c92928bedec2
   curadoria: ok

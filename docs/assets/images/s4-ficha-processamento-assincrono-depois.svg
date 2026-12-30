@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1010" viewBox="0 0 820 1010" role="img">
+  <title>Depois: a configuração passa por uma fila. Processamento assíncrono, nível 3 (componentes do Orquestrador de Ativação)</title>
+  <desc>Diagrama de componentes do modelo C4 (nível 3). Uma fronteira tracejada, Orquestrador de Ativação [Contêiner: Java e Spring Boot], envolve os elementos de dentro. Bancos e filas: Fila de Configurações, RabbitMQ (Configurações a enviar). Componentes: Coordenador de Ativação, Spring Bean (Conduz cada ativação pelas etapas); Adaptador da Gerência, Spring AMQP (Lê da fila e envia a configuração). Sistemas externos: Gerência de Rede (Configura OLTs e modens. Fornecedor). Táticas, marcadas por convenção do workshop: Tática: processamento assíncrono (O coordenador publica e segue. A gerência é chamada no ritmo dela). Relações: Coordenador de Ativação publica cada configuração em Fila de Configurações (AMQP); Adaptador da Gerência consome as configurações de Fila de Configurações (AMQP); Adaptador da Gerência envia a configuração para Gerência de Rede (API do fornecedor).</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="1010" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Depois: a configuração passa por uma fila</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Processamento assíncrono, nível 3 (componentes do Orquestrador de Ativação)</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="130" width="420" height="600" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <line x1="310.0" y1="265.0" x2="665.0" y2="265.0" stroke="#6E6E6E" stroke-width="1.6" />
+    <line x1="665.0" y1="265.0" x2="665.0" y2="380.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="310.0" y1="625.0" x2="665.0" y2="625.0" stroke="#6E6E6E" stroke-width="1.6" />
+    <line x1="665.0" y1="625.0" x2="665.0" y2="520.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="185.0" y1="690.0" x2="185.0" y2="840.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="136" width="271" height="49" fill="#ffffff" />
+    <rect x="544.4" y="182.9" width="131.2" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="540.4" y="647.9" width="139.2" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="198.5" y="752.9" width="171.0" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="20" y="130" width="420" height="600" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <text x="34.0" y="156.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Orquestrador de Ativação</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Contêiner: Java e Spring Boot]</tspan>
+    </text>
+    <line x1="665.0" y1="369.0" x2="665.0" y2="380.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="665.0" y1="531.0" x2="665.0" y2="520.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="185.0" y1="829.0" x2="185.0" y2="840.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="610.0" y="201.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="610.0" font-size="15">publica cada</tspan>
+      <tspan x="610.0" font-size="15" dy="19.5">configuração em</tspan>
+      <tspan x="610.0" font-size="15" dy="19.5">[AMQP]</tspan>
+    </text>
+    <text x="610.0" y="666.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="610.0" font-size="15">consome as</tspan>
+      <tspan x="610.0" font-size="15" dy="19.5">configurações de</tspan>
+      <tspan x="610.0" font-size="15" dy="19.5">[AMQP]</tspan>
+    </text>
+    <text x="284.0" y="771.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="284.0" font-size="15">envia a configuração</tspan>
+      <tspan x="284.0" font-size="15" dy="19.5">para</tspan>
+      <tspan x="284.0" font-size="15" dy="19.5">[API do fornecedor]</tspan>
+    </text>
+    <rect x="60" y="200" width="250" height="130" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="185.0" y="229.4" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Coordenador de</tspan>
+      <tspan x="185.0" font-size="18" dy="23.4" font-weight="bold">Ativação</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Componente: Spring Bean]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Conduz cada ativação pelas</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">etapas.</tspan>
+    </text>
+    <rect x="60" y="560" width="250" height="130" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="185.0" y="601.1" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Adaptador da Gerência</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Componente: Spring AMQP]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Lê da fila e envia a</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">configuração.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 540 392 L 540 508 A 125.0 12 0 0 0 790 508 L 790 392 A 125.0 12 0 0 0 540 392 Z" />
+    <ellipse cx="665.0" cy="392" rx="125.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="665.0" y="447.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="665.0" font-size="18" font-weight="bold">Fila de Configurações</tspan>
+      <tspan x="665.0" font-size="15" dy="19.5">[Contêiner: RabbitMQ]</tspan>
+      <tspan x="665.0" font-size="15" dy="19.5">Configurações a enviar.</tspan>
+    </text>
+    <rect x="60" y="840" width="250" height="130" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="185.0" y="881.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Gerência de Rede</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Configura OLTs e modens.</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Fornecedor.</tspan>
+    </text>
+    <rect x="540" y="740" width="250" height="120" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="665.0" y="765.5" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="665.0" font-size="15" font-weight="bold">Tática: processamento</tspan>
+      <tspan x="665.0" font-size="15" dy="19.5" font-weight="bold">assíncrono</tspan>
+      <tspan x="665.0" font-size="15" dy="19.5">O coordenador publica e</tspan>
+      <tspan x="665.0" font-size="15" dy="19.5">segue. A gerência é chamada</tspan>
+      <tspan x="665.0" font-size="15" dy="19.5">no ritmo dela.</tspan>
+    </text>
+  </g>
+</svg>

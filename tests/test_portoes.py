@@ -193,6 +193,36 @@ class DiagramasTest(unittest.TestCase):
         self.imagem("contexto.svg")
         self.assertEqual([], g6.validar_arquivo(self.diagrama(mxfile(("Contexto", MODELO))), self.niveis()))
 
+    def dinamico(self):
+        return g6.Parametros(self.parametros.pasta, self.parametros.imagens, ("svg",), dinamico=("dinamico", 2))
+
+    def seta(self, rotulo: str, id_: str) -> str:
+        return (f'<mxCell id="{id_}" value="{rotulo}" edge="1" parent="1" source="2" target="2">'
+                '<mxGeometry relative="1" as="geometry"/></mxCell>')
+
+    def test_diagrama_dinamico_sem_setas_numeradas_e_reprovado(self):
+        self.imagem("falha-dinamico.svg")
+        modelo = MODELO.replace("</root>", self.seta("chama", "e1") + "</root>")
+        erros = g6.validar_arquivo(self.diagrama(mxfile(("Dinâmico", modelo)), nome="falha-dinamico"), self.dinamico())
+        self.assertTrue(any("seta(s) numerada(s)" in e for e in erros), erros)
+
+    def test_diagrama_dinamico_fora_de_sequencia_e_reprovado(self):
+        self.imagem("falha-dinamico.svg")
+        modelo = MODELO.replace("</root>", self.seta("1. chama", "e1") + self.seta("3. grava", "e2") + "</root>")
+        erros = g6.validar_arquivo(self.diagrama(mxfile(("Dinâmico", modelo)), nome="falha-dinamico"), self.dinamico())
+        self.assertTrue(any("fora de sequência" in e for e in erros), erros)
+
+    def test_diagrama_dinamico_numerado_em_html_e_aceito(self):
+        self.imagem("falha-dinamico.svg")
+        modelo = MODELO.replace(
+            "</root>", self.seta("1. chama&lt;br&gt;[JSON/HTTPS]", "e1") + self.seta("2. grava", "e2") + "</root>"
+        )
+        arquivo = self.diagrama(mxfile(("Dinâmico", modelo)), nome="falha-dinamico")
+        self.assertEqual([], g6.validar_arquivo(arquivo, self.dinamico()))
+
+    def test_g6_declara_a_regra_do_diagrama_dinamico(self):
+        self.assertEqual(("dinamico", 2), g6.carregar_parametros().dinamico)
+
     def test_g6_declara_os_niveis_de_conteineres_componentes_e_implantacao(self):
         self.assertEqual(
             {"conteineres": "[Contêiner", "componentes": "[Componente", "implantacao": "[Nó de implantação"},
