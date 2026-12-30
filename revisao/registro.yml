@@ -216,13 +216,13 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 4e48e61913fcbd83d3c6591cc3d9dddc44529acf03b77ab86b350f9917b313bf
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-04-c4-taticas/estudo-de-caso.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
   sha256: 7020d48a96acc03265f86b44fb9ad3f33a2a2e328dcc6c965dd50fc47be33bdb
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-04-c4-taticas/exemplo-arquitetural.md
   autor: autora-de-workshops
   humanizer: ok
@@ -234,7 +234,7 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 540a6d50aff565652bc24431b7f2acbd98abeb57a16663ba1a04762101682a8b
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-04-c4-taticas/index.md
   autor: autora-de-workshops
   humanizer: ok
@@ -258,13 +258,13 @@ paginas:
   humanizer: ok
   tom: ok
   sha256: 182e9abece1324d773e92ec927dbd7921eb282e6c369ada8a79da25089121e23
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-04-c4-taticas/taticas-de-confiabilidade.md
   autor: autora-de-workshops
   humanizer: ok
   tom: ok
   sha256: bf94e5f9b1615f2ee2daf47926ff0a02d6824396ddeef37370d8947dda3ea34d
-  curadoria: pendente
+  curadoria: ok
 - caminho: docs/sessao-04-c4-taticas/taticas-de-desempenho.md
   autor: autora-de-workshops
   humanizer: ok

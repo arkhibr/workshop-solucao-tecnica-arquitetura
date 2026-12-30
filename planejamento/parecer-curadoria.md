@@ -2,6 +2,22 @@
 
 Curadoria do workshop, feita pelo `wksp-curador`. A primeira parte trata da sessão 3 (ARKH-168, rodada 1 de 2), conferida sobre o commit `4d73e16` do ramo `wksp/ARKH-168`. Em seguida vem a sessão 2 (estágio 12, ARKH-24), conferida sobre o commit `0fc1c6a` do ramo `wksp/ARKH-6`. A partir de "Veredito da sessão 1" ficam os registros da sessão 1, na ordem em que foram feitos.
 
+## Sessão 4 (ARKH-176, rodada 2 de 2: revalidação dos itens devolvidos)
+
+Revalidação sobre o commit `dacd365` (devolução da autora) e o registro de `ae2d44d`. Confere só as três falhas da rodada 1 e o que elas tocam.
+
+- **Falha 1** (`oficina-de-ferramentas.md`, passo 3 do experimento C): ✅ corrigida. Agora diz "terceira tabela".
+- **Falha 2** (`exercicios.md`, chamada 2): ✅ corrigida. O rótulo ficou "consulta a cobertura, sem resposta em 2 s, em". A cor vermelha tracejada foi para o enunciado do exercício, que agora diz "com a chamada 2 em vermelho tracejado".
+- **Falha 3** (Scott e Kazman): ✅ corrigida. A bibliografia aponta o relatório no site do SEI e o PDF integral, e os dois respondem no G5. Conferi o PDF localmente (extração de texto): a definição de tática ("A tactic is a design decision that is influential in the control of a single quality attribute response") e a frase "Every design decision has side effects" estão na seção 1, página 2, do relatório. As três formas (active redundancy, passive redundancy e spare) são nomeadas na seção 2.3, nas páginas 10 e 11, com a página 11 trazendo as três. As citações conferem.
+
+**Portões na revalidação:** G1 (137 testes), G2, G3, G5 (61 links, 0 falhas), G7 e a verificação de ocorrências de tom na S4 passaram localmente.
+
+**Registro (G7):** a autora registrou de novo as páginas corrigidas. Marquei `curadoria: ok` em `do-cenario-ao-diagrama.md`, `estudo-de-caso.md`, `sintese-e-referencias.md`, `taticas-de-confiabilidade.md` e `exercicios.md`. Continuam `pendente` `oficina-de-ferramentas.md` e `oficina-de-carga-e-acesso.md`, pelos experimentos abaixo.
+
+**Continua sem aprovação (pendência de execução, não é devolução à autora):** os experimentos B, C e D da oficina de ferramentas e os experimentos B, C e D da oficina de carga e acesso não foram refeitos no draw.io. O navegador automatizado não abre arquivo local. Sem essa execução, a S4 não tem aprovação geral. Recomendo levar isso à coordenação junto com este parecer, para que a execução manual entre na revisão do Marco.
+
+**Veredito da rodada 2:** as três devoluções estão aprovadas. A S4 segue sem aprovação geral pela pendência de execução acima. Não há mais devolução de texto a fazer nesta rodada.
+
 ## Sessão 4 (ARKH-176, rodada 1 de 2)
 
 Conferida sobre o commit `3932e73` do ramo `wksp/ARKH-176`, PR #7 em rascunho, com o relatório de execução da mesma rodada. Feita por `wksp-curador` (Executora Larissa Pires).

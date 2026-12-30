@@ -2,6 +2,18 @@
 
 Este relatório registra a execução das duas sessões como participante, feita por `wksp-executor`. A seção **Sessão 3** (ARKH-168) é a execução mais recente e vem primeiro, seguida da **Sessão 2** (estágio 11, ARKH-23). A seção **Sessão 1** traz a reexecução da F7, sobre o commit `f438409`, e a primeira execução (F5, commit `e4e40e3`) fica resumida no fim, com a situação de cada item.
 
+## Sessão 4 — ARKH-176 (rodada 2 de 2: revalidação)
+
+Sobre o commit `dacd365`. Conferi só as três devoluções da rodada 1.
+
+- Falha 1 (passo 3 do experimento C da oficina de ferramentas): corrigida, "terceira tabela".
+- Falha 2 (rótulo da chamada 2 no exercício 1): corrigida, sem a nota "(chamada que falha)". O enunciado agora pede a chamada 2 em vermelho tracejado.
+- Falha 3 (Scott e Kazman): corrigida. Conferi as citações no PDF do SEI (extração de texto local): a definição e os efeitos colaterais estão na seção 1, página 2; as três formas de redundância estão na seção 2.3, páginas 10 e 11.
+
+Portões locais na revalidação: G1, G2, G3, G5 (61 links, 0 falhas), G7 e ocorrências de tom na S4, todos sem falha.
+
+Continua sem execução no draw.io: experimentos B, C e D das duas oficinas. O navegador automatizado não abre arquivo local por "Dispositivo...". Ver o parecer, rodada 2.
+
 ## Sessão 4 — ARKH-176 (rodada 1 de 2)
 
 Execução sobre o commit `3932e73` do ramo `wksp/ARKH-176`, PR #7 em rascunho, feita como participante a partir dos arquivos do repositório e do draw.io no navegador.
