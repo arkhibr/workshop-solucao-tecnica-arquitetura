@@ -403,9 +403,14 @@ def gerar_drawio(d: Diagrama) -> str:
               else (seta_legenda_x(d), d.legenda_y + 55))
     celula(raiz, "leg-seta-a", "", "text;html=1;", (sx, sy, 1, 1), vertex="1")
     celula(raiz, "leg-seta-b", "", "text;html=1;", (sx + 110, sy, 1, 1), vertex="1")
+    if d.grande:
+        # Sessão 4: o texto da legenda fica à direita da seta, como no SVG,
+        # para não sair pela margem esquerda da página no draw.io.
+        celula(raiz, "leg-relacao-texto", texto_seta_legenda(d), ESTILO["texto"] + "fontSize=14;",
+               (sx + 125, sy - 12, 700, 26), vertex="1")
     seta = ET.SubElement(
         raiz, "mxCell", id="leg-relacao",
-        value=(texto_seta_legenda(d) if d.grande else
+        value=("" if d.grande else
                "verbo + o que<br>é feito ou trafega" + ("<br>[tecnologia]" if usa_niveis_2_3(d) else "")),
         style=ESTILO["relacao"],
         parent="1", source="leg-seta-a", target="leg-seta-b", edge="1",
@@ -414,8 +419,10 @@ def gerar_drawio(d: Diagrama) -> str:
     if d.grande and any(r.falha for r in d.relacoes):
         celula(raiz, "leg-falha-a", "", "text;html=1;", (sx, sy + 40, 1, 1), vertex="1")
         celula(raiz, "leg-falha-b", "", "text;html=1;", (sx + 110, sy + 40, 1, 1), vertex="1")
+        celula(raiz, "leg-falha-texto", "chamada que falha (convenção do workshop)",
+               ESTILO["texto"] + f"fontSize=14;fontColor={COR_FALHA};", (sx + 125, sy + 28, 700, 26), vertex="1")
         falha = ET.SubElement(
-            raiz, "mxCell", id="leg-falha", value="chamada que falha (convenção do workshop)",
+            raiz, "mxCell", id="leg-falha", value="",
             style=ESTILO["relacao"] + f"strokeColor={COR_FALHA};fontColor={COR_FALHA};dashed=1;",
             parent="1", source="leg-falha-a", target="leg-falha-b", edge="1",
         )

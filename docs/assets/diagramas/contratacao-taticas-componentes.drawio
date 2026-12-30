@@ -105,7 +105,10 @@
         <mxCell id="leg-seta-b" value="" style="text;html=1;" parent="1" vertex="1">
           <mxGeometry x="140" y="1690" width="1" height="1" as="geometry" />
         </mxCell>
-        <mxCell id="leg-relacao" value="seta: verbo e o que trafega, com a [tecnologia] entre colchetes" style="endArrow=blockThin;html=1;fontSize=14;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="leg-seta-a" target="leg-seta-b" edge="1">
+        <mxCell id="leg-relacao-texto" value="seta: verbo e o que trafega, com a [tecnologia] entre colchetes" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="155" y="1678" width="700" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-relacao" value="" style="endArrow=blockThin;html=1;fontSize=14;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;endSize=14;startSize=14;rounded=0;labelBackgroundColor=#ffffff;" parent="1" source="leg-seta-a" target="leg-seta-b" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
