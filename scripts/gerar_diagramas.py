@@ -3099,6 +3099,8 @@ def modelo_dinamico() -> Diagrama:
 
 
 def modelo_taticas() -> Diagrama:
+    """Modelo da oficina 2 da S4: etiquetas e caixas prontas para copiar, com
+    nomes provisórios curtos, que não quebram linha na caixa."""
     E = Elemento
     regras = (
         "1. A etiqueta verde tracejada marca a tática e é convenção do workshop: o C4 não tem notação para tática."
@@ -3106,13 +3108,14 @@ def modelo_taticas() -> Diagrama:
         "<br>3. O texto diz a tática e o número que a define, como 2 s, 3 tentativas ou 60 por minuto."
         "<br>4. Tática que cria um elemento novo, como fila, gateway ou trilha de auditoria, entra também na tabela de elementos."
         "<br>5. Réplicas aparecem no canto do nó, como x4 a x12."
+        "<br>6. Copie a caixa do tipo certo e troque as linhas de baixo para cima: a descrição, o tipo e, por último, o nome."
     )
     return Diagrama(
         nome="modelo-c4-taticas",
         pagina="Modelo",
-        titulo="Etiquetas de tática: modelo para copiar",
-        subtitulo="Copie a etiqueta (Ctrl+C ou Cmd+C) e cole no seu diagrama de componentes ou de implantação",
-        largura=1120, altura=1340, nivel=3, grande=True,
+        titulo="Etiquetas de tática e caixas: modelo para copiar",
+        subtitulo="Copie a etiqueta ou a caixa (Ctrl+C ou Cmd+C) e cole no seu diagrama de componentes ou de implantação",
+        largura=1120, altura=1620, nivel=3, grande=True,
         elementos=[
             E("componente", "componente", "[Nome do componente]", "[O que ele faz]", 60, 140, 260, 140,
               tecnologia="[tecnologia]"),
@@ -3121,12 +3124,17 @@ def modelo_taticas() -> Diagrama:
             E("conteiner", "conteiner", "[Nome do contêiner]", "[O que ele faz]", 60, 360, 260, 150,
               tecnologia="[tecnologia]"),
             etiqueta("tatica-r", "[confiabilidade]", "[o número que a define]", 380, 380, 300),
-            E("banco", "banco", "[Trilha de Auditoria]", "[Só aceita inclusão]", 740, 360, 300, 150,
+            E("banco", "banco", "[Nome do banco]", "[O que guarda]", 740, 360, 300, 150,
               tecnologia="[tecnologia]"),
+            E("externo", "externo", "[Nome do sistema]", "[Quem mantém]", 60, 600, 260, 130),
+            E("infra", "infra", "[Nome do nó]", "[O que ele faz]", 360, 600, 340, 130, tecnologia="[tecnologia]"),
+            E("no", "no", "[Nome do nó]", "", 720, 580, 380, 240, tecnologia="[tecnologia]", replicas="x[n]"),
+            E("instancia", "instancia-banco", "[Nome do banco]", "", 735, 660, 350, 140, tecnologia="[tecnologia]",
+              pai="no"),
         ],
         relacoes=[],
-        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 20, 590, 1080, 250)],
-        legenda_y=920,
+        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 20, 870, 1080, 270)],
+        legenda_y=1230,
     )
 
 
