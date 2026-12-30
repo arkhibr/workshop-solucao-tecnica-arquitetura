@@ -16,7 +16,12 @@ cada arquivo, o portão confere:
 5. Nível C4 pelo nome (`[[portoes.diagramas.niveis]]`): um arquivo cujo nome
    contém o sufixo (por exemplo, `conteineres`) precisa ter, em cada página,
    ao menos um elemento cujo texto traz o marcador (por exemplo, `[Contêiner`).
-6. Se `workshop.toml` declara `copias_para_download`, o site publica uma cópia
+6. Diagrama dinâmico (`[portoes.diagramas.dinamico]`, sessão 4): um arquivo
+   cujo nome contém o sufixo (`dinamico`) precisa ter, em cada página, setas
+   numeradas em sequência a partir de 1 ("1. ...", "2. ..."), no mínimo
+   `minimo_de_setas_numeradas`, porque a ordem das chamadas é o que o diagrama
+   dinâmico do C4 mostra.
+7. Se `workshop.toml` declara `copias_para_download`, o site publica uma cópia
    idêntica de cada `.drawio` nessa pasta (é o arquivo que o participante baixa
    na oficina), e não há cópia sem o original em `exemplos/`.
 
@@ -53,6 +58,8 @@ class Parametros:
     formatos: tuple[str, ...]
     downloads: Path | None = None
     niveis: tuple[tuple[str, str], ...] = ()
+    # Diagrama dinâmico: sufixo do nome do arquivo e mínimo de setas numeradas.
+    dinamico: tuple[str, int] | None = None
 
 
 def carregar_parametros(caminho: Path = CONFIG_PATH) -> Parametros:
@@ -65,7 +72,28 @@ def carregar_parametros(caminho: Path = CONFIG_PATH) -> Parametros:
         formatos=tuple(diagramas.get("formatos_exportados", ("svg", "png"))),
         downloads=ROOT / diagramas["copias_para_download"] if diagramas.get("copias_para_download") else None,
         niveis=tuple((n["sufixo"], n["marcador"]) for n in diagramas.get("niveis", ())),
+        dinamico=((diagramas["dinamico"]["sufixo"], int(diagramas["dinamico"].get("minimo_de_setas_numeradas", 2)))
+                  if diagramas.get("dinamico") else None),
     )
+
+
+NUMERO_DA_SETA_RE = re.compile(r"^\s*(\d+)\.\s")
+
+
+def erros_do_dinamico(relativo: str, nome: str, modelo: ElementTree.Element, minimo: int) -> list[str]:
+    """As setas numeradas da página formam a sequência 1, 2, ..., n, com n >= mínimo."""
+    numeros = []
+    for celula in modelo.iter("mxCell"):
+        if celula.get("edge") != "1":
+            continue
+        achado = NUMERO_DA_SETA_RE.match(texto_da_celula(celula))
+        if achado:
+            numeros.append(int(achado.group(1)))
+    if len(numeros) < minimo:
+        return [f"{relativo}: página '{nome}' com {len(numeros)} seta(s) numerada(s); o diagrama dinâmico pede ao menos {minimo}"]
+    if sorted(numeros) != list(range(1, len(numeros) + 1)):
+        return [f"{relativo}: página '{nome}' com setas numeradas fora de sequência: {sorted(numeros)}"]
+    return []
 
 
 def texto_da_celula(celula: ElementTree.Element) -> str:
@@ -153,6 +181,8 @@ def validar_arquivo(arquivo: Path, parametros: Parametros) -> list[str]:
                 erros.append(
                     f"{relativo}: página '{nome}' sem elemento '{marcador}', exigido pelo sufixo '{sufixo}'"
                 )
+        if parametros.dinamico and parametros.dinamico[0] in arquivo.stem:
+            erros += erros_do_dinamico(relativo, nome, modelo, parametros.dinamico[1])
 
     for base in nomes_esperados(arquivo, [nome for nome, _ in lidas]):
         candidatas = [parametros.imagens / f"{base}.{formato}" for formato in parametros.formatos]

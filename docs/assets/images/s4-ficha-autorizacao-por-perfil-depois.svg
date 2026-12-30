@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="870" viewBox="0 0 760 870" role="img">
+  <title>Depois: o perfil é conferido antes do reenvio. Autorização por perfil, nível 3 (componentes do Orquestrador de Ativação)</title>
+  <desc>Diagrama de componentes do modelo C4 (nível 3). Uma fronteira tracejada, Orquestrador de Ativação [Contêiner: Java e Spring Boot], envolve os elementos de dentro. Contêineres: Painel de Ativação, Aplicação de página única (Tela do NOC e do gestor). Componentes: API do Painel, Spring MVC (Atende o painel e pede reenvios); Coordenador de Ativação, Spring Bean (Reenvia a etapa que falhou); Controle de Acesso, Spring Security (Confere o perfil antes de cada ação). Táticas, marcadas por convenção do workshop: Tática: autorização por perfil (Só o perfil NOC pede reenvio; o que não está liberado é negado). Relações: Painel de Ativação pede o reenvio por API do Painel (JSON/HTTPS); API do Painel pede o reenvio da etapa ao Coordenador de Ativação; API do Painel confere o perfil com Controle de Acesso.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="870" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Depois: o perfil é conferido antes do reenvio</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Autorização por perfil, nível 3 (componentes do Orquestrador de Ativação)</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="360" width="720" height="470" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <line x1="185.0" y1="270.0" x2="185.0" y2="430.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="185.0" y1="560.0" x2="185.0" y2="660.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="310.0" y1="495.0" x2="470.0" y2="495.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="366" width="271" height="49" fill="#ffffff" />
+    <rect x="199.4" y="292.2" width="155.1" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="199.4" y="587.2" width="147.2" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="344.2" y="432.2" width="91.5" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="20" y="360" width="720" height="470" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <text x="34.0" y="386.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Orquestrador de Ativação</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Contêiner: Java e Spring Boot]</tspan>
+    </text>
+    <line x1="185.0" y1="419.0" x2="185.0" y2="430.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="185.0" y1="649.0" x2="185.0" y2="660.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="459.0" y1="495.0" x2="470.0" y2="495.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="277.0" y="311.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="277.0" font-size="15">pede o reenvio por</tspan>
+      <tspan x="277.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="273.0" y="606.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="273.0" font-size="15">pede o reenvio da</tspan>
+      <tspan x="273.0" font-size="15" dy="19.5">etapa ao</tspan>
+    </text>
+    <text x="390.0" y="451.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="390.0" font-size="15">confere o</tspan>
+      <tspan x="390.0" font-size="15" dy="19.5">perfil com</tspan>
+    </text>
+    <rect x="60" y="130" width="250" height="140" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="185.0" y="176.2" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Painel de Ativação</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Contêiner: Aplicação de</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">página única]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Tela do NOC e do gestor.</tspan>
+    </text>
+    <rect x="60" y="430" width="250" height="130" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="185.0" y="471.2" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">API do Painel</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Componente: Spring MVC]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Atende o painel e pede</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">reenvios.</tspan>
+    </text>
+    <rect x="60" y="660" width="250" height="130" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="185.0" y="699.2" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Coordenador de</tspan>
+      <tspan x="185.0" font-size="18" dy="23.4" font-weight="bold">Ativação</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Componente: Spring Bean]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Reenvia a etapa que falhou.</tspan>
+    </text>
+    <rect x="470" y="430" width="250" height="130" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="595.0" y="471.2" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="595.0" font-size="18" font-weight="bold">Controle de Acesso</tspan>
+      <tspan x="595.0" font-size="15" dy="19.5">[Componente: Spring Security]</tspan>
+      <tspan x="595.0" font-size="15" dy="19.5">Confere o perfil antes de</tspan>
+      <tspan x="595.0" font-size="15" dy="19.5">cada ação.</tspan>
+    </text>
+    <rect x="470" y="660" width="250" height="120" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="595.0" y="685.5" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="595.0" font-size="15" font-weight="bold">Tática: autorização por</tspan>
+      <tspan x="595.0" font-size="15" dy="19.5" font-weight="bold">perfil</tspan>
+      <tspan x="595.0" font-size="15" dy="19.5">Só o perfil NOC pede reenvio;</tspan>
+      <tspan x="595.0" font-size="15" dy="19.5">o que não está liberado é</tspan>
+      <tspan x="595.0" font-size="15" dy="19.5">negado.</tspan>
+    </text>
+  </g>
+</svg>

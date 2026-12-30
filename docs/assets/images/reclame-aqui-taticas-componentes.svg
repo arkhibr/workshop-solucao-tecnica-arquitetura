@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1480" viewBox="0 0 1120 1480" role="img">
+  <title>API de Casos: diagrama de componentes com as táticas de confiabilidade. Sistema de Coordenação de Reclamações, recorte da chamada ao CRM</title>
+  <desc>Diagrama de componentes do modelo C4 (nível 3). Uma fronteira tracejada, API de Casos [Contêiner: Java e Spring Boot], envolve os elementos de dentro. Contêineres: Aplicação de Atendimento, Aplicação de página única no navegador (Tela do analista). Bancos e filas: Fila de Protocolos, RabbitMQ (Pedidos de protocolo pendentes). Componentes: Controlador de Casos, Spring MVC (Recebe as chamadas da tela); Serviço de Casos, Spring Bean (Registra os casos e controla os prazos); Adaptador do CRM, Spring Bean (Chama o CRM e guarda os pedidos pendentes). Sistemas externos: CRM (Clientes e protocolos. Outra equipe). Táticas, marcadas por convenção do workshop: Tática: tempo limite (Desiste da chamada ao CRM depois de 2 s); Tática: repetição (Até 2 novas tentativas, com espera de 1 s e depois de 2 s); Tática: disjuntor (Abre depois de 5 falhas seguidas e testa o CRM a cada 30 s); Tática: fila (Guarda o pedido enquanto o CRM está fora). Relações: Aplicação de Atendimento abre e trata os casos por Controlador de Casos (JSON/HTTPS); Controlador de Casos entrega o caso ao Serviço de Casos; Serviço de Casos pede o protocolo ao Adaptador do CRM; Adaptador do CRM registra o protocolo em CRM (JSON/HTTPS, limite de 2 s); Adaptador do CRM publica e consome os pedidos pendentes em Fila de Protocolos (AMQP). Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro, componente em azul mais claro, sistema externo em cinza e tática em etiqueta verde tracejada, que é convenção do workshop; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="1480" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">API de Casos: diagrama de componentes com as táticas de confiabilidade</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Sistema de Coordenação de Reclamações, recorte da chamada ao CRM</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="370" width="760" height="480" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <line x1="294.0" y1="280.0" x2="294.0" y2="450.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="320.0" y1="520.0" x2="460.0" y2="520.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="590.0" y1="590.0" x2="590.0" y2="670.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="590.0" y1="810.0" x2="590.0" y2="940.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="460.0" y1="740.0" x2="190.0" y2="740.0" stroke="#6E6E6E" stroke-width="1.6" />
+    <line x1="190.0" y1="740.0" x2="190.0" y2="940.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="376" width="258" height="49" fill="#ffffff" />
+    <rect x="307.5" y="292.9" width="179.0" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="348.2" y="465.2" width="83.5" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="412.5" y="616.6" width="163.1" height="26.8" fill="#ffffff" rx="3" />
+    <rect x="349.7" y="872.2" width="226.7" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="244.5" y="667.9" width="171.0" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="20" y="370" width="760" height="480" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <text x="34.0" y="396.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">API de Casos</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Contêiner: Java e Spring Boot]</tspan>
+    </text>
+    <line x1="294.0" y1="439.0" x2="294.0" y2="450.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="449.0" y1="520.0" x2="460.0" y2="520.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="590.0" y1="659.0" x2="590.0" y2="670.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="590.0" y1="929.0" x2="590.0" y2="940.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="190.0" y1="929.0" x2="190.0" y2="940.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="397.0" y="311.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="397.0" font-size="15">abre e trata os casos</tspan>
+      <tspan x="397.0" font-size="15" dy="19.5">por</tspan>
+      <tspan x="397.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="390.0" y="484.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="390.0" font-size="15">entrega o</tspan>
+      <tspan x="390.0" font-size="15" dy="19.5">caso ao</tspan>
+    </text>
+    <text x="494.0" y="635.6" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="494.0" font-size="15">pede o protocolo ao</tspan>
+    </text>
+    <text x="463.0" y="891.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="463.0" font-size="15">registra o protocolo em</tspan>
+      <tspan x="463.0" font-size="15" dy="19.5">[JSON/HTTPS, limite de 2 s]</tspan>
+    </text>
+    <text x="330.0" y="686.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="330.0" font-size="15">publica e consome os</tspan>
+      <tspan x="330.0" font-size="15" dy="19.5">pedidos pendentes em</tspan>
+      <tspan x="330.0" font-size="15" dy="19.5">[AMQP]</tspan>
+    </text>
+    <rect x="60" y="130" width="260" height="150" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="190.0" y="169.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Aplicação de</tspan>
+      <tspan x="190.0" font-size="18" dy="23.4" font-weight="bold">Atendimento</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Contêiner: Aplicação de</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">página única no navegador]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Tela do analista.</tspan>
+    </text>
+    <rect x="60" y="450" width="260" height="140" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="190.0" y="505.9" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Controlador de Casos</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Componente: Spring MVC]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Recebe as chamadas da tela.</tspan>
+    </text>
+    <rect x="460" y="450" width="260" height="140" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="590.0" y="496.2" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="590.0" font-size="18" font-weight="bold">Serviço de Casos</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">[Componente: Spring Bean]</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">Registra os casos e controla</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">os prazos.</tspan>
+    </text>
+    <rect x="460" y="670" width="260" height="140" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="590.0" y="716.1" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="590.0" font-size="18" font-weight="bold">Adaptador do CRM</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">[Componente: Spring Bean]</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">Chama o CRM e guarda os</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">pedidos pendentes.</tspan>
+    </text>
+    <rect x="460" y="940" width="260" height="130" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="590.0" y="981.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="590.0" font-size="18" font-weight="bold">CRM</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">Clientes e protocolos. Outra</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">equipe.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 60 952 L 60 1078 A 130.0 12 0 0 0 320 1078 L 320 952 A 130.0 12 0 0 0 60 952 Z" />
+    <ellipse cx="190.0" cy="952" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="190.0" y="1003.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Fila de Protocolos</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Contêiner: RabbitMQ]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Pedidos de protocolo</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">pendentes.</tspan>
+    </text>
+    <rect x="810" y="600" width="290" height="80" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="955.0" y="625.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="955.0" font-size="15" font-weight="bold">Tática: tempo limite</tspan>
+      <tspan x="955.0" font-size="15" dy="19.5">Desiste da chamada ao CRM depois</tspan>
+      <tspan x="955.0" font-size="15" dy="19.5">de 2 s.</tspan>
+    </text>
+    <rect x="810" y="690" width="290" height="80" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="955.0" y="715.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="955.0" font-size="15" font-weight="bold">Tática: repetição</tspan>
+      <tspan x="955.0" font-size="15" dy="19.5">Até 2 novas tentativas, com espera</tspan>
+      <tspan x="955.0" font-size="15" dy="19.5">de 1 s e depois de 2 s.</tspan>
+    </text>
+    <rect x="810" y="780" width="290" height="80" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="955.0" y="805.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="955.0" font-size="15" font-weight="bold">Tática: disjuntor</tspan>
+      <tspan x="955.0" font-size="15" dy="19.5">Abre depois de 5 falhas seguidas e</tspan>
+      <tspan x="955.0" font-size="15" dy="19.5">testa o CRM a cada 30 s.</tspan>
+    </text>
+    <rect x="60" y="1110" width="260" height="80" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="190.0" y="1135.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="15" font-weight="bold">Tática: fila</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Guarda o pedido enquanto o CRM</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">está fora.</tspan>
+    </text>
+  </g>
+  <text x="30.0" y="1276.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="18" font-weight="bold">Legenda</tspan>
+  </text>
+  <rect x="40" y="1300" width="200" height="90" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+  <text x="140.0" y="1330.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="140.0" font-size="16" font-weight="bold">Contêiner</tspan>
+    <tspan x="140.0" font-size="15" dy="19.5">Aplicação que roda à</tspan>
+    <tspan x="140.0" font-size="15" dy="19.5">parte</tspan>
+  </text>
+  <path fill="#23A2D9" stroke="#0E7DAD" d="M 254 1312 L 254 1378 A 100.0 12 0 0 0 454 1378 L 454 1312 A 100.0 12 0 0 0 254 1312 Z" />
+  <ellipse cx="354.0" cy="1312" rx="100.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+  <text x="354.0" y="1342.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="354.0" font-size="16" font-weight="bold">Banco ou fila</tspan>
+    <tspan x="354.0" font-size="15" dy="19.5">Guarda dados ou</tspan>
+    <tspan x="354.0" font-size="15" dy="19.5">mensagens</tspan>
+  </text>
+  <rect x="468" y="1300" width="200" height="90" rx="10" fill="#63BEF2" stroke="#2086C9" />
+  <text x="568.0" y="1340.0" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="568.0" font-size="16" font-weight="bold">Componente</tspan>
+    <tspan x="568.0" font-size="15" dy="19.5">Parte de um contêiner</tspan>
+  </text>
+  <rect x="682" y="1300" width="200" height="90" rx="10" fill="#8C8496" stroke="#736782" />
+  <text x="782.0" y="1340.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="782.0" font-size="16" font-weight="bold">Sistema externo</tspan>
+    <tspan x="782.0" font-size="15" dy="19.5">Outra equipe ou empresa</tspan>
+  </text>
+  <rect x="896" y="1300" width="200" height="90" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+  <text x="996.0" y="1340.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="996.0" font-size="16" font-weight="bold">Tática</tspan>
+    <tspan x="996.0" font-size="15" dy="19.5">Convenção do workshop</tspan>
+  </text>
+  <line x1="30" y1="1420" x2="150" y2="1420" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+  <text x="165.0" y="1425.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="165.0" font-size="15">seta: verbo e o que trafega, com a [tecnologia] entre colchetes</tspan>
+  </text>
+</svg>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="2000" viewBox="0 0 1120 2000" role="img">
+  <title>Sistema de Contratação de Banda Larga: diagrama de implantação com as táticas, ambiente de produção. Operadora Horizonte, exercício 2 da sessão 4, recorte da entrada do parceiro e da API</title>
+  <desc>Diagrama de implantação do modelo C4, com um único ambiente. Nós de implantação: Nuvem pública [Região principal do provedor]; Sub-rede pública (DMZ) [Sub-rede], dentro de Nuvem pública; Sub-rede de aplicações [Sub-rede privada], dentro de Nuvem pública; Cluster Kubernetes de produção [Kubernetes gerenciado], dentro de Sub-rede de aplicações; Pod da API [Pod do Kubernetes], 4 a 12 instâncias, dentro de Cluster Kubernetes de produção; Sub-rede de dados [Sub-rede privada], dentro de Nuvem pública; Banco de auditoria [PostgreSQL gerenciado], dentro de Sub-rede de dados. Nós de infraestrutura: Gateway de API [Gateway gerenciado], dentro de Sub-rede pública (DMZ) (Autentica o parceiro e limita as chamadas); Balanceador de carga [Balanceador gerenciado], dentro de Sub-rede pública (DMZ) (Reparte as chamadas entre as réplicas). Instâncias de contêiner: API de Contratação [Java e Spring Boot], dentro de Pod da API (Recebe as propostas e coordena a venda); Trilha de Auditoria [PostgreSQL], dentro de Banco de auditoria. Sistemas externos: Provedor de Identidade (Contas de clientes e vendedores); Parceiro de vendas (Envia propostas pela API. Outra empresa). Táticas, marcadas por convenção do workshop: Tática: gateway de API e limite de requisições (Até 100 propostas por minuto por parceiro); Tática: réplicas (Escala de 4 a 12 cópias conforme a carga); Tática: trilha de auditoria (Banco separado, só com inclusão). Relações: Parceiro de vendas envia as propostas para Gateway de API (JSON/HTTPS); Gateway de API repassa as chamadas autorizadas para Balanceador de carga (HTTPS); Balanceador de carga reparte as propostas entre as réplicas da API de Contratação (JSON/HTTPS); API de Contratação inclui os registros de auditoria em Trilha de Auditoria (SQL); API de Contratação busca as chaves que conferem os tokens em Provedor de Identidade (JSON/HTTPS). Legenda: nó de implantação em caixa branca de borda cinza, com o número de instâncias no canto; nó de infraestrutura em cinza-azulado; instância de contêiner em azul-claro, com cilindro para banco ou fila; sistema externo em cinza; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="2000" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Sistema de Contratação de Banda Larga: diagrama de implantação com as</tspan>
+    <tspan x="30.0" font-size="24" dy="31.2" font-weight="bold">táticas, ambiente de produção</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Operadora Horizonte, exercício 2 da sessão 4, recorte da entrada do parceiro e da API</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="420" y="340" width="680" height="1380" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="440" y="410" width="640" height="420" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="440" y="910" width="640" height="400" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="450" y="975" width="620" height="325" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="440" y="1390" width="640" height="310" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="470" y="1050" width="320" height="240" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="460" y="1450" width="320" height="230" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+    <line x1="605.0" y1="260.0" x2="605.0" y2="475.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="605.0" y1="605.0" x2="605.0" y2="690.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="605.0" y1="810.0" x2="625.0" y2="1140.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="625.0" y1="1270.0" x2="620.0" y2="1540.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="485.0" y1="1205.0" x2="185.0" y2="1205.0" stroke="#6E6E6E" stroke-width="1.6" />
+    <line x1="185.0" y1="1205.0" x2="185.0" y2="260.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="428" y="346" width="402" height="49" fill="#ffffff" />
+    <rect x="448" y="416" width="250" height="49" fill="#ffffff" />
+    <rect x="448" y="916" width="306" height="49" fill="#ffffff" />
+    <rect x="458" y="981" width="346" height="49" fill="#ffffff" />
+    <rect x="448" y="1396" width="306" height="49" fill="#ffffff" />
+    <rect x="478" y="1056" width="219" height="68" fill="#ffffff" />
+    <rect x="468" y="1456" width="250" height="68" fill="#ffffff" />
+    <rect x="619.5" y="267.9" width="155.1" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="818.5" y="617.9" width="163.1" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="618.7" y="837.9" width="242.6" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="638.9" y="1327.2" width="290.2" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="199.5" y="658.5" width="163.1" height="83.0" fill="#ffffff" rx="3" />
+    <rect x="420" y="340" width="680" height="1380" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="440" y="410" width="640" height="420" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="440" y="910" width="640" height="400" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="450" y="975" width="620" height="325" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="440" y="1390" width="640" height="310" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="470" y="1050" width="320" height="240" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <rect x="460" y="1450" width="320" height="230" rx="8" fill="none" stroke="#7A7A7A" stroke-width="1.6" />
+    <text x="434.0" y="366.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="434.0" font-size="18" font-weight="bold">Nuvem pública</tspan>
+      <tspan x="434.0" font-size="15" dy="19.5">[Nó de implantação: Região principal do provedor]</tspan>
+    </text>
+    <text x="454.0" y="436.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="454.0" font-size="18" font-weight="bold">Sub-rede pública (DMZ)</tspan>
+      <tspan x="454.0" font-size="15" dy="19.5">[Nó de implantação: Sub-rede]</tspan>
+    </text>
+    <text x="454.0" y="936.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="454.0" font-size="18" font-weight="bold">Sub-rede de aplicações</tspan>
+      <tspan x="454.0" font-size="15" dy="19.5">[Nó de implantação: Sub-rede privada]</tspan>
+    </text>
+    <text x="464.0" y="1001.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="464.0" font-size="18" font-weight="bold">Cluster Kubernetes de produção</tspan>
+      <tspan x="464.0" font-size="15" dy="19.5">[Nó de implantação: Kubernetes gerenciado]</tspan>
+    </text>
+    <text x="454.0" y="1416.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="454.0" font-size="18" font-weight="bold">Sub-rede de dados</tspan>
+      <tspan x="454.0" font-size="15" dy="19.5">[Nó de implantação: Sub-rede privada]</tspan>
+    </text>
+    <text x="484.0" y="1076.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="484.0" font-size="18" font-weight="bold">Pod da API</tspan>
+      <tspan x="484.0" font-size="15" dy="19.5">[Nó de implantação: Pod do</tspan>
+      <tspan x="484.0" font-size="15" dy="19.5">Kubernetes]</tspan>
+    </text>
+    <text x="778.0" y="1078.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="end">
+      <tspan x="778.0" font-size="20" font-weight="bold">x4 a x12</tspan>
+    </text>
+    <text x="474.0" y="1476.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="474.0" font-size="18" font-weight="bold">Banco de auditoria</tspan>
+      <tspan x="474.0" font-size="15" dy="19.5">[Nó de implantação: PostgreSQL</tspan>
+      <tspan x="474.0" font-size="15" dy="19.5">gerenciado]</tspan>
+    </text>
+    <line x1="605.0" y1="464.0" x2="605.0" y2="475.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="605.0" y1="679.0" x2="605.0" y2="690.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="624.3" y1="1129.0" x2="625.0" y2="1140.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="620.2" y1="1529.0" x2="620.0" y2="1540.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="185.0" y1="271.0" x2="185.0" y2="260.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="697.0" y="286.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="697.0" font-size="15">envia as propostas</tspan>
+      <tspan x="697.0" font-size="15" dy="19.5">para</tspan>
+      <tspan x="697.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="900.0" y="636.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="900.0" font-size="15">repassa as chamadas</tspan>
+      <tspan x="900.0" font-size="15" dy="19.5">autorizadas para</tspan>
+      <tspan x="900.0" font-size="15" dy="19.5">[HTTPS]</tspan>
+    </text>
+    <text x="740.0" y="856.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="740.0" font-size="15">reparte as propostas entre as</tspan>
+      <tspan x="740.0" font-size="15" dy="19.5">réplicas da</tspan>
+      <tspan x="740.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="784.0" y="1346.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="784.0" font-size="15">inclui os registros de auditoria em</tspan>
+      <tspan x="784.0" font-size="15" dy="19.5">[SQL]</tspan>
+    </text>
+    <text x="281.0" y="677.5" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="281.0" font-size="15">busca as chaves que</tspan>
+      <tspan x="281.0" font-size="15" dy="19.5">conferem os tokens</tspan>
+      <tspan x="281.0" font-size="15" dy="19.5">em</tspan>
+      <tspan x="281.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <rect x="40" y="140" width="290" height="120" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="185.0" y="185.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Provedor de Identidade</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Contas de clientes e vendedores.</tspan>
+    </text>
+    <rect x="460" y="140" width="290" height="120" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="605.0" y="176.2" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="605.0" font-size="18" font-weight="bold">Parceiro de vendas</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">Envia propostas pela API. Outra</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">empresa.</tspan>
+    </text>
+    <rect x="460" y="475" width="290" height="130" rx="10" fill="#ECEFF1" stroke="#546E7A" />
+    <text x="605.0" y="506.4" fill="#263238" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="605.0" font-size="18" font-weight="bold">Gateway de API</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">[Nó de infraestrutura: Gateway</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">gerenciado]</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">Autentica o parceiro e limita as</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">chamadas.</tspan>
+    </text>
+    <rect x="460" y="690" width="290" height="120" rx="10" fill="#ECEFF1" stroke="#546E7A" />
+    <text x="605.0" y="716.4" fill="#263238" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="605.0" font-size="18" font-weight="bold">Balanceador de carga</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">[Nó de infraestrutura: Balanceador</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">gerenciado]</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">Reparte as chamadas entre as</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">réplicas.</tspan>
+    </text>
+    <rect x="485" y="1140" width="280" height="130" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="625.0" y="1171.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="625.0" font-size="18" font-weight="bold">API de Contratação</tspan>
+      <tspan x="625.0" font-size="15" dy="19.5">[Instância de contêiner: Java e</tspan>
+      <tspan x="625.0" font-size="15" dy="19.5">Spring Boot]</tspan>
+      <tspan x="625.0" font-size="15" dy="19.5">Recebe as propostas e coordena a</tspan>
+      <tspan x="625.0" font-size="15" dy="19.5">venda.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 475 1552 L 475 1648 A 145.0 12 0 0 0 765 1648 L 765 1552 A 145.0 12 0 0 0 475 1552 Z" />
+    <ellipse cx="620.0" cy="1552" rx="145.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="620.0" y="1588.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="620.0" font-size="18" font-weight="bold">Trilha de Auditoria</tspan>
+      <tspan x="620.0" font-size="15" dy="19.5">[Instância de contêiner:</tspan>
+      <tspan x="620.0" font-size="15" dy="19.5">PostgreSQL]</tspan>
+      <tspan x="620.0" font-size="15" dy="19.5"> </tspan>
+    </text>
+    <rect x="790" y="475" width="280" height="100" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="930.0" y="500.2" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="930.0" font-size="15" font-weight="bold">Tática: gateway de API e</tspan>
+      <tspan x="930.0" font-size="15" dy="19.5" font-weight="bold">limite de requisições</tspan>
+      <tspan x="930.0" font-size="15" dy="19.5">Até 100 propostas por minuto por</tspan>
+      <tspan x="930.0" font-size="15" dy="19.5">parceiro.</tspan>
+    </text>
+    <rect x="810" y="1050" width="250" height="80" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="935.0" y="1075.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="935.0" font-size="15" font-weight="bold">Tática: réplicas</tspan>
+      <tspan x="935.0" font-size="15" dy="19.5">Escala de 4 a 12 cópias</tspan>
+      <tspan x="935.0" font-size="15" dy="19.5">conforme a carga.</tspan>
+    </text>
+    <rect x="800" y="1450" width="270" height="80" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="935.0" y="1475.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="935.0" font-size="15" font-weight="bold">Tática: trilha de auditoria</tspan>
+      <tspan x="935.0" font-size="15" dy="19.5">Banco separado, só com</tspan>
+      <tspan x="935.0" font-size="15" dy="19.5">inclusão.</tspan>
+    </text>
+  </g>
+  <text x="30.0" y="1786.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="18" font-weight="bold">Legenda</tspan>
+  </text>
+  <rect x="40" y="1810" width="200" height="90" rx="8" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.6" />
+  <text x="52.0" y="1834.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="52.0" font-size="16" font-weight="bold">Nó de implantação</tspan>
+    <tspan x="52.0" font-size="15" dy="19.5">Onde a instância roda</tspan>
+  </text>
+  <rect x="254" y="1810" width="200" height="90" rx="10" fill="#ECEFF1" stroke="#546E7A" />
+  <text x="354.0" y="1829.9" fill="#263238" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="354.0" font-size="16" font-weight="bold">Nó de</tspan>
+    <tspan x="354.0" font-size="16" dy="20.8" font-weight="bold">infraestrutura</tspan>
+    <tspan x="354.0" font-size="15" dy="19.5">Balanceador, firewall,</tspan>
+    <tspan x="354.0" font-size="15" dy="19.5">VPN</tspan>
+  </text>
+  <rect x="468" y="1810" width="200" height="90" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+  <text x="568.0" y="1839.7" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="568.0" font-size="16" font-weight="bold">Instância de</tspan>
+    <tspan x="568.0" font-size="16" dy="20.8" font-weight="bold">contêiner</tspan>
+    <tspan x="568.0" font-size="15" dy="19.5">Contêiner em execução</tspan>
+  </text>
+  <path fill="#23A2D9" stroke="#0E7DAD" d="M 682 1822 L 682 1888 A 100.0 12 0 0 0 882 1888 L 882 1822 A 100.0 12 0 0 0 682 1822 Z" />
+  <ellipse cx="782.0" cy="1822" rx="100.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+  <text x="782.0" y="1852.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="782.0" font-size="16" font-weight="bold">Instância de banco</tspan>
+    <tspan x="782.0" font-size="15" dy="19.5">Banco ou fila em</tspan>
+    <tspan x="782.0" font-size="15" dy="19.5">execução</tspan>
+  </text>
+  <rect x="896" y="1810" width="200" height="90" rx="10" fill="#8C8496" stroke="#736782" />
+  <text x="996.0" y="1850.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="996.0" font-size="16" font-weight="bold">Sistema externo</tspan>
+    <tspan x="996.0" font-size="15" dy="19.5">Outra equipe ou empresa</tspan>
+  </text>
+  <rect x="40" y="1914" width="200" height="90" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+  <text x="140.0" y="1954.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="140.0" font-size="16" font-weight="bold">Tática</tspan>
+    <tspan x="140.0" font-size="15" dy="19.5">Convenção do workshop</tspan>
+  </text>
+  <line x1="30" y1="2034" x2="150" y2="2034" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+  <text x="165.0" y="2039.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="165.0" font-size="15">seta: verbo e o que trafega, com a [tecnologia] entre colchetes</tspan>
+  </text>
+</svg>

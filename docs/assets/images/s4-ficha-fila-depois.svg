@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="700" viewBox="0 0 860 700" role="img">
+  <title>Depois: o pedido espera na fila. Fila, nível 2 (contêineres do Sistema de Coordenação de Reclamações)</title>
+  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Coordenação de Reclamações [Sistema de software], envolve os elementos de dentro. Contêineres: API de Casos, Java e Spring Boot (Registra os casos e integra com o CRM). Bancos e filas: Fila de Protocolos, RabbitMQ (Guarda os pedidos de protocolo pendentes). Sistemas externos: CRM (Clientes e protocolos. Outra equipe). Táticas, marcadas por convenção do workshop: Tática: fila (Guarda o pedido enquanto o CRM está fora e o entrega quando ele volta). Relações: API de Casos registra o protocolo, quando o CRM responde, em CRM (JSON/HTTPS); API de Casos publica e consome os pedidos pendentes em Fila de Protocolos (AMQP).</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="700" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Depois: o pedido espera na fila</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Fila, nível 2 (contêineres do Sistema de Coordenação de Reclamações)</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="130" width="820" height="280" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <line x1="190.0" y1="370.0" x2="190.0" y2="520.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="320.0" y1="295.0" x2="560.0" y2="295.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="136" width="412" height="49" fill="#ffffff" />
+    <rect x="203.6" y="423.5" width="186.9" height="83.0" fill="#ffffff" rx="3" />
+    <rect x="354.5" y="222.9" width="171.0" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="20" y="130" width="820" height="280" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <text x="34.0" y="156.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Sistema de Coordenação de Reclamações</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Sistema de software]</tspan>
+    </text>
+    <line x1="190.0" y1="509.0" x2="190.0" y2="520.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="549.0" y1="295.0" x2="560.0" y2="295.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="297.0" y="442.5" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="297.0" font-size="15">registra o protocolo,</tspan>
+      <tspan x="297.0" font-size="15" dy="19.5">quando o CRM responde,</tspan>
+      <tspan x="297.0" font-size="15" dy="19.5">em</tspan>
+      <tspan x="297.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="440.0" y="241.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="440.0" font-size="15">publica e consome os</tspan>
+      <tspan x="440.0" font-size="15" dy="19.5">pedidos pendentes em</tspan>
+      <tspan x="440.0" font-size="15" dy="19.5">[AMQP]</tspan>
+    </text>
+    <rect x="60" y="220" width="260" height="150" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="190.0" y="261.4" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">API de Casos</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Contêiner: Java e Spring</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Boot]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Registra os casos e integra</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">com o CRM.</tspan>
+    </text>
+    <rect x="60" y="520" width="260" height="130" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="190.0" y="561.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">CRM</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Clientes e protocolos. Outra</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">equipe.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 560 232 L 560 358 A 130.0 12 0 0 0 820 358 L 820 232 A 130.0 12 0 0 0 560 232 Z" />
+    <ellipse cx="690.0" cy="232" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="690.0" y="283.2" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="690.0" font-size="18" font-weight="bold">Fila de Protocolos</tspan>
+      <tspan x="690.0" font-size="15" dy="19.5">[Contêiner: RabbitMQ]</tspan>
+      <tspan x="690.0" font-size="15" dy="19.5">Guarda os pedidos de protocolo</tspan>
+      <tspan x="690.0" font-size="15" dy="19.5">pendentes.</tspan>
+    </text>
+    <rect x="560" y="470" width="260" height="100" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="690.0" y="495.2" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="690.0" font-size="15" font-weight="bold">Tática: fila</tspan>
+      <tspan x="690.0" font-size="15" dy="19.5">Guarda o pedido enquanto o CRM</tspan>
+      <tspan x="690.0" font-size="15" dy="19.5">está fora e o entrega quando</tspan>
+      <tspan x="690.0" font-size="15" dy="19.5">ele volta.</tspan>
+    </text>
+  </g>
+</svg>

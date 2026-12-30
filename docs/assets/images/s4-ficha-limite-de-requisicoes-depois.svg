@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="870" viewBox="0 0 760 870" role="img">
+  <title>Depois: no máximo 60 por minuto. Limite de requisições, nível 3 (componentes do Orquestrador de Ativação)</title>
+  <desc>Diagrama de componentes do modelo C4 (nível 3). Uma fronteira tracejada, Orquestrador de Ativação [Contêiner: Java e Spring Boot], envolve os elementos de dentro. Bancos e filas: Fila de Configurações, RabbitMQ (Configurações a enviar). Componentes: Adaptador da Gerência, Spring AMQP (Lê da fila e envia a configuração). Sistemas externos: Gerência de Rede (Aceita até 60 configurações por minuto). Táticas, marcadas por convenção do workshop: Tática: limite de requisições (Até 60 configurações por minuto, somando todas as réplicas; o resto espera na fila). Relações: Adaptador da Gerência consome as configurações de Fila de Configurações (AMQP); Adaptador da Gerência envia a configuração para Gerência de Rede (API do fornecedor, até 60 por minuto).</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="870" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Depois: no máximo 60 por minuto</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Limite de requisições, nível 3 (componentes do Orquestrador de Ativação)</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="360" width="420" height="230" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <line x1="185.0" y1="430.0" x2="185.0" y2="280.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="185.0" y1="560.0" x2="185.0" y2="700.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="366" width="271" height="49" fill="#ffffff" />
+    <rect x="199.4" y="287.9" width="139.2" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="198.6" y="612.9" width="218.7" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="20" y="360" width="420" height="230" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <text x="34.0" y="386.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Orquestrador de Ativação</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Contêiner: Java e Spring Boot]</tspan>
+    </text>
+    <line x1="185.0" y1="291.0" x2="185.0" y2="280.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="185.0" y1="689.0" x2="185.0" y2="700.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="269.0" y="306.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="269.0" font-size="15">consome as</tspan>
+      <tspan x="269.0" font-size="15" dy="19.5">configurações de</tspan>
+      <tspan x="269.0" font-size="15" dy="19.5">[AMQP]</tspan>
+    </text>
+    <text x="308.0" y="631.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="308.0" font-size="15">envia a configuração para</tspan>
+      <tspan x="308.0" font-size="15" dy="19.5">[API do fornecedor, até 60</tspan>
+      <tspan x="308.0" font-size="15" dy="19.5">por minuto]</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 60 152 L 60 268 A 125.0 12 0 0 0 310 268 L 310 152 A 125.0 12 0 0 0 60 152 Z" />
+    <ellipse cx="185.0" cy="152" rx="125.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="185.0" y="207.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Fila de Configurações</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Contêiner: RabbitMQ]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Configurações a enviar.</tspan>
+    </text>
+    <rect x="60" y="430" width="250" height="130" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="185.0" y="471.2" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Adaptador da Gerência</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Componente: Spring AMQP]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Lê da fila e envia a</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">configuração.</tspan>
+    </text>
+    <rect x="60" y="700" width="250" height="130" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="185.0" y="741.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Gerência de Rede</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Aceita até 60 configurações</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">por minuto.</tspan>
+    </text>
+    <rect x="480" y="430" width="250" height="140" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="605.0" y="455.8" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="605.0" font-size="15" font-weight="bold">Tática: limite de</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5" font-weight="bold">requisições</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">Até 60 configurações por</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">minuto, somando todas as</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">réplicas; o resto espera na</tspan>
+      <tspan x="605.0" font-size="15" dy="19.5">fila.</tspan>
+    </text>
+  </g>
+</svg>

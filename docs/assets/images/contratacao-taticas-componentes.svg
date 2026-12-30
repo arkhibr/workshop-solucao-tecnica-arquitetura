@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1700" viewBox="0 0 1120 1700" role="img">
+  <title>API de Contratação: diagrama de componentes com as táticas de desempenho e de segurança. Operadora Horizonte, exercício 2 da sessão 4, recorte do desconto e do preço</title>
+  <desc>Diagrama de componentes do modelo C4 (nível 3). Uma fronteira tracejada, API de Contratação [Contêiner: Java e Spring Boot], envolve os elementos de dentro. Contêineres: Portal de Vendas, Aplicação web (Tela do vendedor e do supervisor). Bancos e filas: Trilha de Auditoria, PostgreSQL (Só aceita inclusão. Guarda por 5 anos). Componentes: Controlador de Propostas, Spring MVC (Recebe as chamadas da loja e do portal); Segurança, Spring Security (Confere o token e o perfil do usuário); Serviço de Contratação, Java (Coordena a venda); Motor de Preços, Java (Calcula o preço do plano); Registrador de Auditoria, Spring Bean (Grava autor, ação, horário e origem). Sistemas externos: Provedor de Identidade (Contas de clientes e vendedores). Táticas, marcadas por convenção do workshop: Tática: autenticação e autorização por perfil (Token do provedor; só o supervisor aplica desconto); Tática: cache (Guarda a tabela de preços do dia na memória); Tática: trilha de auditoria (Cada desconto fica registrado por 5 anos). Relações: Portal de Vendas envia as propostas e os descontos para Controlador de Propostas (JSON/HTTPS); Controlador de Propostas confere o token e o perfil com Segurança; Segurança busca as chaves que conferem o token em Provedor de Identidade (JSON/HTTPS); Controlador de Propostas entrega a proposta ao Serviço de Contratação; Serviço de Contratação calcula o preço com Motor de Preços; Serviço de Contratação registra cada desconto no Registrador de Auditoria; Registrador de Auditoria inclui o registro em Trilha de Auditoria (SQL). Legenda: pessoa em azul-escuro, contêiner em azul-claro, banco ou fila em cilindro, componente em azul mais claro, sistema externo em cinza e tática em etiqueta verde tracejada, que é convenção do workshop; cada seta leva um verbo, o que trafega e, entre colchetes, a tecnologia.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="1700" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">API de Contratação: diagrama de componentes com as táticas de desempenho</tspan>
+    <tspan x="30.0" font-size="24" dy="31.2" font-weight="bold">e de segurança</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Operadora Horizonte, exercício 2 da sessão 4, recorte do desconto e do preço</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="380" width="760" height="860" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <line x1="294.0" y1="280.0" x2="294.0" y2="460.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="320.0" y1="530.0" x2="460.0" y2="530.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="590.0" y1="460.0" x2="590.0" y2="220.0" stroke="#6E6E6E" stroke-width="1.6" />
+    <line x1="590.0" y1="220.0" x2="840.0" y2="220.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="190.0" y1="600.0" x2="190.0" y2="720.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="320.0" y1="790.0" x2="460.0" y2="790.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="190.0" y1="860.0" x2="190.0" y2="980.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="190.0" y1="1120.0" x2="190.0" y2="1340.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="386" width="258" height="49" fill="#ffffff" />
+    <rect x="308.5" y="297.9" width="171.0" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="344.2" y="455.9" width="91.5" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="604.5" y="267.9" width="163.1" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="203.5" y="646.6" width="179.0" height="26.8" fill="#ffffff" rx="3" />
+    <rect x="348.2" y="725.2" width="83.5" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="203.6" y="897.2" width="186.9" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="204.5" y="1267.2" width="171.0" height="45.5" fill="#ffffff" rx="3" />
+    <rect x="20" y="380" width="760" height="860" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <text x="34.0" y="406.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">API de Contratação</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Contêiner: Java e Spring Boot]</tspan>
+    </text>
+    <line x1="294.0" y1="449.0" x2="294.0" y2="460.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="449.0" y1="530.0" x2="460.0" y2="530.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="829.0" y1="220.0" x2="840.0" y2="220.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="190.0" y1="709.0" x2="190.0" y2="720.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="449.0" y1="790.0" x2="460.0" y2="790.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="190.0" y1="969.0" x2="190.0" y2="980.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="190.0" y1="1329.0" x2="190.0" y2="1340.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="394.0" y="316.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="394.0" font-size="15">envia as propostas e</tspan>
+      <tspan x="394.0" font-size="15" dy="19.5">os descontos para</tspan>
+      <tspan x="394.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="390.0" y="474.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="390.0" font-size="15">confere o</tspan>
+      <tspan x="390.0" font-size="15" dy="19.5">token e o</tspan>
+      <tspan x="390.0" font-size="15" dy="19.5">perfil com</tspan>
+    </text>
+    <text x="686.0" y="286.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="686.0" font-size="15">busca as chaves que</tspan>
+      <tspan x="686.0" font-size="15" dy="19.5">conferem o token em</tspan>
+      <tspan x="686.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="293.0" y="665.6" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="293.0" font-size="15">entrega a proposta ao</tspan>
+    </text>
+    <text x="390.0" y="744.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="390.0" font-size="15">calcula o</tspan>
+      <tspan x="390.0" font-size="15" dy="19.5">preço com</tspan>
+    </text>
+    <text x="297.0" y="916.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="297.0" font-size="15">registra cada desconto</tspan>
+      <tspan x="297.0" font-size="15" dy="19.5">no</tspan>
+    </text>
+    <text x="290.0" y="1286.2" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="290.0" font-size="15">inclui o registro em</tspan>
+      <tspan x="290.0" font-size="15" dy="19.5">[SQL]</tspan>
+    </text>
+    <rect x="60" y="130" width="260" height="150" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="190.0" y="181.2" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Portal de Vendas</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Contêiner: Aplicação web]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Tela do vendedor e do</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">supervisor.</tspan>
+    </text>
+    <rect x="840" y="150" width="260" height="140" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="970.0" y="196.2" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="18" font-weight="bold">Provedor de Identidade</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">Contas de clientes e</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">vendedores.</tspan>
+    </text>
+    <rect x="60" y="460" width="260" height="140" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="190.0" y="494.5" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Controlador de</tspan>
+      <tspan x="190.0" font-size="18" dy="23.4" font-weight="bold">Propostas</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Componente: Spring MVC]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Recebe as chamadas da loja e</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">do portal.</tspan>
+    </text>
+    <rect x="460" y="460" width="260" height="140" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="590.0" y="506.2" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="590.0" font-size="18" font-weight="bold">Segurança</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">[Componente: Spring Security]</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">Confere o token e o perfil do</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">usuário.</tspan>
+    </text>
+    <rect x="60" y="720" width="260" height="140" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="190.0" y="775.9" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Serviço de Contratação</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Componente: Java]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Coordena a venda.</tspan>
+    </text>
+    <rect x="460" y="720" width="260" height="140" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="590.0" y="775.9" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="590.0" font-size="18" font-weight="bold">Motor de Preços</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">[Componente: Java]</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">Calcula o preço do plano.</tspan>
+    </text>
+    <rect x="60" y="980" width="260" height="140" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="190.0" y="1014.5" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Registrador de</tspan>
+      <tspan x="190.0" font-size="18" dy="23.4" font-weight="bold">Auditoria</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Componente: Spring Bean]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Grava autor, ação, horário e</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">origem.</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 60 1352 L 60 1478 A 130.0 12 0 0 0 320 1478 L 320 1352 A 130.0 12 0 0 0 60 1352 Z" />
+    <ellipse cx="190.0" cy="1352" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="190.0" y="1403.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Trilha de Auditoria</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Contêiner: PostgreSQL]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Só aceita inclusão. Guarda por</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">5 anos.</tspan>
+    </text>
+    <rect x="840" y="460" width="260" height="100" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="970.0" y="485.2" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="15" font-weight="bold">Tática: autenticação e</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5" font-weight="bold">autorização por perfil</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">Token do provedor; só o</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">supervisor aplica desconto.</tspan>
+    </text>
+    <rect x="840" y="740" width="260" height="80" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="970.0" y="765.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="15" font-weight="bold">Tática: cache</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">Guarda a tabela de preços do</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">dia na memória.</tspan>
+    </text>
+    <rect x="460" y="1000" width="260" height="100" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="590.0" y="1025.2" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="590.0" font-size="15" font-weight="bold">Tática: trilha de</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5" font-weight="bold">auditoria</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">Cada desconto fica registrado</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">por 5 anos.</tspan>
+    </text>
+  </g>
+  <text x="30.0" y="1546.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="18" font-weight="bold">Legenda</tspan>
+  </text>
+  <rect x="40" y="1570" width="200" height="90" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+  <text x="140.0" y="1600.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="140.0" font-size="16" font-weight="bold">Contêiner</tspan>
+    <tspan x="140.0" font-size="15" dy="19.5">Aplicação que roda à</tspan>
+    <tspan x="140.0" font-size="15" dy="19.5">parte</tspan>
+  </text>
+  <path fill="#23A2D9" stroke="#0E7DAD" d="M 254 1582 L 254 1648 A 100.0 12 0 0 0 454 1648 L 454 1582 A 100.0 12 0 0 0 254 1582 Z" />
+  <ellipse cx="354.0" cy="1582" rx="100.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+  <text x="354.0" y="1612.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="354.0" font-size="16" font-weight="bold">Banco ou fila</tspan>
+    <tspan x="354.0" font-size="15" dy="19.5">Guarda dados ou</tspan>
+    <tspan x="354.0" font-size="15" dy="19.5">mensagens</tspan>
+  </text>
+  <rect x="468" y="1570" width="200" height="90" rx="10" fill="#63BEF2" stroke="#2086C9" />
+  <text x="568.0" y="1610.0" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="568.0" font-size="16" font-weight="bold">Componente</tspan>
+    <tspan x="568.0" font-size="15" dy="19.5">Parte de um contêiner</tspan>
+  </text>
+  <rect x="682" y="1570" width="200" height="90" rx="10" fill="#8C8496" stroke="#736782" />
+  <text x="782.0" y="1610.0" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="782.0" font-size="16" font-weight="bold">Sistema externo</tspan>
+    <tspan x="782.0" font-size="15" dy="19.5">Outra equipe ou empresa</tspan>
+  </text>
+  <rect x="896" y="1570" width="200" height="90" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+  <text x="996.0" y="1610.0" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <tspan x="996.0" font-size="16" font-weight="bold">Tática</tspan>
+    <tspan x="996.0" font-size="15" dy="19.5">Convenção do workshop</tspan>
+  </text>
+  <line x1="30" y1="1690" x2="150" y2="1690" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+  <text x="165.0" y="1695.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="165.0" font-size="15">seta: verbo e o que trafega, com a [tecnologia] entre colchetes</tspan>
+  </text>
+</svg>

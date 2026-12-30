@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="850" viewBox="0 0 760 850" role="img">
+  <title>Antes: cada pedido espera o CRM cair de novo. Disjuntor, diagrama dinâmico (componentes da API de Casos)</title>
+  <desc>Diagrama dinâmico do modelo C4: as setas são numeradas na ordem em que as chamadas acontecem. Uma fronteira tracejada, API de Casos [Contêiner: Java e Spring Boot], envolve os elementos de dentro. Componentes: Serviço de Casos, Spring Bean (Registra os casos e controla os prazos); Adaptador do CRM, Spring Bean (Chama o CRM). Sistemas externos: CRM (Fora do ar há 20 minutos). Relações: Serviço de Casos 1. pede o protocolo ao Adaptador do CRM; Adaptador do CRM 2. chama e espera 2 s, sem resposta, o CRM (JSON/HTTPS); Adaptador do CRM 3. devolve o erro ao Serviço de Casos. Chamadas que falham, em vermelho tracejado: Adaptador do CRM 2. chama e espera 2 s, sem resposta, o CRM.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+    <marker id="seta-falha" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B3261E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="850" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Antes: cada pedido espera o CRM cair de novo</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Disjuntor, diagrama dinâmico (componentes da API de Casos)</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="130" width="440" height="440" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <line x1="135.0" y1="330.0" x2="135.0" y2="420.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="185.0" y1="550.0" x2="185.0" y2="680.0" stroke="#B3261E" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#seta-falha)" />
+    <line x1="235.0" y1="420.0" x2="235.0" y2="330.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="136" width="258" height="49" fill="#ffffff" />
+    <rect x="248.6" y="338.6" width="186.9" height="26.8" fill="#ffffff" rx="3" />
+    <rect x="198.6" y="592.9" width="186.9" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="248.5" y="384.6" width="171.0" height="26.8" fill="#ffffff" rx="3" />
+    <rect x="20" y="130" width="440" height="440" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <text x="34.0" y="156.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">API de Casos</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Contêiner: Java e Spring Boot]</tspan>
+    </text>
+    <line x1="135.0" y1="409.0" x2="135.0" y2="420.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="185.0" y1="669.0" x2="185.0" y2="680.0" stroke="#B3261E" stroke-width="2" marker-end="url(#seta-falha)" />
+    <line x1="235.0" y1="341.0" x2="235.0" y2="330.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="342.0" y="357.6" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="342.0" font-size="15">1. pede o protocolo ao</tspan>
+    </text>
+    <text x="292.0" y="611.9" fill="#B3261E" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="292.0" font-size="15">2. chama e espera 2 s,</tspan>
+      <tspan x="292.0" font-size="15" dy="19.5">sem resposta, o</tspan>
+      <tspan x="292.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="334.0" y="403.6" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="334.0" font-size="15">3. devolve o erro ao</tspan>
+    </text>
+    <rect x="60" y="200" width="250" height="130" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="185.0" y="241.2" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Serviço de Casos</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Componente: Spring Bean]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Registra os casos e controla</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">os prazos.</tspan>
+    </text>
+    <rect x="60" y="420" width="250" height="130" rx="10" fill="#63BEF2" stroke="#2086C9" />
+    <text x="185.0" y="470.9" fill="#0B2A44" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Adaptador do CRM</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Componente: Spring Bean]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Chama o CRM.</tspan>
+    </text>
+    <rect x="60" y="680" width="250" height="130" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="185.0" y="730.9" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">CRM</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Fora do ar há 20 minutos.</tspan>
+    </text>
+  </g>
+</svg>

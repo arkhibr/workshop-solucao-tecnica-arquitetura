@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="900" viewBox="0 0 820 900" role="img">
+  <title>Antes: cada sistema guarda as próprias senhas. Autenticação, nível 2 (contêineres do Sistema de Ativação de Rede)</title>
+  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Ativação de Rede [Sistema de software], envolve os elementos de dentro. Pessoas: Analista do NOC (Trata as ativações com falha). Contêineres: Painel de Ativação, Aplicação de página única (Tela do NOC); Orquestrador de Ativação, Java e Spring Boot (Confere a senha no próprio banco). Relações: Analista do NOC entra com usuário e senha em Painel de Ativação (HTTPS); Painel de Ativação envia usuário e senha para Orquestrador de Ativação (JSON/HTTPS).</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="900" fill="#ffffff" />
+  <text x="30.0" y="44.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Antes: cada sistema guarda as próprias senhas</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Autenticação, nível 2 (contêineres do Sistema de Ativação de Rede)</tspan>
+  </text>
+  <g opacity="0.35" />
+  <g>
+    <rect x="20" y="400" width="420" height="460" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <line x1="185.0" y1="320.0" x2="185.0" y2="470.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="185.0" y1="610.0" x2="185.0" y2="700.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="406" width="304" height="49" fill="#ffffff" />
+    <rect x="199.5" y="327.9" width="163.1" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="198.5" y="622.9" width="179.0" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="20" y="400" width="420" height="460" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <text x="34.0" y="426.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Sistema de Ativação de Rede</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Sistema de software]</tspan>
+    </text>
+    <line x1="185.0" y1="459.0" x2="185.0" y2="470.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="185.0" y1="689.0" x2="185.0" y2="700.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="281.0" y="346.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="281.0" font-size="15">entra com usuário e</tspan>
+      <tspan x="281.0" font-size="15" dy="19.5">senha em</tspan>
+      <tspan x="281.0" font-size="15" dy="19.5">[HTTPS]</tspan>
+    </text>
+    <text x="288.0" y="641.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="288.0" font-size="15">envia usuário e senha</tspan>
+      <tspan x="288.0" font-size="15" dy="19.5">para</tspan>
+      <tspan x="288.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <circle cx="185.0" cy="168.0" r="38.0" fill="#083F75" stroke="#06315C" />
+    <rect x="60" y="190.8" width="250" height="129.2" rx="24" fill="#083F75" stroke="#06315C" />
+    <text x="185.0" y="241.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Analista do NOC</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Pessoa]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Trata as ativações com falha.</tspan>
+    </text>
+    <rect x="60" y="470" width="250" height="140" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="185.0" y="516.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Painel de Ativação</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Contêiner: Aplicação de</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">página única]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Tela do NOC.</tspan>
+    </text>
+    <rect x="60" y="700" width="250" height="140" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="185.0" y="724.7" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="185.0" font-size="18" font-weight="bold">Orquestrador de</tspan>
+      <tspan x="185.0" font-size="18" dy="23.4" font-weight="bold">Ativação</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">[Contêiner: Java e Spring</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Boot]</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">Confere a senha no próprio</tspan>
+      <tspan x="185.0" font-size="15" dy="19.5">banco.</tspan>
+    </text>
+  </g>
+</svg>

@@ -103,3 +103,50 @@ Limite de 2 rodadas de devolução da Larissa; depois disso a issue vai para `bl
 | R1-5 *failover* sem itálico | `docs/sessao-03-*/index.md`, plano pedagógico | Larissa (rodada 1) | 1 | corrigido |
 | C1 setas cobertas pelo rótulo e bordas apagadas pelo fundo dos textos | `scripts/gerar_diagramas.py` e diagramas de implantação | Diana (correção final autorizada) | 1 | corrigido: rótulos deslocados, caixas afastadas, bordas redesenhadas sobre os fundos |
 | C2 G5 intermitente nos links do NIST | bibliografia, síntese da S3, `scripts/verificar_links.py` | Diana (correção final autorizada) | 1 | corrigido: DOI das SP 800-77 e 800-41, e 404 no HEAD conferido com GET |
+
+## Sessão 4 (ARKH-176)
+
+A sessão 4 foi pedida na ARKH-176 e coordenada pela Diana Lopes. O solicitante aceitou as recomendações do card de perguntas e as premissas ("Pode seguir"). O ramo é `wksp/ARKH-176`, criado a partir da `main`.
+
+### Decisões do solicitante
+
+- 120 min em quatro blocos de 30 min: dois de teoria alternados com dois de prática, sem folga.
+- Três grupos de táticas: confiabilidade (R), desempenho (P) e segurança (F). Suportabilidade, usabilidade e restrições ficam fora, com link para os mecanismos da S2.
+- Fichas de consulta para 13 táticas, cada uma com problema, cenário de qualidade, diagrama antes e depois, nível do C4, efeito colateral e quando não usar. A aula apresenta algumas de cada grupo, e as demais ficam para consulta.
+- Diagramas de contêineres, de componentes, de implantação e dinâmico. O dinâmico entra com uma parte curta de teoria e segue o c4model.com.
+- Casos com os nomes e as tecnologias já publicados: Reclame Aqui no exemplo, Ativação de Rede no estudo de caso e Contratação de Banda Larga nos exercícios.
+- O exercício final, com uma solução do trabalho do participante, sai da S3 e fecha a S4, com as táticas.
+- Marca visual de tática é convenção do workshop, e a página diz isso. Atribuição a Bass, Clements e Kazman só no que for conferido; o restante usa fontes abertas registradas na bibliografia.
+- Site em Zensical. Anonimização mantida: o nome do cliente não aparece em arquivo, commit ou PR.
+
+### Desenho da sessão
+
+| Bloco | Páginas | Conteúdo |
+|---|---|---|
+| Teoria 1 | `do-cenario-ao-diagrama.md`, `diagrama-dinamico.md`, `taticas-de-confiabilidade.md`, `exemplo-arquitetural.md` | Do cenário à tática e ao diagrama, notação do diagrama dinâmico, cinco fichas de confiabilidade e a falha do CRM no exemplo Reclame Aqui |
+| Prática 1 | `oficina-de-ferramentas.md` | Falha do Inventário de Rede na Contratação: diagrama dinâmico da falha e diagrama de contêineres antes e depois (exercício 1) |
+| Teoria 2 | `taticas-de-desempenho.md`, `taticas-de-seguranca.md`, `estudo-de-caso.md` | Quatro fichas de desempenho, quatro de segurança e o estudo de caso da Ativação de Rede, com os conflitos entre táticas |
+| Prática 2 | `oficina-de-carga-e-acesso.md` | Pico de carga e controle de acesso na Contratação, nos diagramas de componentes e de implantação (exercício 2) |
+| Depois da aula | `exercicios.md`, `sintese-e-referencias.md` | Exercício 3 (pedidos vagos em cenários e táticas) e exercício 4 (solução do participante com táticas) |
+
+### Etapas e critérios de aceite
+
+| Etapa | Responsável | Critério de aceite | Situação |
+|---|---|---|---|
+| Perguntas e decisões | Diana Lopes | Respostas do solicitante registradas na issue | concluída |
+| Bibliografia da S4 | Beatriz Rocha | Fontes abertas com link oficial para diagrama dinâmico, táticas de disponibilidade, tempo limite, repetição, disjuntor, fila, cache, limite de requisições, escala horizontal, identidade federada, RBAC, gateway e auditoria | concluída |
+| Plano pedagógico e exercícios | Beatriz Rocha | Objetivos por Bloom; quatro degraus; cada grupo de táticas em ao menos um exercício | concluída |
+| Roteiro, `workshop.toml` e nav | Beatriz Rocha | Quatro blocos de 30 min (2 de teoria e 2 de prática) declarados e conferidos pelo G1 | concluída |
+| Fichas, teoria, exemplo, estudo de caso e síntese | Beatriz Rocha | 13 fichas com diagrama antes e depois; exemplo e estudo de caso montados em passos, com no máximo três elementos novos por passo; diagrama dinâmico de uma falha com chamadas numeradas | concluída |
+| Diagramas, figuras e oficinas | Beatriz Rocha | Letra igual ou maior que a da S3 depois do PR #6; sem seta escondida, texto cortado ou rótulo sobre caixa (conferido por teste); modelo `.drawio` e entrega mínima por oficina; G6 com o diagrama dinâmico | concluída |
+| Coerência do site | Beatriz Rocha | Página inicial, agenda, critérios de sucesso, README e trechos da S1, S2 e S3 sobre três encontros e o exercício 4 atualizados e registrados de novo no G7 | concluída |
+| Portões locais | Beatriz Rocha | G1 a G7 verdes, com `arkhi-humanizer` em todas as páginas novas e alteradas | concluída |
+| Validação como participante e revisão editorial | Larissa | Parecer favorável, em até 2 rodadas de devolução, com os experimentos das duas oficinas refeitos no draw.io | pendente |
+| Revisão e merge do PR | Marco Mendes (solicitante) | Merge, que vale como aceite | pendente |
+
+### Devoluções da S4
+
+Limite de 2 rodadas de devolução da Larissa; depois disso a issue vai para `blocked` e o caso volta à coordenação.
+
+| Item | Arquivo | Origem | Devoluções | Situação |
+|---|---|---|---|---|

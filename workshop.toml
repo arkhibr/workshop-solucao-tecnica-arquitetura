@@ -1,7 +1,8 @@
 # Parâmetros do workshop, lidos pelos portões (scripts/ e tests/).
 # [workshop] e [[sessoes]] são do organizador; [portoes] é do técnico.
-# As três sessões estão completas. A S3 (ARKH-168) trata do diagrama de
-# implantação, em quatro blocos de 30 min.
+# As quatro sessões estão completas. A S3 (ARKH-168) trata do diagrama de
+# implantação, e a S4 (ARKH-176), das táticas de confiabilidade, desempenho e
+# segurança nos diagramas do C4, as duas em quatro blocos de 30 min.
 
 [workshop]
 titulo = "Solução técnica e arquitetura: representação de soluções com o modelo C4"
@@ -77,6 +78,13 @@ imagens = [
   "contratacao-implantacao-producao.svg",
 ]
 
+[[sessoes]]
+slug = "sessao-04-c4-taticas"
+titulo = "Táticas de confiabilidade, desempenho e segurança nos diagramas do C4"
+duracao_min = 120
+completa = true
+imagens = []
+
 [portoes]
 # G5: novas tentativas por link externo antes de reprovar.
 links_externos_tentativas = 3
@@ -86,10 +94,12 @@ links_ignorados = []
 # sem folga por decisão do solicitante na revisão humana (F7, 01/12/2026).
 # A S2 tem seis blocos de 20 min sem folga, por decisão do solicitante (S2).
 # A S3 tem quatro blocos de 30 min sem folga, por decisão do solicitante (ARKH-168).
+# A S4 repete a forma da S3, por decisão do solicitante (ARKH-176).
 sessoes_sem_intervalo = [
   "sessao-01-c4-e-requisitos",
   "sessao-02-c4-conteineres-e-componentes",
   "sessao-03-c4-implantacao",
+  "sessao-04-c4-taticas",
 ]
 # Sessões completas cujas páginas ainda estão sendo escritas: os portões não
 # exigem páginas de papel fixo, roteiro, transição nem página no nav, mas validam tudo o que
@@ -105,6 +115,12 @@ tipos = { "Teoria" = 3, "Prática" = 3 }
 
 # A S3 tem quatro blocos de 30 min: 2 de teoria alternados com 2 de prática.
 [portoes.roteiros.sessao-03-c4-implantacao]
+blocos = 4
+minutos_por_bloco = 30
+tipos = { "Teoria" = 2, "Prática" = 2 }
+
+# A S4 tem quatro blocos de 30 min: 2 de teoria alternados com 2 de prática.
+[portoes.roteiros.sessao-04-c4-taticas]
 blocos = 4
 minutos_por_bloco = 30
 tipos = { "Teoria" = 2, "Prática" = 2 }
@@ -135,6 +151,13 @@ marcador = "[Componente"
 [[portoes.diagramas.niveis]]
 sufixo = "implantacao"
 marcador = "[Nó de implantação"
+
+# Diagrama dinâmico (S4): um .drawio cujo nome contém o sufixo precisa ter, em
+# cada página, setas numeradas em sequência a partir de 1 ("1. ...", "2. ..."),
+# no mínimo duas, porque a ordem das chamadas é o que o diagrama mostra.
+[portoes.diagramas.dinamico]
+sufixo = "dinamico"
+minimo_de_setas_numeradas = 2
 
 # Anonimização pedida pelo solicitante: o nome da organização real não aparece
 # no repositório público. O termo fica só como hash; para incluir outro, use

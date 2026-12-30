@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1092" viewBox="0 38 1120 1092" role="img">
+  <title>Passo 3 de 5: desempenho: a fila e o ritmo da gerência. Sistema de Ativação de Rede, construção gradual do diagrama de contêineres</title>
+  <desc>Diagrama de contêineres do modelo C4 (nível 2). Uma fronteira tracejada, Sistema de Ativação de Rede [Sistema de software], envolve os elementos de dentro. Entram neste passo, em cor plena: Fila de Configurações, Tática: réplicas e limite de requisições, Tática: processamento assíncrono. Aparecem esmaecidos, porque vieram de passos anteriores: Analista do NOC, Gestão de Pedidos, Sistema de Ativação de Rede, Painel de Ativação, Orquestrador de Ativação, Gerência de Rede. Pessoas: Analista do NOC (Trata as ativações com falha). Contêineres: Painel de Ativação, Aplicação de página única (Tela do NOC e do gestor); Orquestrador de Ativação, Java e Spring Boot (Conduz cada ativação pelas etapas). Bancos e filas: Fila de Configurações, RabbitMQ (Configurações a enviar à gerência). Sistemas externos: Gestão de Pedidos (Envia os pedidos vendidos. Outra equipe); Gerência de Rede (Aceita até 60 configurações por minuto. Fornecedor). Táticas, marcadas por convenção do workshop: Tática: réplicas e limite de requisições (Duas cópias do orquestrador; juntas, enviam até 60 configurações por minuto); Tática: processamento assíncrono (A ativação segue; a configuração espera a gerência). Relações: Analista do NOC trata as ativações com falha em Painel de Ativação (HTTPS); Painel de Ativação pede os reenvios ao Orquestrador de Ativação (JSON/HTTPS); Gestão de Pedidos envia os pedidos vendidos para Orquestrador de Ativação (JSON/HTTPS); Orquestrador de Ativação publica e consome as configurações em Fila de Configurações (AMQP); Orquestrador de Ativação envia as configurações para Gerência de Rede (API do fornecedor).</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6E6E" />
+    </marker>
+  </defs>
+  <rect x="0" y="38" width="1120" height="1092" fill="#ffffff" />
+  <text x="30.0" y="82.0" fill="#222222" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+    <tspan x="30.0" font-size="24" font-weight="bold">Passo 3 de 5: desempenho: a fila e o ritmo da gerência</tspan>
+    <tspan x="30.0" font-size="16" dy="20.8">Sistema de Ativação de Rede, construção gradual do diagrama de contêineres</tspan>
+  </text>
+  <g opacity="0.35">
+    <rect x="20" y="400" width="760" height="524" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <line x1="190.0" y1="320.0" x2="190.0" y2="480.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="320.0" y1="555.0" x2="460.0" y2="555.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="918.0" y1="290.0" x2="720.0" y2="510.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="720.0" y1="502.5" x2="866.0" y2="800.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="28" y="406" width="304" height="49" fill="#ffffff" />
+    <rect x="203.6" y="327.9" width="186.9" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="336.3" y="482.9" width="107.4" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="885.4" y="347.9" width="139.2" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="898.5" y="707.9" width="163.1" height="64.2" fill="#ffffff" rx="3" />
+    <rect x="20" y="400" width="760" height="524" rx="8" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="8 4" />
+    <text x="34.0" y="426.0" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="start">
+      <tspan x="34.0" font-size="18" font-weight="bold">Sistema de Ativação de Rede</tspan>
+      <tspan x="34.0" font-size="15" dy="19.5">[Sistema de software]</tspan>
+    </text>
+    <line x1="190.0" y1="469.0" x2="190.0" y2="480.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="449.0" y1="555.0" x2="460.0" y2="555.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="727.4" y1="501.8" x2="720.0" y2="510.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <line x1="861.2" y1="790.1" x2="866.0" y2="800.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="297.0" y="346.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="297.0" font-size="15">trata as ativações com</tspan>
+      <tspan x="297.0" font-size="15" dy="19.5">falha em</tspan>
+      <tspan x="297.0" font-size="15" dy="19.5">[HTTPS]</tspan>
+    </text>
+    <text x="390.0" y="501.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="390.0" font-size="15">pede os</tspan>
+      <tspan x="390.0" font-size="15" dy="19.5">reenvios ao</tspan>
+      <tspan x="390.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="955.0" y="366.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="955.0" font-size="15">envia os pedidos</tspan>
+      <tspan x="955.0" font-size="15" dy="19.5">vendidos para</tspan>
+      <tspan x="955.0" font-size="15" dy="19.5">[JSON/HTTPS]</tspan>
+    </text>
+    <text x="980.0" y="726.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="980.0" font-size="15">envia as</tspan>
+      <tspan x="980.0" font-size="15" dy="19.5">configurações para</tspan>
+      <tspan x="980.0" font-size="15" dy="19.5">[API do fornecedor]</tspan>
+    </text>
+    <circle cx="190.0" cy="168.0" r="38.0" fill="#083F75" stroke="#06315C" />
+    <rect x="60" y="190.8" width="260" height="129.2" rx="24" fill="#083F75" stroke="#06315C" />
+    <text x="190.0" y="241.3" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Analista do NOC</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Pessoa]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Trata as ativações com falha.</tspan>
+    </text>
+    <rect x="840" y="150" width="260" height="140" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="970.0" y="196.2" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="18" font-weight="bold">Gestão de Pedidos</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">Envia os pedidos vendidos.</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">Outra equipe.</tspan>
+    </text>
+    <rect x="60" y="480" width="260" height="150" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="190.0" y="531.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="190.0" font-size="18" font-weight="bold">Painel de Ativação</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">[Contêiner: Aplicação de</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">página única]</tspan>
+      <tspan x="190.0" font-size="15" dy="19.5">Tela do NOC e do gestor.</tspan>
+    </text>
+    <rect x="460" y="480" width="260" height="150" rx="10" fill="#23A2D9" stroke="#0E7DAD" />
+    <text x="590.0" y="509.7" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="590.0" font-size="18" font-weight="bold">Orquestrador de</tspan>
+      <tspan x="590.0" font-size="18" dy="23.4" font-weight="bold">Ativação</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">[Contêiner: Java e Spring</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">Boot]</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">Conduz cada ativação pelas</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">etapas.</tspan>
+    </text>
+    <rect x="840" y="800" width="260" height="140" rx="10" fill="#8C8496" stroke="#736782" />
+    <text x="970.0" y="846.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="970.0" font-size="18" font-weight="bold">Gerência de Rede</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">[Sistema externo]</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">Aceita até 60 configurações</tspan>
+      <tspan x="970.0" font-size="15" dy="19.5">por minuto. Fornecedor.</tspan>
+    </text>
+  </g>
+  <g>
+    <line x1="590.0" y1="630.0" x2="590.0" y2="760.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <rect x="604.5" y="662.9" width="171.0" height="64.2" fill="#ffffff" rx="3" />
+    <line x1="590.0" y1="749.0" x2="590.0" y2="760.0" stroke="#6E6E6E" stroke-width="1.6" marker-end="url(#seta)" />
+    <text x="690.0" y="681.9" fill="#333333" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="690.0" font-size="15">publica e consome as</tspan>
+      <tspan x="690.0" font-size="15" dy="19.5">configurações em</tspan>
+      <tspan x="690.0" font-size="15" dy="19.5">[AMQP]</tspan>
+    </text>
+    <path fill="#23A2D9" stroke="#0E7DAD" d="M 460 772 L 460 898 A 130.0 12 0 0 0 720 898 L 720 772 A 130.0 12 0 0 0 460 772 Z" />
+    <ellipse cx="590.0" cy="772" rx="130.0" ry="12" fill="#23A2D9" stroke="#ffffff" stroke-width="1.2" />
+    <text x="590.0" y="823.1" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="590.0" font-size="18" font-weight="bold">Fila de Configurações</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">[Contêiner: RabbitMQ]</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">Configurações a enviar à</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">gerência.</tspan>
+    </text>
+    <rect x="840" y="450" width="250" height="120" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="965.0" y="475.5" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="965.0" font-size="15" font-weight="bold">Tática: réplicas e limite</tspan>
+      <tspan x="965.0" font-size="15" dy="19.5" font-weight="bold">de requisições</tspan>
+      <tspan x="965.0" font-size="15" dy="19.5">Duas cópias do orquestrador;</tspan>
+      <tspan x="965.0" font-size="15" dy="19.5">juntas, enviam até 60</tspan>
+      <tspan x="965.0" font-size="15" dy="19.5">configurações por minuto.</tspan>
+    </text>
+    <rect x="460" y="980" width="260" height="120" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6 3" />
+    <text x="590.0" y="1005.5" fill="#1B5E20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+      <tspan x="590.0" font-size="15" font-weight="bold">Tática: processamento</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5" font-weight="bold">assíncrono</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">A ativação segue; a</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">configuração espera a</tspan>
+      <tspan x="590.0" font-size="15" dy="19.5">gerência.</tspan>
+    </text>
+  </g>
+</svg>
