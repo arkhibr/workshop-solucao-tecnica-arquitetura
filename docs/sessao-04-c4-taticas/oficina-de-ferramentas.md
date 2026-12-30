@@ -1,6 +1,6 @@
 # Oficina: a falha de uma dependência
 
-Nesta oficina você desenha, em dupla, o diagrama dinâmico da falha do Inventário de Rede no Sistema de Contratação de Banda Larga, direto no draw.io do navegador. Depois marca as táticas de confiabilidade no diagrama de contêineres que você desenhou no exercício 1 da S2. O ponto de partida é um modelo `.drawio` com uma fronteira, três contêineres, um sistema externo, uma seta normal, uma seta de falha e uma etiqueta de tática. O resultado é a entrega do [exercício 1](exercicios.md#1-falha-do-inventario-de-rede-na-contratacao).
+Nesta oficina você desenha, em dupla, o diagrama dinâmico da falha do Inventário de Rede no Sistema de Contratação de Banda Larga, direto no draw.io do navegador. Depois marca as táticas de confiabilidade no diagrama de contêineres que você desenhou no exercício 1 da S2. O ponto de partida é um modelo `.drawio` com uma fronteira, três contêineres, um sistema externo, três setas normais, uma seta de falha e uma etiqueta de tática. O resultado é a entrega do [exercício 1](exercicios.md#1-falha-do-inventario-de-rede-na-contratacao).
 
 **Objetivo Bloom:** **Aplicar** a notação do diagrama dinâmico do C4 no draw.io para mostrar, com as chamadas numeradas em ordem, o comportamento do sistema durante a falha de uma dependência.
 
@@ -43,39 +43,47 @@ Uma pessoa da dupla compartilha a tela e faz os passos, e a outra acompanha as t
     Ctrl+Shift+H    ajusta o zoom ao diagrama inteiro
     ```
 
-**Saída esperada:** a página **Modelo** abre com o título `[Nome do sistema]: diagrama dinâmico de [cenário]`, uma fronteira tracejada com dois contêineres e uma fila, um sistema externo em cinza, a seta `1.` entre os contêineres, a seta `2.` em vermelho tracejado até o sistema externo, a seta `3.` até a fila, uma etiqueta verde, a caixa "Antes de entregar, confira:" e a legenda, como na figura.
+**Saída esperada:** a página **Modelo** abre com o título `[Nome do sistema]: diagrama dinâmico de [cenário]`, uma fronteira tracejada com dois contêineres, um acima do outro, e uma fila embaixo, um sistema externo em cinza à direita, as setas `1.` e `4.` entre os contêineres, uma de ida e outra de volta, a seta `2.` em vermelho tracejado até o sistema externo, a seta `3.` até a fila, uma etiqueta verde, a caixa "Antes de entregar, confira:" e a legenda, como na figura.
 
-![Modelo do diagrama dinâmico: fronteira do sistema com o contêiner que inicia, o contêiner que chama a dependência e a fila, o sistema externo que falha, a seta 1 entre os contêineres, a seta 2 em vermelho tracejado até o sistema externo, a seta 3 até a fila, a etiqueta de tática, a lista de conferência e a legenda.](../assets/images/modelo-c4-dinamico.svg)
+![Modelo do diagrama dinâmico: fronteira do sistema com o contêiner que inicia, o contêiner que chama a dependência e a fila, o sistema externo que falha, as setas 1 e 4 entre os contêineres, de ida e de volta, a seta 2 em vermelho tracejado até o sistema externo, a seta 3 até a fila, a etiqueta de tática, a lista de conferência e a legenda.](../assets/images/modelo-c4-dinamico.svg)
 
 ## Experimento B: desenhar a falha em ordem
 
 Abra as duas tabelas do [exercício 1](exercicios.md#1-falha-do-inventario-de-rede-na-contratacao) e salve uma cópia do modelo com o nome `contratacao-falha-inventario.drawio` pelo menu **Arquivo > Salvar como**.
 
 1. Troque o título por `Sistema de Contratação de Banda Larga: diagrama dinâmico da falha do Inventário de Rede`.
-2. Troque o nome da fronteira por `Sistema de Contratação de Banda Larga`.
-3. Renomeie os dois contêineres como Loja On-line e API de Contratação, e a fila como Fila de Pendências, com a tecnologia da primeira tabela.
-4. Renomeie o sistema externo como Inventário de Rede.
-5. Escreva nas setas os rótulos das chamadas 1 a 4 da segunda tabela. Para a chamada 4, que volta da API para a loja, duplique a seta 1, inverta as pontas e afaste-a da seta 1 para as duas ficarem visíveis.
+2. Troque o nome da fronteira por `Sistema de Contratação de Banda Larga`. Troque só a primeira linha e mantenha a segunda, `[Sistema de software]`.
+3. Renomeie os dois contêineres como Loja On-line e API de Contratação, e a fila como Fila de Pendências, com a tecnologia da primeira tabela. O texto de cada caixa tem três linhas: o nome, o tipo com a tecnologia e a descrição, em que você escreve em poucas palavras o que o contêiner faz, como `Recebe as propostas e coordena a venda.` Troque as linhas de baixo para cima, como explica o quadro abaixo, e escreva a linha do tipo inteira, com os colchetes, como `[Contêiner: Java e Spring Boot]`. Não use o atalho que seleciona tudo, porque ele apaga a linha da tecnologia.
+4. Renomeie o sistema externo como Inventário de Rede. Troque primeiro a terceira linha por `Outra equipe.`, mantenha a segunda, `[Sistema externo]`, e troque por último a primeira.
+5. Escreva nas setas os rótulos das chamadas 1 a 4 da segunda tabela. A seta 4, que volta da API para a loja, já está no modelo, ao lado da seta 1.
 6. Escreva na etiqueta verde as táticas da API: tempo limite, repetição e disjuntor, com os números da primeira tabela, e leve a etiqueta para perto da API.
 7. Se sobrar tempo no bloco, acrescente o Worker de Integrações e as chamadas 5 e 6.
 
-Atalhos usados neste experimento:
+Para trocar as linhas de uma caixa sem apagar as outras, selecione a caixa e pressione Enter. Comece pela última linha que muda e suba até o nome. Para chegar a uma linha, vá ao começo do texto e desça com a seta ↓ até ela. Vá ao começo da linha, selecione até o fim e digite o texto novo. Trocar de baixo para cima mantém a posição das linhas que faltam, mesmo quando o texto novo ocupa duas linhas na caixa, e um clique fora da caixa termina a edição.
 
 === "macOS"
 
     ```text
-    Cmd+D    duplica a forma ou a seta selecionada
     Enter ou F2    edita o texto da forma ou da seta selecionada
+    Cmd+↑    vai ao começo do texto
+    ↓    desce uma linha
+    Cmd+←    vai ao começo da linha
+    Cmd+Shift+→    seleciona até o fim da linha
     Shift+Enter    quebra a linha dentro do texto
+    Cmd+D    duplica a forma ou a seta selecionada
     Cmd+Z    desfaz a última ação
     ```
 
 === "Windows e Linux"
 
     ```text
-    Ctrl+D    duplica a forma ou a seta selecionada
     Enter ou F2    edita o texto da forma ou da seta selecionada
+    Ctrl+Home    vai ao começo do texto
+    ↓    desce uma linha
+    Home    vai ao começo da linha
+    Shift+End    seleciona até o fim da linha
     Shift+Enter    quebra a linha dentro do texto
+    Ctrl+D    duplica a forma ou a seta selecionada
     Ctrl+Z    desfaz a última ação
     ```
 
@@ -108,6 +116,7 @@ O exercício 1 pede o arquivo editável e uma imagem PNG de cada diagrama.
 
 1. Salve o diagrama dinâmico com o nome `contratacao-falha-inventario.drawio` pelo menu **Arquivo > Salvar**.
 2. Exporte a imagem pelo menu **Arquivo > Exportar...**, escolha **PNG**, deixe **Incluir uma cópia do meu diagrama** marcada e clique em **Exportar PNG**.
+3. Na janela **Salvar como**, que o draw.io abre depois de **Exportar PNG**, troque o nome sugerido, `contratacao-falha-inventario.drawio.png`, por `contratacao-falha-inventario.png`. Em **Onde**, escolha **Dispositivo** e clique em **Salvar**. Se o navegador não abrir a escolha de pasta, escolha **Baixar**, e a imagem vai para a pasta de downloads.
 
 === "macOS"
 

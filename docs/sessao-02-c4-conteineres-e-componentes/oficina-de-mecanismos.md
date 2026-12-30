@@ -76,7 +76,7 @@ Os cenários D, E e F que faltarem ficam para depois da aula, nos mesmos arquivo
 
 ## Experimento C: salvar e combinar o exercício final
 
-1. Salve os dois diagramas pelo menu **Arquivo > Salvar como**, com os nomes `contratacao-conteineres-mecanismos.drawio` e `contratacao-componentes-mecanismos.drawio`, e exporte cada um em PNG pelo menu **Arquivo > Exportar...**, com **Incluir uma cópia do meu diagrama** marcada, clicando em **Exportar PNG**.
+1. Salve os dois diagramas pelo menu **Arquivo > Salvar como**, com os nomes `contratacao-conteineres-mecanismos.drawio` e `contratacao-componentes-mecanismos.drawio`, e exporte cada um em PNG pelo menu **Arquivo > Exportar...**, com **Incluir uma cópia do meu diagrama** marcada, clicando em **Exportar PNG**. Na janela **Salvar como**, que o draw.io abre em seguida, troque o nome sugerido, que termina em `.drawio.png`, pelo nome do diagrama terminado em `.png`, como `contratacao-conteineres-mecanismos.png`. Em **Onde**, escolha **Dispositivo** e clique em **Salvar**, ou escolha **Baixar** se o navegador não abrir a escolha de pasta.
 2. Combine com o facilitador qual solução do seu trabalho você vai usar no [exercício 4 da S4](../sessao-04-c4-taticas/exercicios.md#4-uma-solucao-do-seu-trabalho-com-taticas), e anote três cenários de qualidade dessa solução que você já conhece.
 
 === "macOS"

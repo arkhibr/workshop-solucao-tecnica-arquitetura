@@ -90,20 +90,22 @@ def rotulo_tipo(e) -> str:
 def rotulo_relacao(r) -> list[str]:
     partes = linhas(r.rotulo, LARGURA_ROTULO)
     return partes + [f"[{r.tecnologia}]"] if r.tecnologia else partes
+# Sem metaEdit: com ele, Enter, F2 e o duplo clique abrem a janela "Editar
+# dados" do draw.io com o HTML do rótulo, e o participante apaga a tecnologia.
 ESTILO = {
     "pessoa": (
         "html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;"
-        "fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;"
+        "fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;"
         "points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];"
         "resizable=0;"
     ),
     "sistema": (
         "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;"
-        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;fontSize=11;"
+        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;fontSize=11;"
     ),
     "externo": (
         "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;"
-        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;fontSize=11;"
+        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;fontSize=11;"
     ),
     "nota": (
         "rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BDBDBD;fontColor=#333333;"
@@ -111,32 +113,32 @@ ESTILO = {
     ),
     "conteiner": (
         "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#23A2D9;"
-        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;fontSize=11;"
+        "fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;fontSize=11;"
     ),
     "banco": (
         "shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;"
-        "fillColor=#23A2D9;fontSize=11;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;"
+        "fillColor=#23A2D9;fontSize=11;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;"
     ),
     "componente": (
         "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#63BEF2;"
-        "fontColor=#0B2A44;align=center;arcSize=6;strokeColor=#2086C9;metaEdit=1;fontSize=11;"
+        "fontColor=#0B2A44;align=center;arcSize=6;strokeColor=#2086C9;fontSize=11;"
     ),
     "limite": (
         "rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;arcSize=4;fillColor=none;"
         "strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;"
-        "spacingLeft=12;spacingBottom=6;metaEdit=1;connectable=0;"
+        "spacingLeft=12;spacingBottom=6;connectable=0;"
     ),
     "no": (
         "rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7A7A7A;fontColor=#333333;"
-        "fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;metaEdit=1;container=1;"
+        "fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;container=1;"
     ),
     "infra": (
         "rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ECEFF1;strokeColor=#546E7A;fontColor=#263238;"
-        "fontSize=11;align=center;metaEdit=1;"
+        "fontSize=11;align=center;"
     ),
     "tatica": (
         "rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;"
-        "dashed=1;dashPattern=6 3;fontColor=#1B5E20;fontSize=11;align=center;metaEdit=1;"
+        "dashed=1;dashPattern=6 3;fontColor=#1B5E20;fontSize=11;align=center;"
     ),
     "texto": "text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;",
     "relacao": (
@@ -356,7 +358,17 @@ def gerar_drawio(d: Diagrama) -> str:
         if pai and pai.tipo != "no":
             pai = None  # na fronteira tracejada (sessão 4), o elemento fica solto no draw.io
         px, py = (pai.x, pai.y) if pai else (0, 0)
-        celula(raiz, e.id, valor_html(e), ESTILO[e.tipo], (e.x - px, e.y - py, e.w, e.h),
+        estilo = ESTILO[e.tipo]
+        if d.grande and e.tipo == "limite":
+            # Sessão 4: o nome da fronteira fica no alto, como no SVG.
+            estilo = estilo.replace("verticalAlign=bottom;", "verticalAlign=top;").replace(
+                "spacingBottom=6;", "spacingTop=4;")
+        valor = valor_html(e)
+        if d.grande:
+            # Sessão 4: sem a linha em branco entre o tipo e a descrição, para o
+            # participante trocar uma linha de cada vez sem escrever numa linha vazia.
+            valor = valor.replace("</div><br><div>", "</div><div>")
+        celula(raiz, e.id, valor, estilo, (e.x - px, e.y - py, e.w, e.h),
                pai.id if pai else "1", vertex="1")
         if e.replicas:
             celula(raiz, f"{e.id}-replicas", f'<font style="font-size: 16px"><b>{e.replicas}</b></font>',
@@ -371,9 +383,15 @@ def gerar_drawio(d: Diagrama) -> str:
         deslocamento = r.deslocamento
         if r.rotulo_em:
             por_id_ = {e.id: e for e in d.elementos}
-            caminho = [ancora(por_id_[r.origem]), *r.pontos, ancora(por_id_[r.destino])]
-            a, b = max(zip(caminho, caminho[1:]), key=lambda t: abs(t[1][0] - t[0][0]) + abs(t[1][1] - t[0][1]))
-            deslocamento = (round(r.rotulo_em[0] - (a[0] + b[0]) / 2), round(r.rotulo_em[1] - (a[1] + b[1]) / 2))
+            if d.grande:
+                # Sessão 4: o draw.io põe o rótulo no meio do comprimento da seta
+                # real, que sai e chega nos pontos fixos, e soma o deslocamento.
+                mx, my = meio_da_seta(pontos_seta(d, r))
+                deslocamento = (round(r.rotulo_em[0] - mx), round(r.rotulo_em[1] - my))
+            else:
+                caminho = [ancora(por_id_[r.origem]), *r.pontos, ancora(por_id_[r.destino])]
+                a, b = max(zip(caminho, caminho[1:]), key=lambda t: abs(t[1][0] - t[0][0]) + abs(t[1][1] - t[0][1]))
+                deslocamento = (round(r.rotulo_em[0] - (a[0] + b[0]) / 2), round(r.rotulo_em[1] - (a[1] + b[1]) / 2))
             extra.pop("x", None)
             geo.attrib.pop("x", None)
         if deslocamento != (0, 0):
@@ -392,9 +410,14 @@ def gerar_drawio(d: Diagrama) -> str:
               else (seta_legenda_x(d), d.legenda_y + 55))
     celula(raiz, "leg-seta-a", "", "text;html=1;", (sx, sy, 1, 1), vertex="1")
     celula(raiz, "leg-seta-b", "", "text;html=1;", (sx + 110, sy, 1, 1), vertex="1")
+    if d.grande:
+        # Sessão 4: o texto da legenda fica à direita da seta, como no SVG,
+        # para não sair pela margem esquerda da página no draw.io.
+        celula(raiz, "leg-relacao-texto", texto_seta_legenda(d), ESTILO["texto"] + "fontSize=14;",
+               (sx + 125, sy - 12, 700, 26), vertex="1")
     seta = ET.SubElement(
         raiz, "mxCell", id="leg-relacao",
-        value=(texto_seta_legenda(d) if d.grande else
+        value=("" if d.grande else
                "verbo + o que<br>é feito ou trafega" + ("<br>[tecnologia]" if usa_niveis_2_3(d) else "")),
         style=ESTILO["relacao"],
         parent="1", source="leg-seta-a", target="leg-seta-b", edge="1",
@@ -403,8 +426,10 @@ def gerar_drawio(d: Diagrama) -> str:
     if d.grande and any(r.falha for r in d.relacoes):
         celula(raiz, "leg-falha-a", "", "text;html=1;", (sx, sy + 40, 1, 1), vertex="1")
         celula(raiz, "leg-falha-b", "", "text;html=1;", (sx + 110, sy + 40, 1, 1), vertex="1")
+        celula(raiz, "leg-falha-texto", "chamada que falha (convenção do workshop)",
+               ESTILO["texto"] + f"fontSize=14;fontColor={COR_FALHA};", (sx + 125, sy + 28, 700, 26), vertex="1")
         falha = ET.SubElement(
-            raiz, "mxCell", id="leg-falha", value="chamada que falha (convenção do workshop)",
+            raiz, "mxCell", id="leg-falha", value="",
             style=ESTILO["relacao"] + f"strokeColor={COR_FALHA};fontColor={COR_FALHA};dashed=1;",
             parent="1", source="leg-falha-a", target="leg-falha-b", edge="1",
         )
@@ -419,6 +444,19 @@ def gerar_drawio(d: Diagrama) -> str:
                   .replace("font-size: 20px\"><b>", "font-size: 22px\"><b>", 1 if c.get("id") == "titulo" else 0))
     ET.indent(mxfile, space="  ")
     return ET.tostring(mxfile, encoding="unicode") + "\n"
+
+
+def meio_da_seta(caminho) -> tuple[float, float]:
+    """Ponto no meio do comprimento da seta, onde o draw.io ancora o rótulo."""
+    trechos = list(zip(caminho, caminho[1:]))
+    metade = sum(math.dist(p, q) for p, q in trechos) / 2
+    for p, q in trechos:
+        trecho = math.dist(p, q)
+        if trecho >= metade and trecho:
+            k = metade / trecho
+            return p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k
+        metade -= trecho
+    return caminho[-1]
 
 
 # ---------------------------------------------------------------- SVG
@@ -3018,72 +3056,85 @@ def contratacao_taticas_implantacao() -> Diagrama:
 
 
 def modelo_dinamico() -> Diagrama:
+    """Modelo da oficina 1 da S4. Usa as posições da resposta do exercício 1
+    (contratacao_falha_inventario), para os rótulos definitivos caberem."""
     E, R = Elemento, Relacao
     regras = (
         "1. O título diz o sistema e o cenário, como a falha de uma dependência."
         "<br>2. Os elementos são os mesmos dos diagramas de contêineres ou de componentes, com o mesmo nome."
         "<br>3. Cada seta tem o número da ordem, o verbo e a tecnologia entre colchetes."
         "<br>4. A chamada que falha fica em vermelho tracejado, que é convenção do workshop."
-        "<br>5. A etiqueta verde marca a tática no elemento onde ela fica, e também é convenção do workshop."
+        "<br>5. A etiqueta verde marca a tática no elemento que a executa, e também é convenção do workshop."
     )
     return Diagrama(
         nome="modelo-c4-dinamico",
         pagina="Modelo",
         titulo="[Nome do sistema]: diagrama dinâmico de [cenário]",
         subtitulo="[Organização ou caso]. Duplique as formas (Ctrl+D ou Cmd+D) e troque os textos entre colchetes",
-        largura=1120, altura=1540, nivel=DINAMICO, grande=True,
+        largura=1120, altura=1560, nivel=DINAMICO, grande=True,
         elementos=[
-            E("fronteira", "limite", "[Nome do sistema]", "", 20, 130, 760, 560),
-            E("a", "conteiner", "[Contêiner que inicia]", "[O que ele faz]", 60, 210, 260, 150,
+            E("fronteira", "limite", "[Nome do sistema]", "", 20, 130, 760, 840),
+            E("a", "conteiner", "[Contêiner A]", "[O que ele faz]", 60, 210, 260, 150,
               tecnologia="[tecnologia]", pai="fronteira"),
-            E("b", "conteiner", "[Contêiner que chama a dependência]", "[O que ele faz]", 460, 210, 260, 150,
+            E("b", "conteiner", "[Contêiner B]", "[O que ele faz]", 60, 520, 260, 150,
               tecnologia="[tecnologia]", pai="fronteira"),
-            E("fila", "banco", "[Fila]", "[O que guarda]", 460, 500, 260, 150, tecnologia="[tecnologia]",
+            E("fila", "banco", "[Fila]", "[O que guarda]", 60, 780, 260, 150, tecnologia="[tecnologia]",
               pai="fronteira"),
-            E("externo", "externo", "[Sistema externo que falha]", "[Quem mantém]", 840, 220, 260, 140),
-            etiqueta("tatica", "[nome da tática]", "[O que ela faz, com o número do cenário]", 60, 500, 260),
+            E("externo", "externo", "[Sistema que falha]", "[Quem mantém]", 840, 520, 260, 140),
+            etiqueta("tatica", "[nome da tática]", "[o número que a define]", 440, 590, 320),
         ],
         relacoes=[
-            R("a", "b", "1. [verbo] para", (1, 0.5), (0, 0.5), tecnologia="tecnologia", quebra=12,
-              rotulo_em=(390, 238)),
-            R("b", "externo", "2. [chamada que falha]", (1, 0.5), (0, 0.5), tecnologia="tecnologia", quebra=14,
-              falha=True, rotulo_em=(970, 410)),
-            a_esquerda(R("b", "fila", "3. [verbo] em", (0.5, 1), (0.5, 0), tecnologia="tecnologia"), 590, 430),
+            a_direita(R("a", "b", "1. [verbo] para", (0.3, 1), (0.3, 0), tecnologia="tecnologia", quebra=24),
+                      242, 395),
+            R("b", "externo", "2. [chamada que falha] em", (1, 0.3), (0, 0.32), tecnologia="tecnologia", quebra=26,
+              falha=True, rotulo_em=(560, 520)),
+            a_direita(R("b", "fila", "3. [verbo] em", (0.5, 1), (0.5, 0), tecnologia="tecnologia", quebra=22),
+                      190, 725),
+            a_direita(R("b", "a", "4. [verbo] para", (0.7, 0), (0.7, 1), tecnologia="tecnologia", quebra=24),
+                      242, 475),
         ],
-        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 20, 760, 1080, 230)],
-        legenda_y=1080,
+        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 20, 1010, 1080, 210)],
+        legenda_y=1300,
     )
 
 
 def modelo_taticas() -> Diagrama:
+    """Modelo da oficina 2 da S4: etiquetas e caixas prontas para copiar, com
+    nomes provisórios curtos, que não quebram linha na caixa."""
     E = Elemento
     regras = (
         "1. A etiqueta verde tracejada marca a tática e é convenção do workshop: o C4 não tem notação para tática."
-        "<br>2. A etiqueta fica ao lado do elemento onde a tática fica: componente, contêiner, nó ou seta."
+        "<br>2. A etiqueta fica ao lado do elemento que executa a tática: componente, contêiner ou nó."
         "<br>3. O texto diz a tática e o número que a define, como 2 s, 3 tentativas ou 60 por minuto."
         "<br>4. Tática que cria um elemento novo, como fila, gateway ou trilha de auditoria, entra também na tabela de elementos."
         "<br>5. Réplicas aparecem no canto do nó, como x4 a x12."
+        "<br>6. Copie a caixa do tipo certo e troque as linhas de baixo para cima: a descrição, o tipo e, por último, o nome."
     )
     return Diagrama(
         nome="modelo-c4-taticas",
         pagina="Modelo",
-        titulo="Etiquetas de tática: modelo para copiar",
-        subtitulo="Copie a etiqueta (Ctrl+C ou Cmd+C) e cole no seu diagrama de componentes ou de implantação",
-        largura=1120, altura=1340, nivel=3, grande=True,
+        titulo="Etiquetas de tática e caixas: modelo para copiar",
+        subtitulo="Copie a etiqueta ou a caixa (Ctrl+C ou Cmd+C) e cole no seu diagrama de componentes ou de implantação",
+        largura=1120, altura=1620, nivel=3, grande=True,
         elementos=[
             E("componente", "componente", "[Nome do componente]", "[O que ele faz]", 60, 140, 260, 140,
               tecnologia="[tecnologia]"),
-            etiqueta("tatica-p", "[tática de desempenho]", "[o número que a define]", 380, 150, 300),
-            etiqueta("tatica-f", "[tática de segurança]", "[o número que a define]", 740, 150, 300),
+            etiqueta("tatica-p", "[desempenho]", "[o número que a define]", 380, 150, 300),
+            etiqueta("tatica-f", "[segurança]", "[o número que a define]", 740, 150, 300),
             E("conteiner", "conteiner", "[Nome do contêiner]", "[O que ele faz]", 60, 360, 260, 150,
               tecnologia="[tecnologia]"),
-            etiqueta("tatica-r", "[tática de confiabilidade]", "[o número que a define]", 380, 380, 300),
-            E("banco", "banco", "[Trilha de Auditoria]", "[Só aceita inclusão]", 740, 360, 300, 150,
+            etiqueta("tatica-r", "[confiabilidade]", "[o número que a define]", 380, 380, 300),
+            E("banco", "banco", "[Nome do banco]", "[O que guarda]", 740, 360, 300, 150,
               tecnologia="[tecnologia]"),
+            E("externo", "externo", "[Nome do sistema]", "[Quem mantém]", 60, 600, 260, 130),
+            E("infra", "infra", "[Nome do nó]", "[O que ele faz]", 360, 600, 340, 130, tecnologia="[tecnologia]"),
+            E("no", "no", "[Nome do nó]", "", 720, 580, 380, 240, tecnologia="[tecnologia]", replicas="x[n]"),
+            E("instancia", "instancia-banco", "[Nome do banco]", "", 735, 660, 350, 140, tecnologia="[tecnologia]",
+              pai="no"),
         ],
         relacoes=[],
-        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 20, 590, 1080, 250)],
-        legenda_y=920,
+        notas=[E("regras", "nota", "Antes de entregar, confira:", regras, 20, 870, 1080, 270)],
+        legenda_y=1230,
     )
 
 

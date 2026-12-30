@@ -2,6 +2,68 @@
 
 Este relatório registra a execução das duas sessões como participante, feita por `wksp-executor`. A seção **Sessão 3** (ARKH-168) é a execução mais recente e vem primeiro, seguida da **Sessão 2** (estágio 11, ARKH-23). A seção **Sessão 1** traz a reexecução da F7, sobre o commit `f438409`, e a primeira execução (F5, commit `e4e40e3`) fica resumida no fim, com a situação de cada item.
 
+## Sessão 4 — ARKH-176 (oficina de carga e acesso, experimento C, passos obrigatórios, commit `b8e8adc`)
+
+Feito no `contratacao-implantacao-producao.drawio` (diagrama de implantação de produção do exercício 2 da S3), aberto pelo endereço do ramo `wksp/ARKH-176-oficinas`, com o `modelo-c4-taticas.drawio` na outra aba. Copiar e colar entre abas funcionou.
+
+- **Passo 1 (Gateway de API na DMZ, entre a entrada e o balanceador, com a etiqueta de gateway e limite):** executado, com duas observações.
+  - Copiei o nó de infraestrutura do modelo e renomeei a primeira linha para "Gateway de API". A caixa ficou na sub-rede pública (DMZ), entre o firewall de aplicação web e o balanceador.
+  - A caixa do gateway encosta na borda superior do balanceador, com uma sobreposição pequena. A etiqueta "Tática: gateway e limite", com a linha "[limite de 100 propostas por minuto]", ficou ao lado do gateway e passa um pouco da borda da DMZ.
+- **Passo 3 (x4 a x12 no Pod da API e etiqueta de réplicas):** executado. O `x4` virou `x4 a x12`, e a quebra em duas linhas é só visual. A etiqueta "Tática: réplicas" com "[réplicas de 4 a 12 cópias]" foi colada ao lado do pod e cruza uma seta com o rótulo "envia as propostas para".
+- **Passo 2 (Parceiro de vendas, fora da nuvem):** não executado (desejável).
+- **Passo 4 (Banco de auditoria na sub-rede de dados):** não executado (desejável).
+- **Experimentos B (passos 3 e 4), C (passos 2 e 4) e D:** não executados (desejáveis ou pendentes).
+- **Primeira oficina, experimento C:** não executado (desejável).
+
+Captura anexada ao comentário da issue, com o pod em `x4 a x12` e a etiqueta de réplicas. Ela não é arquivo do repositório.
+
+## Sessão 4 — ARKH-176 (oficina de carga e acesso, experimento B, no commit `7e72041`)
+
+Feito no draw.io com o `contratacao-api-componentes.drawio` (diagrama de componentes do exercício 2 da S2) aberto numa aba e o `modelo-c4-taticas.drawio` em outra. Copiar e colar entre as abas funciona (Ctrl+C na aba do modelo, Ctrl+V na aba do componente).
+
+- **Passo 1 (etiqueta de cache ao lado do Motor de Preços):** executado. A etiqueta foi colada, movida ao lado do Motor de Preços e editada: "Tática: cache" e "validade de 1 h da tabela de preços". Captura no comentário.
+- **Passo 2 (etiqueta de autenticação e autorização por perfil ao lado do Segurança):** executado. Colada e editada: "Tática: segurança" e "autenticação e autorização por perfil".
+- **Passo 3 (Provedor de Identidade como sistema externo, ligado ao Segurança):** não executado nesta rodada. Falta copiar a caixa de sistema externo e desenhar a seta.
+- **Passo 4 (Registrador de Auditoria e Trilha de Auditoria, com as setas, e a etiqueta de trilha):** não executado nesta rodada.
+- **Experimento C (oficina de carga, implantação):** não executado.
+- **Experimento D (oficina de carga, salvar e exportar):** não executado.
+- **Primeira oficina, experimento C:** não executado.
+
+Resultado: os passos 1 e 2 do experimento B da oficina de carga estão executados. Os passos 3 e 4, o experimento C, o D e o experimento C da primeira oficina seguem sem execução.
+
+## Sessão 4 — ARKH-176 (rodada 2 do PR #8, commit `75f703b`)
+
+Modelo `modelo-c4-dinamico.drawio` aberto pelo endereço do ramo, com o estado do navegador limpo antes (o draw.io guardava a sessão anterior no armazenamento local, e por isso a primeira abertura mostrou o texto antigo).
+
+- **Experimento B, passo 1 (título):** executado. A linha do título foi trocada e a de subtítulo ficou como está.
+- **Experimento B, passo 2 (fronteira):** executado. Só a primeira linha trocada, `[Sistema de software]` mantido.
+- **Experimento B, passo 3 (contêineres):** executado. Loja On-line, API de Contratação e Fila de Pendências ficaram com as três linhas e a tecnologia da tabela, trocando de baixo para cima. Nenhuma caixa perdeu linha. Antes da troca, a caixa da Loja On-line tinha o nome provisório, e ele foi substituído.
+- **Experimento B, passo 4 (sistema externo):** executado. Inventário de Rede, `[Sistema externo]` mantido e `Outra equipe.` na terceira linha. Três linhas, como a oficina pede.
+- **Experimento B, passo 5 (rótulos das setas 1 a 4):** executado. As quatro setas têm os rótulos da segunda tabela. A seta 4 já vinha no modelo.
+- **Experimento B, passo 6 (etiqueta de táticas):** executado. Título da etiqueta "Tática: tempo limite, repetição e disjuntor", com a segunda linha "2 s, 1 nova tentativa, disjuntor com 5 falhas".
+- **Experimento B, passo 7:** não executado (opcional).
+- **Experimento C (táticas no diagrama de contêineres da S2):** não executado nesta rodada.
+- **Experimento D (salvar e exportar):** parcial. **Exportar PNG** abre **Salvar como** com o nome `modelo-c4-dinamico.drawio.png`, como a oficina descreve. O download não chegou ao navegador automatizado, então o PNG não foi gerado.
+- **Oficina de carga e acesso (B, C, D):** não executada nesta rodada.
+
+Resultado: o item 2 da rodada anterior está resolvido no B. A S4 segue sem aprovação geral, pelos experimentos C e D completo e pela oficina de carga e acesso.
+
+## Sessão 4 — ARKH-176 (rodada de validação do PR #8, `wksp/ARKH-176-oficinas`, commit `47b87fc`)
+
+Modelos abertos pelo endereço do ramo `wksp/ARKH-176-oficinas`. Portões locais: G1 (139 testes), G2, G5 (61 links, 0 falhas), G7 e anonimização passaram.
+
+- **Item 1, passo Salvar como:** confere. Depois de **Exportar PNG**, o draw.io abre **Salvar como** com o nome sugerido `modelo-c4-dinamico.drawio.png`, e a oficina de ferramentas (linha 115) manda trocar para `.png`, escolher **Dispositivo** ou **Baixar**. O download não chegou ao navegador automatizado, então o PNG não foi gerado.
+- **Item 2, renomear:** parcialmente confere. Editar linha a linha na própria caixa funciona para a Loja On-line, a Fila de Pendências e as linhas de tecnologia, sem apagar a linha de tecnologia. Não funciona para a API de Contratação e para o Inventário de Rede:
+  - API de Contratação: a caixa original tem o nome quebrado em duas linhas visuais. Home e Shift+End selecionaram só a parte visual, e o resultado foi `API de [Contêiner: Java e Spring Boot]`, sem "Contratação", com a linha de tecnologia duplicada.
+  - Inventário de Rede: depois de trocar a primeira linha e a terceira, a caixa mostrou quatro linhas (`Inventário de Rede`, `[Sistema externo]`, `Outra equipe.`, `[Quem mantém]`), e não três.
+  - Resultado: o passo 3 e o passo 4 da oficina não se executam como escritos quando o texto da caixa quebra em duas linhas visuais. A oficina precisa de instrução para caixas com nome longo, ou o modelo precisa de nomes que não quebrem.
+- **Item 3, modelo dinâmico:** confere. Os rótulos das setas 1 a 4 ficaram na posição esperada, a seta 2 ficou dentro da página, e a seta 4 já vem no modelo, como a oficina diz no passo 5. Os rótulos escritos foram os da segunda tabela do exercício 1.
+- **Experimento B, passos 6 e 7:** não executados nesta rodada.
+- **Experimento C e oficina de carga e acesso:** não executados nesta rodada.
+- **Experimento D:** o diálogo confere, o download não.
+
+Resultado: a S4 segue sem aprovação geral. Falham o passo 3 e o passo 4 do experimento B, quando a caixa tem nome longo, e continuam sem execução o C, o D completo e a oficina de carga.
+
 ## Sessão 4 — ARKH-176 (execução complementar no draw.io, pedida pela coordenação)
 
 Feita no navegador automatizado, com o modelo aberto por URL do ramo `wksp/ARKH-176`, sem o "Dispositivo...":
